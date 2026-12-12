@@ -1,26 +1,26 @@
 [
   {
-    "url": "https://maggs.com/item/slave-trade-its-suppression-considered-letter-h-j-stephen-8tz69ik8",
+    "url": "https://www.quaritch.com/search/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "maggs.com-00.html",
-    "bytes": 80352
+    "file": "www.quaritch.com-00.html",
+    "bytes": 36937
   },
   {
-    "url": "https://www.quaritch.com/books/",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
+    "url": "https://www.raabcollection.com/sitemap_index.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raabcollection.com-01.html",
+    "bytes": 1913
   },
   {
-    "url": "https://www.raabcollection.com/?s=&post_type=product",
+    "url": "https://www.raabcollection.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raabcollection.com-02.html",
-    "bytes": 89722
+    "bytes": 421
   }
 ]
