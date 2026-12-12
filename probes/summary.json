@@ -1,18 +1,26 @@
 [
   {
-    "url": "https://www.sothebys.com/sitemap-202612.xml",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406?lotFilter=AllLots&page=3",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sothebys.com-00.html",
-    "bytes": 22957
+    "bytes": 2021398
   },
   {
-    "url": "https://www.sothebys.com/sitemap-202611.xml",
+    "url": "https://www.sothebys.com/en/calendar",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sothebys.com-01.html",
-    "bytes": 62137
+    "bytes": 474151
+  },
+  {
+    "url": "https://maggs.com/search?sort=newest",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "maggs.com-02.html",
+    "bytes": 233104
   }
 ]
