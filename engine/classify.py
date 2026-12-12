@@ -75,7 +75,13 @@ def verify_quotes(quotes, description: str) -> tuple[list[str], list[str]]:
     return good, bad
 
 
+CLERGY_EVIDENCE = re.compile(r"(?<![a-z])(rev|reverend|rector|vicar|curate|minister|pastor|preacher|chaplain|"
+                             r"missionary|bishop|divine|dean|pfarrer|prediger|pasteur|predikant|dominee|evangelist|"
+                             r"hymn ?writer|theologian|reformer|puritan)(?![a-z])")
+
+
 def decide(model_out: dict, description: str, known_author: bool) -> Decision:
+    """known_author: the handwriting is by someone on the collector's list (checked by code)."""
     hq_good, hq_bad = verify_quotes(model_out.get("handwriting_quotes"), description)
     oq_good, oq_bad = verify_quotes(model_out.get("other_quotes"), description)
     hand = model_out.get("handwriting")
@@ -97,9 +103,11 @@ def decide(model_out: dict, description: str, known_author: bool) -> Decision:
     if not known_author and who == "no":
         return out("no", "not a Protestant/Christian author")
     if hand == "confirmed_author_hand" and hq_good:
-        if known_author or who == "yes":
-            return out("yes", "author's own hand, supported by verified quote")
-        return out("maybe", "author's hand confirmed but author identity/tradition unclear")
+        if known_author:
+            return out("yes", "listed author's own hand, supported by verified quote")
+        if who == "yes" and CLERGY_EVIDENCE.search(fold(description)):
+            return out("yes", "clergy author's own hand (not on list), supported by verified quote")
+        return out("maybe", "handwritten, but the writer is not on the list — needs your judgement")
     if hand == "confirmed_author_hand":
         return out("maybe", "model claimed author's hand but no quote could be verified")
     if hand in ("attributed", "uncertain"):

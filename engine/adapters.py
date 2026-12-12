@@ -238,10 +238,12 @@ class HtmlAdapter:
                  or re.search(self.cfg["stated_total_regex"], html, re.I))
             if m:
                 page.stated_total = int(re.sub(r"[^\d]", "", m.group(1)))
-        if self.cfg.get("sale_close_regex"):
-            m = re.search(self.cfg["sale_close_regex"], html)
+        rx = self.cfg.get("sale_close_regex")
+        for pattern in ([rx] if isinstance(rx, str) else rx or []):   # first pattern that matches wins
+            m = re.search(pattern, html)
             if m:
                 page.sale_closes_at = parse_date(m.group(1), self.tz)
+                break
         if self.cfg.get("next_page"):
             nxt = soup.select_one(self.cfg["next_page"])
             if nxt is not None and nxt.get("href"):

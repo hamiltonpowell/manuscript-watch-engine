@@ -110,7 +110,9 @@ class AuthorIndex:
                     idx.variant_to_ids.setdefault(v, set()).add(aid)
         if idx.variant_to_ids:
             alts = sorted(idx.variant_to_ids, key=len, reverse=True)
-            idx.regex = re.compile(r"(?<![a-z])(" + "|".join(re.escape(a) for a in alts) + r")(?![a-z])")
+            # (?<![a-z]\. ) stops 'e. lawrence' matching inside 't. e. lawrence'
+            idx.regex = re.compile(r"(?<![a-z])(?<![a-z]\. )(?<![a-z]\.)(" + "|".join(re.escape(a) for a in alts)
+                                   + r")(?![a-z])")
         return idx
 
     def find(self, folded_text: str) -> dict[int, list[str]]:

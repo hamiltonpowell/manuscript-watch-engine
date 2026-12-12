@@ -19,7 +19,12 @@
     "lot_id_regex": "/buy/auction/\\d{4}/([^/?#]+/[^/?#]+)",
     "lot_title": "a@aria-label",
     "stated_total_regex": "\"totalLotCount\":\\s*(\\d+)",
-    "sale_close_regex": "\"(?:startsToClose|closingTime|closeDate|endDate|startDate)\":\\s*\"(20\\d\\d-[^\"]+)\"",
+    "sale_close_regex": [
+      "\"startsToClose\":\\s*\"(20\\d\\d-[^\"]+)\"",
+      "\"closingTime\":\\s*\"(20\\d\\d-[^\"]+)\"",
+      "\"(?:closeDate|endDate)\":\\s*\"(20\\d\\d-[^\"]+)\"",
+      "\"startDate\":\\s*\"(20\\d\\d-[^\"]+)\""
+    ],
     "detail_json_key": "description",
     "detail_json_typename": "LotV2",
     "max_pages": 60

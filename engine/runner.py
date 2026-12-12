@@ -13,7 +13,7 @@ from .classify import Classifier, RateLimited
 from .db import DB
 from .dedupe import find_match, manuscript_id, text_hash
 from .fetch import Fetcher
-from .screen import AuthorIndex, screen
+from .screen import AuthorIndex, fold, screen
 from .settings import Settings
 
 log = logging.getLogger("engine.run")
@@ -252,11 +252,16 @@ def h_classify(ctx, task):
             log.info("detail page unavailable for lot %s: %s", lot["id"], e)
     listing = "\n".join(x for x in (lot["title"], desc, f"Price: {lot['price']}" if lot["price"] else None,
                                     f"Seller: {src['name']}") if x)
-    known_ids = [int(k) for k in (lot["screen_hits"] or {}).get("authors", {})]
     try:
-        d = ctx.classifier.classify(listing, known_author=bool(known_ids))
+        raw = ctx.classifier.ask(listing)
     except RateLimited as e:
         raise Retry(f"AI rate limit: {e}", 300)
+    # The writer must be on the list by CODE's check of the name the AI read, not merely
+    # because some listed name appears somewhere in the lot text.
+    from .classify import PROMPT_VERSION, decide
+    known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
+    d = decide(raw, listing, known_author=bool(known_ids))
+    d.detail.update(model=ctx.classifier.model, prompt_version=PROMPT_VERSION, listed_author_ids=known_ids)
     ctx.db.set_verdict(lot["id"], d.verdict, d.detail, d.detail["model"], d.detail["prompt_version"])
     ctx.stats["classified"] += 1
     ctx.stats[d.verdict] += 1

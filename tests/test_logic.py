@@ -36,6 +36,18 @@ def test_unrelated_lots_screened_out():
     assert not screen("Autograph album of a cricket club, signatures of players", IDX).candidate
 
 
+def test_initials_do_not_match_inside_other_initials():
+    idx = AuthorIndex.build([(9, "Edward Lawrence", [])])
+    assert not screen("T. E. Lawrence | Diary, with a letter", idx).author_ids
+    assert screen("E. Lawrence, autograph letter", idx).author_ids == [9]
+
+
+def test_unlisted_writer_needs_clergy_evidence():
+    out = _out()
+    assert decide(out, "James Elroy Flecker, autograph letter signed, written entirely in his hand", False).verdict == "maybe"
+    assert decide(out, "Rev. X, rector of Y, autograph letter, written entirely in his hand", False).verdict == "yes"
+
+
 def test_surname_alone_does_not_match_common_words():
     assert 4 not in screen("Owen's Grill restaurant menu signed", IDX).author_ids
 
