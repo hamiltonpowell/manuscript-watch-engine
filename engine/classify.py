@@ -142,8 +142,8 @@ class Classifier:
                              {"role": "user", "content": "LISTING:\n" + listing[:12000]}]}
         r = self.client.post(self.base + "chat/completions", json=body,
                              headers={"Authorization": f"Bearer {self.key}"})
-        if r.status_code == 429:
-            raise RateLimited(r.text[:300])
+        if r.status_code == 429 or r.status_code >= 500:
+            raise RateLimited(f"HTTP {r.status_code}: {r.text[:200]}")
         r.raise_for_status()
         return parse_json(r.json()["choices"][0]["message"]["content"])
 

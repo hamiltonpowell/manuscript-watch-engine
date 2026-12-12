@@ -310,6 +310,9 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                 break
             ctx.stats["tasks"] += 1
             try:
+                src = db.source(task["source_id"]) if task["source_id"] else None
+                if src and not src["enabled"] and task["kind"] != "classify":
+                    raise Blocked("source switched off (settings not verified)")
                 outcome, result = HANDLERS[task["kind"]](ctx, task)
                 db.complete(task["id"], outcome, result)
                 ctx.stats[outcome] += 1

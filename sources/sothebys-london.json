@@ -11,7 +11,7 @@
     "sale_id_regex": "/buy/auction/(20\\d\\d/[a-z0-9-]+)",
     "render": true,
     "render_wait_for": "[data-testid='listOfLots']",
-    "render_wait_ms": 5000,
+    "render_wait_ms": 6000,
     "lot_list_url": "{sale_url}",
     "lots_click": "button[aria-label='Go to next page.']",
     "lot": "[data-testid='listOfLots'] > div > div",

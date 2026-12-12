@@ -132,14 +132,23 @@ class Fetcher:
                     or (btn.get_attribute("aria-disabled") == "true"):
                 break
             time.sleep(max(delay_s, robots_delay or 0))
+            before = page.content()
             try:
-                btn.scroll_into_view_if_needed(timeout=10000)
-                btn.click(timeout=15000)
+                # A script click is what the button's own handler receives; it is not
+                # blocked by cookie banners or sticky headers drawn over the button.
+                btn.evaluate("b => b.click()")
                 page.wait_for_timeout(wait_ms)
+                html = page.content()
+                if html == before:
+                    page.wait_for_timeout(wait_ms * 2)
+                    html = page.content()
             except Exception as e:  # noqa: BLE001
                 out.append(FetchResult("retry", url, reason=f"browser click failed: {str(e)[:200]}"))
                 break
-            out.append(classify_response(url, 200, page.content()))
+            if html == before:
+                out.append(FetchResult("retry", url, reason="pressing next did not change the page"))
+                break
+            out.append(classify_response(url, 200, html))
         else:
             out.append(FetchResult("error", url, reason=f"more than {max_clicks} pages"))
         return out
