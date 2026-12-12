@@ -92,7 +92,9 @@ def main(argv: list[str]) -> int:
             print("PROBLEM", r)
         for r in q("select source, title, why_uncertain, url from engine.leads limit 40"):
             print("LEAD", r)
-        for r in q("select l.title, l.url, p.action from engine.publish_log p join engine.lots l on l.id = p.lot_id "
+        for r in q("select l.title, p.action, p.manuscript_id, l.screen_hits->'authors' as hits, "
+                   "l.verdict_detail->>'author' as ai_author, l.verdict_detail->>'reason_code' as why, "
+                   "l.verdict_detail->'quotes' as quotes from engine.publish_log p join engine.lots l on l.id = p.lot_id "
                    "order by p.at desc limit 20"):
             print("PUBLISHED", r)
         for r in q("select runner, started_at, ended_at, status, stats - 'plan' as stats from engine.runs "
