@@ -115,6 +115,35 @@ class Fetcher:
             return FetchResult("retry", url, reason=f"browser: {type(e).__name__}: {str(e)[:200]}")
         return classify_response(url, code, html)
 
+    def get_rendered_sequence(self, url: str, click_selector: str, delay_s: float = 5.0,
+                              max_clicks: int = 50, wait_selector: str | None = None,
+                              wait_ms: int = 4000) -> list[FetchResult]:
+        """Load a page, then press its 'next'/'load more' button until it disappears or is
+        disabled, keeping a snapshot after each press — what a visitor paging through sees."""
+        first = self.get_rendered(url, delay_s, wait_selector, wait_ms)
+        if not first.ok:
+            return [first]
+        _, robots_delay = self.allowed(url)
+        out = [first]
+        page = self._page
+        for _ in range(max_clicks):
+            btn = page.query_selector(click_selector)
+            if btn is None or not btn.is_visible() or btn.is_disabled() \
+                    or (btn.get_attribute("aria-disabled") == "true"):
+                break
+            time.sleep(max(delay_s, robots_delay or 0))
+            try:
+                btn.scroll_into_view_if_needed(timeout=10000)
+                btn.click(timeout=15000)
+                page.wait_for_timeout(wait_ms)
+            except Exception as e:  # noqa: BLE001
+                out.append(FetchResult("retry", url, reason=f"browser click failed: {str(e)[:200]}"))
+                break
+            out.append(classify_response(url, 200, page.content()))
+        else:
+            out.append(FetchResult("error", url, reason=f"more than {max_clicks} pages"))
+        return out
+
     def _browser_page(self):
         if getattr(self, "_page", None) is None:
             from playwright.sync_api import sync_playwright

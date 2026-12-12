@@ -1,0 +1,27 @@
+{
+  "name": "Sotheby's London",
+  "adapter": "html",
+  "crawl_delay_s": 15,
+  "supports_search": false,
+  "gap_note": "Covers Sotheby's worldwide calendar (London, New York, Paris and online share one catalogue system). Private sales and Sotheby's 'Buy Now' shop are not covered.",
+  "config": {
+    "sales_url": "https://www.sothebys.com/en/calendar?p={page}",
+    "sale_item": ".SearchModule-results-item",
+    "sale_link": "a[href*='/buy/auction/']",
+    "sale_id_regex": "/buy/auction/(20\\d\\d/[a-z0-9-]+)",
+    "render": true,
+    "render_wait_for": "[data-testid='listOfLots']",
+    "render_wait_ms": 5000,
+    "lot_list_url": "{sale_url}",
+    "lots_click": "button[aria-label='Go to next page.']",
+    "lot": "[data-testid='listOfLots'] > div > div",
+    "lot_link": "a",
+    "lot_id_regex": "/buy/auction/\\d{4}/([^/?#]+/[^/?#]+)",
+    "lot_title": "h5",
+    "stated_total_regex": "\"totalLotCount\":\\s*(\\d+)",
+    "sale_close_regex": "\"(?:startsToClose|closingTime|closeDate|endDate|startDate)\":\\s*\"(20\\d\\d-[^\"]+)\"",
+    "detail_json_key": "description",
+    "detail_json_typename": "LotV2",
+    "max_pages": 60
+  }
+}

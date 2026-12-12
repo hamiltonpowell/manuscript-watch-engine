@@ -90,6 +90,8 @@ def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None =
         ctx.check_time()
         page = adapter.fetch_page(mode, cp, sale=sale, query=query)
         stated = page.stated_total or stated
+        if sale_id and page.sale_closes_at:
+            ctx.db.q("update engine.sales set closes_at = %s where id = %s", (page.sale_closes_at, sale_id))
         new = [l for l in page.lots if l.external_id not in seen_ids]
         intake(ctx, ctx.db.source(task["source_id"]), sale_id, new)
         seen_ids.update(l.external_id for l in page.lots)

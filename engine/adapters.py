@@ -23,6 +23,12 @@ adapter_config keys (all optional except those a task needs):
   tz               time zone for dates without one (default UTC)
   render           true = load pages in a headless browser (JavaScript sites)
   render_wait_for  selector to wait for before reading a rendered page
+  sales_click      (render) button pressed to load more catalogues on sales_url
+  lots_click       (render) button pressed to go to the next page of lots
+  detail_json_key  read the full description from this key in the page's __NEXT_DATA__ JSON
+  detail_json_typename   ...only from objects of this __typename
+  sale_close_regex regex (one group) on a catalogue page's raw HTML giving the closing date/time
+  sales_url may contain {page}: pages are read until one adds no new catalogue
 """
 from __future__ import annotations
 
@@ -82,6 +88,7 @@ class Page:
     lots: list[Lot] = field(default_factory=list)
     stated_total: int | None = None
     next_url: str | None = None
+    sale_closes_at: datetime | None = None
 
 
 def _txt(el) -> str | None:
@@ -137,12 +144,38 @@ class HtmlAdapter:
             raise AdapterError(f"{r.reason} at {url}")
         return r
 
+    def _get_sequence(self, url: str, click: str | None) -> list[FetchResult]:
+        if not (self.cfg.get("render") and click):
+            return [self._get(url)]
+        seq = self.fetcher.get_rendered_sequence(url, click, self.delay, int(self.cfg.get("max_pages", 300)),
+                                                 self.cfg.get("render_wait_for"),
+                                                 int(self.cfg.get("render_wait_ms", 4000)))
+        for r in seq:
+            if r.status == "blocked":
+                raise Blocked(f"{r.reason} at {url}")
+        bad = [r for r in seq if r.status != "ok"]
+        if bad:
+            raise Retry(f"{bad[0].reason} at {url}")
+        return seq
+
     # -- auctions: list the catalogues ------------------------------------
     def discover_sales(self) -> list[Sale]:
         url = self.cfg.get("sales_url")
         if not url:
             raise AdapterError("adapter_config.sales_url missing")
-        soup = BeautifulSoup(self._get(url).text, "html.parser")
+        if "{page}" in url:
+            htmls, seen = [], set()
+            for n in range(int(self.cfg.get("first_page", 1)), int(self.cfg.get("max_pages", 300)) + 1):
+                h = self._get(url.format(page=n)).text
+                ids = set(re.findall(self.cfg.get("sale_id_regex", r"(.+)"), h))
+                if not ids - seen:
+                    break
+                seen |= ids
+                htmls.append(h)
+            url = url.format(page=1)
+        else:
+            htmls = [r.text for r in self._get_sequence(url, self.cfg.get("sales_click"))]
+        soup = BeautifulSoup("".join(htmls), "html.parser")
         item_sel = self.cfg.get("sale_item") or self.cfg.get("sale_link") or "a"
         id_re = re.compile(self.cfg.get("sale_id_regex", r"(.+)"))
         sales: dict[str, Sale] = {}
@@ -197,9 +230,14 @@ class HtmlAdapter:
                 closes_at=parse_date(_pick(el, self.cfg.get("lot_close")), self.tz),
                 availability=avail))
         if self.cfg.get("stated_total_regex"):
-            m = re.search(self.cfg["stated_total_regex"], soup.get_text(" ", strip=True), re.I)
+            m = (re.search(self.cfg["stated_total_regex"], soup.get_text(" ", strip=True), re.I)
+                 or re.search(self.cfg["stated_total_regex"], html, re.I))
             if m:
                 page.stated_total = int(re.sub(r"[^\d]", "", m.group(1)))
+        if self.cfg.get("sale_close_regex"):
+            m = re.search(self.cfg["sale_close_regex"], html)
+            if m:
+                page.sale_closes_at = parse_date(m.group(1), self.tz)
         if self.cfg.get("next_page"):
             nxt = soup.select_one(self.cfg["next_page"])
             if nxt is not None and nxt.get("href"):
@@ -210,6 +248,16 @@ class HtmlAdapter:
                    query: str | None = None) -> Page:
         """Fetch the page named by the checkpoint (or the first page)."""
         number = int(checkpoint.get("page") or self.cfg.get("first_page", 1))
+        if self.cfg.get("render") and self.cfg.get("lots_click") and mode == "sale":
+            # Pages exist only inside the browser: render them all once, serve one at a time.
+            url = self.page_url(mode, 1, sale, query)
+            if getattr(self, "_seq_url", None) != url:
+                self._seq = [r.text for r in self._get_sequence(url, self.cfg["lots_click"])]
+                self._seq_url = url
+            idx = number - int(self.cfg.get("first_page", 1))
+            page = self.parse_page(self._seq[idx], url, number)
+            page.next_url = f"{url}#snapshot-{number + 1}" if idx + 1 < len(self._seq) else None
+            return page
         url = checkpoint.get("next_url") or self.page_url(mode, number, sale, query)
         return self.parse_page(self._get(url).text, url, number)
 
@@ -220,10 +268,34 @@ class HtmlAdapter:
 
     def detail_description(self, url: str) -> str | None:
         sel = self.cfg.get("detail_desc")
-        if not sel or not url:
+        if not (sel or self.cfg.get("detail_json_key")) or not url:
             return None
-        soup = BeautifulSoup(self._get(url).text, "html.parser")
-        return _txt(soup.select_one(sel))
+        html = self._get(url).text
+        if self.cfg.get("detail_json_key"):
+            return next_data_text(html, self.cfg["detail_json_key"], self.cfg.get("detail_json_typename"))
+        return _txt(BeautifulSoup(html, "html.parser").select_one(sel))
+
+
+def next_data_text(html: str, key: str, typename: str | None = None) -> str | None:
+    """Longest string under `key` anywhere in the page's Next.js data, as plain text."""
+    import json
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        return None
+    best = ""
+    def walk(o):
+        nonlocal best
+        if isinstance(o, dict):
+            right_type = typename is None or o.get("__typename") == typename
+            for k, v in o.items():
+                if right_type and k == key and isinstance(v, str) and len(v) > len(best):
+                    best = v
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads(m.group(1)))
+    return _txt(BeautifulSoup(best, "html.parser")) if best else None
 
 
 ADAPTERS = {"html": HtmlAdapter}
