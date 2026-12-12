@@ -17,8 +17,7 @@ jobs:
       - name: save to the "lists" branch
         run: |
           git config user.name "harvest-bot"; git config user.email "harvest-bot@users.noreply.github.com"
-          git fetch origin lists || true
-          git checkout lists 2>/dev/null || git checkout --orphan lists
+          git checkout --orphan lists-new
           git rm -rq . 2>/dev/null || true
           mkdir -p lists && cp -r /tmp/lists/* lists/
-          git add -f lists && git commit -qm "harvest ${{ github.run_id }}" && git push origin lists
+          git add -f lists && git commit -qm "harvest ${{ github.run_id }}" && git push -f origin HEAD:lists
