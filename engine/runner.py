@@ -81,9 +81,10 @@ def intake(ctx: Context, source: dict, sale_id: int | None, lots) -> int:
 
 
 def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None = None,
-               query: str | None = None, sale_id: int | None = None) -> dict:
+               query: str | None = None, sale_id: int | None = None,
+               start_cp: dict | None = None, cp_extra: dict | None = None) -> dict:
     """Page through a listing with checkpoints. Returns counts and whether the end was reached."""
-    cp = dict(task["checkpoint"] or {})
+    cp = dict(task["checkpoint"] or {}) if start_cp is None else dict(start_cp)
     seen_ids: set[str] = set(cp.get("ids", []))
     stated = cp.get("stated")
     max_pages = int(adapter.cfg.get("max_pages", 300))
@@ -105,7 +106,7 @@ def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None =
             done = not page.next_url
             cp = {"page": page.number + 1, "next_url": page.next_url}
         cp.update({"ids": sorted(seen_ids), "stated": stated})
-        ctx.db.checkpoint(task["id"], cp)
+        ctx.db.checkpoint(task["id"], {**cp, **(cp_extra or {})})
         if done:
             reached_end = True
             break
@@ -183,6 +184,26 @@ def sitemap_sweep(ctx, task, src, adapter):
     return "complete", {"checked": len(entries), "total": len(entries), "read_now": len(todo)}
 
 
+def query_sweep(ctx, task, src, adapter):
+    """Marketplaces/aggregators: run each configured keyword search to its last page."""
+    queries = adapter.cfg["sweep_queries"]
+    cp = dict(task["checkpoint"] or {})
+    start = int(cp.get("qi", 0))
+    checked, unfinished = int(cp.get("checked", 0)), list(cp.get("unfinished", []))
+    for qi in range(start, len(queries)):
+        sub = cp if qi == start and cp.get("qi") == qi else {}
+        r = walk_pages(ctx, task, adapter, "search", query=queries[qi], start_cp=sub,
+                       cp_extra={"qi": qi, "checked": checked, "unfinished": unfinished})
+        checked += r["checked"]
+        if not r["reached_end"]:
+            unfinished.append(queries[qi])
+        ctx.db.checkpoint(task["id"], {"qi": qi + 1, "checked": checked, "unfinished": unfinished})
+    res = {"checked": checked, "queries": len(queries), "unfinished_queries": unfinished}
+    if unfinished:
+        return "partial", {**res, "reason": "some searches hit the page cap"}
+    return "complete", res
+
+
 def adapter_date(s):
     from .adapters import parse_date
     return parse_date(s)
@@ -193,6 +214,8 @@ def h_sweep(ctx, task):
     adapter = make_adapter(src, ctx.fetcher)
     if adapter.cfg.get("sitemap_urls"):
         return sitemap_sweep(ctx, task, src, adapter)
+    if adapter.cfg.get("sweep_queries"):
+        return query_sweep(ctx, task, src, adapter)
     r = walk_pages(ctx, task, adapter, "sweep")
     if r["reached_end"]:
         return "complete", r
