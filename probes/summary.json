@@ -1,35 +1,51 @@
 [
   {
-    "url": "https://www.dominicwinter.co.uk/",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406",
     "status": "ok",
-    "code": 202,
+    "code": 200,
     "reason": "",
-    "file": "www.dominicwinter.co.uk-00.html",
-    "bytes": 2276
+    "file": "www.sothebys.com-00.html",
+    "bytes": 831673
   },
   {
-    "url": "https://www.forumauctions.co.uk/",
+    "url": "https://www.sothebys.com/en/calendar",
     "status": "ok",
-    "code": 202,
+    "code": 200,
     "reason": "",
-    "file": null,
-    "bytes": 0
+    "file": "www.sothebys.com-01.html",
+    "bytes": 241716
   },
   {
-    "url": "https://www.swanngalleries.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
+    "url": "https://www.sothebys.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.sothebys.com-02.html",
+    "bytes": 2123
   },
   {
-    "url": "https://doyle.com/",
+    "url": "https://maggs.com/search",
     "status": "ok",
-    "code": 202,
+    "code": 200,
     "reason": "",
-    "file": "doyle.com-03.html",
-    "bytes": 2276
+    "file": "maggs.com-03.html",
+    "bytes": 232924
+  },
+  {
+    "url": "https://maggs.com/collection/recent-acquisitions-autumn-highlights",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "maggs.com-04.html",
+    "bytes": 235516
+  },
+  {
+    "url": "https://www.raabcollection.com/acquisitions",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raabcollection.com-05.html",
+    "bytes": 451063
   },
   {
     "url": "https://www.lyonandturnbull.com/",
@@ -40,23 +56,15 @@
     "bytes": 0
   },
   {
-    "url": "https://www.sothebys.com/en/",
+    "url": "https://www.quaritch.com/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sothebys.com-05.html",
-    "bytes": 594322
+    "file": "www.quaritch.com-07.html",
+    "bytes": 72385
   },
   {
-    "url": "https://www.bonhams.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.christies.com/",
+    "url": "https://www.peterharrington.co.uk/",
     "status": "blocked",
     "code": null,
     "reason": "disallowed by robots.txt",
@@ -64,19 +72,11 @@
     "bytes": 0
   },
   {
-    "url": "https://www.raabcollection.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.raabcollection.com-08.html",
-    "bytes": 553514
-  },
-  {
-    "url": "https://www.maggs.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.maggs.com-09.html",
-    "bytes": 138798
+    "url": "https://www.richardfordmanuscripts.co.uk/",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
   }
 ]

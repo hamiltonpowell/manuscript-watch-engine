@@ -1,1 +1,0 @@
-"""Manuscript Watch engine."""
