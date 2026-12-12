@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://www.dominicwinter.co.uk/",
+    "status": "ok",
+    "code": 202,
+    "reason": "",
+    "file": "www.dominicwinter.co.uk-00.html",
+    "bytes": 2276
+  },
+  {
+    "url": "https://www.forumauctions.co.uk/",
+    "status": "ok",
+    "code": 202,
+    "reason": "",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.swanngalleries.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://doyle.com/",
+    "status": "ok",
+    "code": 202,
+    "reason": "",
+    "file": "doyle.com-03.html",
+    "bytes": 2276
+  },
+  {
+    "url": "https://www.lyonandturnbull.com/",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.sothebys.com/en/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.sothebys.com-05.html",
+    "bytes": 594322
+  },
+  {
+    "url": "https://www.bonhams.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.christies.com/",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.raabcollection.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raabcollection.com-08.html",
+    "bytes": 553514
+  },
+  {
+    "url": "https://www.maggs.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.maggs.com-09.html",
+    "bytes": 138798
+  }
+]
