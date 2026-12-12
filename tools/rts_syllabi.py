@@ -28,7 +28,7 @@ def main(out: Path):
     report = {"campus_pages": {}, "pdfs": []}
     # RTS's new website no longer lists syllabi publicly, but the PDFs themselves are still
     # published on cdn.rts.edu. The Internet Archive's index lists the ones it has seen.
-    for year in ("2025", "2026"):
+    for year in ("2023", "2024", "2025", "2026"):
         cdx = ("https://web.archive.org/cdx/search/cdx?url=cdn.rts.edu/wp-content/uploads/"
                f"{year}/&matchType=prefix&output=json&fl=original&collapse=urlkey&limit=20000")
         r = f.client.get(cdx, timeout=120)
@@ -53,12 +53,16 @@ def main(out: Path):
             entry["status"] = f"unreadable: {e}"
             report["pdfs"].append(entry)
             continue
+        if not re.search(r"required|reading", text, re.I):
+            entry["status"] = "not a syllabus"
+            report["pdfs"].append(entry)
+            continue
         name = re.sub(r"[^A-Za-z0-9._-]+", "_", url.rsplit("/", 1)[-1])[:120] + ".txt"
         (out / name).write_text(text)
         entry.update(status="ok", file=name, chars=len(text))
         report["pdfs"].append(entry)
         import time
-        time.sleep(2)
+        time.sleep(1)
     (out / "report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps({"campus_pages": report["campus_pages"], "pdfs": len(report["pdfs"]),
                       "ok": sum(1 for p in report["pdfs"] if p["status"] == "ok")}, indent=2))
