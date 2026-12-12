@@ -1,82 +1,42 @@
 [
   {
-    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406?lotFilter=AllLots&page=2",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sothebys.com-00.html",
-    "bytes": 831673
+    "bytes": 831811
   },
   {
-    "url": "https://www.sothebys.com/en/calendar",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406?lotFilter=AllLots&page=3",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sothebys.com-01.html",
-    "bytes": 241716
+    "bytes": 831811
   },
   {
-    "url": "https://www.sothebys.com/robots.txt",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406/christopher-clavius-compendium-brevissimum",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sothebys.com-02.html",
-    "bytes": 2123
+    "bytes": 329883
   },
   {
-    "url": "https://maggs.com/search",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "maggs.com-03.html",
-    "bytes": 232924
+    "url": "https://www.sothebys.com/en/departments/books-and-manuscripts",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
   },
   {
-    "url": "https://maggs.com/collection/recent-acquisitions-autumn-highlights",
+    "url": "https://maggs.com/search?sort=newest",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "maggs.com-04.html",
-    "bytes": 235516
-  },
-  {
-    "url": "https://www.raabcollection.com/acquisitions",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.raabcollection.com-05.html",
-    "bytes": 451063
-  },
-  {
-    "url": "https://www.lyonandturnbull.com/",
-    "status": "retry",
-    "code": 429,
-    "reason": "HTTP 429 (rate limited)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.quaritch.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.quaritch.com-07.html",
-    "bytes": 72385
-  },
-  {
-    "url": "https://www.peterharrington.co.uk/",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.richardfordmanuscripts.co.uk/",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
+    "bytes": 233104
   }
 ]
