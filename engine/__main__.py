@@ -1,4 +1,4 @@
-"""python -m engine run | selftest | list-sources | probe URL [URL ...]"""
+"""python -m engine run | selftest | status | list-sources | probe URL [URL ...]"""
 from __future__ import annotations
 
 import json
@@ -78,6 +78,26 @@ def main(argv: list[str]) -> int:
                          order by kind, name"""):
             print(f"SRC\t{r['id']}\t{r['kind']}\t{r['name']}\t{r['base_url'] or ''}\t"
                   f"{'ON' if r['enabled'] else 'off'}\t{r['gap_note'] or ''}")
+        return 0
+
+    if cmd == "status":
+        q = db.q
+        print("SOURCES", q("select count(*) filter (where enabled) on_, count(*) total from engine.sources"))
+        print("LOTS", q("select stage, verdict, count(*) n from engine.lots group by 1,2 order by 1,2"))
+        print("TASKS", q("select kind, state, outcome, count(*) n from engine.tasks group by 1,2,3 order by 1,2,3"))
+        for r in q("select source, external_id, status, enumerated, stated_lot_count, unscreened, closes_at "
+                   "from engine.sale_coverage order by closes_at nulls last"):
+            print("SALE", r)
+        for r in q("select kind, what, detail from engine.problems where kind <> 'source_not_covered' limit 40"):
+            print("PROBLEM", r)
+        for r in q("select source, title, why_uncertain, url from engine.leads limit 40"):
+            print("LEAD", r)
+        for r in q("select l.title, l.url, p.action from engine.publish_log p join engine.lots l on l.id = p.lot_id "
+                   "order by p.at desc limit 20"):
+            print("PUBLISHED", r)
+        for r in q("select runner, started_at, ended_at, status, stats - 'plan' as stats from engine.runs "
+                   "order by id desc limit 5"):
+            print("RUN", r)
         return 0
 
     if cmd == "run":

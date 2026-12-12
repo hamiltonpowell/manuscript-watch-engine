@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "run, selftest or list-sources"
+        description: "run, selftest, status or list-sources"
         default: run
         required: true
 concurrency:
