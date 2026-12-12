@@ -1,0 +1,17 @@
+{
+  "name": "Maggs Bros",
+  "adapter": "html",
+  "crawl_delay_s": 5,
+  "supports_search": false,
+  "config": {
+    "sweep_url": "https://maggs.com/search?page={page}",
+    "lot": "article.item",
+    "lot_link": "a",
+    "lot_id_regex": "/item/([a-z0-9-]+)",
+    "lot_title": ".title",
+    "lot_desc": ".vendor",
+    "lot_price": ".price",
+    "detail_desc": "section.item",
+    "max_pages": 400
+  }
+}
