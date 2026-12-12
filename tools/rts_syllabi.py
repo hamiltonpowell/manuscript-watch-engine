@@ -26,16 +26,20 @@ def main(out: Path):
     out.mkdir(parents=True, exist_ok=True)
     pdfs: dict[str, str] = {}
     report = {"campus_pages": {}, "pdfs": []}
-    for c in CAMPUSES:
-        url = f"https://rts.edu/campuses/{c}/students/course-syllabi/"
-        r = f.get(url, 2)
-        report["campus_pages"][c] = r.status if r.ok else f"{r.status} {r.reason}"
-        if not r.ok:
+    # RTS's new website no longer lists syllabi publicly, but the PDFs themselves are still
+    # published on cdn.rts.edu. The Internet Archive's index lists the ones it has seen.
+    for year in ("2025", "2026"):
+        cdx = ("https://web.archive.org/cdx/search/cdx?url=cdn.rts.edu/wp-content/uploads/"
+               f"{year}/&matchType=prefix&output=json&fl=original&collapse=urlkey&limit=20000")
+        r = f.client.get(cdx, timeout=120)
+        report["campus_pages"][f"archive-index-{year}"] = r.status_code
+        if r.status_code != 200:
             continue
-        for a in BeautifulSoup(r.text, "html.parser").find_all("a", href=True):
-            h = a["href"]
-            if h.lower().endswith(".pdf") and YEARS.search(h):
-                pdfs.setdefault(h, c)
+        for row in r.json()[1:]:
+            u = row[0].split("?")[0].replace("http://", "https://")
+            name = u.rsplit("/", 1)[-1].lower()
+            if name.endswith(".pdf") and re.search(r"syllab|\b[a-z]{2}\d{4}|[a-z]{2}[-_ ]?\d{4}", name):
+                pdfs.setdefault(u, "archive-index")
     for url, campus in sorted(pdfs.items()):
         r = f.client.get(url) if f.allowed(url)[0] else None
         entry = {"url": url, "campus": campus}
