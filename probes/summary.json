@@ -1,10 +1,18 @@
 [
   {
-    "url": "https://www.the-saleroom.com/en-gb/auction-catalogues/gorringes/catalogue-id-srgo10578/lot-269ba34e-f149-414e-84ea-b51600eaa89c",
+    "url": "https://rts.edu/campuses/orlando/students/course-syllabi/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.the-saleroom.com-00.html",
-    "bytes": 295491
+    "file": "rts.edu-00.html",
+    "bytes": 190432
+  },
+  {
+    "url": "https://rts.edu/campuses/charlotte/students/course-syllabi/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "rts.edu-01.html",
+    "bytes": 187999
   }
 ]
