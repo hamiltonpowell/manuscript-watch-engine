@@ -13,6 +13,7 @@ from .classify import Classifier, RateLimited
 from .db import DB
 from .dedupe import find_match, manuscript_id, text_hash
 from .fetch import Fetcher
+from .lists import lists_for
 from .screen import AuthorIndex, fold, screen
 from .settings import Settings
 
@@ -277,10 +278,30 @@ HANDLERS = {"discover_sales": h_discover_sales, "enumerate_sale": h_enumerate_sa
 # --------------------------------------------------------------------------
 # Verified writeback
 # --------------------------------------------------------------------------
+def compose_description(summary: str | None, bio: str | None, author: str, lists: list[str],
+                        fallback: str) -> str:
+    """What the site shows: list tags, a short summary, and a one-line author bio."""
+    parts = []
+    if lists:
+        parts.append(" · ".join(f"On {l}" for l in lists))
+    parts.append((summary or fallback).strip())
+    if bio:
+        parts.append(f"About {author}: {bio.strip()} (AI-written bio)")
+    return "\n\n".join(parts)
+
+
 def publish_lot(ctx, lot, src, d, desc, known_ids):
     author = (ctx.authors[known_ids[0]]["name"] if known_ids else None) or d.detail.get("author") or "Unknown"
     new_id = manuscript_id(src["name"], lot["external_id"])
-    description = (lot["title"] + " — " if lot["title"] else "") + desc
+    listing_text = (lot["title"] + " — " if lot["title"] else "") + desc
+    on_lists = lists_for(author, d.detail.get("author"))
+    image = None
+    try:
+        image = make_adapter(src, ctx.fetcher).detail_image(lot["url"])
+    except Exception as e:  # noqa: BLE001 — a missing picture never blocks a find
+        log.info("no image for lot %s: %s", lot["id"], e)
+    description = compose_description(d.detail.get("summary"), d.detail.get("author_bio"), author, on_lists,
+                                       listing_text[:600])
     row = {"id": new_id, "author": author, "description": description[:4000],
            "listing_url": lot["url"] or src.get("base_url") or "", "seller": src["name"],
            "price": lot["price"], "closes_at": lot["closes_at"], "status": None,
@@ -289,7 +310,10 @@ def publish_lot(ctx, lot, src, d, desc, known_ids):
                                    "handwriting": d.detail.get("handwriting"),
                                    "item_type": d.detail.get("item_type"), "date": d.detail.get("date"),
                                    "recipient": d.detail.get("recipient"), "quotes": d.detail.get("quotes"),
-                                   "model": d.detail.get("model"), "prompt_version": d.detail.get("prompt_version")}}}
+                                   "model": d.detail.get("model"), "prompt_version": d.detail.get("prompt_version")},
+                        "summary": d.detail.get("summary"), "author_bio": d.detail.get("author_bio"),
+                        "author_bio_source": "AI (general knowledge)", "lists": on_lists,
+                        "image_url": image, "listing_text": listing_text[:6000]}}
     match = find_match({"id": new_id, "listing_url": row["listing_url"], "author": author,
                         "description": desc or description}, ctx.inventory)
     before = None
@@ -318,6 +342,28 @@ def publish_lot(ctx, lot, src, d, desc, known_ids):
     ctx._inventory = None
     if problems:
         raise RuntimeError(f"writeback verification failed for {mid}: {problems}")
+
+
+def enrich_published(ctx) -> list[dict]:
+    """Re-describe items already published (summary, bio, list tags, picture)."""
+    from .classify import PROMPT_VERSION, decide
+    out = []
+    for lot in ctx.db.q("""select l.*, s.name as source_name from engine.lots l join engine.sources s
+                           on s.id = l.source_id where l.manuscript_id is not null and l.verdict = 'yes'"""):
+        src = ctx.db.source(lot["source_id"])
+        desc = lot["description"] or ""
+        listing = "\n".join(x for x in (lot["title"], desc, f"Seller: {src['name']}") if x)
+        raw = ctx.classifier.ask(listing)
+        known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
+        d = decide(raw, listing, known_author=bool(known_ids))
+        d.detail.update(model=ctx.classifier.model, prompt_version=PROMPT_VERSION)
+        if d.verdict != "yes":
+            out.append({"lot": lot["id"], "skipped": f"now judged {d.verdict}: {d.reason}"})
+            continue
+        lot = dict(lot, external_id=lot["external_id"])
+        publish_lot(ctx, lot, src, d, desc, known_ids)
+        out.append({"lot": lot["id"], "manuscript": lot["manuscript_id"], "lists": lists_for(raw.get("author"))})
+    return out
 
 
 # --------------------------------------------------------------------------

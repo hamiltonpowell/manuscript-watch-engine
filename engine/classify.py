@@ -14,7 +14,7 @@ import httpx
 
 from .screen import fold
 
-PROMPT_VERSION = "2026-12-12.1"
+PROMPT_VERSION = "2026-12-12.2"
 
 SYSTEM = """You are a rare-manuscripts cataloguing expert helping a private collector.
 The collector wants ORIGINAL HANDWRITING physically written by Protestant ministers,
@@ -46,7 +46,9 @@ Judge ONLY from the listing text. Do not guess. Reply with ONE JSON object, no p
  "availability": "open" | "sold" | "withdrawn" | "unknown",
  "handwriting_quotes": ["exact words copied from the listing that show whose hand wrote it"],
  "other_quotes": ["exact words supporting type/date/recipient/availability"],
- "reason": "one short sentence"
+ "reason": "one short sentence",
+ "summary": "at most two plain sentences saying what the item is (type, writer, recipient/subject, date, extent)",
+ "author_bio": "one or two lines on the writer from general knowledge, starting with life dates, e.g. '(1834–1892) English Baptist preacher...'; null if you do not know who they are"
 }
 Quotes MUST be copied character-for-character from the listing (short phrases are best)."""
 

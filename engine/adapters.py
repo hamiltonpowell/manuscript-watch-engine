@@ -332,6 +332,23 @@ def _detail_lot(self, url: str) -> Lot:
                availability="withdrawn" if "withdrawn" in status else "sold" if "sold" in status else "open")
 
 
+def _detail_image(self, url: str) -> str | None:
+    """Main picture of a lot page: the page's own share image (og:image) or cfg detail_image."""
+    if not url:
+        return None
+    soup = BeautifulSoup(self._get(url).text, "html.parser")
+    if self.cfg.get("detail_image"):
+        src = _pick(soup, self.cfg["detail_image"])
+        if src:
+            return urljoin(url, src)
+    for prop in ("og:image", "twitter:image"):
+        m = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+        if m and m.get("content"):
+            return urljoin(url, m["content"])
+    return None
+
+
+HtmlAdapter.detail_image = _detail_image
 HtmlAdapter.sitemap_entries = _sitemap_entries
 HtmlAdapter.detail_lot = _detail_lot
 

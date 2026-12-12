@@ -102,6 +102,18 @@ def main(argv: list[str]) -> int:
             print("RUN", r)
         return 0
 
+    if cmd == "enrich":
+        from .classify import Classifier
+        from .runner import Context, enrich_published
+        fetcher = Fetcher(s.user_agent)
+        try:
+            ctx = Context(db, s, fetcher, Classifier(s.llm_base_url, s.llm_api_key, s.llm_model,
+                                                     s.llm_min_interval_s), 1e12, 0)
+            print(json.dumps(enrich_published(ctx), indent=2, default=str))
+        finally:
+            fetcher.close()
+        return 0
+
     if cmd == "run":
         from .runner import run
         fetcher = Fetcher(s.user_agent)
