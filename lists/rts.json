@@ -1,0 +1,5481 @@
+{
+ "name": "RTS required reading",
+ "sources": [
+  "Required-reading sections of public RTS course syllabi (cdn.rts.edu), 2023–2026"
+ ],
+ "syllabi_read": 648,
+ "authors": [
+  "A. Bennett",
+  "A. D. A. Carson",
+  "A. James N. Anderson",
+  "A. John M. Frame",
+  "A. W. Tozer",
+  "Abigail Favale",
+  "Abraham Kuyper",
+  "Adam D. Hensley",
+  "Adam J. Howell",
+  "Adele Berlin",
+  "Admin Pastoral Skills",
+  "Advocates Matthew Spinka",
+  "Alan J. Thompson",
+  "Alan Jacobs",
+  "Alan Strange",
+  "Albert M. Wolters",
+  "Albert N. Martin",
+  "Albert Wolters",
+  "Alec Motyer",
+  "Alexander Souter",
+  "Alexander Strauch",
+  "Alexandre Gonoczy",
+  "Alisdair Roberts",
+  "All James Dolezal",
+  "All Ken Myers",
+  "Amos Joel",
+  "Amusing Neil Postman",
+  "Amy Baker",
+  "Amy Russell",
+  "Andreas J. Köstenberger",
+  "Andrew A. Woolsey",
+  "Andrew D. Naselli",
+  "Andrew F. Walls",
+  "Andrew J. B. Cameron",
+  "Andrew Lynn",
+  "Andrew Murray",
+  "Andrew Root",
+  "Andrew T. Walker",
+  "Anselm",
+  "Anselm Anselm",
+  "Anthony A. Hoekema",
+  "Anthony Hoekema",
+  "Anthony J. Carter",
+  "April Due Wednesday",
+  "April Saturday",
+  "Aquinas",
+  "Archibald Hodge",
+  "Arius Rowan Williams",
+  "Ars Michael Rea",
+  "Arthur Bennett",
+  "Arthur W. Pink",
+  "Ascetics Philip Rousseau",
+  "Ashley Null",
+  "At Frederica Matthews-Green",
+  "Athanasius",
+  "Atlas Beitzel",
+  "August Saturday",
+  "Auguste Lecerf",
+  "Augustine",
+  "Augustine Adam Ployd",
+  "Augustine James Wetzel",
+  "Augustine Katherine Chambers",
+  "Augustine Lewis Ayres",
+  "Augustine Margaret Deanesly",
+  "Augustine Peter Brown",
+  "Augustine William Harmless",
+  "Augustine’s Peter Sanlon",
+  "Austin Phelps",
+  "B. Athenagoras",
+  "B. B. Warfield",
+  "B. Cummings",
+  "B. Daniel Janosik",
+  "B. John M. Frame",
+  "B. Penner",
+  "B. William Edgar",
+  "Baker Rapids",
+  "Barbara L. Peacock",
+  "Barry Hankins",
+  "Basic John Stott",
+  "Basil Andrew Radde-Gallwitz",
+  "Basil of Caesarea",
+  "Basyle J. Tchividjian",
+  "Beale Greidanus",
+  "Beginning Boniface Ramsey",
+  "Behold Donald Macleod",
+  "Belcher Cara",
+  "Benjamin J. Noonan",
+  "Benjamin Walton",
+  "Bernard Adrian Bredero",
+  "Bernard of Clairvaux",
+  "Bernhard Anderson",
+  "Beryl Smalley",
+  "Blaise Pascal",
+  "Bob Burns",
+  "Bobby Jamieson",
+  "Boethius",
+  "Brad Vermurlen",
+  "Bradley Longfield",
+  "Brandon D. Crowe",
+  "Brandon D. Smith",
+  "Brazos Rapids",
+  "Brian C. Habig",
+  "Brian D. Ingraffia",
+  "Brian Estelle",
+  "Brian Gregor",
+  "Brian J. Tabb",
+  "Brian K. Blount",
+  "Brian McIntyre",
+  "Brother Lawrence",
+  "Bruce K. Waltke",
+  "Bruce M. Metzger",
+  "Bruce Metzger",
+  "Bruce Perry",
+  "Bruce Waltke",
+  "Bruno Latour",
+  "Bryan Chapell",
+  "Bryan D. Estelle",
+  "Bully Michael Kruger",
+  "Bunyan Calvin",
+  "By Meredith Kline",
+  "By Richard Gaffin",
+  "C. Blomberg",
+  "C. Cornelius Van Til",
+  "C. Evans",
+  "C. H. Spurgeon",
+  "C. John M. Frame",
+  "C. Nabeel Qureshi",
+  "C. S. Keener",
+  "C. S. Lewis",
+  "C. S. Medieval Philosophy",
+  "C. Sim",
+  "C. W. Hodge",
+  "C.S. Lewis",
+  "Calvin Bruce Gordon",
+  "Calvin Gordon",
+  "Campegius Vitringa",
+  "Canoeing Tod Bolsinger",
+  "Canon Michael Kruger",
+  "Canon William Abraham",
+  "Carl Chaplin",
+  "Carl F. Ellis",
+  "Carl R. Trueman",
+  "Carl Trueman",
+  "Carol Hillenbrand",
+  "Carter Lindberg",
+  "Chad Dixhoorn",
+  "Chapman Burns",
+  "Chaps Canaanites",
+  "Charles Bridges",
+  "Charles E. Hill",
+  "Charles G. Kim",
+  "Charles Octavius Boothe",
+  "Charles Spurgeon",
+  "Charles Taylor",
+  "Charles Wingard",
+  "Christ Centered Preaching",
+  "Christ Michael Cameron",
+  "Christ Robert Dodaro",
+  "Christian David Knowles",
+  "Christian John Murray",
+  "Christian Stadel",
+  "Christianity Gresham Machen",
+  "Christianity Jaroslav Pelikan",
+  "Christine D. Pohl",
+  "Christopher Ash",
+  "Christopher Bellitto",
+  "Christopher Booker",
+  "Christopher Brooke",
+  "Christopher Catherwood",
+  "Christopher D. Bass",
+  "Christopher Hill",
+  "Christopher J. H. Wright",
+  "Christopher Watkin",
+  "Chrysostom",
+  "Church Gerd Tellenbach",
+  "Civilization Sigmund Freud",
+  "Cluny Joan Evans",
+  "Clyde S. Kilby",
+  "Colin Chapman",
+  "Colin E. Gunton",
+  "Colin Marshall",
+  "Colin Morris",
+  "Collected John Murray",
+  "Collected John Owen",
+  "Collin Duriez",
+  "Collin Hansen",
+  "Colorado Howard",
+  "Competing Tony Reinke",
+  "Confessing Chad Van Dixhoorn",
+  "Confessions Augustine",
+  "Confident John Inazu",
+  "Constantine Herman Doerries",
+  "Constantine Michael Grant",
+  "Constantine R. Campbell",
+  "Cornelis P. Venema",
+  "Cornelis Venema",
+  "Cornelius Van Til",
+  "Cory Jewell Jensen",
+  "Covenant Donald Macleod",
+  "Covenant Robert Sherman",
+  "Craig A. Carter",
+  "Craig Blomberg",
+  "Craig D. Allert",
+  "Craig G. Bartholomew",
+  "Craig L. Blomberg",
+  "Crawford Loritts",
+  "Crawford Macpherson",
+  "Created Anthony Hoekema",
+  "Created Hoekema",
+  "Creeds Alan Richardson",
+  "Creeds Gerald Bray",
+  "Cruse Thomas",
+  "Current Vancouver",
+  "Curt Thompson",
+  "Cyprian",
+  "D. A. Carson",
+  "D. B. Wallace",
+  "D. E. Aune",
+  "D. F. Kelly",
+  "D. Gregory Koukl",
+  "D. H. Williams",
+  "D. James N. Anderson",
+  "D. John M. Frame",
+  "D. John Murray",
+  "D. Kidner",
+  "D. L. Barr",
+  "D. Lloyd-Jones",
+  "D. M. Lloyd-Jones",
+  "D. Matthew Bennett",
+  "D. Minns",
+  "D. M’Intyre",
+  "D. Origen",
+  "D. P. Fuller",
+  "D. Sandy",
+  "D. W. Brown",
+  "D.A. Carson",
+  "D.G. Hart",
+  "Dale Davis",
+  "Dan Allender",
+  "Dan B. Allender",
+  "Dana M. Harris",
+  "Dane Ortland",
+  "Daniel B. Wallace",
+  "Daniel Johansson",
+  "Daniel Strange",
+  "Danny E. Olinger",
+  "Dare Brene Brown",
+  "Daring Brene Brown",
+  "David A. DeSilva",
+  "David A. Dorsey",
+  "David A. Sousa",
+  "David Alan Black",
+  "David B. Calhoun",
+  "David C. Steinmetz",
+  "David Dickson",
+  "David F. Wells",
+  "David Ford",
+  "David Friedrich Strauss",
+  "David Hall",
+  "David Hart",
+  "David Hegeman",
+  "David Helm",
+  "David Howard",
+  "David Hume",
+  "David Jones",
+  "David Koyzis",
+  "David L. Petersen",
+  "David M. Moffitt",
+  "David Mathis",
+  "David McIntyre",
+  "David N. Steele",
+  "David P. Murray",
+  "David R. John III",
+  "David Tripp",
+  "David Vincent Meconi",
+  "David W. Kling",
+  "David Zac Niringiye",
+  "Davis A. Young",
+  "Dean Flemming",
+  "Debt Money",
+  "December Due Wednesday",
+  "Deep Jim Belcher",
+  "Defending Peter Leithart",
+  "Defense Cornelius Van Til",
+  "Dennis C. Hermerding",
+  "Dennis E. Johnson",
+  "Dennis Hollinger",
+  "Dennis Johnson",
+  "Derek Kidner",
+  "Derek Thomas",
+  "Derwas Chitty",
+  "Desmond Alexander",
+  "Deuteronomy James Robson",
+  "Devoted Sinclair Ferguson",
+  "Diane Langberg",
+  "Dietrich Bonhoeffer",
+  "Director Jacob Harper",
+  "Director Todd Whiting",
+  "Discover Gallup's Now",
+  "Divorce Marriage",
+  "Doctrine Herman Bavinck",
+  "Does Ligon Duncan",
+  "Don Everts",
+  "Donald Barnhouse",
+  "Donald Maclean",
+  "Donald Macleod",
+  "Donald S. Whitney",
+  "Donn DeHart",
+  "Douglas A. Sweeney",
+  "Douglas Christie",
+  "Douglas Douma",
+  "Douglas S. Huffman",
+  "Douglas Stuart",
+  "Dr Allen",
+  "Dr University",
+  "E. Anselm",
+  "E. Buck",
+  "E. Frazier",
+  "E. Gary R. Corwin",
+  "E. James N. Anderson",
+  "E. James W. Sire",
+  "E. L. Johnson",
+  "E. N. Jouriles",
+  "E. P. Clowney",
+  "E. Richards",
+  "E. Timothy Keller",
+  "E.J. Young",
+  "Early Councils",
+  "Early David Eastman",
+  "Edith Schaeffer",
+  "Edmund Clowney",
+  "Edmund P. Clowney",
+  "Edwin Friedman",
+  "Edwin H. Friedman",
+  "Edwin Rian",
+  "Elisabeth Eisenstein",
+  "Ellen Buck",
+  "Ellen Davis",
+  "Elyse Fitzpatrick",
+  "Emily Dixhoorn",
+  "End Course Name",
+  "England Darbyshire",
+  "Eric L. Johnson",
+  "Ernest C. Lucas",
+  "Esau McCaulley",
+  "Esther Ezra-Nehemiah",
+  "Esther Meek",
+  "Euan Cameron",
+  "Eucharistic Jeremias",
+  "Eugen Rosenstock-Huessy",
+  "Eugene H. Merrill",
+  "Evangelism Michael Green",
+  "Evelyn Hibbert",
+  "Everett Ferguson",
+  "Everybody Everybody Belongs",
+  "Evolution Nigel Cameron",
+  "F. Calvin",
+  "F. James N. Anderson",
+  "F. John M. Frame",
+  "Faith Donald Macleod",
+  "Family Raymond Van Dam",
+  "Favale Belcher",
+  "Feb Thursday",
+  "February Christianity Today",
+  "February Friday",
+  "February Saturday",
+  "February Today",
+  "Federal Donald Macleod",
+  "Fighting Christopher Tyerman",
+  "Five Johnson",
+  "Foolishness Lesslie Newbigin",
+  "Forerunners Heiko Oberman",
+  "Francis A. Schaeffer",
+  "Francis J. Grimké",
+  "Francis Schaeffer",
+  "Francis Spufford",
+  "Francis Turretin",
+  "Franciscus Junius",
+  "Franz Rosenthal",
+  "Fred Sanders",
+  "Frederic R. Howe",
+  "Frederick Heer",
+  "Frederick W. Walter Bauer",
+  "Friedrich Nietzsche",
+  "From William Dalrymple",
+  "G. Descartes",
+  "G. E. Ladd",
+  "G. H. Richard Niebuhr",
+  "G. John M. Frame",
+  "G. K. Beale",
+  "G. K. Chesterton",
+  "G. Lakoff",
+  "G. N. M. Collins",
+  "G. Palmer",
+  "G. Timothy C. Tennent",
+  "G. Wainwright",
+  "G.N.M. Collins",
+  "Galatians Paul Jeon",
+  "Gary A. Parrett",
+  "Gary D. Pratico",
+  "Gary R. Corwin",
+  "Gary Simpson",
+  "Geerhardus Vos",
+  "Gene Green",
+  "Geoffrey Barraclough",
+  "George Hutchinson",
+  "George Knight",
+  "George Ladd",
+  "George Lakoff",
+  "George Marsden",
+  "George Zarnecki",
+  "Georgia State University",
+  "Gerald Bray",
+  "German Lyle Bierma",
+  "Gerrit Dawson",
+  "Getting Bryan Litfin",
+  "Gilbert Meilaender",
+  "Gilles Emery",
+  "Given Keith Mathison",
+  "Glen Scrivener",
+  "God Lastly",
+  "God Michael Horton",
+  "God Stephen Duby",
+  "God Subsequently",
+  "God Ward",
+  "Good Jim Collins",
+  "Gordon H. Clark",
+  "Gordon J. Wenham",
+  "Graeme Goldsworthy",
+  "Graham Scroggie",
+  "Graham Tomlin",
+  "Greek Wallace",
+  "Greg Johnson",
+  "Greg K. Beale",
+  "Gregg Strawbridge",
+  "Gregory Carson",
+  "Gregory of Nazianzus",
+  "Gregory of Nyssa",
+  "Grounded Michael Allen",
+  "Guidebook Herman Bavinck",
+  "Guy M. Richard",
+  "Guy P. Waters",
+  "Guy Prentiss Waters",
+  "H. B. Charles",
+  "H. Bavinck",
+  "H. H. Hardy II",
+  "H. John Travis",
+  "H. Niebuhr",
+  "H. Richard Niebuhr",
+  "H. Ridderbos",
+  "H. Schertz",
+  "H.B. Charles",
+  "H.G.M. Williamson",
+  "Haddon W. Robinson",
+  "Hans Frei",
+  "Hans Madueme",
+  "Hans Von Campenhausen",
+  "Hans von Campenhausen",
+  "Harold Senkbeil",
+  "Harrison Perkins",
+  "Harvie M. Conn",
+  "He Richard Pratt",
+  "Heath B. Lambert",
+  "Heaven Jonathan Edwards",
+  "Heidelberg Catechism",
+  "Heinrich Bullinger",
+  "Henri Blocher",
+  "Herman Bavinck",
+  "Herman Dooyeweerd",
+  "Herman N. Ridderbos",
+  "Herman Ridderbos",
+  "Herman Witsius",
+  "Hick Moltmann",
+  "Hide John Freeman",
+  "Holiness Bryan Chapell",
+  "Holiness Gerald Bray",
+  "Horatius Bonar",
+  "How Floyd Filson",
+  "How Thomas Cahill",
+  "How Thomas Oden",
+  "How Tim Keller",
+  "How Uche Anizor",
+  "Hudson Taylor",
+  "Hugh McLeod",
+  "Hugh T. Kerr",
+  "Hughes Old",
+  "Hughes Oliphant Old",
+  "Human Johannes Zachhuber",
+  "Humilitas John Dickson",
+  "Hus",
+  "Iain Campbell",
+  "Iain D. Campbell",
+  "Iain H. D. M. Murray",
+  "Iain H. Murray",
+  "Iain W. Provan",
+  "Ian A. McFarland",
+  "Ian Wood",
+  "Identity Richard Lints",
+  "Ill Grove",
+  "Immanuel Kant",
+  "Institutes Calvin",
+  "Institutes Francis Turretin",
+  "Institutes John Calvin",
+  "Instructional Jaime Miller",
+  "Instructional Mark James",
+  "Interpreting Moisés Silva",
+  "Irenaeus",
+  "Irwin Ince",
+  "Irwyn Ince",
+  "Islam Judaism",
+  "Israel Appropriately",
+  "J. Budziszewski",
+  "J. C. Ryle",
+  "J. Douma",
+  "J. G. Machen",
+  "J. Greenstein",
+  "J. Gresham Machen",
+  "J. Guy Waters",
+  "J. H. Bavinck",
+  "J. I. Packer",
+  "J. J. Collins",
+  "J. Lelek",
+  "J. Ligon Duncan",
+  "J. Ligon Duncan III",
+  "J. Machen",
+  "J. Mark Beach",
+  "J. Newheiser",
+  "J. Patout Burns",
+  "J. Sanders",
+  "J. Schuld",
+  "J. V. Fesko",
+  "J. W. Alexander",
+  "J. Yuille",
+  "J.C. Ryle",
+  "J.I. Packer",
+  "J.V. Fesko",
+  "Jack Burns",
+  "Jacob W. Getzels",
+  "Jacqueline Mariña",
+  "Jacques Ellul",
+  "James Adams",
+  "James B. Torrance",
+  "James Bannerman",
+  "James Boice",
+  "James Bratt",
+  "James D. Hunter",
+  "James Davison Hunter",
+  "James Dolezal",
+  "James Eglinton",
+  "James H. Hamilton",
+  "James Hunter",
+  "James K. A. Smith",
+  "James M. Boice",
+  "James M. Garretson",
+  "James M. Hamilton",
+  "James M. Kouzes",
+  "James N. Anderson",
+  "James R. White",
+  "James Smith",
+  "Jamie Grant",
+  "Jan Friday",
+  "Jan Joosten",
+  "Jan Monday",
+  "Jan Tuesday",
+  "January Saturday",
+  "Jaroslav Pelikan",
+  "Jason George",
+  "Jason Helopoulos",
+  "Jay E. Adams",
+  "Jean LeClerq",
+  "Jehovah Mormonism",
+  "Jeramie Rinne",
+  "Jeremiah Burroughs",
+  "Jeremy Walker",
+  "Jerome",
+  "Jerram Barrs",
+  "Jim Newheiser",
+  "Joe Aldrich",
+  "Joel B. Green",
+  "Joel R. Beeke",
+  "Johannes Polyander",
+  "John A. Broadus",
+  "John Barton",
+  "John Behr",
+  "John Bolt",
+  "John Brian Estelle",
+  "John Bruce Gordon",
+  "John Bunyan",
+  "John C. Cavadini",
+  "John Calvin",
+  "John Coffey",
+  "John Currie",
+  "John D. Currid",
+  "John Evangelium Vitae",
+  "John F. Collins",
+  "John Fesko",
+  "John Frame",
+  "John Gerstner",
+  "John Gilchrist",
+  "John Goldingay",
+  "John Gray",
+  "John H. Elliott",
+  "John H. Walton",
+  "John Henry Newman",
+  "John Kilner",
+  "John Leonard",
+  "John Locke",
+  "John M. Frame",
+  "John Macleod",
+  "John Matthew Spinka",
+  "John McGuckin",
+  "John Milbank",
+  "John Muether",
+  "John Murray",
+  "John Newton",
+  "John Owen",
+  "John Owen Chadwick",
+  "John Peter Kenney",
+  "John R. Muether",
+  "John Smed",
+  "John Stott",
+  "John Travis",
+  "John V. Tolan",
+  "John W. O’Malley",
+  "John W. Robbins",
+  "John Webster",
+  "John Wyatt",
+  "Jonathan Edwards",
+  "Jonathan Gibson",
+  "Jonathan Gottschall",
+  "Jonathan Grant",
+  "Jonathan I. Griffiths",
+  "Jonathan L. Griffiths",
+  "Jonathan Leeman",
+  "Jonathan Pennington",
+  "Jonathan T. Pennington",
+  "Jonty Rhodes",
+  "Joseph A. Fitzmeyer",
+  "Joseph A. Fitzmyer",
+  "Joseph M. Williams",
+  "Joseph Pipa",
+  "Joshua D. Chatraw",
+  "Joshua R. Farris",
+  "Jr Belcher",
+  "Jr Richard Gaffin",
+  "Judith Joel Rasmussen",
+  "Julius Kim",
+  "July Friday",
+  "July Monday",
+  "July Saturday",
+  "July Thursday",
+  "July Tuesday",
+  "July Wednesday",
+  "Justin Martyr",
+  "Justin S. Holcomb",
+  "Justo Gonzalez",
+  "Justo Gonzáles",
+  "K. Elliger",
+  "K. Oliphint",
+  "Karen H. Jobes",
+  "Karl Barth",
+  "Karl Elliger",
+  "Karl Marx",
+  "Kelly Kapic",
+  "Kennedy Smartt",
+  "Kenneth J. Stewart",
+  "Kent Hughes",
+  "Kent R. Hughes",
+  "Kevin J. Vanhoozer",
+  "Kevin Vanhoozer",
+  "Kingdom Bucer",
+  "Know Bruce Milne",
+  "Kwame Bediako",
+  "L. Duncan",
+  "L. McKenzie",
+  "L. Morales",
+  "L. Piper",
+  "L. T. Johnson",
+  "Lancelot Andrewes",
+  "Larry Crabb",
+  "Larry Hurtado",
+  "Larry Siedentop",
+  "Larry W. Hurtado",
+  "Late Conciliarism",
+  "Leading Dan Allender",
+  "Lectures Abraham Kuyper",
+  "Lefferts Loetscher",
+  "Leland Ryken",
+  "Leo F. Stelten",
+  "Lessie Newbigin",
+  "Lesslie Newbigin",
+  "Letters Samuel Miller",
+  "Library Michael Farrell",
+  "Ligon Duncan",
+  "Living Grant Macaskill",
+  "Louis Berkhof",
+  "Lovers Friends",
+  "Luciano C. Chianeque",
+  "Ludwig Koehler",
+  "Luigi Gioia",
+  "Luke Bretherton",
+  "Luke Ferretter",
+  "Lyle D. Bierma",
+  "M. R. Emlet",
+  "M. Robert",
+  "M. Silva",
+  "M.G. Kline",
+  "Mack Stiles",
+  "Mafhew H. Pafon",
+  "Malcolm Muggeridge",
+  "Man James Hurley",
+  "Manuscript Ancient Languages",
+  "Marcel Gauchet",
+  "March Saturday",
+  "Margaret Barnhouse",
+  "Mariano Di Gangi",
+  "Mark A. Noll",
+  "Mark Branson",
+  "Mark Clavier",
+  "Mark D. Futato",
+  "Mark Dever",
+  "Mark Hutcheson",
+  "Mark Jonathan Gibson",
+  "Mark L. Strauss",
+  "Mark Noll",
+  "Mark Sayers",
+  "Markus Bockmuehl",
+  "Marriage Jim Newheiser",
+  "Martin Bucer",
+  "Martin Luther",
+  "Martyn Lloyd-Jones",
+  "Matthew Bowman",
+  "Matthew Henry",
+  "Matthew Newkirk",
+  "Matthew Steenberg",
+  "Maurice W. Armstrong",
+  "Max DePree",
+  "May Due Wednesday",
+  "May Friday",
+  "May Saturday",
+  "Medieval Euan Cameron",
+  "Medieval Gordon Leff",
+  "Medieval Humanism",
+  "Medieval Malcolm Lambert",
+  "Medieval Missions",
+  "Megan Best",
+  "Melvyn Tinker",
+  "Meredith G. Kline",
+  "Merold Westphal",
+  "Mich Rapids",
+  "Michael A. G. Haykin",
+  "Michael Allen",
+  "Michael D. Williams",
+  "Michael Francesco Borghesi",
+  "Michael Gillespie",
+  "Michael Hanby",
+  "Michael J. Glodo",
+  "Michael J. Kruger",
+  "Michael K. Snearly",
+  "Michael Kibbe",
+  "Michael Kibble",
+  "Michael Kruger",
+  "Michael L. Morales",
+  "Michael Lawrence",
+  "Michael Reeves",
+  "Michael Sandel",
+  "Michael Walzer",
+  "Michael Williams",
+  "Mike Bonem",
+  "Miles V. Van Pelt",
+  "Miles Van Pelt",
+  "Ministry Dane Ortlund",
+  "Mission Edward Smither",
+  "Mission Smither",
+  "Moises Silva",
+  "Monday Cara",
+  "Moral Earnest Kevan",
+  "Morton H. Smith",
+  "Murray Capill",
+  "N. T. Wright",
+  "Nahum Micah",
+  "Nancy Guthrie",
+  "Nancy Vyhmeister",
+  "Nathaniel Sutanto",
+  "Ned B. J. Stonehouse",
+  "Neil Hudson",
+  "New Black",
+  "New Contributor",
+  "New Haven",
+  "New Press",
+  "New Restores",
+  "New Translator",
+  "New University Press",
+  "Nicholas George Pattison",
+  "Nicholas Wolterstorff",
+  "Nick Spencer",
+  "Nigel M. Cameron",
+  "No David Wells",
+  "Norman C. Nevin",
+  "Norman Geisler",
+  "November Note",
+  "O. Hallesby",
+  "O. P. Andrew Hofer",
+  "O. Palmer Robertson",
+  "O. Robertson",
+  "Octavia Albert",
+  "October Due Saturday",
+  "Of Hooker",
+  "Origen",
+  "Origen Henri Crouzel",
+  "Orthodoxy Walter Bauer",
+  "Outline Paper Topic",
+  "Owen Chadwick",
+  "P. D. Tripp",
+  "Pachomius Philip Rousseau",
+  "Pascal",
+  "Pastoral Patrick Fairbairn",
+  "Patrick Collinson",
+  "Patrick Fairbairn",
+  "Patrick Lencioni",
+  "Paul D. Tripp",
+  "Paul Helm",
+  "Paul Jeon",
+  "Paul Maier",
+  "Paul Nimmo",
+  "Paul R. Kolbet",
+  "Paul R. Williamson",
+  "Paul Ricoeur",
+  "Paul Synoptics",
+  "Paul Thomas Schreiner",
+  "Paul Tripp",
+  "Paul Woolley",
+  "Paul’s David Williams",
+  "Perspectives Richard Gaffin",
+  "Pete Nicholas",
+  "Pete Singer",
+  "Peter A. Lillback",
+  "Peter Adam",
+  "Peter Berger",
+  "Peter C. W. Ho",
+  "Peter Cotterell",
+  "Peter G. Riddell",
+  "Peter H. Davids",
+  "Peter J. Williams",
+  "Peter L. Steinke",
+  "Peter Oliver Crisp",
+  "Peter Scazzero",
+  "Peter Y. Lee",
+  "Petrus van Mastricht",
+  "Philip Benedict",
+  "Philip Christopher Levy",
+  "Philip Graham Ryken",
+  "Philip Jenkins",
+  "Philip Melanchthon",
+  "Philip Ruge-Jones",
+  "Philip Ryken",
+  "Philip Schaff",
+  "Philip Spener",
+  "Philosophia Welty",
+  "Plugged Dan Strange",
+  "Poetry Hymns",
+  "Poetry Wisdom",
+  "Polycarp",
+  "Praying Christopher Hall",
+  "Preaching Christopher Maier",
+  "Preaching Sidney Greidanus",
+  "Preaching Timothy Keller",
+  "Precious Thomas Brooks",
+  "Priorities Introductory Matters",
+  "Proslogion Anselm",
+  "Protestant Karl Barth",
+  "Protestantism Ernst Troeltsch",
+  "Qualifications Donald Macleod",
+  "Quiz Lecture",
+  "R. B. Gaffin",
+  "R. B. Jamieson",
+  "R. Belcher",
+  "R. C. Sproul",
+  "R. J. Cara",
+  "R. Jim Herrington",
+  "R. Michael Allen",
+  "R. Scott Clark",
+  "R. T. France",
+  "R. Taibbi",
+  "R. V. Sellers",
+  "R. Van Til",
+  "R.C. Sproul",
+  "Rachel Erlanger",
+  "Ralph Winter",
+  "Ramsay MacMullan",
+  "Randall Buth",
+  "Randy Newman",
+  "Raniero Cantalamessa",
+  "Raymond B. Dillard",
+  "Reading Christopher Hall",
+  "Reading Keith Sidwell",
+  "Real Dean Williams",
+  "Rebecca McLaughlin",
+  "Redemption John Murray",
+  "Rediscovering Michael Haykin",
+  "Reformation Heritage Books",
+  "Reformed Bavinck",
+  "Reformed Geerhardus Vos",
+  "Reformed Heinrich Heppe",
+  "Reformed Herman Bavinck",
+  "Reformed Michael Allen",
+  "Reid Waters",
+  "Reinhold Niebuhr",
+  "Religion Immanuel Kant",
+  "Renaud J. Kutty",
+  "René Descartes",
+  "Reset David Murray",
+  "Retrieving Khaled Anatolios",
+  "Retro Michael Svigel",
+  "Rhetorical Brian Gronewoller",
+  "Richard A. Muller",
+  "Richard B. Gaffin",
+  "Richard B. Hays",
+  "Richard Bauckham",
+  "Richard Baxter",
+  "Richard Belcher",
+  "Richard Bewes",
+  "Richard Fletcher",
+  "Richard Friedman",
+  "Richard Gaffin",
+  "Richard Hays",
+  "Richard J. Middleton",
+  "Richard L. Eslinger",
+  "Richard L. Pratt",
+  "Richard Lovelace",
+  "Richard Mouw",
+  "Richard Muller",
+  "Richard P. Belcher",
+  "Richard S. Hess",
+  "Robert B. Chisholm",
+  "Robert B. Strimple",
+  "Robert Coleman",
+  "Robert D. Jones",
+  "Robert Dabney",
+  "Robert E. Coleman",
+  "Robert George",
+  "Robert Godfrey",
+  "Robert J. Cara",
+  "Robert L. Cole",
+  "Robert L. Reymond",
+  "Robert M. Grant",
+  "Robert Reymond",
+  "Robert Rollock",
+  "Robert W. Pazmiño",
+  "Robert Webber",
+  "Roberto Ridolfi",
+  "Rod Culbertson",
+  "Rodney Stark",
+  "Rolf Rendtorff",
+  "Ronald A. Richardson",
+  "Ronald J. Williams",
+  "Rosaria Butterfield",
+  "Rowan Williams",
+  "Rowland S. Ward",
+  "Rowland Ward",
+  "Ruth Haley Barton",
+  "Ruth Judges",
+  "S. Nathan Feldmeth",
+  "S. P. Brock",
+  "S. Wilcoxon",
+  "Saints Eamon Duffy",
+  "Samuel Moyn",
+  "Satan Cast Out",
+  "Savonarola",
+  "Savonarola Hus",
+  "Savonarola Richard Renner",
+  "Scobie Testament",
+  "Scott M. Langston",
+  "Scott Moisés Silva",
+  "Scott R. Swain",
+  "Scott Swain",
+  "Scottish John Macleod",
+  "Sean Lucas",
+  "Sean Michael Lucas",
+  "Select John Newton",
+  "Selected Ralph Bunche",
+  "September Friday",
+  "Shalom Justice",
+  "Shira M. Berkovitz",
+  "Shoshana Zuboff",
+  "Sidney Greidanus",
+  "Simon Critchley",
+  "Sinclair B. Ferguson",
+  "Sinclair Ferguson",
+  "Some Sinclair Ferguson",
+  "Sons Susanna Elm",
+  "Spreading Howard Griffith",
+  "St Clairvaux",
+  "St Gerald Bonner",
+  "St Man",
+  "St Mark Galli",
+  "Stanford Wallington’s World",
+  "Stanley Hauerwas",
+  "Stanley J. Grenz",
+  "Stephen G. Myers",
+  "Stephen Gaukroger",
+  "Stephen J. Nichols",
+  "Stephen M. Hildebrand",
+  "Stephen Neill",
+  "Stephen Nichols",
+  "Stephen Ozment",
+  "Stephen R. Holmes",
+  "Stephen Runciman",
+  "Stephen Smallman",
+  "Steve Shadrach",
+  "Steve Sjogren",
+  "Steven B. Cowan",
+  "Steven D. Mathewson",
+  "Steven D. Matthewson",
+  "Steven J. Duby",
+  "Steven Pinker",
+  "Strange Trueman",
+  "Strong Andy Crouch",
+  "Stuart G. Hall",
+  "Stuart Olyott",
+  "Stuart Robinson",
+  "Student Ross Bailey",
+  "Suffering Diane Langberg",
+  "Summary Louis Berkhof",
+  "Susan Hunt",
+  "Systematic Charles Hodge",
+  "Systematic Douglas Kelly",
+  "Systematic John Murray",
+  "Systematic Katherine Sonderegger",
+  "Systematic Louis Berkhof",
+  "Systematic Robert Dabney",
+  "Systematic Wayne Grudem",
+  "T. A. Noble",
+  "T. D. Bernard",
+  "T. David Gordon",
+  "T. Desmond Alexander",
+  "T. Gordon",
+  "T. Robinson",
+  "T. S. Eliot",
+  "Talya Shitrit",
+  "Targum Maher",
+  "Tasha Bob Burns",
+  "Ted Turnau",
+  "Tempered Tod Bolsiner",
+  "Terry Eagleton",
+  "Terry Lindvall",
+  "Tertullian",
+  "Thabiti Anyabwhile",
+  "Thabiti M. Anyabwile",
+  "Them Ben Sasse",
+  "Theodore Beza",
+  "Theologians Michael Reeves",
+  "Theological Biblical",
+  "Theological Historical",
+  "Theological Philosophical",
+  "Theology Doctrine",
+  "Theology Zachary Purvis",
+  "Theses Term Papers",
+  "Thomas Chalmers",
+  "Thomas F. Madden",
+  "Thomas F. Torrance",
+  "Thomas Hobbes",
+  "Thomas J. Kraus",
+  "Thomas Joseph White",
+  "Thomas Reid",
+  "Thomas Torrance",
+  "Thomas Watson",
+  "Thomas Witherow",
+  "Thomas à Kempis",
+  "Those Suffering Domestic Violence",
+  "Three Martin Luther",
+  "Tim Dowley",
+  "Tim Keller",
+  "Timothy C. Bourman",
+  "Timothy C. Tennent",
+  "Timothy Keller",
+  "Timothy S. Lane",
+  "Timothy Ward",
+  "Timothy Witmer",
+  "Timothy Z. Witmer",
+  "To James Hunter",
+  "Tobias A. Karlowicz",
+  "Tom Holland",
+  "Tom Rath",
+  "Tom Schwanda",
+  "Tony Lane",
+  "Tracts Isaac Williams",
+  "Tremper Longman III",
+  "Trinity Psalter",
+  "Trinity Scott Swain",
+  "Twelve Rutbe Community",
+  "Ulrich Zwingli",
+  "Uncommon Richard Lints",
+  "Understanding Vern Poythress",
+  "Untimely Friedrich Nietzsche",
+  "V. Iain Provan",
+  "V. Philips Long",
+  "V. Poythress",
+  "Valentine Hepp",
+  "Van Pelt",
+  "Vars Stephen",
+  "Vaughan Roberts",
+  "Vaughn Roberts",
+  "Vern Poythress",
+  "Victor I. Vieth",
+  "Victor L. Vieth",
+  "Victor Vieth",
+  "Vincent Bacote",
+  "Vincent Miller",
+  "Vindiciae John Flavel",
+  "W. D. Mounce",
+  "W. Robert Godfrey",
+  "Walter Brueggemann",
+  "Walter Marshall",
+  "Walter Ullmann",
+  "Wang Yi",
+  "Warren Chapell",
+  "Water Word",
+  "Wayne A. Grudem",
+  "Wayne C. Booth",
+  "Wendell Berry",
+  "Westminster Larger Catechism",
+  "Westminster Westminster Assembly",
+  "What Adolf von Harnack",
+  "What John Sartelle",
+  "Whose Jaroslav Pelikan",
+  "Why Patrick Deneen",
+  "Why Richard Belcher",
+  "Wilfred G. E. Watson",
+  "Wilhelmus à Brakel",
+  "Will Metzger",
+  "Willem van Asselt",
+  "William A. Holladay",
+  "William Cavanaugh",
+  "William Craig",
+  "William Cunningham",
+  "William D. Mounce",
+  "William Edgar",
+  "William Fullilove",
+  "William G. Blaikie",
+  "William Haller",
+  "William Hendriksen",
+  "William L. Halliday",
+  "William L. Holladay",
+  "William L. Lane",
+  "William Law",
+  "William P. Brown",
+  "William Perkins",
+  "William Robinson",
+  "William Strawbridge",
+  "William Strunk",
+  "William W. Clark",
+  "William White",
+  "Words Timothy Ward",
+  "Words Ward",
+  "Worship Horton Davies",
+  "Worship Prayer",
+  "Worshipping Terry Johnson",
+  "Wright's Therefore",
+  "Writings John Murray",
+  "You Alan Noble",
+  "Your David King",
+  "Zac Hicks",
+  "Zechariah Haggai",
+  "Zoltan Kovecses",
+  "Zygmunt Bauman"
+ ],
+ "evidence": {
+  "A. Bennett": [
+   "PrayerinBiblesyll2025DallasJan.pdf.txt"
+  ],
+  "A. D. A. Carson": [
+   "ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "A. James N. Anderson": [
+   "ST6455-Applied-Apologetics-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "A. John M. Frame": [
+   "ST5450-Summer-Dallas-2024.pdf.txt",
+   "ST5500-Pastoral-and-Social-Ethics-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "A. W. Tozer": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Abigail Favale": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "HT6205-Ministry-in-a-Postmodern-Context.pdf.txt"
+  ],
+  "Abraham Kuyper": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "DC-PT6519-Kuyper-Public-Theology.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Adam D. Hensley": [
+   "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+   "02DM8130-Preaching-from-the-Psalms.pdf.txt"
+  ],
+  "Adam J. Howell": [
+   "OT5100-Hebrew-I-2023-Syllabus.pdf.txt",
+   "OT5100-Hebrew-I-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Adele Berlin": [
+   "DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf.txt"
+  ],
+  "Admin Pastoral Skills": [
+   "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "Advocates Matthew Spinka": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Alan J. Thompson": [
+   "Dallas-Acts-Romans-Syllabus-Spring2024.pdf.txt",
+   "Final_Acts-RomansSyllabusSpring-2023Dallas.pdf.txt"
+  ],
+  "Alan Jacobs": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Alan Strange": [
+   "PT-Polity-Syllabus-fall-2023.pdf.txt",
+   "PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Albert M. Wolters": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt"
+  ],
+  "Albert N. Martin": [
+   "CommunicationsIISyllabus_Belcher_fall23.pdf.txt",
+   "PT5150-Communication-II-Fall-2024-Syllabus.pdf.txt",
+   "PT5150-Communication-II-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "Albert Wolters": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Alec Motyer": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Alexander Souter": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Alexander Strauch": [
+   "PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024.pdf.txt"
+  ],
+  "Alexandre Gonoczy": [
+   "Houston-Fall-2024-Calvins-Institutes-syllabus.pdf.txt"
+  ],
+  "Alisdair Roberts": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "All James Dolezal": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "All Ken Myers": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt"
+  ],
+  "Amos Joel": [
+   "DC-OT5350-Isaiah-Malachi-Syllabus-FLEX.pdf.txt",
+   "DC-OT5350-Isaiah-Malachi-Syllabus.pdf.txt",
+   "DC-OT5350-Isaiah-Malachi-Syllabus_Winter-2024.pdf.txt",
+   "OT5350-Isaiah-to-Malachi-.pdf.txt"
+  ],
+  "Amusing Neil Postman": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt"
+  ],
+  "Amy Baker": [
+   "CO5150-Marriage-and-Family-Syllabus.pdf.txt"
+  ],
+  "Amy Russell": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Andreas J. Köstenberger": [
+   "NT5200_Syllabus_2023-1.pdf.txt",
+   "NT5200_Syllabus_2023.pdf.txt",
+   "NT6230-Gospel-of-John.pdf.txt",
+   "ST5500_Syllabus.pdf.txt"
+  ],
+  "Andrew A. Woolsey": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Andrew D. Naselli": [
+   "02NT5150-Greek-Exegesis-Remote-Live.pdf.txt",
+   "NT5150-Greek-Exegesis.pdf.txt",
+   "NT5150_Syllabus_2024.pdf.txt"
+  ],
+  "Andrew F. Walls": [
+   "2024-01-PT5225-Missions.pdf.txt"
+  ],
+  "Andrew J. B. Cameron": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Andrew Lynn": [
+   "PT5275NYHybridSpring2024.pdf.txt"
+  ],
+  "Andrew Murray": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Andrew Root": [
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "Andrew T. Walker": [
+   "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt"
+  ],
+  "Anselm": [
+   "02ST5450-Apologetics.pdf.txt",
+   "DC-06HT5100-RTB-CH1-Syllabus-2023.pdf.txt",
+   "DC-HT5100-CH1-Syllabus-2024.pdf.txt",
+   "DC-HT5100-History-I-Syllabus-1.pdf.txt",
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt"
+  ],
+  "Anselm Anselm": [
+   "DC-06HT5100-RTB-CH1-Syllabus-2023.pdf.txt",
+   "DC-HT5100-CH1-Syllabus-2024.pdf.txt",
+   "DC-HT5100-History-I-Syllabus-1.pdf.txt"
+  ],
+  "Anthony A. Hoekema": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt"
+  ],
+  "Anthony Hoekema": [
+   "ST5200-Christology-Soteriology-and-Eschatology-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "Anthony J. Carter": [
+   "2024-02-ST5200-Christ_Sot_Esch.pdf.txt"
+  ],
+  "April Due Wednesday": [
+   "DC-06PT5325-Church-Polity.pdf.txt"
+  ],
+  "April Saturday": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Aquinas": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt",
+   "ST6100-Trinitarian-2023-Smith-in-Charlotte.pdf.txt"
+  ],
+  "Archibald Hodge": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt"
+  ],
+  "Arius Rowan Williams": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Ars Michael Rea": [
+   "HT6200_Syllabus.pdf.txt",
+   "ST5400_Syllabus.pdf.txt",
+   "ST5450_Syllabus.pdf.txt"
+  ],
+  "Arthur Bennett": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Arthur W. Pink": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Ascetics Philip Rousseau": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Ashley Null": [
+   "ST6360-Anglican-Theology_RTS-Fall-2024.pdf.txt"
+  ],
+  "At Frederica Matthews-Green": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Athanasius": [
+   "02HT5100-History-of-Christianity-I.pdf.txt",
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt",
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "DM8320-The-Trinity.pdf.txt"
+  ],
+  "Atlas Beitzel": [
+   "HoustonSpringJoshua-to-Esther-Syllabus-Lee.pdf.txt"
+  ],
+  "August Saturday": [
+   "2023-03-04ST5300E-Covenant_Theology-Athens.pdf.txt"
+  ],
+  "Auguste Lecerf": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Augustine": [
+   "02HT5100-History-of-Christianity-I.pdf.txt",
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "02ST5450-Apologetics.pdf.txt",
+   "2023-03-04HT6305-Augustine.rev_.may_.2023.pdf.txt",
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Augustine Adam Ployd": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Augustine James Wetzel": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Augustine Katherine Chambers": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Augustine Lewis Ayres": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Augustine Margaret Deanesly": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Augustine Peter Brown": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Augustine William Harmless": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Augustine’s Peter Sanlon": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Austin Phelps": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt"
+  ],
+  "B. Athenagoras": [
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt"
+  ],
+  "B. B. Warfield": [
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_1182023_Final.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_Final-edits-12_22_23.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2025_09062024_Final.pdf.txt",
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+   "PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "B. Cummings": [
+   "PT6300-Anglican-Worship.pdf.txt"
+  ],
+  "B. Daniel Janosik": [
+   "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt"
+  ],
+  "B. John M. Frame": [
+   "ST5400-Christian-Thought-and-Philosophy-2024-Syllabus.pdf.txt",
+   "ST5500-Pastoral-and-Social-Ethics-Fall-2024-Syllabus.pdf.txt",
+   "ST6455-Applied-Apologetics-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "B. Penner": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "B. William Edgar": [
+   "ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "Baker Rapids": [
+   "2024-02-OT5250-Joshua_to_Esther.pdf.txt"
+  ],
+  "Barbara L. Peacock": [
+   "DC-06PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+   "DC-PT5250-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "Barry Hankins": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Basic John Stott": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Basil Andrew Radde-Gallwitz": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Basil of Caesarea": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Basyle J. Tchividjian": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Beale Greidanus": [
+   "2024-01-ON5100-Hermeneutics.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Fall-2023.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Summer-2023-RTS-C.pdf.txt",
+   "ON5100-Hermeneutics-Fall-2024-Mini-Syllabus.pdf.txt"
+  ],
+  "Beginning Boniface Ramsey": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Behold Donald Macleod": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Belcher Cara": [
+   "Hermeneutics-mini-syllabus-w-SLOs-Fall-2023.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Summer-2023-RTS-C.pdf.txt",
+   "ON5100-Hermeneutics-Fall-2024-Mini-Syllabus.pdf.txt"
+  ],
+  "Benjamin J. Noonan": [
+   "2023-03-04OT5150-Hebrew_Exegesis.pdf.txt",
+   "2024-04-OT5100-Hebrew_I.pdf.txt",
+   "2024-04-OT5150-Hebrew_Exegesis.pdf.txt"
+  ],
+  "Benjamin Walton": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "Bernard Adrian Bredero": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Bernard of Clairvaux": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt"
+  ],
+  "Bernhard Anderson": [
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt"
+  ],
+  "Beryl Smalley": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Blaise Pascal": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Bob Burns": [
+   "2023-04-04PT5250-Pastoral_Ministry.pdf.txt",
+   "DC-06PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+   "DC-PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "Bobby Jamieson": [
+   "DC-06PT6330-Baptist-Ecclesiology.pdf.txt"
+  ],
+  "Boethius": [
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt"
+  ],
+  "Brad Vermurlen": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Bradley Longfield": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Brandon D. Crowe": [
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt",
+   "Hebrews-Mini-Syllabus-w-SLOs-Fall-2023-Dallas.pdf.txt"
+  ],
+  "Brandon D. Smith": [
+   "DM8320-The-Trinity.pdf.txt",
+   "Swain-ORL-DM8320-The-Trinity.pdf.txt"
+  ],
+  "Brazos Rapids": [
+   "DC-06ST5500-Pastoral-Social-Ethics-Syllabus-1.pdf.txt",
+   "ST5500-Pastoral-and-Social-Ethics.pdf.txt"
+  ],
+  "Brian C. Habig": [
+   "2023-02-04ST5300E-Covenant_Theology.rev_.23.01.19.pdf.txt"
+  ],
+  "Brian D. Ingraffia": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Brian Estelle": [
+   "2023-04-04OT5200-Genesis_to_Deuteronomy.pdf.txt",
+   "2024-04-OT5200-Genesis_to_Dueteronomy.pdf.txt"
+  ],
+  "Brian Gregor": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Brian J. Tabb": [
+   "2023-03-04ON5100-Hermeneutics.pdf.txt"
+  ],
+  "Brian K. Blount": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Brian McIntyre": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Brother Lawrence": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Bruce K. Waltke": [
+   "JacksonWintersyllabus.Advanced.Hebrew.S2024.pdf.txt",
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt"
+  ],
+  "Bruce M. Metzger": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "Greek-X-Mini-syllabus-w-SLOs-Summer-2023-NYC.pdf.txt",
+   "NT5150-Greek-Exegesis-2024-Mini-Syllabus.pdf.txt",
+   "NT6100-Greek-Readings-Fall-2024-Mini-Syllabus.pdf.txt",
+   "NT6500_Syllabus.pdf.txt"
+  ],
+  "Bruce Metzger": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Bruce Perry": [
+   "DC-PT5350-Pastoral-Counseling-Syllabus.pdf.txt"
+  ],
+  "Bruce Waltke": [
+   "DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf.txt"
+  ],
+  "Bruno Latour": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Bryan Chapell": [
+   "CommunicationsIISyllabus_Belcher_fall23.pdf.txt",
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt",
+   "PT5100-Syllabus-Fall-Jackson-2024.pdf.txt",
+   "PT5125-syllabus-Fall-Jackson-2024.pdf.txt",
+   "PT5150-Communication-II-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Bryan D. Estelle": [
+   "OT5150_Syllabus.pdf.txt"
+  ],
+  "Bully Michael Kruger": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Bunyan Calvin": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "By Meredith Kline": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "By Richard Gaffin": [
+   "NT5500-New-Testament-Foundations.pdf.txt"
+  ],
+  "C. Blomberg": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "C. Cornelius Van Til": [
+   "ST5450-Summer-Dallas-2024.pdf.txt"
+  ],
+  "C. Evans": [
+   "ST5450_Syllabus.pdf.txt"
+  ],
+  "C. H. Spurgeon": [
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "C. John M. Frame": [
+   "ST5400-Christian-Thought-and-Philosophy-2024-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf.txt",
+   "ST6455-Applied-Apologetics-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "C. Nabeel Qureshi": [
+   "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt"
+  ],
+  "C. S. Keener": [
+   "2024-01-NT5250-Acts_and_Romans.pdf.txt",
+   "2024-01-NT5250-Acts_and_Romans_Nashville-1.pdf.txt"
+  ],
+  "C. S. Lewis": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "C. S. Medieval Philosophy": [
+   "HT6325_Syllabus-1.pdf.txt",
+   "HT6325_Syllabus.pdf.txt"
+  ],
+  "C. Sim": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "C. W. Hodge": [
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt"
+  ],
+  "C.S. Lewis": [
+   "HT6325_Syllabus-1.pdf.txt",
+   "HT6325_Syllabus.pdf.txt"
+  ],
+  "Calvin Bruce Gordon": [
+   "2023-04-04HT6320-Theo_of_Calvin.pdf.txt",
+   "2024-01-PT6293-Pastoral_Leadership.pdf.txt",
+   "Houston-Fall-2024-Calvins-Institutes-syllabus.pdf.txt"
+  ],
+  "Calvin Gordon": [
+   "Thomas-CLT-DM8310-Calvins-Pastoral-Theology.pdf.txt"
+  ],
+  "Campegius Vitringa": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt"
+  ],
+  "Canoeing Tod Bolsinger": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Canon Michael Kruger": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Canon William Abraham": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Carl Chaplin": [
+   "DC-PT5225_Missions-Syllabus.pdf.txt"
+  ],
+  "Carl F. Ellis": [
+   "2023-04-04HT6211_and_04HT6211-Christianity_as_a_Cultural_Minority.pdf.txt",
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt"
+  ],
+  "Carl R. Trueman": [
+   "2023-03-04ON5100-Hermeneutics.pdf.txt"
+  ],
+  "Carl Trueman": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Carol Hillenbrand": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Carter Lindberg": [
+   "HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf.txt"
+  ],
+  "Chad Dixhoorn": [
+   "ST6370_Syllabus-3.pdf.txt",
+   "ST6370_Syllabus.pdf.txt"
+  ],
+  "Chapman Burns": [
+   "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt"
+  ],
+  "Chaps Canaanites": [
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Charles Bridges": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Charles E. Hill": [
+   "02NT5150-Greek-Exegesis-Remote-Live.pdf.txt",
+   "02NT5200-Gospels_REVISED.pdf.txt",
+   "NT5150-Greek-Exegesis.pdf.txt",
+   "NT5200-Gospels-1.pdf.txt",
+   "NT5200-Gospels-Course-Syllabus-Houston-Fall-2023.pdf.txt"
+  ],
+  "Charles G. Kim": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Charles Octavius Boothe": [
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt",
+   "ST5355-ST-Foundations-Syllabus-Fall-2023_Revised-8_21_23-1.pdf.txt"
+  ],
+  "Charles Spurgeon": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Charles Taylor": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Charles Wingard": [
+   "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "Christ Centered Preaching": [
+   "2023-04-04PT5100-Communication_I.pdf.txt"
+  ],
+  "Christ Michael Cameron": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Christ Robert Dodaro": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Christian David Knowles": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Christian John Murray": [
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments-Fall-2024-Syllabus.pdf.txt",
+   "Syllabus_Thomas_ST5250.pdf.txt"
+  ],
+  "Christian Stadel": [
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "Christianity Gresham Machen": [
+   "DC-06HT5200-CH2-Syllabus-2024.pdf.txt",
+   "DC-06HT5200-History-of-Christianity-II-Summer-2023.pdf.txt",
+   "DC-CH2-Syllabus-2025.pdf.txt"
+  ],
+  "Christianity Jaroslav Pelikan": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Christine D. Pohl": [
+   "PT5225-Missions.pdf.txt"
+  ],
+  "Christopher Ash": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Christopher Bellitto": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Christopher Booker": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Christopher Brooke": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Christopher Catherwood": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Christopher D. Bass": [
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt"
+  ],
+  "Christopher Hill": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "Christopher J. H. Wright": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Christopher Watkin": [
+   "01ST5350-FAll-23-Theological-Foundations-for-Counseling.pdf.txt",
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "02ST5350-Theological-Foundations-for-Counseling.pdf.txt",
+   "09PT6380-CourseSyllabus-2023-Final-2-4.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt"
+  ],
+  "Chrysostom": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Church Gerd Tellenbach": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Civilization Sigmund Freud": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Cluny Joan Evans": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Clyde S. Kilby": [
+   "HT6325_Syllabus-1.pdf.txt",
+   "HT6325_Syllabus.pdf.txt"
+  ],
+  "Colin Chapman": [
+   "ST5550_Syllabus.pdf.txt"
+  ],
+  "Colin E. Gunton": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Colin Marshall": [
+   "Houston-Spring-Leadership-and-Discipleship-Syllabus.pdf.txt",
+   "Leadership-and-Discipleship-SyllabusDallasSp2025.pdf.txt",
+   "PT6275_DISCIPLESHIP-AND-CAMPUS-MINISTRY_SYLLABUS_F23_v0525-2-FINAL.pdf.txt"
+  ],
+  "Colin Morris": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Collected John Murray": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Collected John Owen": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Collin Duriez": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Collin Hansen": [
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "Colorado Howard": [
+   "2023-03-04PT6395-Prayer.pdf.txt",
+   "2024-01-PT6395-Theo_and_Mission_of_Prayer.pdf.txt"
+  ],
+  "Competing Tony Reinke": [
+   "HT6205-Ministry-in-a-Postmodern-Context.pdf.txt"
+  ],
+  "Confessing Chad Van Dixhoorn": [
+   "ST5250-Ecclesiology-and-Sacraments-2024-Syllabus.pdf.txt",
+   "ST5355-ST-Foundations-Syllabus-Fall-2023_Revised-8_21_23-1.pdf.txt"
+  ],
+  "Confessions Augustine": [
+   "02HT5100-History-of-Christianity-I.pdf.txt",
+   "2024-04-HT5100-History_of_Christianity_I.pdf.txt",
+   "DC-PT5400-Syllabus-CPD-2024.pdf.txt",
+   "HT5100-History-of-Christianity-I-.pdf.txt",
+   "NY-HT5100-History-I-Syllabus.pdf.txt"
+  ],
+  "Confident John Inazu": [
+   "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt"
+  ],
+  "Constantine Herman Doerries": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Constantine Michael Grant": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Constantine R. Campbell": [
+   "NT5200-Gospels.pdf.txt"
+  ],
+  "Cornelis P. Venema": [
+   "ST5300-Covenant-Theology--1.pdf.txt",
+   "ST5300-Covenant-Theology-2024-Syllabus-2.pdf.txt"
+  ],
+  "Cornelis Venema": [
+   "ST5250_Syllabus.pdf.txt"
+  ],
+  "Cornelius Van Til": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "ST5450-Apologetics-2024.pdf.txt"
+  ],
+  "Cory Jewell Jensen": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Covenant Donald Macleod": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt",
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Covenant Robert Sherman": [
+   "02ST5250-Ecclesiology-and-Sacraments.pdf.txt",
+   "DC-06ST5250-ST_Ecclesiology-and-Sacraments-Syllabus.pdf.txt",
+   "DC-ST5250-Course-Syllabus.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments.pdf.txt"
+  ],
+  "Craig A. Carter": [
+   "2023-03-04ON5100-Hermeneutics.pdf.txt"
+  ],
+  "Craig Blomberg": [
+   "NT5200_Syllabus_2023-1.pdf.txt",
+   "NT5200_Syllabus_2023.pdf.txt"
+  ],
+  "Craig D. Allert": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Craig G. Bartholomew": [
+   "DC-PT6519-Kuyper-Public-Theology.pdf.txt",
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Craig L. Blomberg": [
+   "DC-06NT5200-syllabus.gospels.2023.fall_.pdf.txt",
+   "DC-NT5200-syllabus.gospels.2024.fall_.pdf.txt"
+  ],
+  "Crawford Loritts": [
+   "2023-03-04PT6292-Leadership_Essentials.pdf.txt"
+  ],
+  "Crawford Macpherson": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Created Anthony Hoekema": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "2024-04-ST5150-ST_Script_Theo_Anthro-3.pdf.txt"
+  ],
+  "Created Hoekema": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt"
+  ],
+  "Creeds Alan Richardson": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Creeds Gerald Bray": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Cruse Thomas": [
+   "DC-06PT5300-Worship-Syllabus.pdf.txt"
+  ],
+  "Current Vancouver": [
+   "2023-03-04PT6395-Prayer.pdf.txt",
+   "2024-01-PT6395-Theo_and_Mission_of_Prayer.pdf.txt"
+  ],
+  "Curt Thompson": [
+   "DC-PT5350-Pastoral-Counseling-Syllabus.pdf.txt"
+  ],
+  "Cyprian": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "D. A. Carson": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt",
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt",
+   "NT5150_Syllabus_2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "D. B. Wallace": [
+   "2023-04-04NT5150-Greek_Exegesis.pdf.txt",
+   "2024-04-NT5150-Greek_Exegesis.pdf.txt"
+  ],
+  "D. E. Aune": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "D. F. Kelly": [
+   "PrayerinBiblesyll2025DallasJan.pdf.txt"
+  ],
+  "D. Gregory Koukl": [
+   "ST6455-Applied-Apologetics-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "D. H. Williams": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "D. James N. Anderson": [
+   "ST5450-Summer-Dallas-2024.pdf.txt"
+  ],
+  "D. John M. Frame": [
+   "ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "D. John Murray": [
+   "ST5500-Pastoral-and-Social-Ethics-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "D. Kidner": [
+   "2024-01-OT5300-Poets-rev.12.7.23.pdf.txt"
+  ],
+  "D. L. Barr": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "D. Lloyd-Jones": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "D. M. Lloyd-Jones": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "D. Matthew Bennett": [
+   "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt"
+  ],
+  "D. Minns": [
+   "HT6352-Theology-of-Irenaeus-J-Simons.pdf.txt"
+  ],
+  "D. M’Intyre": [
+   "PrayerinBiblesyll2025DallasJan.pdf.txt"
+  ],
+  "D. Origen": [
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt"
+  ],
+  "D. P. Fuller": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "D. Sandy": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt",
+   "OT5200_Syllabus.pdf.txt"
+  ],
+  "D. W. Brown": [
+   "2024-01-ST5550-Christian_Encounter_Islam.pdf.txt"
+  ],
+  "D.A. Carson": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+   "PT5300_Syllabus.pdf.txt"
+  ],
+  "D.G. Hart": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Dale Davis": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt",
+   "PT5175-Preaching-Lab-II-Syllabus-2024.pdf.txt"
+  ],
+  "Dan Allender": [
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "Dan B. Allender": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "Dana M. Harris": [
+   "NT6110-Greek-Exegesis-of-Hebrews.pdf.txt"
+  ],
+  "Dane Ortland": [
+   "DC-06PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+   "DC-PT5250-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "Daniel B. Wallace": [
+   "DC-NT5125-Greek_2_2025_Syllabus.pdf.txt",
+   "Greek-X-Mini-syllabus-w-SLOs-Summer-2023-NYC.pdf.txt",
+   "NT5150-Greek-Exegesis-2024-Mini-Syllabus.pdf.txt"
+  ],
+  "Daniel Johansson": [
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt"
+  ],
+  "Daniel Strange": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Danny E. Olinger": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Dare Brene Brown": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Daring Brene Brown": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "David A. DeSilva": [
+   "02NT6120-Greek-Exegesis-of-Galatians.pdf.txt"
+  ],
+  "David A. Dorsey": [
+   "OT5150_Syllabus.pdf.txt"
+  ],
+  "David A. Sousa": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "David Alan Black": [
+   "DC-NT5125-Greek_2_2025_Syllabus.pdf.txt"
+  ],
+  "David B. Calhoun": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "David C. Steinmetz": [
+   "2023-03-04ON5100-Hermeneutics.pdf.txt"
+  ],
+  "David Dickson": [
+   "PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024.pdf.txt"
+  ],
+  "David F. Wells": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "HT6205-Ministry-in-a-Postmodern-Context.pdf.txt"
+  ],
+  "David Ford": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "David Friedrich Strauss": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "David Hall": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "David Hart": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "David Hegeman": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "David Helm": [
+   "2024-01-PT6205-Church_Planting.pdf.txt"
+  ],
+  "David Howard": [
+   "DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf.txt"
+  ],
+  "David Hume": [
+   "ST5600_Syllabus.pdf.txt"
+  ],
+  "David Jones": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "David Koyzis": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "David L. Petersen": [
+   "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt"
+  ],
+  "David M. Moffitt": [
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt"
+  ],
+  "David Mathis": [
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "David McIntyre": [
+   "2023-04-04PT5375-Personal_Sanctification.pdf.txt",
+   "2024-04-PT5375-Personal_Sanctification.pdf.txt"
+  ],
+  "David N. Steele": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "David P. Murray": [
+   "PT5275_Syllabus.pdf.txt"
+  ],
+  "David R. John III": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "David Tripp": [
+   "DC-06PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+   "DC-PT5250-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "David Vincent Meconi": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "David W. Kling": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "David Zac Niringiye": [
+   "NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf.txt"
+  ],
+  "Davis A. Young": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Dean Flemming": [
+   "02PT5225-Missions.pdf.txt",
+   "PT5225-Missions.pdf.txt"
+  ],
+  "Debt Money": [
+   "Dmin_PastoralCounseling_Newheiser-July-2023.pdf.txt"
+  ],
+  "December Due Wednesday": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "Deep Jim Belcher": [
+   "HT6205-Ministry-in-a-Postmodern-Context.pdf.txt"
+  ],
+  "Defending Peter Leithart": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Defense Cornelius Van Til": [
+   "ST5450-Apologetics-2024.pdf.txt"
+  ],
+  "Dennis C. Hermerding": [
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Dennis E. Johnson": [
+   "Dallas-Acts-Romans-Syllabus-Spring2024.pdf.txt",
+   "Final_Acts-RomansSyllabusSpring-2023Dallas.pdf.txt"
+  ],
+  "Dennis Hollinger": [
+   "DC-PT6513-Bioethics-Course-Syllabus.pdf.txt"
+  ],
+  "Dennis Johnson": [
+   "02NT5250-Acts-Romans.pdf.txt",
+   "Dallas-Fall-COMMUNICATION-2-Syllabus-2024.pdf.txt",
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "Derek Kidner": [
+   "2024-01-OT5300-Poets.pdf.txt"
+  ],
+  "Derek Thomas": [
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+   "DC-06PT5300-Worship-Syllabus.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments-Fall-2024-Syllabus.pdf.txt",
+   "ST6140-Theology-of-Scripture-2024-Syllabus.pdf.txt"
+  ],
+  "Derwas Chitty": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Desmond Alexander": [
+   "OT5300_Syllabus.pdf.txt"
+  ],
+  "Deuteronomy James Robson": [
+   "OT6100-Hebrew-Readings-2024-Syllabus.pdf.txt"
+  ],
+  "Devoted Sinclair Ferguson": [
+   "DC-06PT5375-Personal-Sanctification-Syllabus.pdf.txt"
+  ],
+  "Diane Langberg": [
+   "DC-06PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+   "DC-PT5250-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "Dietrich Bonhoeffer": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion.pdf.txt"
+  ],
+  "Director Jacob Harper": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Director Todd Whiting": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Discover Gallup's Now": [
+   "PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf.txt",
+   "PT5275_LEADERSHIP-AND-DISCIPLESHIP_SYLLABUS_F23_v0525-2-FINAL.pdf.txt"
+  ],
+  "Divorce Marriage": [
+   "Dmin_PastoralCounseling_Newheiser-July-2023.pdf.txt"
+  ],
+  "Doctrine Herman Bavinck": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Does Ligon Duncan": [
+   "06PT5300-Theology-of-Worship-Summer-2024-Washington-DC-Final-04162024.pdf.txt"
+  ],
+  "Don Everts": [
+   "DC-06PT6200-RTS-CM-Course-Summer-2023.pdf.txt"
+  ],
+  "Donald Barnhouse": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Donald Maclean": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Donald Macleod": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "2024-02-ST5200-Christ_Sot_Esch.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt"
+  ],
+  "Donald S. Whitney": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt"
+  ],
+  "Donn DeHart": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Douglas A. Sweeney": [
+   "HT5200_Syllabus.pdf.txt"
+  ],
+  "Douglas Christie": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Douglas Douma": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Douglas S. Huffman": [
+   "DC-NT6115-Greek-Syntax-Syllabus.pdf.txt"
+  ],
+  "Douglas Stuart": [
+   "OT5150_Syllabus.pdf.txt"
+  ],
+  "Dr Allen": [
+   "ST5250_Syllabus.pdf.txt"
+  ],
+  "Dr University": [
+   "ST6370_Syllabus-3.pdf.txt"
+  ],
+  "E. Anselm": [
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt"
+  ],
+  "E. Buck": [
+   "OT5200_Syllabus.pdf.txt"
+  ],
+  "E. Frazier": [
+   "2023-04-04HT6211_and_04HT6211-Christianity_as_a_Cultural_Minority.pdf.txt"
+  ],
+  "E. Gary R. Corwin": [
+   "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt"
+  ],
+  "E. James N. Anderson": [
+   "ST5450-Summer-Dallas-2024.pdf.txt"
+  ],
+  "E. James W. Sire": [
+   "ST6455-Applied-Apologetics-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "E. L. Johnson": [
+   "01ST5350-FAll-23-Theological-Foundations-for-Counseling.pdf.txt",
+   "02ST5350-Theological-Foundations-for-Counseling.pdf.txt"
+  ],
+  "E. N. Jouriles": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "E. P. Clowney": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "E. Richards": [
+   "2024-01-PT5225-Missions.pdf.txt"
+  ],
+  "E. Timothy Keller": [
+   "ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "E.J. Young": [
+   "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt",
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Early Councils": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Early David Eastman": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Edith Schaeffer": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Edmund Clowney": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5250-ST_EccSac-Syllabus.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "ST5250-Ecclesiology-and-Sacraments-2024-Syllabus.pdf.txt"
+  ],
+  "Edmund P. Clowney": [
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt",
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt",
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Edwin Friedman": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Edwin H. Friedman": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "Edwin Rian": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Elisabeth Eisenstein": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Ellen Buck": [
+   "GenDeutMiniSyllabus_fa_2023.pdf.txt",
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Ellen Davis": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "Elyse Fitzpatrick": [
+   "CO5150-Marriage-and-Family-Syllabus.pdf.txt"
+  ],
+  "Emily Dixhoorn": [
+   "ST6370_Syllabus-3.pdf.txt",
+   "ST6370_Syllabus.pdf.txt"
+  ],
+  "End Course Name": [
+   "HT6125_Syllabus.pdf.txt"
+  ],
+  "England Darbyshire": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Eric L. Johnson": [
+   "PT5350_Syllabus.pdf.txt"
+  ],
+  "Ernest C. Lucas": [
+   "OT5300_Syllabus.pdf.txt"
+  ],
+  "Esau McCaulley": [
+   "NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf.txt"
+  ],
+  "Esther Ezra-Nehemiah": [
+   "HoustonSpringJoshua-to-Esther-Syllabus-Lee.pdf.txt"
+  ],
+  "Esther Meek": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Euan Cameron": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Eucharistic Jeremias": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Eugen Rosenstock-Huessy": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Eugene H. Merrill": [
+   "OT5250_Syllabus.pdf.txt"
+  ],
+  "Evangelism Michael Green": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Evelyn Hibbert": [
+   "DC-PT5225_Missions-Syllabus.pdf.txt"
+  ],
+  "Everett Ferguson": [
+   "NT5200_Syllabus_2023-1.pdf.txt",
+   "NT5200_Syllabus_2023.pdf.txt"
+  ],
+  "Everybody Everybody Belongs": [
+   "PT6111-Principles-of-Christian-Education-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Evolution Nigel Cameron": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "F. Calvin": [
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt"
+  ],
+  "F. James N. Anderson": [
+   "ST5450-Summer-Dallas-2024.pdf.txt"
+  ],
+  "F. John M. Frame": [
+   "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt"
+  ],
+  "Faith Donald Macleod": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Family Raymond Van Dam": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Favale Belcher": [
+   "HT6205-Ministry-in-a-Postmodern-Context.pdf.txt"
+  ],
+  "Feb Thursday": [
+   "Final_Acts-RomansSyllabusSpring-2023Dallas.pdf.txt"
+  ],
+  "February Christianity Today": [
+   "PT6530-Abuse-and-the-Church.pdf.txt"
+  ],
+  "February Friday": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt",
+   "M-Allen-History-of-Christianity-2-Spring-2023-RTSNYC-Syllabus.pdf.txt",
+   "NY-HT5200-History-of-Christianity-II-Syllabus.pdf.txt"
+  ],
+  "February Saturday": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "February Today": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Federal Donald Macleod": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt",
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Fighting Christopher Tyerman": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Five Johnson": [
+   "ST-535-TFC-JAX-Fall-2024.pdf.txt"
+  ],
+  "Foolishness Lesslie Newbigin": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt"
+  ],
+  "Forerunners Heiko Oberman": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Francis A. Schaeffer": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Francis J. Grimké": [
+   "PT5100-Syllabus-Fall-Jackson-2024.pdf.txt"
+  ],
+  "Francis Schaeffer": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Francis Spufford": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Francis Turretin": [
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt",
+   "ST5200-Christology-Soteriology-and-Eschatology-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "Franciscus Junius": [
+   "HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf.txt"
+  ],
+  "Franz Rosenthal": [
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "Fred Sanders": [
+   "ST6100-Doctrine-of-the-Trinity-1.pdf.txt"
+  ],
+  "Frederic R. Howe": [
+   "GenDeutMiniSyllabus_fa_2023.pdf.txt",
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Frederick Heer": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Frederick W. Walter Bauer": [
+   "DC-NT5125-Greek_2_2025_Syllabus.pdf.txt"
+  ],
+  "Friedrich Nietzsche": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "From William Dalrymple": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "G. Descartes": [
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt"
+  ],
+  "G. E. Ladd": [
+   "NT5250_Syllabus.pdf.txt"
+  ],
+  "G. H. Richard Niebuhr": [
+   "ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "G. John M. Frame": [
+   "ST5450-Summer-Dallas-2024.pdf.txt"
+  ],
+  "G. K. Beale": [
+   "2023-03-04ON5100-Hermeneutics.pdf.txt",
+   "Dallas-Acts-Romans-Syllabus-Spring2024.pdf.txt",
+   "Final_Acts-RomansSyllabusSpring-2023Dallas.pdf.txt",
+   "Pauline-Epistles-Syllabus-DallasFall-2024docx.pdf.txt",
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "G. K. Chesterton": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "G. Lakoff": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "G. N. M. Collins": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "G. Palmer": [
+   "CO5600-Couples-and-Family-Counseling-II.pdf.txt"
+  ],
+  "G. Timothy C. Tennent": [
+   "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt"
+  ],
+  "G. Wainwright": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "G.N.M. Collins": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Galatians Paul Jeon": [
+   "DC-NT6115-Greek-Syntax-Syllabus.pdf.txt"
+  ],
+  "Gary A. Parrett": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "Gary D. Pratico": [
+   "11OT5100-Hebrew-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf.txt",
+   "11OT5125-Hebrew-II-Warstler-RTS-Dallas-SP25-Syllabus.pdf.txt",
+   "Hebrew-I-Warstler-RTS-Dallas-FA23-Syllabus.pdf.txt",
+   "OT5100_Syllabus.pdf.txt",
+   "OT5125_Syllabus.pdf.txt"
+  ],
+  "Gary R. Corwin": [
+   "ST5550_Syllabus.pdf.txt"
+  ],
+  "Gary Simpson": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Geerhardus Vos": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "02NT5350-Hebrews-to-Revelation.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "2023-04-04OT5200-Genesis_to_Deuteronomy.pdf.txt"
+  ],
+  "Gene Green": [
+   "2024-01-PT5225-Missions.pdf.txt"
+  ],
+  "Geoffrey Barraclough": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "George Hutchinson": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "George Knight": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "George Ladd": [
+   "Gospels-Mini-Syllabus-Fall-2024-Jackson.pdf.txt",
+   "NT5200_Syllabus_2023-1.pdf.txt",
+   "NT5200_Syllabus_2023.pdf.txt",
+   "NT5350_Syllabus.pdf.txt"
+  ],
+  "George Lakoff": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "George Marsden": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "George Zarnecki": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Georgia State University": [
+   "ST5200_Syllabus.pdf.txt"
+  ],
+  "Gerald Bray": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "2024-04-ST5150-ST_Script_Theo_Anthro-3.pdf.txt",
+   "ST6360-Anglican-Theology_RTS-Fall-2024.pdf.txt"
+  ],
+  "German Lyle Bierma": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Gerrit Dawson": [
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "Getting Bryan Litfin": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Gilbert Meilaender": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Gilles Emery": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt",
+   "ST5150_Syllabus.pdf.txt"
+  ],
+  "Given Keith Mathison": [
+   "NY-ST5250-ST_EccSac-Syllabus.pdf.txt"
+  ],
+  "Glen Scrivener": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-11.1-S2025-Jackson.pdf.txt"
+  ],
+  "God Lastly": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "God Michael Horton": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "God Stephen Duby": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt"
+  ],
+  "God Subsequently": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "God Ward": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Good Jim Collins": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Gordon H. Clark": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Gordon J. Wenham": [
+   "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+   "02DM8130-Preaching-from-the-Psalms.pdf.txt"
+  ],
+  "Graeme Goldsworthy": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Graham Scroggie": [
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Graham Tomlin": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Greek Wallace": [
+   "DC-NT5125-Greek-II-Syllabus.pdf.txt"
+  ],
+  "Greg Johnson": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt"
+  ],
+  "Greg K. Beale": [
+   "ON5100_Syllabus.pdf.txt"
+  ],
+  "Gregg Strawbridge": [
+   "ST5250_Syllabus.pdf.txt"
+  ],
+  "Gregory Carson": [
+   "DC-06PT6330-Baptist-Ecclesiology.pdf.txt"
+  ],
+  "Gregory of Nazianzus": [
+   "02HT5100-History-of-Christianity-I.pdf.txt",
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt",
+   "DM8320-The-Trinity.pdf.txt",
+   "HT5100-History-of-Christianity-I-.pdf.txt"
+  ],
+  "Gregory of Nyssa": [
+   "02HT5100-History-of-Christianity-I.pdf.txt",
+   "HT5100-History-of-Christianity-I-.pdf.txt",
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt",
+   "NY-HT5100-History-I-Syllabus.pdf.txt"
+  ],
+  "Grounded Michael Allen": [
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt"
+  ],
+  "Guidebook Herman Bavinck": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "02ST5250-Ecclesiology-and-Sacraments.pdf.txt",
+   "DC-06ST5250-ST_Ecclesiology-and-Sacraments-Syllabus.pdf.txt",
+   "DC-ST5250-Course-Syllabus.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "Guy M. Richard": [
+   "2024-02-ST5200-Christ_Sot_Esch.pdf.txt",
+   "2024-04-ST6105_Doctrine_of_Baptism.pdf.txt"
+  ],
+  "Guy P. Waters": [
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt"
+  ],
+  "Guy Prentiss Waters": [
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024.pdf.txt",
+   "PT-Polity-Syllabus-fall-2023.pdf.txt",
+   "PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "H. B. Charles": [
+   "DallasCommunication-1-Syllabus.pdf.txt",
+   "PT5100NYResidentialSpring2024.pdf.txt"
+  ],
+  "H. Bavinck": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt"
+  ],
+  "H. H. Hardy II": [
+   "OT5125-Hebrew-II-2024-Syllabus.pdf.txt",
+   "OT5125-Hebrew-II-Winter-2025-Syllabus.pdf.txt"
+  ],
+  "H. John Travis": [
+   "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt"
+  ],
+  "H. Niebuhr": [
+   "HT6200_Syllabus.pdf.txt",
+   "ST5600_Syllabus.pdf.txt"
+  ],
+  "H. Richard Niebuhr": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization-11.1-S2025-Jackson.pdf.txt"
+  ],
+  "H. Ridderbos": [
+   "DC-06NT5200-syllabus.gospels.2023.fall_.pdf.txt",
+   "DC-NT5200-syllabus.gospels.2024.fall_.pdf.txt",
+   "NT5300-Pauline-Epistles-2024-Mini-Syllabus.pdf.txt"
+  ],
+  "H. Schertz": [
+   "OT5150_Syllabus.pdf.txt"
+  ],
+  "H.B. Charles": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "H.G.M. Williamson": [
+   "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt"
+  ],
+  "Haddon W. Robinson": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Hans Frei": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Hans Madueme": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "ST5150_Syllabus.pdf.txt"
+  ],
+  "Hans Von Campenhausen": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Hans von Campenhausen": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Harold Senkbeil": [
+   "2024-01-PT6205-Church_Planting.pdf.txt"
+  ],
+  "Harrison Perkins": [
+   "2024-01-ST5300-Covenant_Theology.pdf.txt"
+  ],
+  "Harvie M. Conn": [
+   "Newsom-PT6200-Syllabus-Only-Summer-2023.pdf.txt"
+  ],
+  "He Richard Pratt": [
+   "NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf.txt"
+  ],
+  "Heath B. Lambert": [
+   "RevPT5375.Personal-Sanctification.pdf.txt"
+  ],
+  "Heaven Jonathan Edwards": [
+   "PT5400-Classics-of-Personal-Devotion.pdf.txt"
+  ],
+  "Heidelberg Catechism": [
+   "PT5400-Classics-of-Personal-Devotion.pdf.txt"
+  ],
+  "Heinrich Bullinger": [
+   "DM8340-Reformation-Readings.pdf.txt",
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Henri Blocher": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Herman Bavinck": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt"
+  ],
+  "Herman Dooyeweerd": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Herman N. Ridderbos": [
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt"
+  ],
+  "Herman Ridderbos": [
+   "2024-02-NT5300-Pauline_Epistles.pdf.txt",
+   "NT5300_Syllabus.pdf.txt"
+  ],
+  "Herman Witsius": [
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_1182023_Final.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_Final-edits-12_22_23.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2025_09062024_Final.pdf.txt",
+   "2024-01-ST5300-Covenant_Theology.pdf.txt",
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt"
+  ],
+  "Hick Moltmann": [
+   "HT6200_Syllabus.pdf.txt"
+  ],
+  "Hide John Freeman": [
+   "2023-03-04PT5350-Pastoral_Counseling.pdf.txt",
+   "2024-01-PT5350-Pastoral_Counseling.pdf.txt"
+  ],
+  "Holiness Bryan Chapell": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Holiness Gerald Bray": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Horatius Bonar": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "How Floyd Filson": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "How Thomas Cahill": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "How Thomas Oden": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "How Tim Keller": [
+   "ST5600-Christ-Culture-and-Contextualization-11.1-S2025-Jackson.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization.pdf.txt"
+  ],
+  "How Uche Anizor": [
+   "02ST5100-Intro-to-Pastoral-and-Theological-Studies.pdf.txt",
+   "ST5100-Intro-to-Pastoral-and-Theologial-Studies.pdf.txt"
+  ],
+  "Hudson Taylor": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Hugh McLeod": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Hugh T. Kerr": [
+   "DC-06HT5100-RTB-CH1-Syllabus-2023.pdf.txt",
+   "DC-HT5100-CH1-Syllabus-2024.pdf.txt",
+   "DC-HT5100-History-I-Syllabus-1.pdf.txt",
+   "HT5200R-History-of-Christianity-II-Remote-Live.pdf.txt"
+  ],
+  "Hughes Old": [
+   "PT5300_Syllabus.pdf.txt"
+  ],
+  "Hughes Oliphant Old": [
+   "06PT5300-Theology-of-Worship-Summer-2024-Washington-DC-Final-04162024.pdf.txt",
+   "2023-03-04PT5300-Worship.pdf.txt",
+   "2024-01-PT6293-Pastoral_Leadership.pdf.txt",
+   "PT5300-Worship-2024-Syllabus.pdf.txt"
+  ],
+  "Human Johannes Zachhuber": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Humilitas John Dickson": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Hus": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Iain Campbell": [
+   "2024-01-OT5300-Poets.pdf.txt"
+  ],
+  "Iain D. Campbell": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Iain H. D. M. Murray": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Iain H. Murray": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "PT5125-syllabus-Fall-Jackson-2024.pdf.txt",
+   "RevPT5125.2022-Preaching-Lab-I.2023syllabus-1.pdf.txt"
+  ],
+  "Iain W. Provan": [
+   "NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf.txt"
+  ],
+  "Ian A. McFarland": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "Ian Wood": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Identity Richard Lints": [
+   "ST5600-Christ-Culture-and-Contextualization.pdf.txt"
+  ],
+  "Ill Grove": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Immanuel Kant": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Institutes Calvin": [
+   "02ST5450-Apologetics.pdf.txt",
+   "Thomas-CLT-DM8310-Calvins-Pastoral-Theology.pdf.txt"
+  ],
+  "Institutes Francis Turretin": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Institutes John Calvin": [
+   "2023-02-04ST5300E-Covenant_Theology.rev_.23.01.19.pdf.txt",
+   "2023-04-04HT6320-Theo_of_Calvin.pdf.txt",
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "2024-01-PT6293-Pastoral_Leadership.pdf.txt",
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt"
+  ],
+  "Instructional Jaime Miller": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Instructional Mark James": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Interpreting Moisés Silva": [
+   "02NT6120-Greek-Exegesis-of-Galatians.pdf.txt"
+  ],
+  "Irenaeus": [
+   "02HT5100-History-of-Christianity-I.pdf.txt",
+   "HT5100-History-of-Christianity-I-.pdf.txt",
+   "HT6352-Theology-of-Irenaeus-J-Simons.pdf.txt",
+   "McDowell-ORL-DM8365-Introduction-to-Political-Theology.pdf.txt",
+   "NY-HT5100-History-I-Syllabus.pdf.txt"
+  ],
+  "Irwin Ince": [
+   "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt"
+  ],
+  "Irwyn Ince": [
+   "02PT5225-Missions.pdf.txt",
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt",
+   "PT5225-Missions.pdf.txt"
+  ],
+  "Islam Judaism": [
+   "ST6100-Trinitarian-2023-Smith-in-Charlotte.pdf.txt"
+  ],
+  "Israel Appropriately": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "J. Budziszewski": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "J. C. Ryle": [
+   "DallasCommunication-1-Syllabus.pdf.txt",
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "J. Douma": [
+   "PT5375-Syllabus-Jackson-Fall-2024.pdf.txt",
+   "RevPT5375.Personal-Sanctification.pdf.txt"
+  ],
+  "J. G. Machen": [
+   "NT5300-Pauline-Epistles-2024-Mini-Syllabus.pdf.txt"
+  ],
+  "J. Greenstein": [
+   "OT5350_Syllabus.pdf.txt"
+  ],
+  "J. Gresham Machen": [
+   "HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf.txt",
+   "NT5250-Acts-and-Romans.pdf.txt"
+  ],
+  "J. Guy Waters": [
+   "2023-03-04ST5300E-Covenant_Theology-Athens.pdf.txt"
+  ],
+  "J. H. Bavinck": [
+   "2024-01-PT5225-Missions.pdf.txt"
+  ],
+  "J. I. Packer": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2023-02-04PT5400-Classics_of_Personal_Devotions.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt",
+   "Evangelism-Houston-Fall-2024.pdf.txt",
+   "Houston-Spring-Leadership-and-Discipleship-Syllabus.pdf.txt"
+  ],
+  "J. J. Collins": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "J. Lelek": [
+   "Fall-2024-Jackson-Pastoral-coun.pdf.txt"
+  ],
+  "J. Ligon Duncan": [
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "J. Ligon Duncan III": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt"
+  ],
+  "J. Machen": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "HT504-History-of-Christianity-II-2024Jackson.pdf.txt",
+   "HT6200_Syllabus.pdf.txt",
+   "Jackson-HT504-History-of-Christianity-II-2023a.pdf.txt",
+   "NT5300_Syllabus.pdf.txt"
+  ],
+  "J. Mark Beach": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "J. Newheiser": [
+   "Fall-2024-Jackson-Pastoral-coun.pdf.txt"
+  ],
+  "J. Patout Burns": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "J. Sanders": [
+   "2023-03-04PT6292-Leadership_Essentials.pdf.txt",
+   "PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf.txt",
+   "PT5275_LEADERSHIP-AND-DISCIPLESHIP_SYLLABUS_F23_v0525-2-FINAL.pdf.txt"
+  ],
+  "J. Schuld": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "J. V. Fesko": [
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt",
+   "Summer-2023-Syllabus-Dallas.pdf.txt"
+  ],
+  "J. W. Alexander": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "J. Yuille": [
+   "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "J.C. Ryle": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "J.I. Packer": [
+   "2023-03-04PT5200-Evangelism.pdf.txt",
+   "2024-01-PT5200-Evangelism.pdf.txt",
+   "PT5275_Syllabus.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "J.V. Fesko": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt"
+  ],
+  "Jack Burns": [
+   "PT5275NYHybridSpring2024.pdf.txt"
+  ],
+  "Jacob W. Getzels": [
+   "2023-04-04PT6115-Theological_Research_and_Writing.pdf.txt",
+   "2024-04-PT6115-Theological_Research_and_Writing.pdf.txt"
+  ],
+  "Jacqueline Mariña": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Jacques Ellul": [
+   "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "James Adams": [
+   "OT5300_Syllabus.pdf.txt"
+  ],
+  "James B. Torrance": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "James Bannerman": [
+   "DC-06PT6330-Baptist-Ecclesiology.pdf.txt",
+   "PT5300-Worship-2024-Syllabus.pdf.txt",
+   "ST5250-Ecclesiology-and-Sacraments-2024-Syllabus.pdf.txt"
+  ],
+  "James Boice": [
+   "2024-02-PT6228-Principles_of_Leadership.pdf.txt"
+  ],
+  "James Bratt": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "James D. Hunter": [
+   "09PT6380-CourseSyllabus-2023-Final-2-4.pdf.txt"
+  ],
+  "James Davison Hunter": [
+   "ST5600-Christ-Culture-and-Contextualization-11.1-S2025-Jackson.pdf.txt"
+  ],
+  "James Dolezal": [
+   "ST5150_Syllabus.pdf.txt"
+  ],
+  "James Eglinton": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "James H. Hamilton": [
+   "2023-03-04ON5100-Hermeneutics.pdf.txt"
+  ],
+  "James Hunter": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "James K. A. Smith": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "PT5375_Syllabus.pdf.txt"
+  ],
+  "James M. Boice": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "James M. Garretson": [
+   "DallasCommunication-1-Syllabus.pdf.txt"
+  ],
+  "James M. Hamilton": [
+   "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+   "02DM8130-Preaching-from-the-Psalms.pdf.txt"
+  ],
+  "James M. Kouzes": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "James N. Anderson": [
+   "ST5450_Syllabus.pdf.txt"
+  ],
+  "James R. White": [
+   "ST5550_Syllabus.pdf.txt"
+  ],
+  "James Smith": [
+   "DC-06PT6200-RTS-CM-Course-Summer-2023.pdf.txt"
+  ],
+  "Jamie Grant": [
+   "DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf.txt"
+  ],
+  "Jan Friday": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "Jan Joosten": [
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "Jan Monday": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "Jan Tuesday": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "January Saturday": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Jaroslav Pelikan": [
+   "Houston-Fall-2024-Calvins-Institutes-syllabus.pdf.txt"
+  ],
+  "Jason George": [
+   "DC-PT5225_Missions-Syllabus.pdf.txt"
+  ],
+  "Jason Helopoulos": [
+   "2023-04-04PT5250-Pastoral_Ministry.pdf.txt"
+  ],
+  "Jay E. Adams": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Jean LeClerq": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Jehovah Mormonism": [
+   "ST6100-Trinitarian-2023-Smith-in-Charlotte.pdf.txt"
+  ],
+  "Jeramie Rinne": [
+   "DC-06PT6330-Baptist-Ecclesiology.pdf.txt"
+  ],
+  "Jeremiah Burroughs": [
+   "DC-06HT5200-CH2-Syllabus-2024.pdf.txt",
+   "DC-CH2-Syllabus-2025.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion.pdf.txt"
+  ],
+  "Jeremy Walker": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Jerome": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Jerram Barrs": [
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt"
+  ],
+  "Jim Newheiser": [
+   "CO5150-Marriage-and-Family-Syllabus.pdf.txt"
+  ],
+  "Joe Aldrich": [
+   "PT5200-Evangelism-Syllabus-2024.pdf.txt"
+  ],
+  "Joel B. Green": [
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt"
+  ],
+  "Joel R. Beeke": [
+   "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt",
+   "PT5100-Syllabus-Fall-Jackson-2024.pdf.txt",
+   "PT5275_Syllabus.pdf.txt"
+  ],
+  "Johannes Polyander": [
+   "02ST5250-Ecclesiology-and-Sacraments.pdf.txt",
+   "DC-06ST5250-ST_Ecclesiology-and-Sacraments-Syllabus.pdf.txt",
+   "DC-ST5250-Course-Syllabus.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments.pdf.txt"
+  ],
+  "John A. Broadus": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "John Barton": [
+   "NT6500_Syllabus.pdf.txt"
+  ],
+  "John Behr": [
+   "HT6352-Theology-of-Irenaeus-J-Simons.pdf.txt"
+  ],
+  "John Bolt": [
+   "DC-PT6519-Kuyper-Public-Theology.pdf.txt"
+  ],
+  "John Brian Estelle": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "John Bruce Gordon": [
+   "Houston-Fall-2024-Calvins-Institutes-syllabus.pdf.txt"
+  ],
+  "John Bunyan": [
+   "PT5375-Syllabus-Jackson-Fall-2024.pdf.txt",
+   "RevPT5375.Personal-Sanctification.pdf.txt"
+  ],
+  "John C. Cavadini": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "John Calvin": [
+   "06PT5300-Theology-of-Worship-Summer-2024-Washington-DC-Final-04162024.pdf.txt",
+   "DC-06HT5200-CH2-Syllabus-2024.pdf.txt",
+   "DC-CH2-Syllabus-2025.pdf.txt",
+   "DC-PT5400-Syllabus-CPD-2024.pdf.txt",
+   "DM8340-Reformation-Readings.pdf.txt"
+  ],
+  "John Coffey": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "John Currie": [
+   "Leadership-and-Discipleship-SyllabusDallasSp2025.pdf.txt"
+  ],
+  "John D. Currid": [
+   "GenDeutMiniSyllabus_fa_2023.pdf.txt",
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt",
+   "OT5200_Syllabus.pdf.txt",
+   "ST5100_Syllabus.pdf.txt"
+  ],
+  "John Evangelium Vitae": [
+   "DC-PT6513-Bioethics-Course-Syllabus.pdf.txt"
+  ],
+  "John F. Collins": [
+   "JacksonHT-6102R-Syllabus-F23-with-SLO_Revised.pdf.txt"
+  ],
+  "John Fesko": [
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt"
+  ],
+  "John Frame": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt"
+  ],
+  "John Gerstner": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "John Gilchrist": [
+   "2024-01-ST5550-Christian_Encounter_Islam.pdf.txt"
+  ],
+  "John Goldingay": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "John Gray": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "John H. Elliott": [
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt"
+  ],
+  "John H. Walton": [
+   "OT5200_Syllabus.pdf.txt",
+   "OT5250_Syllabus.pdf.txt",
+   "OT5300_Syllabus.pdf.txt"
+  ],
+  "John Henry Newman": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "ST6360-Anglican-Theology_RTS-Fall-2024.pdf.txt"
+  ],
+  "John Kilner": [
+   "DC-PT6513-Bioethics-Course-Syllabus.pdf.txt"
+  ],
+  "John Leonard": [
+   "DC-PT5225_Missions-Syllabus.pdf.txt"
+  ],
+  "John Locke": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "John M. Frame": [
+   "HT6200_Syllabus.pdf.txt",
+   "PT5940_Syllabus.pdf.txt",
+   "ST5100_Syllabus.pdf.txt",
+   "ST5400_Syllabus.pdf.txt",
+   "ST5450_Syllabus.pdf.txt"
+  ],
+  "John Macleod": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "John Matthew Spinka": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "John McGuckin": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "John Milbank": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "John Muether": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "John Murray": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "John Newton": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt"
+  ],
+  "John Owen": [
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt",
+   "HT5200-History-of-Christianity-II-Allen.pdf.txt",
+   "HT5200-History-of-Christianity-II.pdf.txt",
+   "M-Allen-History-of-Christianity-2-Spring-2023-RTSNYC-Syllabus.pdf.txt",
+   "NY-HT5200-History-of-Christianity-II-Syllabus.pdf.txt"
+  ],
+  "John Owen Chadwick": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "John Peter Kenney": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "John R. Muether": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "John Smed": [
+   "2024-01-PT5225-Missions.pdf.txt"
+  ],
+  "John Stott": [
+   "2024-02-PT6228-Principles_of_Leadership.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "John Travis": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "ST5550_Syllabus.pdf.txt"
+  ],
+  "John V. Tolan": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "John W. O’Malley": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "John W. Robbins": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "John Webster": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "ST5250_Syllabus.pdf.txt"
+  ],
+  "John Wyatt": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Jonathan Edwards": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Jonathan Gibson": [
+   "2024DallasWinterTheology-of-Worship-Syllabus.pdf.txt",
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt"
+  ],
+  "Jonathan Gottschall": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Jonathan Grant": [
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Jonathan I. Griffiths": [
+   "2024-02-PT5150-Communication_II.pdf.txt"
+  ],
+  "Jonathan L. Griffiths": [
+   "Dallas-Fall-COMMUNICATION-2-Syllabus-2024.pdf.txt"
+  ],
+  "Jonathan Leeman": [
+   "DC-06PT6330-Baptist-Ecclesiology.pdf.txt"
+  ],
+  "Jonathan Pennington": [
+   "02NT5200-Gospels_REVISED.pdf.txt",
+   "NT5200-Gospels-1.pdf.txt",
+   "NT5200-Gospels-Course-Syllabus-Houston-Fall-2023.pdf.txt"
+  ],
+  "Jonathan T. Pennington": [
+   "DC-NT5200-Gospels-Syllabus-Winter-2025.pdf.txt",
+   "NT5200-Gospels.pdf.txt"
+  ],
+  "Jonty Rhodes": [
+   "ST5300-Covenant-Theology-2024-Syllabus-2.pdf.txt"
+  ],
+  "Joseph A. Fitzmeyer": [
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "Joseph A. Fitzmyer": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "Joseph M. Williams": [
+   "2023-04-04PT6115-Theological_Research_and_Writing.pdf.txt",
+   "2024-04-PT6115-Theological_Research_and_Writing.pdf.txt"
+  ],
+  "Joseph Pipa": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Joshua D. Chatraw": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Joshua R. Farris": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt"
+  ],
+  "Jr Belcher": [
+   "2024-01-ON5100-Hermeneutics.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Fall-2023.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Summer-2023-RTS-C.pdf.txt",
+   "ON5100-Hermeneutics-Fall-2024-Mini-Syllabus.pdf.txt"
+  ],
+  "Jr Richard Gaffin": [
+   "NT5250-Acts-and-Romans.pdf.txt"
+  ],
+  "Judith Joel Rasmussen": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Julius Kim": [
+   "PT5100NYResidentialSpring2024.pdf.txt"
+  ],
+  "July Friday": [
+   "2023-03-04ST5300E-Covenant_Theology-Athens.pdf.txt",
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "July Monday": [
+   "2024-01-PT6205-Church_Planting.pdf.txt",
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "July Saturday": [
+   "2023-03-04ST5300E-Covenant_Theology-Athens.pdf.txt"
+  ],
+  "July Thursday": [
+   "2024-01-PT6205-Church_Planting.pdf.txt"
+  ],
+  "July Tuesday": [
+   "2024-01-PT6205-Church_Planting.pdf.txt"
+  ],
+  "July Wednesday": [
+   "2024-01-PT6205-Church_Planting.pdf.txt"
+  ],
+  "Justin Martyr": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Justin S. Holcomb": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt",
+   "PT5350_Syllabus.pdf.txt"
+  ],
+  "Justo Gonzalez": [
+   "DC-06HT5100-RTB-CH1-Syllabus-2023.pdf.txt",
+   "DC-06HT5200-CH2-Syllabus-2024.pdf.txt",
+   "DC-06HT5200-History-of-Christianity-II-Summer-2023.pdf.txt",
+   "DC-CH2-Syllabus-2025.pdf.txt",
+   "DC-HT5100-CH1-Syllabus-2024.pdf.txt"
+  ],
+  "Justo Gonzáles": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "K. Elliger": [
+   "11OT5125-Hebrew-II-Warstler-RTS-Dallas-SP25-Syllabus.pdf.txt"
+  ],
+  "K. Oliphint": [
+   "PT5350_Syllabus.pdf.txt"
+  ],
+  "Karen H. Jobes": [
+   "02NT5350-Hebrews-to-Revelation.pdf.txt",
+   "DC-06NT5350-Hebrews-to-Revelation.pdf.txt",
+   "DC-06NT5350-syllabus.hebtorev.2023.fall_.pdf.txt",
+   "DC-NT5350-syllabus.hebtorev.2024.fall_.pdf.txt",
+   "syllabus.hebtorev.2023.fall-nyc.pdf.txt"
+  ],
+  "Karl Barth": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Karl Elliger": [
+   "OT5150_Syllabus.pdf.txt"
+  ],
+  "Karl Marx": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Kelly Kapic": [
+   "2023-04-04ST5100-IPTS.pdf.txt"
+  ],
+  "Kennedy Smartt": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Kenneth J. Stewart": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Kent Hughes": [
+   "Houston-Spring-Leadership-and-Discipleship-Syllabus.pdf.txt"
+  ],
+  "Kent R. Hughes": [
+   "PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf.txt",
+   "PT5275_LEADERSHIP-AND-DISCIPLESHIP_SYLLABUS_F23_v0525-2-FINAL.pdf.txt"
+  ],
+  "Kevin J. Vanhoozer": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Kevin Vanhoozer": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Kingdom Bucer": [
+   "HT5200-History-of-Christianity-II.pdf.txt"
+  ],
+  "Know Bruce Milne": [
+   "ST5355-ST-Foundations-Syllabus-Fall-2023_Revised-8_21_23-1.pdf.txt"
+  ],
+  "Kwame Bediako": [
+   "2024-01-PT5225-Missions.pdf.txt",
+   "PT5100NYResidentialSpring2024.pdf.txt"
+  ],
+  "L. Duncan": [
+   "PT5100-Communication-I-Fall-24-Syllabus.pdf.txt",
+   "PT5100_CommI_Newheiser_Fall23.pdf.txt"
+  ],
+  "L. McKenzie": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "L. Morales": [
+   "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+   "02DM8130-Preaching-from-the-Psalms.pdf.txt"
+  ],
+  "L. Piper": [
+   "PT5100_CommI_Newheiser_Summer23.pdf.txt"
+  ],
+  "L. T. Johnson": [
+   "2024-01-NT5250-Acts_and_Romans.pdf.txt",
+   "2024-01-NT5250-Acts_and_Romans_Nashville-1.pdf.txt"
+  ],
+  "Lancelot Andrewes": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Larry Crabb": [
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Larry Hurtado": [
+   "02PT5225-Missions.pdf.txt",
+   "PT5225-Missions.pdf.txt"
+  ],
+  "Larry Siedentop": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Larry W. Hurtado": [
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt"
+  ],
+  "Late Conciliarism": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Leading Dan Allender": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Lectures Abraham Kuyper": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "DC-PT6519-Kuyper-Public-Theology.pdf.txt"
+  ],
+  "Lefferts Loetscher": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Leland Ryken": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "Leo F. Stelten": [
+   "JacksonHT-6102R-Syllabus-F23-with-SLO_Revised.pdf.txt"
+  ],
+  "Lessie Newbigin": [
+   "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt"
+  ],
+  "Lesslie Newbigin": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "2024-01-PT6205-Church_Planting.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Letters Samuel Miller": [
+   "PT-Polity-Syllabus-fall-2023.pdf.txt",
+   "PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Library Michael Farrell": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Ligon Duncan": [
+   "ST6370_Syllabus-3.pdf.txt",
+   "ST6370_Syllabus.pdf.txt"
+  ],
+  "Living Grant Macaskill": [
+   "2024-02-NT5300-Pauline_Epistles.pdf.txt"
+  ],
+  "Louis Berkhof": [
+   "PT5375-Syllabus-Jackson-Fall-2024.pdf.txt",
+   "RevPT5375.Personal-Sanctification.pdf.txt",
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Lovers Friends": [
+   "02PSY5260-Substance-Abuse-and-Addictions.pdf.txt"
+  ],
+  "Luciano C. Chianeque": [
+   "NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf.txt"
+  ],
+  "Ludwig Koehler": [
+   "11OT5100-Hebrew-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf.txt",
+   "11OT5125-Hebrew-II-Warstler-RTS-Dallas-SP25-Syllabus.pdf.txt",
+   "Hebrew-I-Warstler-RTS-Dallas-FA23-Syllabus.pdf.txt"
+  ],
+  "Luigi Gioia": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Luke Bretherton": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Luke Ferretter": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Lyle D. Bierma": [
+   "DM8340-Reformation-Readings.pdf.txt"
+  ],
+  "M. R. Emlet": [
+   "Fall-2024-Jackson-Pastoral-coun.pdf.txt"
+  ],
+  "M. Robert": [
+   "PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024.pdf.txt"
+  ],
+  "M. Silva": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "M.G. Kline": [
+   "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt"
+  ],
+  "Mack Stiles": [
+   "DC-06PT6330-Baptist-Ecclesiology.pdf.txt"
+  ],
+  "Mafhew H. Pafon": [
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt"
+  ],
+  "Malcolm Muggeridge": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Man James Hurley": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Manuscript Ancient Languages": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Marcel Gauchet": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "March Saturday": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Margaret Barnhouse": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Mariano Di Gangi": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "Mark A. Noll": [
+   "HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf.txt"
+  ],
+  "Mark Branson": [
+   "02PT5225-Missions.pdf.txt",
+   "PT5225-Missions.pdf.txt"
+  ],
+  "Mark Clavier": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Mark D. Futato": [
+   "2024-01-OT5300-Poets-rev.12.7.23.pdf.txt",
+   "OT5150_Syllabus.pdf.txt",
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt"
+  ],
+  "Mark Dever": [
+   "DC-06PT6330-Baptist-Ecclesiology.pdf.txt"
+  ],
+  "Mark Hutcheson": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Mark Jonathan Gibson": [
+   "DC-06HT6141-Reformation-Liturgies-Syllabus-January-2024.pdf.txt"
+  ],
+  "Mark L. Strauss": [
+   "02NT5200-Gospels_REVISED.pdf.txt",
+   "DC-NT5200-Gospels-Syllabus-Winter-2025.pdf.txt",
+   "NT5200-Gospels-1.pdf.txt",
+   "NT5200-Gospels-Course-Syllabus-Houston-Fall-2023.pdf.txt"
+  ],
+  "Mark Noll": [
+   "HT5200_Syllabus.pdf.txt"
+  ],
+  "Mark Sayers": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Markus Bockmuehl": [
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt"
+  ],
+  "Marriage Jim Newheiser": [
+   "2023-03-04PT5350-Pastoral_Counseling.pdf.txt",
+   "2024-01-PT5350-Pastoral_Counseling.pdf.txt"
+  ],
+  "Martin Bucer": [
+   "M-Allen-History-of-Christianity-2-Spring-2023-RTSNYC-Syllabus.pdf.txt",
+   "NY-HT5200-History-of-Christianity-II-Syllabus.pdf.txt"
+  ],
+  "Martin Luther": [
+   "DC-06HT5200-CH2-Syllabus-2024.pdf.txt",
+   "DC-06HT5200-History-of-Christianity-II-Summer-2023.pdf.txt",
+   "DC-CH2-Syllabus-2025.pdf.txt",
+   "DM8340-Reformation-Readings.pdf.txt",
+   "HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf.txt"
+  ],
+  "Martyn Lloyd-Jones": [
+   "DallasCommunication-1-Syllabus.pdf.txt"
+  ],
+  "Matthew Bowman": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Matthew Henry": [
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt",
+   "PT5375-Syllabus-Jackson-Fall-2024.pdf.txt"
+  ],
+  "Matthew Newkirk": [
+   "DC-PT5225_Missions-Syllabus.pdf.txt"
+  ],
+  "Matthew Steenberg": [
+   "HT6352-Theology-of-Irenaeus-J-Simons.pdf.txt"
+  ],
+  "Maurice W. Armstrong": [
+   "HT6125_Syllabus.pdf.txt"
+  ],
+  "Max DePree": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "May Due Wednesday": [
+   "DC-06PT5325-Church-Polity.pdf.txt"
+  ],
+  "May Friday": [
+   "DC-06ST5500-Pastoral-Social-Ethics-Syllabus-1.pdf.txt",
+   "ST5500-Pastoral-and-Social-Ethics.pdf.txt"
+  ],
+  "May Saturday": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Medieval Euan Cameron": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Medieval Gordon Leff": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Medieval Humanism": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Medieval Malcolm Lambert": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Medieval Missions": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Megan Best": [
+   "DC-PT6513-Bioethics-Course-Syllabus.pdf.txt"
+  ],
+  "Melvyn Tinker": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Meredith G. Kline": [
+   "2023-04-04OT5200-Genesis_to_Deuteronomy.pdf.txt",
+   "2024-04-OT5200-Genesis_to_Dueteronomy.pdf.txt"
+  ],
+  "Merold Westphal": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Mich Rapids": [
+   "PT6205-Principles-of-Church-Planting-Syllabus-2024.pdf.txt"
+  ],
+  "Michael A. G. Haykin": [
+   "2024-04-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Michael Allen": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt",
+   "ST5150_Syllabus.pdf.txt"
+  ],
+  "Michael D. Williams": [
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Michael Francesco Borghesi": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Michael Gillespie": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Michael Hanby": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Michael J. Glodo": [
+   "2023-04-04OT5200-Genesis_to_Deuteronomy.pdf.txt",
+   "2024-04-OT5200-Genesis_to_Dueteronomy.pdf.txt"
+  ],
+  "Michael J. Kruger": [
+   "06NT5250-Acts-and-Romans-Syllabus.pdf.txt",
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DC-NT5250-Acts-and-Romans-Syllabus.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt"
+  ],
+  "Michael K. Snearly": [
+   "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+   "02DM8130-Preaching-from-the-Psalms.pdf.txt"
+  ],
+  "Michael Kibbe": [
+   "05PT6115-Houston-2024-Fall.pdf.txt",
+   "2023-04-04PT6115-Theological_Research_and_Writing.pdf.txt",
+   "2024-04-PT6115-Theological_Research_and_Writing.pdf.txt",
+   "DC-PT6115-Syllabus-Research_Writing.pdf.txt",
+   "DC-PT6115-Theological-Research.pdf.txt"
+  ],
+  "Michael Kibble": [
+   "DM8990-Research-Methodologies-Summer-2024-Syllabus.pdf.txt",
+   "DM8990-Research-Methodologies-Syllabus-2024-Syllabus.pdf.txt",
+   "Ross-CLT-DM8990-Research-Methodologies-Syllabus.pdf.txt"
+  ],
+  "Michael Kruger": [
+   "Gospels-Mini-Syllabus-Fall-2024-Jackson.pdf.txt"
+  ],
+  "Michael L. Morales": [
+   "2023-04-04OT5200-Genesis_to_Deuteronomy.pdf.txt",
+   "2024-04-OT5200-Genesis_to_Dueteronomy.pdf.txt"
+  ],
+  "Michael Lawrence": [
+   "ST5100_Syllabus.pdf.txt"
+  ],
+  "Michael Reeves": [
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt",
+   "ST5100_Syllabus.pdf.txt"
+  ],
+  "Michael Sandel": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Michael Walzer": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Michael Williams": [
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Mike Bonem": [
+   "PT5275NYHybridSpring2024.pdf.txt"
+  ],
+  "Miles V. Van Pelt": [
+   "OT5150_Syllabus.pdf.txt",
+   "OT5200_Syllabus.pdf.txt",
+   "OT5250_Syllabus.pdf.txt",
+   "OT5300_Syllabus.pdf.txt",
+   "OT5350_Syllabus.pdf.txt"
+  ],
+  "Miles Van Pelt": [
+   "OT5100_Syllabus.pdf.txt",
+   "OT5125_Syllabus.pdf.txt"
+  ],
+  "Ministry Dane Ortlund": [
+   "2024-01-PT6293-Pastoral_Leadership.pdf.txt"
+  ],
+  "Mission Edward Smither": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Mission Smither": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Moises Silva": [
+   "ON5100_Syllabus.pdf.txt",
+   "ST5100_Syllabus.pdf.txt"
+  ],
+  "Monday Cara": [
+   "2024-01-ON5100-Hermeneutics.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Summer-2023-RTS-C.pdf.txt"
+  ],
+  "Moral Earnest Kevan": [
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt"
+  ],
+  "Morton H. Smith": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Murray Capill": [
+   "CommunicationsIISyllabus_Belcher_fall23.pdf.txt",
+   "DallasCommunication-1-Syllabus.pdf.txt",
+   "PT5100-Syllabus-Fall-Jackson-2024.pdf.txt",
+   "PT5150-Communication-II-Fall-2024-Syllabus.pdf.txt",
+   "PT5150-Communication-II-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "N. T. Wright": [
+   "06NT5250-Acts-and-Romans-Syllabus.pdf.txt",
+   "DC-NT5250-Acts-and-Romans-Syllabus.pdf.txt"
+  ],
+  "Nahum Micah": [
+   "DC-OT5350-Isaiah-Malachi-Syllabus-FLEX.pdf.txt",
+   "DC-OT5350-Isaiah-Malachi-Syllabus.pdf.txt",
+   "DC-OT5350-Isaiah-Malachi-Syllabus_Winter-2024.pdf.txt",
+   "OT5350-Isaiah-to-Malachi-.pdf.txt"
+  ],
+  "Nancy Guthrie": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Nancy Vyhmeister": [
+   "05PT6115-Houston-2024-Fall.pdf.txt",
+   "2023-04-04PT6115-Theological_Research_and_Writing.pdf.txt",
+   "2024-04-PT6115-Theological_Research_and_Writing.pdf.txt",
+   "PT5940_Syllabus.pdf.txt"
+  ],
+  "Nathaniel Sutanto": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "Ned B. J. Stonehouse": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Neil Hudson": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "New Black": [
+   "DC-NT5125-Greek-II-Syllabus.pdf.txt"
+  ],
+  "New Contributor": [
+   "OT5250_Syllabus.pdf.txt"
+  ],
+  "New Haven": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "New Press": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "New Restores": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "New Translator": [
+   "OT5250_Syllabus.pdf.txt"
+  ],
+  "New University Press": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "Nicholas George Pattison": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Nicholas Wolterstorff": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Nick Spencer": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Nigel M. Cameron": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "No David Wells": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Norman C. Nevin": [
+   "OT5200_Syllabus.pdf.txt"
+  ],
+  "Norman Geisler": [
+   "2024-01-ST5550-Christian_Encounter_Islam.pdf.txt"
+  ],
+  "November Note": [
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt"
+  ],
+  "O. Hallesby": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "O. P. Andrew Hofer": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "O. Palmer Robertson": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "2023-02-04ST5300E-Covenant_Theology.rev_.23.01.19.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt"
+  ],
+  "O. Robertson": [
+   "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+   "02DM8130-Preaching-from-the-Psalms.pdf.txt",
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt",
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Octavia Albert": [
+   "2023-04-04HT6211_and_04HT6211-Christianity_as_a_Cultural_Minority.pdf.txt"
+  ],
+  "October Due Saturday": [
+   "DC-PT5325-Church-Polity-Syllabus.pdf.txt"
+  ],
+  "Of Hooker": [
+   "ST6360-Anglican-Theology_RTS-Fall-2024.pdf.txt"
+  ],
+  "Origen": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "ST5400-Christian-Thought-and-Philosophy.pdf.txt"
+  ],
+  "Origen Henri Crouzel": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Orthodoxy Walter Bauer": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Outline Paper Topic": [
+   "HT6125_Syllabus.pdf.txt"
+  ],
+  "Owen Chadwick": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "P. D. Tripp": [
+   "Fall-2024-Jackson-Pastoral-coun.pdf.txt"
+  ],
+  "Pachomius Philip Rousseau": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Pascal": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Pastoral Patrick Fairbairn": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Patrick Collinson": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "Patrick Fairbairn": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Patrick Lencioni": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Paul D. Tripp": [
+   "PT5350_Syllabus.pdf.txt"
+  ],
+  "Paul Helm": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Paul Jeon": [
+   "DC-06NT5100-Greek_1_Fall_2023_Syllabus.pdf.txt",
+   "DC-NT5100-Greek_1_Fall_2024_Syllabus.pdf.txt"
+  ],
+  "Paul Maier": [
+   "HT5100_Syllabus_2024.pdf.txt"
+  ],
+  "Paul Nimmo": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt"
+  ],
+  "Paul R. Kolbet": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Paul R. Williamson": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Paul Ricoeur": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Paul Synoptics": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Paul Thomas Schreiner": [
+   "02NT5250-Acts-Romans.pdf.txt"
+  ],
+  "Paul Tripp": [
+   "2023-03-04PT6292-Leadership_Essentials.pdf.txt",
+   "2023-04-04PT5250-Pastoral_Ministry.pdf.txt",
+   "CO5150-Marriage-and-Family-Syllabus.pdf.txt",
+   "DC-PT5350-Pastoral-Counseling-Syllabus.pdf.txt",
+   "PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Paul Woolley": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Paul’s David Williams": [
+   "2024-02-NT5300-Pauline_Epistles.pdf.txt"
+  ],
+  "Perspectives Richard Gaffin": [
+   "NY-ST5250-ST_EccSac-Syllabus.pdf.txt"
+  ],
+  "Pete Nicholas": [
+   "NY-PT5200-Evangelism-Syllabus.pdf.txt"
+  ],
+  "Pete Singer": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Peter A. Lillback": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Peter Adam": [
+   "PT5100NYResidentialSpring2024.pdf.txt"
+  ],
+  "Peter Berger": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Peter C. W. Ho": [
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt"
+  ],
+  "Peter Cotterell": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "Peter G. Riddell": [
+   "ST5550_Syllabus.pdf.txt"
+  ],
+  "Peter H. Davids": [
+   "NT5350-Hebrews-to-Revelation.pdf.txt"
+  ],
+  "Peter J. Williams": [
+   "DC-NT5200-Gospels-Syllabus-Winter-2025.pdf.txt",
+   "Gospels-Mini-Syllabus-Fall-2024-Jackson.pdf.txt",
+   "NT5200-Gospels.pdf.txt"
+  ],
+  "Peter L. Steinke": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Peter Oliver Crisp": [
+   "ST5150-ST1-2023-Smith-in-Charlotte.pdf.txt",
+   "ST5150-Scripture-Theology-Proper-Anthropology-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Peter Scazzero": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Peter Y. Lee": [
+   "DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf.txt"
+  ],
+  "Petrus van Mastricht": [
+   "DM8320-The-Trinity.pdf.txt",
+   "Swain-ORL-DM8320-The-Trinity.pdf.txt"
+  ],
+  "Philip Benedict": [
+   "DM8340-Reformation-Readings.pdf.txt"
+  ],
+  "Philip Christopher Levy": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Philip Graham Ryken": [
+   "2023-03-04PT5300-Worship.pdf.txt"
+  ],
+  "Philip Jenkins": [
+   "HT5200R-History-of-Christianity-II-Remote-Live.pdf.txt",
+   "HT6200_Syllabus.pdf.txt"
+  ],
+  "Philip Melanchthon": [
+   "DM8340-Reformation-Readings.pdf.txt"
+  ],
+  "Philip Ruge-Jones": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Philip Ryken": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "DC-06PT5300-Worship-Syllabus.pdf.txt",
+   "PT5300_Syllabus.pdf.txt"
+  ],
+  "Philip Schaff": [
+   "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt"
+  ],
+  "Philip Spener": [
+   "HT504-History-of-Christianity-II-2024Jackson.pdf.txt",
+   "Jackson-HT504-History-of-Christianity-II-2023a.pdf.txt"
+  ],
+  "Philosophia Welty": [
+   "HT6200_Syllabus.pdf.txt",
+   "ST5400_Syllabus.pdf.txt",
+   "ST5450_Syllabus.pdf.txt",
+   "ST5600_Syllabus.pdf.txt"
+  ],
+  "Plugged Dan Strange": [
+   "ST5600-Christ-Culture-and-Contextualization.pdf.txt"
+  ],
+  "Poetry Hymns": [
+   "2024-02-PT5400-Classics_of_Personal_Devotions-1.pdf.txt",
+   "2024-02-PT5400-Classics_of_Personal_Devotions_rev.11.30.23.pdf.txt"
+  ],
+  "Poetry Wisdom": [
+   "OT5300_Syllabus.pdf.txt"
+  ],
+  "Polycarp": [
+   "2024-02-HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Praying Christopher Hall": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Preaching Christopher Maier": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Preaching Sidney Greidanus": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt"
+  ],
+  "Preaching Timothy Keller": [
+   "CommunicationsIISyllabus_Belcher_fall23.pdf.txt",
+   "PT5150-Communication-II-Fall-2024-Syllabus.pdf.txt",
+   "PT5150-Communication-II-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "Precious Thomas Brooks": [
+   "DC-06HT5200-History-of-Christianity-II-Summer-2023.pdf.txt",
+   "DC-PT5400-Syllabus-CPD-2024.pdf.txt",
+   "HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion.pdf.txt"
+  ],
+  "Priorities Introductory Matters": [
+   "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "Proslogion Anselm": [
+   "02ST5450-Apologetics.pdf.txt"
+  ],
+  "Protestant Karl Barth": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Protestantism Ernst Troeltsch": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt",
+   "HT5200-History-of-Christianity-II-Allen.pdf.txt",
+   "HT5200-History-of-Christianity-II.pdf.txt",
+   "M-Allen-History-of-Christianity-2-Spring-2023-RTSNYC-Syllabus.pdf.txt",
+   "NY-HT5200-History-of-Christianity-II-Syllabus.pdf.txt"
+  ],
+  "Qualifications Donald Macleod": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt",
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Quiz Lecture": [
+   "PT-Polity-Syllabus-fall-2023.pdf.txt",
+   "PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "R. B. Gaffin": [
+   "Pauline-Epistles-Syllabus-DallasFall-2024docx.pdf.txt",
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "R. B. Jamieson": [
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt"
+  ],
+  "R. Belcher": [
+   "GenDeutMiniSyllabus_fa_2023.pdf.txt",
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "R. C. Sproul": [
+   "ST5100_Syllabus.pdf.txt"
+  ],
+  "R. J. Cara": [
+   "2024-01-ON5100-Hermeneutics.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Fall-2023.pdf.txt",
+   "Hermeneutics-mini-syllabus-w-SLOs-Summer-2023-RTS-C.pdf.txt",
+   "ON5100-Hermeneutics-Fall-2024-Mini-Syllabus.pdf.txt"
+  ],
+  "R. Jim Herrington": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "R. Michael Allen": [
+   "2023-04-04ST5100-IPTS.pdf.txt"
+  ],
+  "R. Scott Clark": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "R. T. France": [
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt"
+  ],
+  "R. Taibbi": [
+   "PRE-2023-2-02CO5590-Couples-and-Family-Counseling-1.pdf.txt"
+  ],
+  "R. V. Sellers": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "R. Van Til": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt"
+  ],
+  "R.C. Sproul": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt",
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Rachel Erlanger": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Ralph Winter": [
+   "DC-PT5225_Missions-Syllabus.pdf.txt"
+  ],
+  "Ramsay MacMullan": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Randall Buth": [
+   "2023-03-04OT5150-Hebrew_Exegesis.pdf.txt",
+   "2024-02-OT5125-Hebrew_II.pdf.txt",
+   "2024-04-OT5100-Hebrew_I.pdf.txt",
+   "2024-04-OT5150-Hebrew_Exegesis.pdf.txt"
+  ],
+  "Randy Newman": [
+   "2023-03-04PT5200-Evangelism.pdf.txt",
+   "2024-01-PT5200-Evangelism.pdf.txt",
+   "Evangelism-Houston-Fall-2024.pdf.txt",
+   "PT5200-Evangelism-Syllabus.pdf.txt"
+  ],
+  "Raniero Cantalamessa": [
+   "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+   "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt"
+  ],
+  "Raymond B. Dillard": [
+   "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt",
+   "OT5350_Syllabus.pdf.txt"
+  ],
+  "Reading Christopher Hall": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Reading Keith Sidwell": [
+   "JacksonHT-6102R-Syllabus-F23-with-SLO_Revised.pdf.txt"
+  ],
+  "Real Dean Williams": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Rebecca McLaughlin": [
+   "ST5450-Apologetics-2024.pdf.txt"
+  ],
+  "Redemption John Murray": [
+   "2024-02-ST5200-Christ_Sot_Esch.pdf.txt"
+  ],
+  "Rediscovering Michael Haykin": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Reformation Heritage Books": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "Reformed Bavinck": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt"
+  ],
+  "Reformed Geerhardus Vos": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Reformed Heinrich Heppe": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt",
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Reformed Herman Bavinck": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt"
+  ],
+  "Reformed Michael Allen": [
+   "02ST5100-Intro-to-Pastoral-and-Theological-Studies.pdf.txt",
+   "ST5100-Intro-to-Pastoral-and-Theologial-Studies.pdf.txt"
+  ],
+  "Reid Waters": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt"
+  ],
+  "Reinhold Niebuhr": [
+   "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt"
+  ],
+  "Religion Immanuel Kant": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Renaud J. Kutty": [
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "René Descartes": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Reset David Murray": [
+   "2023-04-04PT5375-Personal_Sanctification.pdf.txt",
+   "2024-04-PT5375-Personal_Sanctification.pdf.txt"
+  ],
+  "Retrieving Khaled Anatolios": [
+   "ST6100-Doctrine-of-the-Trinity-1.pdf.txt"
+  ],
+  "Retro Michael Svigel": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Rhetorical Brian Gronewoller": [
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Richard A. Muller": [
+   "DM8340-Reformation-Readings.pdf.txt",
+   "Houston-Fall-2024-Calvins-Institutes-syllabus.pdf.txt",
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Richard B. Gaffin": [
+   "02NT6120-Greek-Exegesis-of-Galatians.pdf.txt",
+   "Dallas-Acts-Romans-Syllabus-Spring2024.pdf.txt",
+   "Final_Acts-RomansSyllabusSpring-2023Dallas.pdf.txt"
+  ],
+  "Richard B. Hays": [
+   "DC-06NT5200-syllabus.gospels.2023.fall_.pdf.txt",
+   "DC-NT5200-Gospels-Syllabus-Winter-2025.pdf.txt",
+   "DC-NT5200-syllabus.gospels.2024.fall_.pdf.txt"
+  ],
+  "Richard Bauckham": [
+   "02NT5350-Hebrews-to-Revelation.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt"
+  ],
+  "Richard Baxter": [
+   "02ST5100-Intro-to-Pastoral-and-Theological-Studies.pdf.txt",
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt",
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt",
+   "ST5100-Intro-to-Pastoral-and-Theologial-Studies.pdf.txt"
+  ],
+  "Richard Belcher": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt"
+  ],
+  "Richard Bewes": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Richard Fletcher": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Richard Friedman": [
+   "2023-04-04OT5200-Genesis_to_Deuteronomy.pdf.txt",
+   "2024-04-OT5200-Genesis_to_Dueteronomy.pdf.txt"
+  ],
+  "Richard Gaffin": [
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt"
+  ],
+  "Richard Hays": [
+   "NT5500-New-Testament-Foundations.pdf.txt"
+  ],
+  "Richard J. Middleton": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Richard L. Eslinger": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "Richard L. Pratt": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "ON5100_Syllabus.pdf.txt"
+  ],
+  "Richard Lovelace": [
+   "NY-PT5200-Evangelism-Syllabus.pdf.txt"
+  ],
+  "Richard Mouw": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Richard Muller": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "JacksonHT-6102R-Syllabus-F23-with-SLO_Revised.pdf.txt"
+  ],
+  "Richard P. Belcher": [
+   "2023-02-04ST5300E-Covenant_Theology.rev_.23.01.19.pdf.txt",
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "2024-01-OT5300-Poets-rev.12.7.23.pdf.txt",
+   "2024-01-OT5300-Poets.pdf.txt",
+   "DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf.txt"
+  ],
+  "Richard S. Hess": [
+   "2024-02-OT5250-Joshua_to_Esther.pdf.txt"
+  ],
+  "Robert B. Chisholm": [
+   "OT5250_Syllabus.pdf.txt",
+   "OT5350_Syllabus.pdf.txt"
+  ],
+  "Robert B. Strimple": [
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt",
+   "NT5200_Syllabus_2023-1.pdf.txt",
+   "NT5200_Syllabus_2023.pdf.txt"
+  ],
+  "Robert Coleman": [
+   "NY-PT5200-Evangelism-Syllabus.pdf.txt"
+  ],
+  "Robert D. Jones": [
+   "CO5150-Marriage-and-Family-Syllabus.pdf.txt"
+  ],
+  "Robert Dabney": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "Robert E. Coleman": [
+   "PT6275_DISCIPLESHIP-AND-CAMPUS-MINISTRY_SYLLABUS_F23_v0525-2-FINAL.pdf.txt"
+  ],
+  "Robert George": [
+   "DC-PT6513-Bioethics-Course-Syllabus.pdf.txt"
+  ],
+  "Robert Godfrey": [
+   "06PT5300-Theology-of-Worship-Summer-2024-Washington-DC-Final-04162024.pdf.txt"
+  ],
+  "Robert J. Cara": [
+   "Gospels-Mini-Syllabus-Fall-2024-Jackson.pdf.txt",
+   "Greek-X-Mini-syllabus-w-SLOs-Summer-2023-NYC.pdf.txt",
+   "Hebrews-Mini-Syllabus-w-SLOs-Fall-2023-Dallas.pdf.txt",
+   "NT5150-Greek-Exegesis-2024-Mini-Syllabus.pdf.txt",
+   "NT5250_Syllabus.pdf.txt"
+  ],
+  "Robert L. Cole": [
+   "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+   "02DM8130-Preaching-from-the-Psalms.pdf.txt"
+  ],
+  "Robert L. Reymond": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt"
+  ],
+  "Robert M. Grant": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Robert Reymond": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Robert Rollock": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Robert W. Pazmiño": [
+   "2023-04-04PT6115-Theological_Research_and_Writing.pdf.txt",
+   "2024-04-PT6115-Theological_Research_and_Writing.pdf.txt",
+   "PT5275NYHybridSpring2024.pdf.txt"
+  ],
+  "Robert Webber": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Roberto Ridolfi": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Rod Culbertson": [
+   "PT6111-Principles-of-Christian-Education-Fall-2024-Syllabus.pdf.txt",
+   "PT6275_DISCIPLESHIP-AND-CAMPUS-MINISTRY_SYLLABUS_F23_v0525-2-FINAL.pdf.txt",
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Rodney Stark": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Rolf Rendtorff": [
+   "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt"
+  ],
+  "Ronald A. Richardson": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Ronald J. Williams": [
+   "2023-03-04OT5150-Hebrew_Exegesis.pdf.txt",
+   "2024-02-OT5125-Hebrew_II.pdf.txt",
+   "2024-04-OT5100-Hebrew_I.pdf.txt",
+   "2024-04-OT5150-Hebrew_Exegesis.pdf.txt"
+  ],
+  "Rosaria Butterfield": [
+   "02PT5225-Missions.pdf.txt"
+  ],
+  "Rowan Williams": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+   "PT6352-Marriage-Counseling-in-Pastoral-Ministry-Fall-2024-Syllabus.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "Rowland S. Ward": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Rowland Ward": [
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Ruth Haley Barton": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Ruth Judges": [
+   "02OT5250-Joshua-to-Esther.pdf.txt"
+  ],
+  "S. Nathan Feldmeth": [
+   "HT6125_Syllabus.pdf.txt"
+  ],
+  "S. P. Brock": [
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "S. Wilcoxon": [
+   "CO5580-Professional-Ethical-and-Legal-Studies.pdf.txt"
+  ],
+  "Saints Eamon Duffy": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Samuel Moyn": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Satan Cast Out": [
+   "2024-01-PT6395-Theo_and_Mission_of_Prayer.pdf.txt"
+  ],
+  "Savonarola": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Savonarola Hus": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Savonarola Richard Renner": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Scobie Testament": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Scott M. Langston": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Scott Moisés Silva": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Scott R. Swain": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt",
+   "DM8320-The-Trinity.pdf.txt",
+   "ON5100_Syllabus.pdf.txt"
+  ],
+  "Scott Swain": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt"
+  ],
+  "Scottish John Macleod": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Sean Lucas": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024.pdf.txt"
+  ],
+  "Sean Michael Lucas": [
+   "HT5200R-History-of-Christianity-II-Remote-Live.pdf.txt"
+  ],
+  "Select John Newton": [
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_1182023_Final.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_Final-edits-12_22_23.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2025_09062024_Final.pdf.txt"
+  ],
+  "Selected Ralph Bunche": [
+   "2023-04-04PT6227_and_04PT6227S-Human_Rights.pdf.txt"
+  ],
+  "September Friday": [
+   "NY-HT5100-History-I-Syllabus.pdf.txt"
+  ],
+  "Shalom Justice": [
+   "DC-PT5225_Missions-Syllabus.pdf.txt"
+  ],
+  "Shira M. Berkovitz": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Shoshana Zuboff": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Sidney Greidanus": [
+   "ON5100_Syllabus.pdf.txt",
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt"
+  ],
+  "Simon Critchley": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Sinclair B. Ferguson": [
+   "PT5375-Syllabus-Jackson-Fall-2024.pdf.txt"
+  ],
+  "Sinclair Ferguson": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt",
+   "NY-ST5250-ST_EccSac-Syllabus.pdf.txt",
+   "ST5355-ST-Foundations-Syllabus-Fall-2023_Revised-8_21_23-1.pdf.txt"
+  ],
+  "Some Sinclair Ferguson": [
+   "2023-04-04ST5100-IPTS.pdf.txt"
+  ],
+  "Sons Susanna Elm": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Spreading Howard Griffith": [
+   "02ST5250-Ecclesiology-and-Sacraments.pdf.txt",
+   "DC-06ST5250-ST_Ecclesiology-and-Sacraments-Syllabus.pdf.txt",
+   "DC-ST5250-Course-Syllabus.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments.pdf.txt"
+  ],
+  "St Clairvaux": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "St Gerald Bonner": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "St Man": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "St Mark Galli": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Stanford Wallington’s World": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "Stanley Hauerwas": [
+   "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt"
+  ],
+  "Stanley J. Grenz": [
+   "HT6200_Syllabus.pdf.txt"
+  ],
+  "Stephen G. Myers": [
+   "Houston-Fall-2024-Covenant-Theology-Syllabus-Final.pdf.txt"
+  ],
+  "Stephen Gaukroger": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Stephen J. Nichols": [
+   "2023-02-04PT5400-Classics_of_Personal_Devotions.pdf.txt"
+  ],
+  "Stephen M. Hildebrand": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Stephen Neill": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Stephen Nichols": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Stephen Ozment": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Stephen R. Holmes": [
+   "DM8320-The-Trinity.pdf.txt",
+   "Swain-ORL-DM8320-The-Trinity.pdf.txt"
+  ],
+  "Stephen Runciman": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Stephen Smallman": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "Steve Shadrach": [
+   "DC-06PT6200-RTS-CM-Course-Summer-2023.pdf.txt"
+  ],
+  "Steve Sjogren": [
+   "2023-03-04PT5200-Evangelism.pdf.txt",
+   "2024-01-PT5200-Evangelism.pdf.txt"
+  ],
+  "Steven B. Cowan": [
+   "ST5450_Syllabus.pdf.txt"
+  ],
+  "Steven D. Mathewson": [
+   "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt",
+   "OT5150-Hebrew-Exegesis-2024-Syllabus.pdf.txt"
+  ],
+  "Steven D. Matthewson": [
+   "CommunicationsIISyllabus_Belcher_fall23.pdf.txt",
+   "PT5150-Communication-II-Fall-2024-Syllabus.pdf.txt",
+   "PT5150-Communication-II-Summer-2024-Syllabus.pdf.txt"
+  ],
+  "Steven J. Duby": [
+   "DM8320-The-Trinity.pdf.txt",
+   "ST6100-Doctrine-of-the-Trinity-1.pdf.txt",
+   "Swain-ORL-DM8320-The-Trinity.pdf.txt"
+  ],
+  "Steven Pinker": [
+   "DC-PT6115-Syllabus-Research_Writing.pdf.txt",
+   "DC-PT6115-Theological-Research.pdf.txt"
+  ],
+  "Strange Trueman": [
+   "ST-535-TFC-JAX-Fall-2024.pdf.txt"
+  ],
+  "Strong Andy Crouch": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Stuart G. Hall": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Stuart Olyott": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt",
+   "PT5100-Syllabus-Fall-Jackson-2024.pdf.txt",
+   "PT5125-syllabus-Fall-Jackson-2024.pdf.txt",
+   "RevPT5125.2022-Preaching-Lab-I.2023syllabus-1.pdf.txt"
+  ],
+  "Stuart Robinson": [
+   "ST5250-Ecclesiology-and-Sacraments-2024-Syllabus.pdf.txt"
+  ],
+  "Student Ross Bailey": [
+   "PT5000_Syllabus.pdf.txt"
+  ],
+  "Suffering Diane Langberg": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Summary Louis Berkhof": [
+   "ST5355-ST-Foundations-Syllabus-Fall-2023_Revised-8_21_23-1.pdf.txt"
+  ],
+  "Susan Hunt": [
+   "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+   "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt"
+  ],
+  "Systematic Charles Hodge": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Systematic Douglas Kelly": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Systematic John Murray": [
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments-Fall-2024-Syllabus.pdf.txt",
+   "Syllabus_Thomas_ST5250.pdf.txt"
+  ],
+  "Systematic Katherine Sonderegger": [
+   "ST6100-Doctrine-of-the-Trinity-1.pdf.txt"
+  ],
+  "Systematic Louis Berkhof": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "2024-02-ST5200-Christ_Sot_Esch.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt"
+  ],
+  "Systematic Robert Dabney": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Systematic Wayne Grudem": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "T. A. Noble": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "T. D. Bernard": [
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "T. David Gordon": [
+   "PT-Polity-Syllabus-fall-2023.pdf.txt",
+   "PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "T. Desmond Alexander": [
+   "NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf.txt"
+  ],
+  "T. Gordon": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt",
+   "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+   "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt"
+  ],
+  "T. Robinson": [
+   "2023-04-04NT5150-Greek_Exegesis.pdf.txt",
+   "2024-04-NT5150-Greek_Exegesis.pdf.txt"
+  ],
+  "T. S. Eliot": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Talya Shitrit": [
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "Targum Maher": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Tasha Bob Burns": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Ted Turnau": [
+   "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Tempered Tod Bolsiner": [
+   "DM8460-Grace-Centered-Leadership.pdf.txt"
+  ],
+  "Terry Eagleton": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Terry Lindvall": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Tertullian": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Thabiti Anyabwhile": [
+   "PT5200-Evangelism-Syllabus-2024.pdf.txt"
+  ],
+  "Thabiti M. Anyabwile": [
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt"
+  ],
+  "Them Ben Sasse": [
+   "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt"
+  ],
+  "Theodore Beza": [
+   "DM8340-Reformation-Readings.pdf.txt"
+  ],
+  "Theologians Michael Reeves": [
+   "HT5200R-History-of-Christianity-II-Remote-Live.pdf.txt"
+  ],
+  "Theological Biblical": [
+   "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+   "ST5250-Ecclesiology-Sacraments-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Theological Historical": [
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Theological Philosophical": [
+   "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt"
+  ],
+  "Theology Doctrine": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Theology Zachary Purvis": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "Theses Term Papers": [
+   "NT6500_Syllabus.pdf.txt"
+  ],
+  "Thomas Chalmers": [
+   "DC-06PT5375-Personal-Sanctification-Syllabus.pdf.txt",
+   "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Thomas F. Madden": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Thomas F. Torrance": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "Thomas Hobbes": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Thomas J. Kraus": [
+   "NT5200_Syllabus_2023-1.pdf.txt",
+   "NT5200_Syllabus_2023.pdf.txt"
+  ],
+  "Thomas Joseph White": [
+   "ST6100-Doctrine-of-the-Trinity-1.pdf.txt"
+  ],
+  "Thomas Reid": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Thomas Torrance": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Thomas Watson": [
+   "PT5375_Syllabus.pdf.txt"
+  ],
+  "Thomas Witherow": [
+   "PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf.txt",
+   "PT-5325-Syllabus_Greco_Winter2024.pdf.txt",
+   "ST5250-Ecclesiology-and-Sacraments-2024-Syllabus.pdf.txt"
+  ],
+  "Thomas à Kempis": [
+   "PT5400-Classics-of-Personal-Devotion.pdf.txt"
+  ],
+  "Those Suffering Domestic Violence": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt",
+   "PT6530-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Three Martin Luther": [
+   "HT5200-History-of-Christianity-II-Allen.pdf.txt",
+   "HT5200-History-of-Christianity-II.pdf.txt",
+   "M-Allen-History-of-Christianity-2-Spring-2023-RTSNYC-Syllabus.pdf.txt",
+   "NY-HT5200-History-of-Christianity-II-Syllabus.pdf.txt"
+  ],
+  "Tim Dowley": [
+   "HT5100_Syllabus_2024.pdf.txt",
+   "HT5200_Syllabus.pdf.txt"
+  ],
+  "Tim Keller": [
+   "DC-06PT6200-RTS-CM-Course-Summer-2023.pdf.txt",
+   "Dallas-Fall-COMMUNICATION-2-Syllabus-2024.pdf.txt"
+  ],
+  "Timothy C. Bourman": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Timothy C. Tennent": [
+   "ST5550_Syllabus.pdf.txt"
+  ],
+  "Timothy Keller": [
+   "2024-02-PT5150-Communication_II.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "Evangelism-Houston-Fall-2024.pdf.txt",
+   "HT6205-Ministry-in-a-Postmodern-Context.pdf.txt",
+   "NY-PT5200-Evangelism-Syllabus.pdf.txt"
+  ],
+  "Timothy S. Lane": [
+   "PT5350_Syllabus.pdf.txt"
+  ],
+  "Timothy Ward": [
+   "ST5150_Syllabus.pdf.txt"
+  ],
+  "Timothy Witmer": [
+   "Houston-Spring-Leadership-and-Discipleship-Syllabus.pdf.txt",
+   "Leadership-and-Discipleship-SyllabusDallasSp2025.pdf.txt",
+   "PT5275_Syllabus.pdf.txt"
+  ],
+  "Timothy Z. Witmer": [
+   "2023-04-04PT5250-Pastoral_Ministry.pdf.txt",
+   "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt"
+  ],
+  "To James Hunter": [
+   "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt",
+   "ST5600-Christ-Culture-and-Contextualization.pdf.txt"
+  ],
+  "Tobias A. Karlowicz": [
+   "ST6360-Anglican-Theology_RTS-Fall-2024.pdf.txt"
+  ],
+  "Tom Holland": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Tom Rath": [
+   "PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf.txt",
+   "PT5275_LEADERSHIP-AND-DISCIPLESHIP_SYLLABUS_F23_v0525-2-FINAL.pdf.txt"
+  ],
+  "Tom Schwanda": [
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Tony Lane": [
+   "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+   "DC-ST5200-ST_CSE.pdf.txt",
+   "HT5100_Syllabus_2024.pdf.txt",
+   "HT5200_Syllabus.pdf.txt"
+  ],
+  "Tracts Isaac Williams": [
+   "ST6360-Anglican-Theology_RTS-Fall-2024.pdf.txt"
+  ],
+  "Tremper Longman III": [
+   "2024-01-OT5300-Poets.pdf.txt"
+  ],
+  "Trinity Psalter": [
+   "OT5150-Hebrew-Exegesis-2024-Syllabus.pdf.txt"
+  ],
+  "Trinity Scott Swain": [
+   "02ST5100-Intro-to-Pastoral-and-Theological-Studies.pdf.txt",
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "ST5100-Intro-to-Pastoral-and-Theologial-Studies.pdf.txt"
+  ],
+  "Twelve Rutbe Community": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Ulrich Zwingli": [
+   "DM8340-Reformation-Readings.pdf.txt"
+  ],
+  "Uncommon Richard Lints": [
+   "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt"
+  ],
+  "Understanding Vern Poythress": [
+   "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+   "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+   "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+   "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt"
+  ],
+  "Untimely Friedrich Nietzsche": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "V. Iain Provan": [
+   "2024-02-OT5250-Joshua_to_Esther.pdf.txt"
+  ],
+  "V. Philips Long": [
+   "2024-02-OT5250-Joshua_to_Esther.pdf.txt"
+  ],
+  "V. Poythress": [
+   "GenDeutMiniSyllabus_fa_2023.pdf.txt",
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Valentine Hepp": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Van Pelt": [
+   "HoustonSpringJoshua-to-Esther-Syllabus-Lee.pdf.txt"
+  ],
+  "Vars Stephen": [
+   "2024-02-PT6228-Principles_of_Leadership.pdf.txt"
+  ],
+  "Vaughan Roberts": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+   "RevPT5375.Personal-Sanctification.pdf.txt"
+  ],
+  "Vaughn Roberts": [
+   "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Vern Poythress": [
+   "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt",
+   "OT5200_Syllabus.pdf.txt",
+   "ST5300_Syllabus.pdf.txt"
+  ],
+  "Victor I. Vieth": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Victor L. Vieth": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Victor Vieth": [
+   "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt"
+  ],
+  "Vincent Bacote": [
+   "DC-PT6519-Kuyper-Public-Theology.pdf.txt"
+  ],
+  "Vincent Miller": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Vindiciae John Flavel": [
+   "2023-03-04ST5300E-Covenant_Theology-Athens.pdf.txt"
+  ],
+  "W. D. Mounce": [
+   "2023-04-04NT5100-Greek_I.pdf.txt",
+   "2024-02-NT5125-Greek_II.pdf.txt"
+  ],
+  "W. Robert Godfrey": [
+   "Houston-Fall-2024-Calvins-Institutes-syllabus.pdf.txt"
+  ],
+  "Walter Brueggemann": [
+   "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt",
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "Walter Marshall": [
+   "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+   "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Walter Ullmann": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Wang Yi": [
+   "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt"
+  ],
+  "Warren Chapell": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Water Word": [
+   "ST5200_Syllabus.pdf.txt"
+  ],
+  "Wayne A. Grudem": [
+   "ST5250_Syllabus.pdf.txt"
+  ],
+  "Wayne C. Booth": [
+   "PT5000_Syllabus.pdf.txt",
+   "PT5940_Syllabus.pdf.txt"
+  ],
+  "Wendell Berry": [
+   "2024-01-PT6205-Church_Planting.pdf.txt"
+  ],
+  "Westminster Larger Catechism": [
+   "PT5400-Classics-of-Personal-Devotion-.pdf.txt"
+  ],
+  "Westminster Westminster Assembly": [
+   "PT5300-Worship-2024-Syllabus.pdf.txt"
+  ],
+  "What Adolf von Harnack": [
+   "DC-HT6146-Modern-Theology-Syllabus.pdf.txt"
+  ],
+  "What John Sartelle": [
+   "NY-ST5250-ST_EccSac-Syllabus.pdf.txt"
+  ],
+  "Whose Jaroslav Pelikan": [
+   "2023-04-04HT5100-History_of_Christianity_I.pdf.txt"
+  ],
+  "Why Patrick Deneen": [
+   "09PT6380-CourseSyllabus-2023-Final-2-4.pdf.txt"
+  ],
+  "Why Richard Belcher": [
+   "GenDeutMiniSyllabus_fa_2023.pdf.txt",
+   "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "Wilfred G. E. Watson": [
+   "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt"
+  ],
+  "Wilhelmus à Brakel": [
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt"
+  ],
+  "Will Metzger": [
+   "PT5200-Evangelism-Syllabus-2024.pdf.txt"
+  ],
+  "Willem van Asselt": [
+   "ST5300-Covenant-Theology--1.pdf.txt"
+  ],
+  "William A. Holladay": [
+   "2023-04-04OT5100-Hebrew_I.pdf.txt"
+  ],
+  "William Cavanaugh": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ],
+  "William Craig": [
+   "ST5450_Syllabus.pdf.txt"
+  ],
+  "William Cunningham": [
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_1182023_Final.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_Final-edits-12_22_23.pdf.txt",
+   "09ST5100-IPTS-Syllabus-RTSNY-Winter-2025_09062024_Final.pdf.txt",
+   "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt"
+  ],
+  "William D. Mounce": [
+   "11NT5100-Greek-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf.txt",
+   "DC-06NT5100-Greek_1_Fall_2023_Syllabus.pdf.txt",
+   "DC-NT5100-Greek_1_Fall_2024_Syllabus.pdf.txt",
+   "Houston-Fall-2024-GREEK-1-Jones.pdf.txt",
+   "NT5100-Greek-I-Syllabus-2023.pdf.txt"
+  ],
+  "William Edgar": [
+   "ST5600_Syllabus.pdf.txt"
+  ],
+  "William Fullilove": [
+   "2023-04-04OT5100-Hebrew_I.pdf.txt",
+   "2024-02-OT5125-Hebrew_II.pdf.txt",
+   "2024-04-OT5100-Hebrew_I.pdf.txt"
+  ],
+  "William G. Blaikie": [
+   "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt"
+  ],
+  "William Haller": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "William Hendriksen": [
+   "NT5350_Syllabus.pdf.txt"
+  ],
+  "William L. Halliday": [
+   "OT5125-Hebrew-II-2024-Syllabus.pdf.txt",
+   "OT5125-Hebrew-II-Winter-2025-Syllabus.pdf.txt",
+   "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt"
+  ],
+  "William L. Holladay": [
+   "11OT5100-Hebrew-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf.txt",
+   "11OT5125-Hebrew-II-Warstler-RTS-Dallas-SP25-Syllabus.pdf.txt",
+   "Hebrew-I-Warstler-RTS-Dallas-FA23-Syllabus.pdf.txt",
+   "OT5100-Hebrew-I-2023-Syllabus.pdf.txt",
+   "OT5100-Hebrew-I-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "William L. Lane": [
+   "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+   "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt"
+  ],
+  "William Law": [
+   "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt"
+  ],
+  "William P. Brown": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "William Perkins": [
+   "PT5100NYResidentialSpring2024.pdf.txt"
+  ],
+  "William Robinson": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "William Strawbridge": [
+   "NY-ST5250-ST_EccSac-Syllabus.pdf.txt"
+  ],
+  "William Strunk": [
+   "05PT6115-Houston-2024-Fall.pdf.txt",
+   "DC-PT6115-Syllabus-Research_Writing.pdf.txt",
+   "DC-PT6115-Theological-Research.pdf.txt",
+   "RTS-Dallas-Fall-2024-Writing-and-Research.pdf.txt",
+   "Syllabus-on-Writing-and-Research-DallasFall.pdf.txt"
+  ],
+  "William W. Clark": [
+   "DC-PT5350-Pastoral-Counseling-Syllabus.pdf.txt"
+  ],
+  "William White": [
+   "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt"
+  ],
+  "Words Timothy Ward": [
+   "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+   "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+   "2024-04-ST5150-ST_Script_Theo_Anthro-3.pdf.txt",
+   "ST5150-Scripture-Theology-and-Anthropology.pdf.txt"
+  ],
+  "Words Ward": [
+   "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt"
+  ],
+  "Worship Horton Davies": [
+   "Ferguson_Puritan-2025WinterDallas.pdf.txt"
+  ],
+  "Worship Prayer": [
+   "ST6100-Trinitarian-2023-Smith-in-Charlotte.pdf.txt"
+  ],
+  "Worshipping Terry Johnson": [
+   "PT5300-Worship-2024-Syllabus.pdf.txt"
+  ],
+  "Wright's Therefore": [
+   "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt"
+  ],
+  "Writings John Murray": [
+   "2024-01-PT6293-Pastoral_Leadership.pdf.txt",
+   "PT-Polity-Syllabus-fall-2023.pdf.txt",
+   "PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf.txt"
+  ],
+  "You Alan Noble": [
+   "09PT6380-CourseSyllabus-2023-Final-2-4.pdf.txt"
+  ],
+  "Your David King": [
+   "2024-02-PT5150-Communication_II.pdf.txt"
+  ],
+  "Zac Hicks": [
+   "PT6300-Anglican-Worship.pdf.txt"
+  ],
+  "Zechariah Haggai": [
+   "DC-OT5350-Isaiah-Malachi-Syllabus-FLEX.pdf.txt",
+   "DC-OT5350-Isaiah-Malachi-Syllabus.pdf.txt",
+   "DC-OT5350-Isaiah-Malachi-Syllabus_Winter-2024.pdf.txt",
+   "OT5350-Isaiah-to-Malachi-.pdf.txt"
+  ],
+  "Zoltan Kovecses": [
+   "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt"
+  ],
+  "Zygmunt Bauman": [
+   "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+   "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt"
+  ]
+ }
+}
