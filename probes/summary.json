@@ -1,58 +1,10 @@
 [
   {
-    "url": "https://www.the-saleroom.com/robots.txt",
+    "url": "https://www.the-saleroom.com/en-gb/auction-catalogues/gorringes/catalogue-id-srgo10578/lot-269ba34e-f149-414e-84ea-b51600eaa89c",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.the-saleroom.com-00.html",
-    "bytes": 1212
-  },
-  {
-    "url": "https://www.the-saleroom.com/en-gb/search-results?searchTerm=autograph+letter",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.the-saleroom.com-01.html",
-    "bytes": 953530
-  },
-  {
-    "url": "https://www.liveauctioneers.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.liveauctioneers.com-02.html",
-    "bytes": 2577
-  },
-  {
-    "url": "https://www.liveauctioneers.com/search/?keyword=autograph%20letter%20signed",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.invaluable.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.invaluable.com-04.html",
-    "bytes": 4861
-  },
-  {
-    "url": "https://www.abebooks.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.abebooks.com-05.html",
-    "bytes": 3415
-  },
-  {
-    "url": "https://www.vialibri.net/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.vialibri.net-06.html",
-    "bytes": 483
+    "bytes": 295491
   }
 ]
