@@ -1,18 +1,42 @@
 [
   {
-    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406/christopher-clavius-compendium-brevissimum",
+    "url": "https://maggs.com/search?sort=newest",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sothebys.com-00.html",
-    "bytes": 329883
+    "file": "maggs.com-00.html",
+    "bytes": 233104
   },
   {
-    "url": "https://www.sothebys.com/en/calendar?p=2",
+    "url": "https://maggs.com/search?sort=newest&page=2",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sothebys.com-01.html",
-    "bytes": 242204
+    "file": "maggs.com-01.html",
+    "bytes": 233708
+  },
+  {
+    "url": "https://www.raabcollection.com/acquisitions",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raabcollection.com-02.html",
+    "bytes": 450894
+  },
+  {
+    "url": "https://www.quaritch.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.quaritch.com-03.html",
+    "bytes": 73530
+  },
+  {
+    "url": "https://www.lyonandturnbull.com/robots.txt",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
+    "file": null,
+    "bytes": 0
   }
 ]
