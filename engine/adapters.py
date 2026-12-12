@@ -21,6 +21,8 @@ adapter_config keys (all optional except those a task needs):
   detail_desc      selector for the full description on a lot's own page
   max_pages        safety cap (default 300)
   tz               time zone for dates without one (default UTC)
+  render           true = load pages in a headless browser (JavaScript sites)
+  render_wait_for  selector to wait for before reading a rendered page
 """
 from __future__ import annotations
 
@@ -122,7 +124,11 @@ class HtmlAdapter:
 
     # -- fetching ---------------------------------------------------------
     def _get(self, url: str) -> FetchResult:
-        r = self.fetcher.get(url, self.delay)
+        if self.cfg.get("render"):
+            r = self.fetcher.get_rendered(url, self.delay, self.cfg.get("render_wait_for"),
+                                          int(self.cfg.get("render_wait_ms", 4000)))
+        else:
+            r = self.fetcher.get(url, self.delay)
         if r.status == "blocked":
             raise Blocked(f"{r.reason} at {url}")
         if r.status == "retry":

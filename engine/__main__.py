@@ -25,7 +25,11 @@ def main(argv: list[str]) -> int:
         out.mkdir(exist_ok=True)
         summary = []
         for i, url in enumerate(argv[1:]):
-            r = f.get(url, 5)
+            if url.startswith("render:"):
+                url = url[len("render:"):]
+                r = f.get_rendered(url, 5, wait_ms=8000)
+            else:
+                r = f.get(url, 5)
             name = f"{urlsplit(url).netloc}-{i:02d}.html"
             if r.text:
                 (out / name).write_text(r.text)

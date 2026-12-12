@@ -91,6 +91,46 @@ class Fetcher:
             return FetchResult("retry", url, reason=f"network error: {type(e).__name__}")
         return classify_response(url, r.status_code, r.text, r.headers.get("retry-after"))
 
+    # -- headless browser, for sites that build their lists with JavaScript --
+    def get_rendered(self, url: str, delay_s: float = 5.0, wait_selector: str | None = None,
+                     wait_ms: int = 4000) -> FetchResult:
+        """Load the page in headless Chromium exactly as a visitor's browser would.
+        Same robots.txt and pacing rules; challenges are still reported as blocked."""
+        ok, robots_delay = self.allowed(url)
+        if not ok:
+            return FetchResult("blocked", url, reason="disallowed by robots.txt")
+        self._throttle(urlsplit(url).netloc, max(delay_s, robots_delay or 0))
+        page = self._browser_page()
+        try:
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            if wait_selector:
+                try:
+                    page.wait_for_selector(wait_selector, timeout=30000)
+                except Exception:  # noqa: BLE001 — judged below from the content
+                    pass
+            page.wait_for_timeout(wait_ms)
+            html = page.content()
+            code = resp.status if resp else 200
+        except Exception as e:  # noqa: BLE001
+            return FetchResult("retry", url, reason=f"browser: {type(e).__name__}: {str(e)[:200]}")
+        return classify_response(url, code, html)
+
+    def _browser_page(self):
+        if getattr(self, "_page", None) is None:
+            from playwright.sync_api import sync_playwright
+            self._pw = sync_playwright().start()
+            self._browser = self._pw.chromium.launch()
+            ctx = self._browser.new_context(user_agent=self.ua, locale="en-US",
+                                            viewport={"width": 1366, "height": 2000})
+            self._page = ctx.new_page()
+        return self._page
+
+    def close(self):
+        if getattr(self, "_browser", None):
+            self._browser.close()
+            self._pw.stop()
+            self._page = None
+
 
 def classify_response(url: str, code: int, text: str, retry_after: str | None = None) -> FetchResult:
     if code in (401, 403, 451):
