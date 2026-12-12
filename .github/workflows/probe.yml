@@ -26,4 +26,4 @@ jobs:
           git checkout probes 2>/dev/null || git checkout --orphan probes
           git rm -rq . 2>/dev/null || true
           mkdir -p probes && cp -r /tmp/probes/* probes/
-          git add probes && git commit -qm "probe ${{ github.run_id }}" && git push origin probes
+          git add -f probes && git commit -qm "probe ${{ github.run_id }}" && git push origin probes
