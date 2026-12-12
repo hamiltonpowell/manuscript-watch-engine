@@ -1,242 +1,58 @@
 [
   {
-    "url": "https://www.baumanrarebooks.com/",
+    "url": "https://www.the-saleroom.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.baumanrarebooks.com-00.html",
-    "bytes": 96529
+    "file": "www.the-saleroom.com-00.html",
+    "bytes": 1212
   },
   {
-    "url": "https://www.argosybooks.com/",
-    "status": "retry",
-    "code": 429,
-    "reason": "HTTP 429 (rate limited)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.burnsiderarebooks.com/",
-    "status": "retry",
-    "code": 429,
-    "reason": "HTTP 429 (rate limited)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.schilbantiquarian.com/",
+    "url": "https://www.the-saleroom.com/en-gb/search-results?searchTerm=autograph+letter",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.schilbantiquarian.com-03.html",
-    "bytes": 86134
+    "file": "www.the-saleroom.com-01.html",
+    "bytes": 953530
   },
   {
-    "url": "https://shapero.com/",
+    "url": "https://www.liveauctioneers.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "shapero.com-04.html",
-    "bytes": 689110
+    "file": "www.liveauctioneers.com-02.html",
+    "bytes": 2577
   },
   {
-    "url": "https://www.raptisrarebooks.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.raptisrarebooks.com-05.html",
-    "bytes": 303228
-  },
-  {
-    "url": "https://www.antiquates.co.uk/",
+    "url": "https://www.liveauctioneers.com/search/?keyword=autograph%20letter%20signed",
     "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
+    "code": null,
+    "reason": "disallowed by robots.txt",
     "file": null,
     "bytes": 0
   },
   {
-    "url": "https://inlibris.com/",
+    "url": "https://www.invaluable.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "inlibris.com-07.html",
-    "bytes": 152509
+    "file": "www.invaluable.com-04.html",
+    "bytes": 4861
   },
   {
-    "url": "https://www.historyforsale.com/",
+    "url": "https://www.abebooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.historyforsale.com-08.html",
-    "bytes": 192
+    "file": "www.abebooks.com-05.html",
+    "bytes": 3415
   },
   {
-    "url": "https://greatsite.com/",
+    "url": "https://www.vialibri.net/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "greatsite.com-09.html",
-    "bytes": 209552
-  },
-  {
-    "url": "https://stephenbutler.com/manuscripts-illuminations/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "stephenbutler.com-10.html",
-    "bytes": 181874
-  },
-  {
-    "url": "https://ader-paris.fr/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "ader-paris.fr-11.html",
-    "bytes": 93606
-  },
-  {
-    "url": "https://www.dorotheum.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://drouot.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.freemansauction.com/",
-    "status": "retry",
-    "code": 429,
-    "reason": "HTTP 429 (rate limited)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.ha.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.kollerauktionen.ch/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.kollerauktionen.ch-16.html",
-    "bytes": 2448
-  },
-  {
-    "url": "https://www.rrauction.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.rrauction.com-17.html",
-    "bytes": 134125
-  },
-  {
-    "url": "https://www.dreweatts.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.dreweatts.com-18.html",
-    "bytes": 138475
-  },
-  {
-    "url": "https://www.abebooks.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.abebooks.com-19.html",
-    "bytes": 310048
-  },
-  {
-    "url": "https://www.biblio.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.vialibri.net/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.vialibri.net-21.html",
-    "bytes": 49768
-  },
-  {
-    "url": "https://www.the-saleroom.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.the-saleroom.com-22.html",
-    "bytes": 182328
-  },
-  {
-    "url": "https://www.invaluable.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.invaluable.com-23.html",
-    "bytes": 307752
-  },
-  {
-    "url": "https://www.liveauctioneers.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.liveauctioneers.com-24.html",
-    "bytes": 811174
-  },
-  {
-    "url": "https://www.catawiki.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://hibid.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "hibid.com-26.html",
-    "bytes": 254992
-  },
-  {
-    "url": "https://www.ebay.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.delcampe.net/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.delcampe.net-28.html",
-    "bytes": 354471
-  },
-  {
-    "url": "https://www.alibris.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.alibris.com-29.html",
-    "bytes": 145259
+    "file": "www.vialibri.net-06.html",
+    "bytes": 483
   }
 ]
