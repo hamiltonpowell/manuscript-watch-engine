@@ -120,6 +120,7 @@ def test_refusals_are_blocked_not_ok():
     assert classify_response("u", 200, "<div class='g-recaptcha'></div>").status == "blocked"
     assert classify_response("u", 429, "", "30").retry_after_s == 30
     assert classify_response("u", 200, "<html>lots</html>").status == "ok"
+    assert classify_response("u", 202, "<noscript>JavaScript is required to continue.</noscript>").status == "blocked"
 
 
 # --- adapter parsing --------------------------------------------------------------

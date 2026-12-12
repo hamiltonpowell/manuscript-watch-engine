@@ -12,7 +12,8 @@ import httpx
 CHALLENGE_MARKERS = (
     "g-recaptcha", "h-captcha", "cf-challenge", "challenge-platform", "/cdn-cgi/challenge",
     "please verify you are a human", "are you a robot", "just a moment...", "access denied",
-    "datadome", "perimeterx", "px-captcha",
+    "datadome", "perimeterx", "px-captcha", "javascript is required to continue", "bpbc-fallback",
+    "enable javascript and cookies to continue", "checking your browser",
 )
 
 
@@ -107,6 +108,8 @@ def classify_response(url: str, code: int, text: str, retry_after: str | None = 
         return FetchResult("error", url, code, reason=f"HTTP {code} (not found)")
     if code >= 400:
         return FetchResult("error", url, code, reason=f"HTTP {code}")
+    if code == 202 and len(text) < 20000:
+        return FetchResult("blocked", url, code, text, reason="HTTP 202 interstitial (browser check, not bypassed)")
     head = text[:20000].lower()
     if any(m in head for m in CHALLENGE_MARKERS) and len(text) < 60000:
         return FetchResult("blocked", url, code, text, reason="bot challenge / CAPTCHA page (not bypassed)")
