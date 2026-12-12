@@ -1,0 +1,42 @@
+name: engine
+# Runs the research engine every hour. Nothing to do here by hand.
+on:
+  schedule:
+    - cron: "17 * * * *"          # hourly, at :17
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "run or selftest"
+        default: run
+        required: true
+concurrency:
+  group: engine                   # never two runs at once
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: write                  # lets the run keep its own schedule switched on
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      MW_SUPABASE_REF: evyczhxqcgahmkzpoank
+      MW_DB_HOST: ${{ vars.MW_DB_HOST }}
+      MW_DB_PASSWORD: ${{ secrets.MW_DB_PASSWORD }}
+      MW_LLM_API_KEY: ${{ secrets.MW_LLM_API_KEY }}
+      MW_LLM_MODEL: ${{ vars.MW_LLM_MODEL }}
+      MW_TIME_BUDGET_MIN: "48"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m engine ${{ github.event.inputs.command || 'run' }}
+      # GitHub switches off schedules in repos with no activity for 60 days; this keeps it on.
+      - name: keep schedule enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/engine.yml/enable" || true
