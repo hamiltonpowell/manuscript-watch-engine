@@ -1,0 +1,194 @@
+"""Polite, deterministic fetching: robots.txt (RFC 9309), per-host throttling,
+and honest outcomes. A refused or challenged page is BLOCKED, never 'ok'."""
+from __future__ import annotations
+
+import time
+import urllib.robotparser
+from dataclasses import dataclass
+from urllib.parse import urlsplit
+
+import httpx
+
+CHALLENGE_MARKERS = (
+    "g-recaptcha", "h-captcha", "cf-challenge", "challenge-platform", "/cdn-cgi/challenge",
+    "please verify you are a human", "are you a robot", "just a moment...", "access denied",
+    "datadome", "perimeterx", "px-captcha", "javascript is required to continue", "bpbc-fallback",
+    "enable javascript and cookies to continue", "checking your browser",
+)
+
+
+@dataclass
+class FetchResult:
+    status: str            # 'ok' | 'blocked' | 'retry' | 'error'
+    url: str
+    code: int | None = None
+    text: str = ""
+    reason: str = ""
+    retry_after_s: float | None = None
+
+    @property
+    def ok(self) -> bool:
+        return self.status == "ok"
+
+
+class Fetcher:
+    def __init__(self, user_agent: str, client: httpx.Client | None = None):
+        self.ua = user_agent
+        self.client = client or httpx.Client(
+            headers={"User-Agent": user_agent, "Accept-Language": "en,de;q=0.8,fr;q=0.7"},
+            follow_redirects=True, timeout=httpx.Timeout(30.0, connect=15.0))
+        self._robots: dict[str, urllib.robotparser.RobotFileParser | str] = {}
+        self._last: dict[str, float] = {}
+
+    # -- robots ------------------------------------------------------------
+    def _robots_for(self, url: str):
+        parts = urlsplit(url)
+        origin = f"{parts.scheme}://{parts.netloc}"
+        if origin in self._robots:
+            return self._robots[origin]
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            r = self.client.get(origin + "/robots.txt")
+            if r.status_code >= 500:
+                result: object = "disallow_all"          # RFC 9309: unreachable => assume full disallow
+            elif r.status_code >= 400:
+                rp.parse([])                            # RFC 9309: unavailable => allowed
+                result = rp
+            else:
+                rp.parse(r.text.splitlines())
+                result = rp
+        except httpx.HTTPError:
+            result = "disallow_all"
+        self._robots[origin] = result
+        return result
+
+    def allowed(self, url: str) -> tuple[bool, float | None]:
+        rp = self._robots_for(url)
+        if rp == "disallow_all":
+            return False, None
+        assert isinstance(rp, urllib.robotparser.RobotFileParser)
+        delay = rp.crawl_delay(self.ua) or rp.crawl_delay("*")
+        return rp.can_fetch(self.ua, url), (float(delay) if delay else None)
+
+    # -- fetch -------------------------------------------------------------
+    def _throttle(self, host: str, delay_s: float):
+        wait = self._last.get(host, 0) + delay_s - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        self._last[host] = time.monotonic()
+
+    def get(self, url: str, delay_s: float = 5.0) -> FetchResult:
+        ok, robots_delay = self.allowed(url)
+        if not ok:
+            return FetchResult("blocked", url, reason="disallowed by robots.txt")
+        host = urlsplit(url).netloc
+        self._throttle(host, max(delay_s, robots_delay or 0))
+        try:
+            r = self.client.get(url)
+        except httpx.TimeoutException:
+            return FetchResult("retry", url, reason="timeout")
+        except httpx.HTTPError as e:
+            return FetchResult("retry", url, reason=f"network error: {type(e).__name__}")
+        return classify_response(url, r.status_code, r.text, r.headers.get("retry-after"))
+
+    # -- headless browser, for sites that build their lists with JavaScript --
+    def get_rendered(self, url: str, delay_s: float = 5.0, wait_selector: str | None = None,
+                     wait_ms: int = 4000) -> FetchResult:
+        """Load the page in headless Chromium exactly as a visitor's browser would.
+        Same robots.txt and pacing rules; challenges are still reported as blocked."""
+        ok, robots_delay = self.allowed(url)
+        if not ok:
+            return FetchResult("blocked", url, reason="disallowed by robots.txt")
+        self._throttle(urlsplit(url).netloc, max(delay_s, robots_delay or 0))
+        page = self._browser_page()
+        try:
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            if wait_selector:
+                try:
+                    page.wait_for_selector(wait_selector, timeout=30000)
+                except Exception:  # noqa: BLE001 — judged below from the content
+                    pass
+            page.wait_for_timeout(wait_ms)
+            html = page.content()
+            code = resp.status if resp else 200
+        except Exception as e:  # noqa: BLE001
+            return FetchResult("retry", url, reason=f"browser: {type(e).__name__}: {str(e)[:200]}")
+        return classify_response(url, code, html)
+
+    def get_rendered_sequence(self, url: str, click_selector: str, delay_s: float = 5.0,
+                              max_clicks: int = 50, wait_selector: str | None = None,
+                              wait_ms: int = 4000) -> list[FetchResult]:
+        """Load a page, then press its 'next'/'load more' button until it disappears or is
+        disabled, keeping a snapshot after each press — what a visitor paging through sees."""
+        first = self.get_rendered(url, delay_s, wait_selector, wait_ms)
+        if not first.ok:
+            return [first]
+        _, robots_delay = self.allowed(url)
+        out = [first]
+        page = self._page
+        for _ in range(max_clicks):
+            btn = page.query_selector(click_selector)
+            if btn is None or not btn.is_visible() or btn.is_disabled() \
+                    or (btn.get_attribute("aria-disabled") == "true"):
+                break
+            time.sleep(max(delay_s, robots_delay or 0))
+            before = page.content()
+            try:
+                # A script click is what the button's own handler receives; it is not
+                # blocked by cookie banners or sticky headers drawn over the button.
+                btn.evaluate("b => b.click()")
+                page.wait_for_timeout(wait_ms)
+                html = page.content()
+                if html == before:
+                    page.wait_for_timeout(wait_ms * 2)
+                    html = page.content()
+            except Exception as e:  # noqa: BLE001
+                out.append(FetchResult("retry", url, reason=f"browser click failed: {str(e)[:200]}"))
+                break
+            if html == before:
+                out.append(FetchResult("retry", url, reason="pressing next did not change the page"))
+                break
+            out.append(classify_response(url, 200, html))
+        else:
+            out.append(FetchResult("error", url, reason=f"more than {max_clicks} pages"))
+        return out
+
+    def _browser_page(self):
+        if getattr(self, "_page", None) is None:
+            from playwright.sync_api import sync_playwright
+            self._pw = sync_playwright().start()
+            self._browser = self._pw.chromium.launch()
+            ctx = self._browser.new_context(user_agent=self.ua, locale="en-US",
+                                            viewport={"width": 1366, "height": 2000})
+            self._page = ctx.new_page()
+        return self._page
+
+    def close(self):
+        if getattr(self, "_browser", None):
+            self._browser.close()
+            self._pw.stop()
+            self._page = None
+
+
+def classify_response(url: str, code: int, text: str, retry_after: str | None = None) -> FetchResult:
+    if code in (401, 403, 451):
+        return FetchResult("blocked", url, code, reason=f"HTTP {code} (refused)")
+    if code == 429 or code == 503:
+        ra = None
+        try:
+            ra = float(retry_after) if retry_after else None
+        except ValueError:
+            pass
+        return FetchResult("retry", url, code, reason=f"HTTP {code} (rate limited)", retry_after_s=ra)
+    if code >= 500:
+        return FetchResult("retry", url, code, reason=f"HTTP {code}")
+    if code == 404 or code == 410:
+        return FetchResult("error", url, code, reason=f"HTTP {code} (not found)")
+    if code >= 400:
+        return FetchResult("error", url, code, reason=f"HTTP {code}")
+    if code == 202 and len(text) < 20000:
+        return FetchResult("blocked", url, code, text, reason="HTTP 202 interstitial (browser check, not bypassed)")
+    head = text[:20000].lower()
+    if any(m in head for m in CHALLENGE_MARKERS) and len(text) < 60000:
+        return FetchResult("blocked", url, code, text, reason="bot challenge / CAPTCHA page (not bypassed)")
+    return FetchResult("ok", url, code, text)

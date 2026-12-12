@@ -1,0 +1,135 @@
+"""python -m engine run | selftest | status | list-sources | probe URL [URL ...]"""
+from __future__ import annotations
+
+import json
+import logging
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from . import sources
+from .db import DB, connect
+from .fetch import Fetcher
+from .settings import Settings
+
+
+def main(argv: list[str]) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    cmd = argv[0] if argv else "run"
+    s = Settings()
+
+    if cmd == "probe":
+        # Save raw pages so Claude can read a site's structure and write its settings.
+        f = Fetcher(s.user_agent)
+        out = Path("probes")
+        out.mkdir(exist_ok=True)
+        summary = []
+        for i, url in enumerate(argv[1:]):
+            if url.startswith("render:"):
+                url = url[len("render:"):]
+                r = f.get_rendered(url, 5, wait_ms=8000)
+            else:
+                r = f.get(url, 5)
+            name = f"{urlsplit(url).netloc}-{i:02d}.html"
+            if r.text:
+                (out / name).write_text(r.text)
+            summary.append({"url": url, "status": r.status, "code": r.code, "reason": r.reason,
+                            "file": name if r.text else None, "bytes": len(r.text)})
+        (out / "summary.json").write_text(json.dumps(summary, indent=2))
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    db = DB(connect(s))
+
+    if cmd == "selftest":
+        ok = True
+        def check(label, fn):
+            nonlocal ok
+            try:
+                print(f"PASS  {label}: {fn()}")
+            except Exception as e:  # noqa: BLE001
+                ok = False
+                print(f"FAIL  {label}: {type(e).__name__}: {e}")
+        check("config row", lambda: db.config()["tz"])
+        check("authors", lambda: db.one("select count(*) n from engine.authors")["n"])
+        check("sources (enabled/total)", lambda: db.one(
+            "select count(*) filter (where enabled) || '/' || count(*) n from engine.sources")["n"])
+        check("inventory readable via bridge (incl. hidden)", lambda: len(db.inventory()))
+        def no_direct():
+            try:
+                db.q("select 1 from public.watch_manuscripts limit 1")
+            except Exception:  # noqa: BLE001
+                return "direct access correctly refused"
+            raise AssertionError("engine role can read watch_manuscripts directly!")
+        check("production tables protected", no_direct)
+        if s.llm_api_key:
+            from .classify import Classifier
+            c = Classifier(s.llm_base_url, s.llm_api_key, s.llm_model, 0)
+            check(f"AI ({s.llm_model})", lambda: c.classify(
+                "Autograph letter signed by Charles Haddon Spurgeon to a deacon, 2 pages, 1879, "
+                "written entirely in his hand.", True).verdict)
+        else:
+            ok = False
+            print("FAIL  AI: MW_LLM_API_KEY not set")
+        return 0 if ok else 1
+
+    if cmd == "list-sources":
+        for r in db.q("""select id, kind, name, base_url, enabled, gap_note from engine.sources
+                         order by kind, name"""):
+            print(f"SRC\t{r['id']}\t{r['kind']}\t{r['name']}\t{r['base_url'] or ''}\t"
+                  f"{'ON' if r['enabled'] else 'off'}\t{r['gap_note'] or ''}")
+        return 0
+
+    if cmd == "status":
+        q = db.q
+        print("SOURCES", q("select count(*) filter (where enabled) on_, count(*) total from engine.sources"))
+        print("LOTS", q("select stage, verdict, count(*) n from engine.lots group by 1,2 order by 1,2"))
+        print("TASKS", q("select kind, state, outcome, count(*) n from engine.tasks group by 1,2,3 order by 1,2,3"))
+        for r in q("select source, external_id, status, enumerated, stated_lot_count, unscreened, closes_at "
+                   "from engine.sale_coverage order by closes_at nulls last"):
+            print("SALE", r)
+        for r in q("select kind, what, detail from engine.problems where kind <> 'source_not_covered' limit 40"):
+            print("PROBLEM", r)
+        for r in q("select source, title, why_uncertain, url from engine.leads limit 40"):
+            print("LEAD", r)
+        for r in q("select l.title, p.action, p.manuscript_id, l.screen_hits->'authors' as hits, "
+                   "l.verdict_detail->>'author' as ai_author, l.verdict_detail->>'reason_code' as why, "
+                   "l.verdict_detail->'quotes' as quotes from engine.publish_log p join engine.lots l on l.id = p.lot_id "
+                   "order by p.at desc limit 20"):
+            print("PUBLISHED", r)
+        for r in q("select runner, started_at, ended_at, status, stats - 'plan' as stats from engine.runs "
+                   "order by id desc limit 5"):
+            print("RUN", r)
+        return 0
+
+    if cmd == "enrich":
+        from .classify import Classifier
+        from .runner import Context, enrich_published
+        fetcher = Fetcher(s.user_agent)
+        try:
+            ctx = Context(db, s, fetcher, Classifier(s.llm_base_url, s.llm_api_key, s.llm_model,
+                                                     s.llm_min_interval_s), 1e12, 0)
+            print(json.dumps(enrich_published(ctx), indent=2, default=str))
+        finally:
+            fetcher.close()
+        return 0
+
+    if cmd == "run":
+        from .runner import run
+        fetcher = Fetcher(s.user_agent)
+        try:
+            report = sources.sync(db, fetcher)
+            if report:
+                print("SOURCE SETTINGS:", json.dumps(report, indent=2, default=str))
+            stats = run(s, db, fetcher)
+        finally:
+            fetcher.close()
+        print(json.dumps(stats, indent=2, default=str))
+        return 0
+
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

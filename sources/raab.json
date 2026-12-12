@@ -1,0 +1,20 @@
+{
+  "name": "Raab Collection",
+  "adapter": "html",
+  "crawl_delay_s": 5,
+  "supports_search": false,
+  "config": {
+    "sitemap_urls": [
+      "https://www.raabcollection.com/documents-sitemap.xml",
+      "https://www.raabcollection.com/documents-sitemap2.xml",
+      "https://www.raabcollection.com/documents-sitemap3.xml",
+      "https://www.raabcollection.com/documents-sitemap4.xml",
+      "https://www.raabcollection.com/documents-sitemap5.xml"
+    ],
+    "sitemap_url_regex": "raabcollection\\.com/[a-z-]+/[a-z0-9-]+/?$",
+    "lot_id_regex": "raabcollection\\.com/([a-z-]+/[a-z0-9-]+)",
+    "detail_title": "h1",
+    "detail_desc": ".document-summary",
+    "sold_regex": "This document has been sold"
+  }
+}

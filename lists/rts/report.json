@@ -1,0 +1,4950 @@
+{
+  "campus_pages": {
+    "archive-index-2023": 200,
+    "archive-index-2024": 200,
+    "archive-index-2025": 503,
+    "archive-index-2026": 503
+  },
+  "pdfs": [
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "01ST5600_Christ_Culture_Context_syllabus_Spring_2023_12132022_Final.pdf.txt",
+      "chars": 21384
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/02DM8351-The-Church-in-an-Age-of-Polarization.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02DM8351-The-Church-in-an-Age-of-Polarization.pdf.txt",
+      "chars": 11158
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-02-04PT5275-and-04PT5275S-Leadership_and_Discipleship.pdf.txt",
+      "chars": 26252
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/2023-02-04PT5400-Classics_of_Personal_Devotions.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-02-04PT5400-Classics_of_Personal_Devotions.pdf.txt",
+      "chars": 7812
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/2023-02-04ST5300E-Covenant_Theology.rev_.23.01.19.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-02-04ST5300E-Covenant_Theology.rev_.23.01.19.pdf.txt",
+      "chars": 15256
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/2023-02-04ST6370-Theology_of_Westminster_Standards.rev_.1.20.23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-02-04ST6370-Theology_of_Westminster_Standards.rev_.1.20.23.pdf.txt",
+      "chars": 43095
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/Catalog_2021-23mid-update_RTS_v5_013023_pages-remove-GI.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Catalog_2021-23mid-update_RTS_v5_013023_pages-remove-GI.pdf.txt",
+      "chars": 241507
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/DC-06PT5250-Pastoral-Ministry-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+      "chars": 4952
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/DC-06PT5300-Worship-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5300-Worship-Syllabus.pdf.txt",
+      "chars": 29846
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/DC-06PT5325-Church-Polity.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5325-Church-Polity.pdf.txt",
+      "chars": 22005
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/DC-06PT6330-Baptist-Ecclesiology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT6330-Baptist-Ecclesiology.pdf.txt",
+      "chars": 7587
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/DC-06ST5500-Pastoral-Social-Ethics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5500-Pastoral-Social-Ethics.pdf.txt",
+      "chars": 15110
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/Final_Acts-RomansSyllabusSpring-2023Dallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Final_Acts-RomansSyllabusSpring-2023Dallas.pdf.txt",
+      "chars": 27025
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/Jackson-HT504-History-of-Christianity-II-2023a.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Jackson-HT504-History-of-Christianity-II-2023a.pdf.txt",
+      "chars": 8967
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/M-Allen-History-of-Christianity-2-Spring-2023-RTSNYC-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "M-Allen-History-of-Christianity-2-Spring-2023-RTSNYC-Syllabus.pdf.txt",
+      "chars": 14291
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/OT5350-Isaiah-to-Malachi-.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-Isaiah-to-Malachi-.pdf.txt",
+      "chars": 7043
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/PSY5240-Neuroscience-Informed-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PSY5240-Neuroscience-Informed-Counseling.pdf.txt",
+      "chars": 18044
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/PT5100-Communication-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5100-Communication-I.pdf.txt",
+      "chars": 9634
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/PT5325-Church-Polity.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5325-Church-Polity.pdf.txt",
+      "chars": 9370
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/01/Thompson-Andew-Genesis-to-Deuteronomy-Paper-Fall-2022.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Thompson-Andew-Genesis-to-Deuteronomy-Paper-Fall-2022.pdf.txt",
+      "chars": 43541
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/02/02DM8130-Preaching-from-the-Psalms-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02DM8130-Preaching-from-the-Psalms-1.pdf.txt",
+      "chars": 8461
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/02/02DM8130-Preaching-from-the-Psalms.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02DM8130-Preaching-from-the-Psalms.pdf.txt",
+      "chars": 8461
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/02/Dmin_PastoralCounseling_Newheiser-July-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Dmin_PastoralCounseling_Newheiser-July-2023.pdf.txt",
+      "chars": 9622
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/02/OT5150_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5150_Syllabus.pdf.txt",
+      "chars": 25957
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/02/orlando-holdings-periodicals-updated-2023.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/02HT5100_Section-01_Allen-History-of-Christianity-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02HT5100_Section-01_Allen-History-of-Christianity-I.pdf.txt",
+      "chars": 18641
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/02HT5100_Section-02_Bruce_History-of-Christianity-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02HT5100_Section-02_Bruce_History-of-Christianity-I.pdf.txt",
+      "chars": 17428
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/02NT5100-Greek-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT5100-Greek-I.pdf.txt",
+      "chars": 9534
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/02NT5150-Greek-Exegesis-Remote-Live.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT5150-Greek-Exegesis-Remote-Live.pdf.txt",
+      "chars": 8037
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/02PT6115-Theological-Research-and-Writing.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT6115-Theological-Research-and-Writing.pdf.txt",
+      "chars": 15513
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/02PT6205-Church-Planting.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT6205-Church-Planting.pdf.txt",
+      "chars": 15006
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/02ST5250-Ecclesiology-and-Sacraments.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02ST5250-Ecclesiology-and-Sacraments.pdf.txt",
+      "chars": 21087
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "06ST5300_Cov_Theology_syllabus_Washington-DC-Summer-2023-revised-3_17_23.pdf.txt",
+      "chars": 20570
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/09PT6380-CourseSyllabus-2023-Final-2-4.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "09PT6380-CourseSyllabus-2023-Final-2-4.pdf.txt",
+      "chars": 25556
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/2023-03-04ON5100-Hermeneutics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04ON5100-Hermeneutics.pdf.txt",
+      "chars": 9731
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/2023-03-04OT5150-Hebrew_Exegesis.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04OT5150-Hebrew_Exegesis.pdf.txt",
+      "chars": 18236
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/2023-03-04PT5200-Evangelism.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04PT5200-Evangelism.pdf.txt",
+      "chars": 14448
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/2023-03-04PT5350-Pastoral_Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04PT5350-Pastoral_Counseling.pdf.txt",
+      "chars": 18300
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/2023-03-04ST5300-Covenant_Theology-Atlanta.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04ST5300-Covenant_Theology-Atlanta.pdf.txt",
+      "chars": 22254
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/2023-PT5150-Comm-II_Lecture_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-PT5150-Comm-II_Lecture_Syllabus.pdf.txt",
+      "chars": 6418
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/CO5920-5930_Counseling_Practicum_2_and_3_Newheiser_Summer23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5920-5930_Counseling_Practicum_2_and_3_Newheiser_Summer23.pdf.txt",
+      "chars": 12865
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/Chen-Theology-Secular-Psychology-Syllabus-RTS-23.03.21.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Chen-Theology-Secular-Psychology-Syllabus-RTS-23.03.21.pdf.txt",
+      "chars": 19321
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/DC-06HT5200-History-of-Christianity-II-Summer-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT5200-History-of-Christianity-II-Summer-2023.pdf.txt",
+      "chars": 11531
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/DC-06NT5350-Hebrews-to-Revelation.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06NT5350-Hebrews-to-Revelation.pdf.txt",
+      "chars": 18169
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/DC-06ST5150-ST_Scripture-Theology-Anthro.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5150-ST_Scripture-Theology-Anthro.pdf.txt",
+      "chars": 12433
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/Dixon_sum_2023-preaching-lab-syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Dixon_sum_2023-preaching-lab-syllabus.pdf.txt",
+      "chars": 11994
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/GLO_OSH_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "GLO_OSH_2023.pdf.txt",
+      "chars": 51846
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/Greek-X-Mini-syllabus-w-SLOs-Summer-2023-NYC.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Greek-X-Mini-syllabus-w-SLOs-Summer-2023-NYC.pdf.txt",
+      "chars": 8402
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/Hermeneutics-mini-syllabus-w-SLOs-Summer-2023-RTS-C.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Hermeneutics-mini-syllabus-w-SLOs-Summer-2023-RTS-C.pdf.txt",
+      "chars": 13736
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/NT5100-Greek-I-Syllabus-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5100-Greek-I-Syllabus-2023.pdf.txt",
+      "chars": 17265
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/NT6230-Gospel-of-John.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6230-Gospel-of-John.pdf.txt",
+      "chars": 9909
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/Newsom-PT6200-Syllabus-Only-Summer-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Newsom-PT6200-Syllabus-Only-Summer-2023.pdf.txt",
+      "chars": 14290
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/PT5100_CommI_Newheiser_Summer23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5100_CommI_Newheiser_Summer23.pdf.txt",
+      "chars": 17272
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/PT5300_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5300_Syllabus.pdf.txt",
+      "chars": 18455
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/ST6370_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6370_Syllabus.pdf.txt",
+      "chars": 18196
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/Summer-2023-Syllabus-Dallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Summer-2023-Syllabus-Dallas.pdf.txt",
+      "chars": 9983
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/03/Syllabus_Thomas_ST5250.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus_Thomas_ST5250.pdf.txt",
+      "chars": 24102
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02CO5500-Counseling-and-Helping-Relationship-Skills.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02CO5500-Counseling-and-Helping-Relationship-Skills.pdf.txt",
+      "chars": 21634
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02CO5570-Research-and-Program-Evaluation.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02CO5570-Research-and-Program-Evaluation.pdf.txt",
+      "chars": 16268
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02CO5620-Group-Theories-and-Practice.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02CO5620-Group-Theories-and-Practice.pdf.txt",
+      "chars": 23677
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02HT6125-American-Presbyterianism-.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02OT5300-Poets.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02OT5300-Poets.pdf.txt",
+      "chars": 15878
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02PSY5250-Counseling-in-Community-Settings.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PSY5250-Counseling-in-Community-Settings.pdf.txt",
+      "chars": 40782
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02PSY5260-Substance-Abuse-and-Addictions.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PSY5260-Substance-Abuse-and-Addictions.pdf.txt",
+      "chars": 32235
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02PSY5290-Counseling-Internship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PSY5290-Counseling-Internship.pdf.txt",
+      "chars": 32799
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02PT5175-Preaching-Lab-II.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/02PT5200-Evangelism.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5200-Evangelism.pdf.txt",
+      "chars": 10478
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/2023-03-04PT6395-Prayer.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04PT6395-Prayer.pdf.txt",
+      "chars": 10695
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/2023-03-04ST5300E-Covenant_Theology-Athens.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04ST5300E-Covenant_Theology-Athens.pdf.txt",
+      "chars": 13779
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/Annual-Program-Review-Report-2021-2022-Final.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Annual-Program-Review-Report-2021-2022-Final.pdf.txt",
+      "chars": 10659
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/DC-06ON6221-Theological-Interpretation-of-Scripture.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/DC-06PT5175-Preaching_Lab_2_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5175-Preaching_Lab_2_Syllabus.pdf.txt",
+      "chars": 5809
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/DC-06ST5600-CCC.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5600-CCC.pdf.txt",
+      "chars": 10870
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/RTS-C-JE-Syllabus-2023-MDiv.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RTS-C-JE-Syllabus-2023-MDiv.pdf.txt",
+      "chars": 36550
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/ST6370_Syllabus-3.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6370_Syllabus-3.pdf.txt",
+      "chars": 18190
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/04/Syllabus.Hebrew.Summer.2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus.Hebrew.Summer.2023.pdf.txt",
+      "chars": 8096
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/01ST5350-FAll-23-Theological-Foundations-for-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "01ST5350-FAll-23-Theological-Foundations-for-Counseling.pdf.txt",
+      "chars": 9068
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02HT5100-History-of-Christianity-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02HT5100-History-of-Christianity-I.pdf.txt",
+      "chars": 16960
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02NT5125-Greek-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT5125-Greek-II.pdf.txt",
+      "chars": 10099
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02NT5250-Acts-Romans.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT5250-Acts-Romans.pdf.txt",
+      "chars": 9437
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02OT5250-Joshua-to-Esther.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02OT5250-Joshua-to-Esther.pdf.txt",
+      "chars": 16162
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02PT5225-Missions.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5225-Missions.pdf.txt",
+      "chars": 9282
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02PT5350-Pastoral-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5350-Pastoral-Counseling.pdf.txt",
+      "chars": 14455
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02PT5375-Personal-Sanctification.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5375-Personal-Sanctification.pdf.txt",
+      "chars": 10105
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02PT5905-Field-Education-Seminar.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5905-Field-Education-Seminar.pdf.txt",
+      "chars": 8578
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02ST5150-Scripture-Theology-and-Anthropology-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02ST5150-Scripture-Theology-and-Anthropology-1.pdf.txt",
+      "chars": 23538
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02ST5350-Theological-Foundations-for-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02ST5350-Theological-Foundations-for-Counseling.pdf.txt",
+      "chars": 9059
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/02ST6405-Political-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02ST6405-Political-Theology.pdf.txt",
+      "chars": 12207
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/09ST5450-Syllabus-Sutanto-Fall-2023-NYC.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "09ST5450-Syllabus-Sutanto-Fall-2023-NYC.pdf.txt",
+      "chars": 12176
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/2023-03-04HT6305-Augustine.rev_.may_.2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04HT6305-Augustine.rev_.may_.2023.pdf.txt",
+      "chars": 25262
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/2023-03-04PT6292-Leadership_Essentials.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04PT6292-Leadership_Essentials.pdf.txt",
+      "chars": 3086
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/2023-04-04ST5100-IPTS.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04ST5100-IPTS.pdf.txt",
+      "chars": 8479
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/HT5200_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200_Syllabus.pdf.txt",
+      "chars": 15749
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/Hebrew-I-Warstler-RTS-Dallas-FA23-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Hebrew-I-Warstler-RTS-Dallas-FA23-Syllabus.pdf.txt",
+      "chars": 10991
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/Hebrews-Mini-Syllabus-w-SLOs-Fall-2023-Dallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Hebrews-Mini-Syllabus-w-SLOs-Fall-2023-Dallas.pdf.txt",
+      "chars": 8903
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/HoustonPT-5400-Syllabus_Greco_Summer2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HoustonPT-5400-Syllabus_Greco_Summer2023.pdf.txt",
+      "chars": 9464
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/PT5400_Syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5400_Syllabus-1.pdf.txt",
+      "chars": 17023
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/PT6530-Abuse-and-the-Church.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6530-Abuse-and-the-Church.pdf.txt",
+      "chars": 14490
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/ST-5200_Fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST-5200_Fall-2023.pdf.txt",
+      "chars": 8527
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/ST502-IPTS-Fall-23-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST502-IPTS-Fall-23-Syllabus.pdf.txt",
+      "chars": 10872
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/05/Syllabus-HT5100-History-of-Christianity-I-Fall-2023-Houston.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus-HT5100-History-of-Christianity-I-Fall-2023-Houston.pdf.txt",
+      "chars": 7359
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02CO5610-Theory-and-Practice-of-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02CO5610-Theory-and-Practice-of-Counseling.pdf.txt",
+      "chars": 25257
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02NT5200-Gospels_REVISED.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT5200-Gospels_REVISED.pdf.txt",
+      "chars": 9611
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02NT5350-Hebrews-to-Revelation.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT5350-Hebrews-to-Revelation.pdf.txt",
+      "chars": 9361
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02NT6100-Greek-Readings.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT6100-Greek-Readings.pdf.txt",
+      "chars": 7972
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02NT6120-Greek-Exegesis-of-Galatians.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02NT6120-Greek-Exegesis-of-Galatians.pdf.txt",
+      "chars": 7737
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02OT5500-Old-Testament-Foundations.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02OT5500-Old-Testament-Foundations.pdf.txt",
+      "chars": 9656
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02OT6360-Exposition-of-Proverbs.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02OT6360-Exposition-of-Proverbs.pdf.txt",
+      "chars": 4132
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PSY5120-Social-and-Cultural-Issues-in-Counseling_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PSY5120-Social-and-Cultural-Issues-in-Counseling_.pdf.txt",
+      "chars": 30676
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PSY5130-Human-Growth-and-Development.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PSY5130-Human-Growth-and-Development.pdf.txt",
+      "chars": 16588
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PSY5290-Counseling-Internship-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PSY5290-Counseling-Internship-1.pdf.txt",
+      "chars": 32686
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PT5125-Preaching-Lab-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5125-Preaching-Lab-I.pdf.txt",
+      "chars": 3435
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PT5150-Communication-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5150-Communication-II.pdf.txt",
+      "chars": 3824
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PT5200-Evangelism.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5200-Evangelism.pdf.txt",
+      "chars": 10475
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PT5250-Pastoral-Ministry_REVISED.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5250-Pastoral-Ministry_REVISED.pdf.txt",
+      "chars": 4237
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PT5275-Leadership-Discipleship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5275-Leadership-Discipleship.pdf.txt",
+      "chars": 6111
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PT5300-Worship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5300-Worship.pdf.txt",
+      "chars": 20327
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02PT5400-Classics-of-Personal-Devotion.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02PT5400-Classics-of-Personal-Devotion.pdf.txt",
+      "chars": 6765
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/02ST5100-Intro-to-Pastoral-and-Theological-Studies.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02ST5100-Intro-to-Pastoral-and-Theological-Studies.pdf.txt",
+      "chars": 12201
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-03-04PT5300-Worship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-03-04PT5300-Worship.pdf.txt",
+      "chars": 14404
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04HT5100-History_of_Christianity_I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04HT5100-History_of_Christianity_I.pdf.txt",
+      "chars": 30078
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04HT6320-Theo_of_Calvin.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04HT6320-Theo_of_Calvin.pdf.txt",
+      "chars": 10232
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04NT5100-Greek_I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04NT5100-Greek_I.pdf.txt",
+      "chars": 9736
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04NT5150-Greek_Exegesis.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04NT5150-Greek_Exegesis.pdf.txt",
+      "chars": 21721
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04NT5200-Gospels.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04NT5200-Gospels.pdf.txt",
+      "chars": 10038
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04OT5100-Hebrew_I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04OT5100-Hebrew_I.pdf.txt",
+      "chars": 10126
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04OT5200-Genesis_to_Deuteronomy.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04OT5200-Genesis_to_Deuteronomy.pdf.txt",
+      "chars": 16630
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04OT5350-Isaiah_to_Malachi.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04OT5350-Isaiah_to_Malachi.pdf.txt",
+      "chars": 17519
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04PT5250-Pastoral_Ministry.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04PT5250-Pastoral_Ministry.pdf.txt",
+      "chars": 20181
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04PT5375-Personal_Sanctification.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04PT5375-Personal_Sanctification.pdf.txt",
+      "chars": 10508
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04PT6115-Theological_Research_and_Writing.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04PT6115-Theological_Research_and_Writing.pdf.txt",
+      "chars": 6156
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04PT6227_and_04PT6227S-Human_Rights.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04PT6227_and_04PT6227S-Human_Rights.pdf.txt",
+      "chars": 15062
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04ST5150-ST_Script_Theo_Anthro.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04ST5150-ST_Script_Theo_Anthro.pdf.txt",
+      "chars": 22739
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/2023-04-04ST5500-Ethics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04ST5500-Ethics.pdf.txt",
+      "chars": 14054
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/ARP-history-syllabus-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ARP-history-syllabus-2023.pdf.txt",
+      "chars": 12990
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/CO5920-5930_Counseling_Practicum_2_and_3_Newheiser_Fall23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5920-5930_Counseling_Practicum_2_and_3_Newheiser_Fall23.pdf.txt",
+      "chars": 12943
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/CommunicationsIISyllabus_Belcher_fall23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CommunicationsIISyllabus_Belcher_fall23.pdf.txt",
+      "chars": 11089
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-06HT5100-RTB-CH1-Syllabus-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT5100-RTB-CH1-Syllabus-2023.pdf.txt",
+      "chars": 9980
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-06HT6306-Augustine-and-the-City-of-God-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT6306-Augustine-and-the-City-of-God-Syllabus.pdf.txt",
+      "chars": 10060
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-06ON6330-Qumran-and-Dead-Sea-Scrolls.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ON6330-Qumran-and-Dead-Sea-Scrolls.pdf.txt",
+      "chars": 5579
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-06OT5200-Genesis-to-Deuteronomy.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06OT5200-Genesis-to-Deuteronomy.pdf.txt",
+      "chars": 20365
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-06PT5125-Preaching-Lab-I-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5125-Preaching-Lab-I-Syllabus.pdf.txt",
+      "chars": 7495
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-06PT6200-RTS-CM-Course-Summer-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT6200-RTS-CM-Course-Summer-2023.pdf.txt",
+      "chars": 6371
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-06ST5200-ST-CSE-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5200-ST-CSE-Syllabus.pdf.txt",
+      "chars": 21908
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DC-PT6115-Syllabus-Research_Writing.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT6115-Syllabus-Research_Writing.pdf.txt",
+      "chars": 7341
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DallasCommunication-1-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DallasCommunication-1-Syllabus.pdf.txt",
+      "chars": 9161
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/DallasPastoral-Ministry-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DallasPastoral-Ministry-Syllabus.pdf.txt",
+      "chars": 3919
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/Fall-2023-Pastoral-Ministry-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Fall-2023-Pastoral-Ministry-Syllabus.pdf.txt",
+      "chars": 10871
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/GenDeutMiniSyllabus_fa_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "GenDeutMiniSyllabus_fa_2023.pdf.txt",
+      "chars": 12607
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/Greek-2-Mini-syllabus-w-SLOs-Fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Greek-2-Mini-syllabus-w-SLOs-Fall-2023.pdf.txt",
+      "chars": 8802
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/Greek1Syllabus_DallasFall2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Greek1Syllabus_DallasFall2023.pdf.txt",
+      "chars": 3652
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/GreekExegesisSyllabus_DallasFall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "GreekExegesisSyllabus_DallasFall-2023.pdf.txt",
+      "chars": 16927
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/Hermeneutics-mini-syllabus-w-SLOs-Fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Hermeneutics-mini-syllabus-w-SLOs-Fall-2023.pdf.txt",
+      "chars": 14558
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/NT5200-Gospels-Course-Syllabus-Houston-Fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5200-Gospels-Course-Syllabus-Houston-Fall-2023.pdf.txt",
+      "chars": 9175
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/OT5100-Hebrew-I-2023-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5100-Hebrew-I-2023-Syllabus.pdf.txt",
+      "chars": 16968
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/OT5350-Prophets-2023-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-Prophets-2023-Syllabus.pdf.txt",
+      "chars": 24794
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/PRE-2023-2-02CO5590-Couples-and-Family-Counseling-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PRE-2023-2-02CO5590-Couples-and-Family-Counseling-1.pdf.txt",
+      "chars": 17310
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/PT5100_CommI_Newheiser_Fall23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5100_CommI_Newheiser_Fall23.pdf.txt",
+      "chars": 18086
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/PT5275_LEADERSHIP-AND-DISCIPLESHIP_SYLLABUS_F23_v0525-2-FINAL.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5275_LEADERSHIP-AND-DISCIPLESHIP_SYLLABUS_F23_v0525-2-FINAL.pdf.txt",
+      "chars": 61883
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/PT6275_DISCIPLESHIP-AND-CAMPUS-MINISTRY_SYLLABUS_F23_v0525-2-FINAL.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6275_DISCIPLESHIP-AND-CAMPUS-MINISTRY_SYLLABUS_F23_v0525-2-FINAL.pdf.txt",
+      "chars": 26456
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/RTS-ST-5500-Pastoral-and-Social-Ethics-F23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RTS-ST-5500-Pastoral-and-Social-Ethics-F23.pdf.txt",
+      "chars": 13571
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/RevPT5125.2022-Preaching-Lab-I.2023syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RevPT5125.2022-Preaching-Lab-I.2023syllabus-1.pdf.txt",
+      "chars": 22933
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/RevPT5375.Personal-Sanctification.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RevPT5375.Personal-Sanctification.pdf.txt",
+      "chars": 9596
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/ST5100-IPTS-2023-Smith-in-Charlotte.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5100-IPTS-2023-Smith-in-Charlotte.pdf.txt",
+      "chars": 18630
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/ST5150-ST1-2023-Smith-in-Charlotte.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5150-ST1-2023-Smith-in-Charlotte.pdf.txt",
+      "chars": 22384
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/ST5300-Cov-Theo-2023-Smith-in-Columbia.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5300-Cov-Theo-2023-Smith-in-Columbia.pdf.txt",
+      "chars": 22291
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/ST6100-Trinitarian-2023-Smith-in-Charlotte.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6100-Trinitarian-2023-Smith-in-Charlotte.pdf.txt",
+      "chars": 19793
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/Syllabus.Hebrew.1.F2023Remote-Live.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus.Hebrew.1.F2023Remote-Live.pdf.txt",
+      "chars": 7478
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/Syllabus.Readings-in-BL.F2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus.Readings-in-BL.F2023.pdf.txt",
+      "chars": 4370
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/Theological-Research-and-Writing-syllabus-fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Theological-Research-and-Writing-syllabus-fall-2023.pdf.txt",
+      "chars": 16609
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/syllabus-ARP-Polity-fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "syllabus-ARP-Polity-fall-2023.pdf.txt",
+      "chars": 20332
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/syllabus.hebrew.exegesis.2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "syllabus.hebrew.exegesis.2023.pdf.txt",
+      "chars": 7636
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/06/syllabus.joshua-esther.F2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "syllabus.joshua-esther.F2023.pdf.txt",
+      "chars": 9932
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/2023-04-04HT6211_and_04HT6211-Christianity_as_a_Cultural_Minority.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04HT6211_and_04HT6211-Christianity_as_a_Cultural_Minority.pdf.txt",
+      "chars": 5649
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/2023-04-04OT6525-OT_Critical_Methodologies.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04OT6525-OT_Critical_Methodologies.pdf.txt",
+      "chars": 21496
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/CO5000_Introduction-to-Christian_Counseling_Newheiser_Fall23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5000_Introduction-to-Christian_Counseling_Newheiser_Fall23.pdf.txt",
+      "chars": 17552
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/CO5000_Introduction-to-Christian_Counseling_Newheiser_Su23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5000_Introduction-to-Christian_Counseling_Newheiser_Su23.pdf.txt",
+      "chars": 15845
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06HT6105-Theological-Dutch-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT6105-Theological-Dutch-Syllabus.pdf.txt",
+      "chars": 6109
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06OT5100-Hebrew-I-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06OT5100-Hebrew-I-Syllabus.pdf.txt",
+      "chars": 6531
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06OT5200-GenDeut-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06OT5200-GenDeut-Syllabus.pdf.txt",
+      "chars": 7432
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06OT5300-Poets-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06OT5300-Poets-Syllabus.pdf.txt",
+      "chars": 6571
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06PT5100-Communication-I-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5100-Communication-I-Syllabus.pdf.txt",
+      "chars": 30810
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06PT6512-Religion-Intl-Affairs-2023-Preliminary-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT6512-Religion-Intl-Affairs-2023-Preliminary-Syllabus.pdf.txt",
+      "chars": 5900
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06ST5150-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5150-Syllabus.pdf.txt",
+      "chars": 13049
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06ST5400-Christian-Thought-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5400-Christian-Thought-Syllabus.pdf.txt",
+      "chars": 17461
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/DC-06ST5600-CCC-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5600-CCC-Syllabus.pdf.txt",
+      "chars": 11005
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/PT-Polity-Syllabus-fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT-Polity-Syllabus-fall-2023.pdf.txt",
+      "chars": 16199
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/PT-Sanct-Syllabus-fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT-Sanct-Syllabus-fall-2023.pdf.txt",
+      "chars": 13862
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/PT5350_Pastoral_Counseling_Newheiser_Fall23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5350_Pastoral_Counseling_Newheiser_Fall23.pdf.txt",
+      "chars": 19088
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/PT5350_Pastoral_Counseling_Newheiser_Su23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5350_Pastoral_Counseling_Newheiser_Su23.pdf.txt",
+      "chars": 17775
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/Pastoral-Ministry-Syllabus-Stone-Houston.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Pastoral-Ministry-Syllabus-Stone-Houston.pdf.txt",
+      "chars": 3848
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/Student-Handbook-2023-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Student-Handbook-2023-2024.pdf.txt",
+      "chars": 60748
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/07/Syllabus-on-Writing-and-Research-DallasFall.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus-on-Writing-and-Research-DallasFall.pdf.txt",
+      "chars": 7399
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/02CO5550-Psychopathology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02CO5550-Psychopathology.pdf.txt",
+      "chars": 18397
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/02OT5150-Hebrew-Exegesis_REVISED.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02OT5150-Hebrew-Exegesis_REVISED.pdf.txt",
+      "chars": 11784
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/02ST5355-Systematic-Theology-Foundations-.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02ST5355-Systematic-Theology-Foundations-.pdf.txt",
+      "chars": 12229
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/02ST5450-Apologetics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "02ST5450-Apologetics.pdf.txt",
+      "chars": 16249
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/09PT5375-RE-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "09PT5375-RE-2023.pdf.txt",
+      "chars": 6579
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/2023-04-04PT5100-Communication_I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04PT5100-Communication_I.pdf.txt",
+      "chars": 5172
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/2023-04-04PT5125-Preaching_Lab_I.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/2023-04-04ST5600-Christ_Culture_Context.rev_.8.1.23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-04-04ST5600-Christ_Culture_Context.rev_.8.1.23.pdf.txt",
+      "chars": 24286
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/2023-WS-Syllabus-RTS-MDIV-updated-2.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2023-WS-Syllabus-RTS-MDIV-updated-2.pdf.txt",
+      "chars": 21475
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/CH-1-syllabus-fall-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CH-1-syllabus-fall-2023.pdf.txt",
+      "chars": 23859
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/DC-06NT5100-Greek_1_Fall_2023_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06NT5100-Greek_1_Fall_2023_Syllabus.pdf.txt",
+      "chars": 6825
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/DC-06NT5200-syllabus.gospels.2023.fall_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06NT5200-syllabus.gospels.2023.fall_.pdf.txt",
+      "chars": 19472
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/DC-06NT5350-syllabus.hebtorev.2023.fall_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06NT5350-syllabus.hebtorev.2023.fall_.pdf.txt",
+      "chars": 20216
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/DC-06PT5905-Field-Seminar-Syllabus-e-file.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5905-Field-Seminar-Syllabus-e-file.pdf.txt",
+      "chars": 10351
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/DC-ST5100-Intro-to-Pastoral-Theological-Studies.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ST5100-Intro-to-Pastoral-Theological-Studies.pdf.txt",
+      "chars": 5677
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/Gospels-Syllabus-Fall-2023-Revised.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Gospels-Syllabus-Fall-2023-Revised.pdf.txt",
+      "chars": 15801
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/JacksonHT-6102R-Syllabus-F23-with-SLO_Revised.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "JacksonHT-6102R-Syllabus-F23-with-SLO_Revised.pdf.txt",
+      "chars": 11257
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/Josh-Esther-Paper-J.-Roylston-Spring-2023-5.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Josh-Esther-Paper-J.-Roylston-Spring-2023-5.pdf.txt",
+      "chars": 82700
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/ML_2023_RTS_aw_v7_072423_CompleteDigital.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ML_2023_RTS_aw_v7_072423_CompleteDigital.pdf.txt",
+      "chars": 117026
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/OT5350_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350_Syllabus.pdf.txt",
+      "chars": 18079
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/PT-5325-Syllabus_Greco_Winter2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT-5325-Syllabus_Greco_Winter2024.pdf.txt",
+      "chars": 10031
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/ST5355-ST-Foundations-Syllabus-Fall-2023_Revised-8_21_23-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5355-ST-Foundations-Syllabus-Fall-2023_Revised-8_21_23-1.pdf.txt",
+      "chars": 23933
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/08/syllabus.hebtorev.2023.fall-nyc.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "syllabus.hebtorev.2023.fall-nyc.pdf.txt",
+      "chars": 18868
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/06NT5250-Acts-and-Romans-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "06NT5250-Acts-and-Romans-Syllabus.pdf.txt",
+      "chars": 13607
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/Catalog_2023-25_RTS_aw_v5_090623_DigitalOnly-FINAL.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Catalog_2023-25_RTS_aw_v5_090623_DigitalOnly-FINAL.pdf.txt",
+      "chars": 234590
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/DM8340-Reformation-Readings.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8340-Reformation-Readings.pdf.txt",
+      "chars": 12812
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/DM8460-Grace-Centered-Leadership.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8460-Grace-Centered-Leadership.pdf.txt",
+      "chars": 13728
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/GLO_OSH_20231.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "GLO_OSH_20231.pdf.txt",
+      "chars": 51669
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/NT5150_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5150_Syllabus.pdf.txt",
+      "chars": 28965
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/OT5250_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5250_Syllabus.pdf.txt",
+      "chars": 18825
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT-5325-Syllabus_Greco_Winter2024-Dallas.pdf.txt",
+      "chars": 10030
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/ST6375_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6375_Syllabus.pdf.txt",
+      "chars": 15397
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/Syllabus-HT5100-History-of-Christianity-I-Winter-2024-Dallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus-HT5100-History-of-Christianity-I-Winter-2024-Dallas.pdf.txt",
+      "chars": 7339
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/09/dc_lib_guide_2023.pdf",
+      "campus": "archive-index",
+      "status": "failed"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/2024-01-NT5250-Acts_and_Romans_Nashville-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-NT5250-Acts_and_Romans_Nashville-1.pdf.txt",
+      "chars": 9118
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/2024-01-OT5300-Poets.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-OT5300-Poets.pdf.txt",
+      "chars": 15404
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/2024-01-ST5250-Ecclesiology_and_Sacraments.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-ST5250-Ecclesiology_and_Sacraments.pdf.txt",
+      "chars": 29633
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/2024-01-ST5450-Apologetics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-ST5450-Apologetics.pdf.txt",
+      "chars": 32621
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/CO5150-Marriage-and-Family-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5150-Marriage-and-Family-Syllabus.pdf.txt",
+      "chars": 15446
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/CO5350-Counseling-Physiology-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5350-Counseling-Physiology-Syllabus.pdf.txt",
+      "chars": 11102
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/CO5510-Psychodiagnostics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5510-Psychodiagnostics.pdf.txt",
+      "chars": 14522
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/CO5630-Human-Sexuality.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5630-Human-Sexuality.pdf.txt",
+      "chars": 18474
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06HT6141-Reformation-Liturgies-Syllabus-January-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT6141-Reformation-Liturgies-Syllabus-January-2024.pdf.txt",
+      "chars": 8790
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06HT6330-Advanced-Readings-in-Herman-Bavinck-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT6330-Advanced-Readings-in-Herman-Bavinck-Syllabus.pdf.txt",
+      "chars": 11044
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06NT6505-Interpreting-Biblical-Imagery.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06NT6505-Interpreting-Biblical-Imagery.pdf.txt",
+      "chars": 13574
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06PT5275-Leadership-Discipleship-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5275-Leadership-Discipleship-Syllabus.pdf.txt",
+      "chars": 1292
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06PT5375-Personal-Sanctification-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5375-Personal-Sanctification-Syllabus.pdf.txt",
+      "chars": 8576
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06ST5450-Apologetics-Syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5450-Apologetics-Syllabus-1.pdf.txt",
+      "chars": 57175
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06ST5500-Pastoral-Social-Ethics-Syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5500-Pastoral-Social-Ethics-Syllabus-1.pdf.txt",
+      "chars": 9131
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/DC-06ST5550-Christian-Encounter-with-Islam-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5550-Christian-Encounter-with-Islam-Syllabus.pdf.txt",
+      "chars": 13963
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/HT6205-Ministry-in-a-Postmodern-Context.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6205-Ministry-in-a-Postmodern-Context.pdf.txt",
+      "chars": 13939
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/JacksonWintersyllabus.Advanced.Hebrew.S2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "JacksonWintersyllabus.Advanced.Hebrew.S2024.pdf.txt",
+      "chars": 4844
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/NT5100_Syllabus_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5100_Syllabus_2023.pdf.txt",
+      "chars": 17391
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/NT5125_Syllabus_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5125_Syllabus_2023.pdf.txt",
+      "chars": 17481
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/NT5200_Syllabus_2023-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5200_Syllabus_2023-1.pdf.txt",
+      "chars": 15372
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/NT5250-Acts-Romans-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5250-Acts-Romans-Syllabus-2024.pdf.txt",
+      "chars": 16936
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/ON5100_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ON5100_Syllabus.pdf.txt",
+      "chars": 16104
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/OT5100-Hebrew-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5100-Hebrew-I.pdf.txt",
+      "chars": 11789
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/OT5125-Hebrew-II-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5125-Hebrew-II-2024-Syllabus.pdf.txt",
+      "chars": 16079
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/OT5350-Isaiah-to-Malachi-Lee.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-Isaiah-to-Malachi-Lee.pdf.txt",
+      "chars": 17889
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/PSY5160-Assessment-and-Testing.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PSY5160-Assessment-and-Testing.pdf.txt",
+      "chars": 31030
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/PT5150-Communication-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5150-Communication-II.pdf.txt",
+      "chars": 16483
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/ST5450-Apologetics-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5450-Apologetics-2024.pdf.txt",
+      "chars": 27918
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/ST5500-Pastoral-and-Social-Ethics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5500-Pastoral-and-Social-Ethics.pdf.txt",
+      "chars": 9139
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/ST6130-Contemporary-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6130-Contemporary-Theology.pdf.txt",
+      "chars": 13784
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/10/Syllabus-HT5200-History-of-Christianity-II-Spring2024-Houston.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus-HT5200-History-of-Christianity-II-Spring2024-Houston.pdf.txt",
+      "chars": 6870
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "01ST5300_Covenant_Theology_Syllabus_Jackson_Spring-2024_Final-110162023.pdf.txt",
+      "chars": 21661
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_1182023_Final.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_1182023_Final.pdf.txt",
+      "chars": 10436
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-01-PT5225-Missions.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-PT5225-Missions.pdf.txt",
+      "chars": 20530
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-NT5125-Greek_II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-NT5125-Greek_II.pdf.txt",
+      "chars": 9226
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-NT5300-Pauline_Epistles.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-NT5300-Pauline_Epistles.pdf.txt",
+      "chars": 10615
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-NT5350-Hebrews_to_Revelation.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-NT5350-Hebrews_to_Revelation.pdf.txt",
+      "chars": 9535
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-OT5125-Hebrew_II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-OT5125-Hebrew_II.pdf.txt",
+      "chars": 13626
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-OT5250-Joshua_to_Esther.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-OT5250-Joshua_to_Esther.pdf.txt",
+      "chars": 16450
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-PT5150-Communication_II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-PT5150-Communication_II.pdf.txt",
+      "chars": 8643
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-PT5400-Classics_of_Personal_Devotions-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-PT5400-Classics_of_Personal_Devotions-1.pdf.txt",
+      "chars": 17236
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-ST5150-Scrpt_Theo_Anthro.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-ST5150-Scrpt_Theo_Anthro.pdf.txt",
+      "chars": 16639
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-ST5200-Christ_Sot_Esch.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-ST5200-Christ_Sot_Esch.pdf.txt",
+      "chars": 17960
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024-02-ST6370-Westminster_Standards.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-ST6370-Westminster_Standards.pdf.txt",
+      "chars": 44711
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/2024DallasWinterTheology-of-Worship-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024DallasWinterTheology-of-Worship-Syllabus.pdf.txt",
+      "chars": 5682
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/CO5580-Professional-Ethical-and-Legal-Studies.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5580-Professional-Ethical-and-Legal-Studies.pdf.txt",
+      "chars": 26251
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/CO5600-Couples-and-Family-Counseling-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5600-Couples-and-Family-Counseling-II.pdf.txt",
+      "chars": 16300
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/CO5640-Neuroscience-Informed-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5640-Neuroscience-Informed-Counseling.pdf.txt",
+      "chars": 18239
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/CO5680-Practicum.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5680-Practicum.pdf.txt",
+      "chars": 38412
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/CO5920-5930-Practicum-II-and-III-Syllabus-2024-Spring.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5920-5930-Practicum-II-and-III-Syllabus-2024-Spring.pdf.txt",
+      "chars": 13379
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/DC-06HT5200-CH2-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT5200-CH2-Syllabus-2024.pdf.txt",
+      "chars": 9318
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/DC-06OT6430-Studies-in-Daniel.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06OT6430-Studies-in-Daniel.pdf.txt",
+      "chars": 9054
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/DC-06PT5150-Communication-II-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5150-Communication-II-Syllabus.pdf.txt",
+      "chars": 12460
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/DC-06PT5175_Comm_2_StClair_2024_Spring.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5175_Comm_2_StClair_2024_Spring.pdf.txt",
+      "chars": 6844
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/DC-06PT5250-Pastoral-Ministry-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+      "chars": 11103
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/DC-06ST5250-ST_Ecclesiology-and-Sacraments-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5250-ST_Ecclesiology-and-Sacraments-Syllabus.pdf.txt",
+      "chars": 20822
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/DM8990-Research-Methodologies-Syllabus-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8990-Research-Methodologies-Syllabus-2024-Syllabus.pdf.txt",
+      "chars": 7521
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/HT504-History-of-Christianity-II-2024Jackson.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT504-History-of-Christianity-II-2024Jackson.pdf.txt",
+      "chars": 9232
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/HT5200-History-of-Christianity-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200-History-of-Christianity-II.pdf.txt",
+      "chars": 12224
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/HT6300-Puritan-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6300-Puritan-Theology.pdf.txt",
+      "chars": 9424
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/HT6326-Dante-and-The-Divine-Comedy.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6326-Dante-and-The-Divine-Comedy.pdf.txt",
+      "chars": 12481
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/Houston-Spring-Leadership-and-Discipleship-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Houston-Spring-Leadership-and-Discipleship-Syllabus.pdf.txt",
+      "chars": 6949
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/NT5150-Greek-Exegesis-2024-Mini-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5150-Greek-Exegesis-2024-Mini-Syllabus.pdf.txt",
+      "chars": 12973
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/NT5300-Pauline-Epistles-2024-Mini-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5300-Pauline-Epistles-2024-Mini-Syllabus.pdf.txt",
+      "chars": 12394
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/NT5350-Hebrews-Revelation-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5350-Hebrews-Revelation-2024-Syllabus.pdf.txt",
+      "chars": 13441
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/NT6100-Greek-Readings-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6100-Greek-Readings-2024-Syllabus.pdf.txt",
+      "chars": 6010
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT5125-Hebrew-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5125-Hebrew-II.pdf.txt",
+      "chars": 11156
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT5150-Hebrew-Exegesis-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5150-Hebrew-Exegesis-2024-Syllabus.pdf.txt",
+      "chars": 15653
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT5250-Joshua-to-Esther-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5250-Joshua-to-Esther-2024-Syllabus.pdf.txt",
+      "chars": 20913
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT5300-Poets-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5300-Poets-2024-Syllabus.pdf.txt",
+      "chars": 16290
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT5300-Poets.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5300-Poets.pdf.txt",
+      "chars": 14160
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT5350-Isaiah-to-Malachi-Reid-REVISED-21-Nov-2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-Isaiah-to-Malachi-Reid-REVISED-21-Nov-2023.pdf.txt",
+      "chars": 8444
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT6100-Hebrew-Readings-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT6100-Hebrew-Readings-2024-Syllabus.pdf.txt",
+      "chars": 8373
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/OT6105-Biblical-Aramaic-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT6105-Biblical-Aramaic-2024-Syllabus.pdf.txt",
+      "chars": 10934
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PSY5140-Career-and-Lifestyle-Development.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PSY5140-Career-and-Lifestyle-Development.pdf.txt",
+      "chars": 21130
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PSY5270-Application-of-Counseling-and-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PSY5270-Application-of-Counseling-and-Theology.pdf.txt",
+      "chars": 27973
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT-5125-Preaching-Lab-1A-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT-5125-Preaching-Lab-1A-2024-Syllabus.pdf.txt",
+      "chars": 12055
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5125-Preaching-Lab-1B-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5125-Preaching-Lab-1B-2024-Syllabus.pdf.txt",
+      "chars": 9654
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5125-Preaching-Lab-I-All-Sections.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5175-Preaching-Lab-II-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5175-Preaching-Lab-II-Syllabus-2024.pdf.txt",
+      "chars": 22284
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5175-Preaching-Lab-IIA-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5175-Preaching-Lab-IIA-2024-Syllabus.pdf.txt",
+      "chars": 12239
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5200-Evangelism-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5200-Evangelism-Syllabus-2024.pdf.txt",
+      "chars": 36886
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5250-Pastoral-Ministry-Glodo-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5250-Pastoral-Ministry-Glodo-1.pdf.txt",
+      "chars": 3881
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5250-Pastoral-Ministry-Sherrard.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5250-Pastoral-Ministry-Sherrard.pdf.txt",
+      "chars": 26401
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5325-Church-Polity.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5325-Church-Polity.pdf.txt",
+      "chars": 11357
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5400-Classics-of-Personal-Devotion-2024-Syllabus.pdf.txt",
+      "chars": 26466
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5400-Classics-of-Personal-Devotion.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5400-Classics-of-Personal-Devotion.pdf.txt",
+      "chars": 12160
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT5905-Field-Education-Seminar.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5905-Field-Education-Seminar.pdf.txt",
+      "chars": 8648
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT6115-Theological-Research-and-Writing.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6115-Theological-Research-and-Writing.pdf.txt",
+      "chars": 15585
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT6205-Principles-of-Church-Planting-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6205-Principles-of-Church-Planting-Syllabus-2024.pdf.txt",
+      "chars": 20956
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT6300-Anglican-Worship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6300-Anglican-Worship.pdf.txt",
+      "chars": 7373
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/PT6501-Forming-Disciples-for-Faith-Work.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6501-Forming-Disciples-for-Faith-Work.pdf.txt",
+      "chars": 9278
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/RTSJackson.syllabus.Aramaic.S2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RTSJackson.syllabus.Aramaic.S2024.pdf.txt",
+      "chars": 7692
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5200-Christology-Soteriology-Eschatology-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5200-Christology-Soteriology-Eschatology-2024-Syllabus.pdf.txt",
+      "chars": 26628
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5250-Ecclesiology-Sacraments.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5250-Ecclesiology-Sacraments.pdf.txt",
+      "chars": 21833
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5300-Covenant-Theology-2024-Syllabus-2.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5300-Covenant-Theology-2024-Syllabus-2.pdf.txt",
+      "chars": 9376
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5400-Christian-Thought-and-Philosophy-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5400-Christian-Thought-and-Philosophy-2024-Syllabus.pdf.txt",
+      "chars": 23059
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5550-Christian-Encounter-with-Islam-2024-Syllabus.pdf.txt",
+      "chars": 38717
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5550-Christian-Encounter-with-Islam.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5550-Christian-Encounter-with-Islam.pdf.txt",
+      "chars": 14206
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5600-Christ-Culture-and-Contextualization-2024-Syllabus.pdf.txt",
+      "chars": 26201
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST5600-Christ-Culture-and-Contextualization.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5600-Christ-Culture-and-Contextualization.pdf.txt",
+      "chars": 10953
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST6135-Pneumatology-.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6135-Pneumatology-.pdf.txt",
+      "chars": 9484
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/11/ST6140-Theology-of-Scripture-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6140-Theology-of-Scripture-2024-Syllabus.pdf.txt",
+      "chars": 22946
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/2024-01-OT5300-Poets-rev.12.7.23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-OT5300-Poets-rev.12.7.23.pdf.txt",
+      "chars": 15431
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/2024-02-HT5100-History_of_Christianity_I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-HT5100-History_of_Christianity_I.pdf.txt",
+      "chars": 12772
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/2024-02-PT5325-Church_Polity.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-PT5325-Church_Polity.pdf.txt",
+      "chars": 11091
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/2024-02-PT5400-Classics_of_Personal_Devotions_rev.11.30.23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-PT5400-Classics_of_Personal_Devotions_rev.11.30.23.pdf.txt",
+      "chars": 17293
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/2024-02-PT6228-Principles_of_Leadership.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-PT6228-Principles_of_Leadership.pdf.txt",
+      "chars": 5367
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/2024-02-ST5400-Chr_Thght_Phil.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-ST5400-Chr_Thght_Phil.pdf.txt",
+      "chars": 22257
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/2024-02-ST6516-World_Christianity_and_Perseverance.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-ST6516-World_Christianity_and_Perseverance.pdf.txt",
+      "chars": 13519
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/CO5100-Typical-Problems-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5100-Typical-Problems-2024-Syllabus.pdf.txt",
+      "chars": 15592
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/CO5910-Practicum-I-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5910-Practicum-I-2024-Syllabus.pdf.txt",
+      "chars": 14973
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-NT5125-Greek-II-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5125-Greek-II-Syllabus.pdf.txt",
+      "chars": 4989
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-NT5250-Acts-and-Romans-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5250-Acts-and-Romans-Syllabus.pdf.txt",
+      "chars": 17096
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-NT5300-Pauline_Epistles_Spring_DC_2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5300-Pauline_Epistles_Spring_DC_2024.pdf.txt",
+      "chars": 9027
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-NT6115-Greek-Syntax-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT6115-Greek-Syntax-Syllabus.pdf.txt",
+      "chars": 5257
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-ON5100-Hermeneutics-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ON5100-Hermeneutics-Syllabus.pdf.txt",
+      "chars": 15538
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-OT5350-Isaiah-Malachi-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5350-Isaiah-Malachi-Syllabus.pdf.txt",
+      "chars": 7430
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-OT5350-Isaiah-Malachi-Syllabus_Winter-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5350-Isaiah-Malachi-Syllabus_Winter-2024.pdf.txt",
+      "chars": 7116
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-PT5150-Communication-II-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5150-Communication-II-Syllabus.pdf.txt",
+      "chars": 12483
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DC-PT6517-Religious-Liberty-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT6517-Religious-Liberty-Syllabus.pdf.txt",
+      "chars": 2767
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/DM8150-Preaching-the-OT-Major-Prophets-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8150-Preaching-the-OT-Major-Prophets-2024-Syllabus.pdf.txt",
+      "chars": 4096
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/FINAL-2024-4-01PSY5270-Application-of-Counseling-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "FINAL-2024-4-01PSY5270-Application-of-Counseling-Theology.pdf.txt",
+      "chars": 28440
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200-History-of-Christianity-II-2024-Syllabus-1.pdf.txt",
+      "chars": 13966
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/HT5200R-History-of-Christianity-II-Remote-Live.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200R-History-of-Christianity-II-Remote-Live.pdf.txt",
+      "chars": 12813
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/HT6125_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6125_Syllabus.pdf.txt",
+      "chars": 23158
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/HoustonSpringJoshua-to-Esther-Syllabus-Lee.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HoustonSpringJoshua-to-Esther-Syllabus-Lee.pdf.txt",
+      "chars": 12151
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/NT-5250-02-Syllabus-Jeon-Spring-2023-2024-AY.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT-5250-02-Syllabus-Jeon-Spring-2023-2024-AY.pdf.txt",
+      "chars": 5777
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/NT5150-Greek-Exegesis.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5150-Greek-Exegesis.pdf.txt",
+      "chars": 7460
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/NT5300-Pauline-Epistles.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5300-Pauline-Epistles.pdf.txt",
+      "chars": 9034
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/NT5500-New-Testament-Foundations.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5500-New-Testament-Foundations.pdf.txt",
+      "chars": 7225
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/NT6100-Greek-Readings.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6100-Greek-Readings.pdf.txt",
+      "chars": 6860
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/NT6125T-Text-and-Canon.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6125T-Text-and-Canon.pdf.txt",
+      "chars": 7528
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/ON5100-Hermeneutics.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/ON6105-Septuagint-Readings.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ON6105-Septuagint-Readings.pdf.txt",
+      "chars": 6845
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/OT5200_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5200_Syllabus.pdf.txt",
+      "chars": 18929
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/OT5350-Isaiah-to-Malachi.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-Isaiah-to-Malachi.pdf.txt",
+      "chars": 6721
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/PT5100-Communication-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5100-Communication-I.pdf.txt",
+      "chars": 3455
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/PT5100NYResidentialSpring2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5100NYResidentialSpring2024.pdf.txt",
+      "chars": 9576
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/PT5175-Preaching-Lab-II-Glodo.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5175-Preaching-Lab-II-Glodo.pdf.txt",
+      "chars": 3522
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/PT5175-Preaching-Lab-II-Lanier-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5175-Preaching-Lab-II-Lanier-1.pdf.txt",
+      "chars": 11395
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/PT5275NYHybridSpring2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5275NYHybridSpring2024.pdf.txt",
+      "chars": 11536
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/PT5300-Worship-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5300-Worship-2024-Syllabus.pdf.txt",
+      "chars": 18197
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/Pauline_Epistles_Spring_Houston_2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Pauline_Epistles_Spring_Houston_2024.pdf.txt",
+      "chars": 9003
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/ST-5200-N1-Christology-Soteriology-Eschatology-Spring-2024-Allen-SyllabusNYC.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST-5200-N1-Christology-Soteriology-Eschatology-Spring-2024-Allen-SyllabusNYC.pdf.txt",
+      "chars": 17340
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/ST5200-Christology-Soteriology-Eschatology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5200-Christology-Soteriology-Eschatology.pdf.txt",
+      "chars": 15304
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/ST5250-Ecclesiology-and-Sacraments-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5250-Ecclesiology-and-Sacraments-2024-Syllabus.pdf.txt",
+      "chars": 14524
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2023/12/ST5300-Covenant-Theology--1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5300-Covenant-Theology--1.pdf.txt",
+      "chars": 12930
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/06NT5250-Acts-and-Romans-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "06NT5250-Acts-and-Romans-Syllabus.pdf.txt",
+      "chars": 13654
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_Final-edits-12_22_23.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "09ST5100-IPTS-Syllabus-RTSNY-Winter-2024_Final-edits-12_22_23.pdf.txt",
+      "chars": 10974
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/2024-02-PT5275-Leadership_and_Dsicipleship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-02-PT5275-Leadership_and_Dsicipleship.pdf.txt",
+      "chars": 26322
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/Cara-CLT-DM8205-Preaching-from-the-Gospels.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Cara-CLT-DM8205-Preaching-from-the-Gospels.pdf.txt",
+      "chars": 8107
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/Chris-Watkin-RTS-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Chris-Watkin-RTS-Syllabus-2024.pdf.txt",
+      "chars": 28247
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Crowe-ORL-DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+      "chars": 8876
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-06HT5200-CH2-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT5200-CH2-Syllabus-2024.pdf.txt",
+      "chars": 9318
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-06HT6330-Advanced-Readings-in-Herman-Bavinck-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06HT6330-Advanced-Readings-in-Herman-Bavinck-Syllabus.pdf.txt",
+      "chars": 11225
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-06ST5450-Apologetics-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-06ST5450-Apologetics-Syllabus.pdf.txt",
+      "chars": 28886
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-HT6106-Theological-Dutch-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-HT6106-Theological-Dutch-II.pdf.txt",
+      "chars": 1574
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-OT5125-Hebrew-2-Syllabus-e-file.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5125-Hebrew-2-Syllabus-e-file.pdf.txt",
+      "chars": 5740
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-OT5150-Hebrew-X-Syllabus-e-file.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5150-Hebrew-X-Syllabus-e-file.pdf.txt",
+      "chars": 7711
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-OT5250-Joshua-to-Esther-e-syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5250-Joshua-to-Esther-e-syllabus.pdf.txt",
+      "chars": 6229
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-OT6101-2024-Advanced-Hebrew-Readings-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT6101-2024-Advanced-Hebrew-Readings-Syllabus.pdf.txt",
+      "chars": 5641
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DC-PT5275-LeadershipDiscipleship-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5275-LeadershipDiscipleship-Syllabus.pdf.txt",
+      "chars": 1246
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DM8281-Preaching-Hebrews-the-General-Epistles.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8281-Preaching-Hebrews-the-General-Epistles.pdf.txt",
+      "chars": 8876
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/DM8320-The-Trinity.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8320-The-Trinity.pdf.txt",
+      "chars": 20379
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/Dawson-CLT-DM8400-Theology-of-Ministry.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Dawson-CLT-DM8400-Theology-of-Ministry.pdf.txt",
+      "chars": 9000
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/Duncan-CLT-03DM8330-Covenant-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Duncan-CLT-03DM8330-Covenant-Theology.pdf.txt",
+      "chars": 11266
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/GLO_OSH_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "GLO_OSH_2023.pdf.txt",
+      "chars": 50853
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/HT6350-Cappadocian-Fathers-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6350-Cappadocian-Fathers-2024-Syllabus.pdf.txt",
+      "chars": 23899
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/JacksonSyllabus.Hebrew.2.SPRING.2024-Zoom.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "JacksonSyllabus.Hebrew.2.SPRING.2024-Zoom.pdf.txt",
+      "chars": 7615
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/OT-5125-N1-Hebrew-II-Fullilove-Spring-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT-5125-N1-Hebrew-II-Fullilove-Spring-2024.pdf.txt",
+      "chars": 9678
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/OT5300_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5300_Syllabus.pdf.txt",
+      "chars": 19210
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/OT5350-N1-Isaiah-Malachi-Syllabus-Spring-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-N1-Isaiah-Malachi-Syllabus-Spring-2024.pdf.txt",
+      "chars": 15156
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OTEX2Jacksonsyllabus.Psalms.90-106book4.S2024.pdf.txt",
+      "chars": 6463
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT-5125-H1-Preaching-Lab-1-Syllabus_Greco_SpringHouston2024.pdf.txt",
+      "chars": 12157
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/PT5225-Missions-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5225-Missions-2024-Syllabus.pdf.txt",
+      "chars": 10932
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/PT5325-Church-Polity.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5325-Church-Polity.pdf.txt",
+      "chars": 9362
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/PT5940_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5940_Syllabus.pdf.txt",
+      "chars": 15785
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/PT5945_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/Ross-CLT-DM8990-Research-Methodologies-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Ross-CLT-DM8990-Research-Methodologies-Syllabus.pdf.txt",
+      "chars": 7520
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/ST5400-Christian-Thought-and-Philosophy.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5400-Christian-Thought-and-Philosophy.pdf.txt",
+      "chars": 13150
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/01/Swain-ORL-DM8320-The-Trinity.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Swain-ORL-DM8320-The-Trinity.pdf.txt",
+      "chars": 20379
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/2024-01-PT5200-Evangelism.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-PT5200-Evangelism.pdf.txt",
+      "chars": 14471
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/2024-01-ST5300-Covenant_Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-ST5300-Covenant_Theology.pdf.txt",
+      "chars": 7538
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/DC-HT6146-Modern-Theology-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-HT6146-Modern-Theology-Syllabus.pdf.txt",
+      "chars": 8501
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/DC-NT5150-Greek-Exegesis-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5150-Greek-Exegesis-Syllabus.pdf.txt",
+      "chars": 9960
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/Dallas-Acts-Romans-Syllabus-Spring2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Dallas-Acts-Romans-Syllabus-Spring2024.pdf.txt",
+      "chars": 29167
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/HT6325_Syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6325_Syllabus-1.pdf.txt",
+      "chars": 16844
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/OT5150_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5150_Syllabus.pdf.txt",
+      "chars": 25534
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/02/PT5200-Evangelism-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5200-Evangelism-Syllabus.pdf.txt",
+      "chars": 9853
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-HT6155-20th_Cent_Calvinist_Resurgence.pdf.txt",
+      "chars": 19017
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/2024-01-ON5100-Hermeneutics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-ON5100-Hermeneutics.pdf.txt",
+      "chars": 10494
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/2024-01-OT5300-Poets.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-OT5300-Poets.pdf.txt",
+      "chars": 15640
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/CO5000-Intro-to-Christian-Counseling-Syllabus-2024-Summer.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5000-Intro-to-Christian-Counseling-Syllabus-2024-Summer.pdf.txt",
+      "chars": 15926
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/CO5200-Methods-of-Biblical-Change-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5200-Methods-of-Biblical-Change-Summer-2024-Syllabus.pdf.txt",
+      "chars": 11109
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/CO5400-Counseling-the-Local-Church-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5400-Counseling-the-Local-Church-Summer-2024-Syllabus.pdf.txt",
+      "chars": 10691
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/CO5660-Substance-Abuse-and-Addiction.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5660-Substance-Abuse-and-Addiction.pdf.txt",
+      "chars": 27118
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/CO5920-CO5930-Practicum-II-and-III-Syllabus-2024-Summer.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5920-CO5930-Practicum-II-and-III-Syllabus-2024-Summer.pdf.txt",
+      "chars": 13499
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/DC-PT6519-Kuyper-Public-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT6519-Kuyper-Public-Theology.pdf.txt",
+      "chars": 3281
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/DM8205-Preaching-from-the-Gospels-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8205-Preaching-from-the-Gospels-Summer-2024-Syllabus.pdf.txt",
+      "chars": 8107
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8400-Theology-of-Ministry-Summer-2024-Syllabus.pdf.txt",
+      "chars": 9000
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/DM8990-Research-Methodologies-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DM8990-Research-Methodologies-Summer-2024-Syllabus.pdf.txt",
+      "chars": 7520
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/HT5200-History-of-Christianity-II-Allen.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200-History-of-Christianity-II-Allen.pdf.txt",
+      "chars": 12975
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/HT5200-History-of-Christianity-II-Summer-2024-Dallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200-History-of-Christianity-II-Summer-2024-Dallas.pdf.txt",
+      "chars": 6875
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/HT6125_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6125_Syllabus.pdf.txt",
+      "chars": 23655
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/HT6300-Puritan-Theology-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6300-Puritan-Theology-Summer-2024-Syllabus.pdf.txt",
+      "chars": 32076
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/IPTS_SummerDallas-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "IPTS_SummerDallas-2024.pdf.txt",
+      "chars": 7438
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/NT5100-Greek-I-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5100-Greek-I-Summer-2024-Syllabus.pdf.txt",
+      "chars": 8163
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/NT5100-Greek-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5100-Greek-I.pdf.txt",
+      "chars": 9404
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/NT5150_Syllabus_2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5150_Syllabus_2024.pdf.txt",
+      "chars": 15540
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/OT5200-Genesis-to-Deuteronomy-Redd.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5200-Genesis-to-Deuteronomy-Redd.pdf.txt",
+      "chars": 9621
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/OT5200-Genesis-to-Deuteronomy-Reid.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5200-Genesis-to-Deuteronomy-Reid.pdf.txt",
+      "chars": 9662
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/OT5350-Isaiah-Malachi-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-Isaiah-Malachi-Summer-2024-Syllabus.pdf.txt",
+      "chars": 22142
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/PT5150-Communication-II-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5150-Communication-II-Summer-2024-Syllabus.pdf.txt",
+      "chars": 12459
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/PT5200-Evangelism.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5200-Evangelism.pdf.txt",
+      "chars": 10491
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/PT5350-Pastoral-Counseling-Syllabus-2024-Summer.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5350-Pastoral-Counseling-Syllabus-2024-Summer.pdf.txt",
+      "chars": 15961
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/PT6115-Theological-Research-and-Writing.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6115-Theological-Research-and-Writing.pdf.txt",
+      "chars": 15567
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/PT6205-Principles-of-Church-Planting.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6205-Principles-of-Church-Planting.pdf.txt",
+      "chars": 15167
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/PT6250-Pastoral-Ministry-Local-Church-and-College-Campus-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6250-Pastoral-Ministry-Local-Church-and-College-Campus-Summer-2024-Syllabus.pdf.txt",
+      "chars": 6712
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/ST5200-Christology-Soteriology-and-Eschatology-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5200-Christology-Soteriology-and-Eschatology-Summer-2024-Syllabus.pdf.txt",
+      "chars": 8658
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/ST5400-Christian-Thought-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5400-Christian-Thought-Syllabus.pdf.txt",
+      "chars": 35299
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/ST5450-Summer-Dallas-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5450-Summer-Dallas-2024.pdf.txt",
+      "chars": 25936
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5600-Christ-Culture-and-Contextualization-Summer-2024-Syllabus.pdf.txt",
+      "chars": 26357
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/ST6100-Doctrine-of-the-Trinity-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6100-Doctrine-of-the-Trinity-1.pdf.txt",
+      "chars": 20493
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/Syllabus.Readings-in-BL.Jackson2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus.Readings-in-BL.Jackson2024.pdf.txt",
+      "chars": 4395
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/03/jax_user_guide_2024.pdf",
+      "campus": "archive-index",
+      "status": "failed"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/2024-01-NT5250-Acts_and_Romans.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-NT5250-Acts_and_Romans.pdf.txt",
+      "chars": 9689
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/2024-01-PT5350-Pastoral_Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-PT5350-Pastoral_Counseling.pdf.txt",
+      "chars": 18518
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/2024-01-PT6293-Pastoral_Leadership.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-PT6293-Pastoral_Leadership.pdf.txt",
+      "chars": 9664
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/2024-01-PT6395-Theo_and_Mission_of_Prayer.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-PT6395-Theo_and_Mission_of_Prayer.pdf.txt",
+      "chars": 11999
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/DC-OT5150-Hebrew-Exegesis-Syllabus-Remote-Live.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5150-Hebrew-Exegesis-Syllabus-Remote-Live.pdf.txt",
+      "chars": 13393
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5300-2024-OT-Poets-Syllabus-Summer.pdf.txt",
+      "chars": 15909
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/DC-PT5350-Pastoral-Counseling-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5350-Pastoral-Counseling-Syllabus.pdf.txt",
+      "chars": 5950
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/NT6100-Greek-Readings.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6100-Greek-Readings.pdf.txt",
+      "chars": 8196
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/OT5200-Genesis-to-Deuteronomy.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5200-Genesis-to-Deuteronomy.pdf.txt",
+      "chars": 5849
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/OT6125-Akkadian.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT6125-Akkadian.pdf.txt",
+      "chars": 5311
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/PT5100-Communication-I.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/PT5175-Preaching-Lab-II-All-Sections-1.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/PT5175-Preaching-Lab-II-Summer-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5175-Preaching-Lab-II-Summer-2024-Syllabus.pdf.txt",
+      "chars": 10465
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/PT5350-Pastoral-Counseling-Syllabus-2024-Summer-Houston.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5350-Pastoral-Counseling-Syllabus-2024-Summer-Houston.pdf.txt",
+      "chars": 15057
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/04/ST-535-TFC-JAX-Fall-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST-535-TFC-JAX-Fall-2024.pdf.txt",
+      "chars": 9860
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/06PT5300-Theology-of-Worship-Summer-2024-Washington-DC-Final-04162024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "06PT5300-Theology-of-Worship-Summer-2024-Washington-DC-Final-04162024.pdf.txt",
+      "chars": 15650
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/11NT5100-Greek-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "11NT5100-Greek-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf.txt",
+      "chars": 6051
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/11OT5100-Hebrew-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "11OT5100-Hebrew-I-Warstler-RTS-Dallas-FA24-Syllabus.pdf.txt",
+      "chars": 11040
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/2024-04-NT5150-Greek_Exegesis.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-NT5150-Greek_Exegesis.pdf.txt",
+      "chars": 21853
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/2024-04-NT5200-Gospels.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-NT5200-Gospels.pdf.txt",
+      "chars": 10043
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/2024-04-ST5150-ST_Script_Theo_Anthro-3.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-ST5150-ST_Script_Theo_Anthro-3.pdf.txt",
+      "chars": 13487
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/2024-PT5100-Comm-I_Lecture_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-PT5100-Comm-I_Lecture_Syllabus.pdf.txt",
+      "chars": 6437
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/Annual-Program-Review-Report-2022-2023-COMPLETE.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Annual-Program-Review-Report-2022-2023-COMPLETE.pdf.txt",
+      "chars": 10672
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/CO5650-Crisis-and-Trauma-Informed-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5650-Crisis-and-Trauma-Informed-Counseling.pdf.txt",
+      "chars": 40587
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/DC-PT5100-Comm_1_Syllabus_Fall_2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5100-Comm_1_Syllabus_Fall_2024.pdf.txt",
+      "chars": 6086
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/DC-PT5325-Church-Polity-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5325-Church-Polity-Syllabus.pdf.txt",
+      "chars": 22164
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/DC-Preaching_Lab_1_Syllabus_Summer_2024-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-Preaching_Lab_1_Syllabus_Summer_2024-1.pdf.txt",
+      "chars": 5730
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/DC-ST5200-ST_CSE.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ST5200-ST_CSE.pdf.txt",
+      "chars": 23384
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/Dallas-Fall-COMMUNICATION-2-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Dallas-Fall-COMMUNICATION-2-Syllabus-2024.pdf.txt",
+      "chars": 4735
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/Gospels-Mini-Syllabus-Fall-2024-Jackson.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Gospels-Mini-Syllabus-Fall-2024-Jackson.pdf.txt",
+      "chars": 8590
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/NT5125-Greek-II-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5125-Greek-II-Fall-2024-Syllabus.pdf.txt",
+      "chars": 17447
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/NT5125-Greek-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5125-Greek-II.pdf.txt",
+      "chars": 9907
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/NT5200-Gospels-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5200-Gospels-1.pdf.txt",
+      "chars": 9615
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/NT5200-Gospels-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5200-Gospels-Fall-2024-Syllabus.pdf.txt",
+      "chars": 15606
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/NT5200-Gospels.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5200-Gospels.pdf.txt",
+      "chars": 8301
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/NT6100-Greek-Readings-Fall-2024-Mini-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6100-Greek-Readings-Fall-2024-Mini-Syllabus.pdf.txt",
+      "chars": 6250
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ON5100-Hermeneutics-Fall-2024-Mini-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ON5100-Hermeneutics-Fall-2024-Mini-Syllabus.pdf.txt",
+      "chars": 12984
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/OT5100-Hebrew-I-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5100-Hebrew-I-Fall-2024-Syllabus.pdf.txt",
+      "chars": 16348
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/OT5150-Hebrew-Exegesis.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5150-Hebrew-Exegesis.pdf.txt",
+      "chars": 18556
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/OT5250-Joshua-to-Esther.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5250-Joshua-to-Esther.pdf.txt",
+      "chars": 21422
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/OT5350-Isaiah-Malachi-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350-Isaiah-Malachi-Fall-2024-Syllabus.pdf.txt",
+      "chars": 24033
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/OT6100-Hebrew-Readings-Malachi.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT6100-Hebrew-Readings-Malachi.pdf.txt",
+      "chars": 5602
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5000_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5000_Syllabus.pdf.txt",
+      "chars": 10838
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5125-Preaching-Lab-I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5125-Preaching-Lab-I.pdf.txt",
+      "chars": 3435
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5150-Communication-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5150-Communication-II.pdf.txt",
+      "chars": 3661
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5250-Pastoral-Ministry.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5250-Pastoral-Ministry.pdf.txt",
+      "chars": 3170
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5275-Leadership-and-Discipleship-Fall-2024-Syllabus.pdf.txt",
+      "chars": 60444
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5300-Worship-.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5300-Worship-.pdf.txt",
+      "chars": 20179
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5325-ARP-Polity-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5325-ARP-Polity-Fall-2024-Syllabus.pdf.txt",
+      "chars": 20491
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5350-Pastoral-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5350-Pastoral-Counseling.pdf.txt",
+      "chars": 14293
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT5375-Personal-Sanctification-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5375-Personal-Sanctification-1.pdf.txt",
+      "chars": 10133
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT6111-Principles-of-Christian-Education-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6111-Principles-of-Christian-Education-Fall-2024-Syllabus.pdf.txt",
+      "chars": 35949
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT6115-Theological-Research-and-Writing-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6115-Theological-Research-and-Writing-Fall-2024-Syllabus.pdf.txt",
+      "chars": 21539
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6520Redemption-Unfolded-Fall-2024-Syllabus.pdf.txt",
+      "chars": 17232
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST502-IPTS-JAX-Fall-24-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST502-IPTS-JAX-Fall-24-Syllabus.pdf.txt",
+      "chars": 11717
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST5100-Intro-to-Pastoral-and-Theologial-Studies.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5100-Intro-to-Pastoral-and-Theologial-Studies.pdf.txt",
+      "chars": 12012
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST5150-Scripture-Theology-and-Anthropology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5150-Scripture-Theology-and-Anthropology.pdf.txt",
+      "chars": 23536
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST5355-Systematic-Theology-Foundations.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5355-Systematic-Theology-Foundations.pdf.txt",
+      "chars": 12233
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST5500-Pastoral-and-Social-Ethics-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5500-Pastoral-and-Social-Ethics-Fall-2024-Syllabus.pdf.txt",
+      "chars": 25986
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST5600_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5600_Syllabus.pdf.txt",
+      "chars": 18758
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST6370_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6370_Syllabus.pdf.txt",
+      "chars": 18678
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST6375_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6375_Syllabus.pdf.txt",
+      "chars": 15424
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/ST6455-Applied-Apologetics-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6455-Applied-Apologetics-Fall-2024-Syllabus.pdf.txt",
+      "chars": 24690
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/05/Syllabus.Greek_.Summer.Jackson.2024.MVP_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Syllabus.Greek_.Summer.Jackson.2024.MVP_.pdf.txt",
+      "chars": 7825
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-01-PT6205-Church_Planting.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-PT6205-Church_Planting.pdf.txt",
+      "chars": 6250
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-01-ST5550-Christian_Encounter_Islam.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-01-ST5550-Christian_Encounter_Islam.pdf.txt",
+      "chars": 17534
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-HT5100-History_of_Christianity_I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-HT5100-History_of_Christianity_I.pdf.txt",
+      "chars": 10648
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-OT5100-Hebrew_I.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-OT5100-Hebrew_I.pdf.txt",
+      "chars": 13934
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-OT5150-Hebrew_Exegesis.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-OT5150-Hebrew_Exegesis.pdf.txt",
+      "chars": 18518
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-OT5200-Genesis_to_Dueteronomy.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-OT5200-Genesis_to_Dueteronomy.pdf.txt",
+      "chars": 16632
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-PT5375-Personal_Sanctification.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-PT5375-Personal_Sanctification.pdf.txt",
+      "chars": 11677
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-PT6115-Theological_Research_and_Writing.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-PT6115-Theological_Research_and_Writing.pdf.txt",
+      "chars": 5897
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-ST5100-Intro_Pastoral_Theo_Studies.pdf.txt",
+      "chars": 12368
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-ST5500-Pastoral_and_Social_Ethics.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-ST5500-Pastoral_and_Social_Ethics.pdf.txt",
+      "chars": 13866
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-ST5600-Christ_Culture_Contextualization.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-ST5600-Christ_Culture_Contextualization.pdf.txt",
+      "chars": 24244
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-04-ST6105_Doctrine_of_Baptism.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-04-ST6105_Doctrine_of_Baptism.pdf.txt",
+      "chars": 10441
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/2024-Fall-Hebrew-1-Syllabus-Berger.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "2024-Fall-Hebrew-1-Syllabus-Berger.pdf.txt",
+      "chars": 10555
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/CO5000-Intro-to-Christian-Counseling-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5000-Intro-to-Christian-Counseling-Fall-2024-Syllabus.pdf.txt",
+      "chars": 16190
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/CO5250-Human-Personality-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5250-Human-Personality-Fall-2024-Syllabus.pdf.txt",
+      "chars": 14110
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/CO5520-Social-and-Cultural-Issues-in-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5520-Social-and-Cultural-Issues-in-Counseling.pdf.txt",
+      "chars": 30969
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/CO5530-Human-Growth-and-Development.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5530-Human-Growth-and-Development.pdf.txt",
+      "chars": 21659
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/CO5690-Counseling-Internship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5690-Counseling-Internship.pdf.txt",
+      "chars": 32573
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/CO5900-MACC-Field-Education-Internship-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5900-MACC-Field-Education-Internship-Fall-2024-Syllabus.pdf.txt",
+      "chars": 10718
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/CO5920-CO5930-Practicum-II-and-III-Fall-24-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "CO5920-CO5930-Practicum-II-and-III-Fall-24-Syllabus.pdf.txt",
+      "chars": 13727
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-HT5100-CH1-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-HT5100-CH1-Syllabus-2024.pdf.txt",
+      "chars": 10253
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-NT5200-syllabus.gospels.2024.fall_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5200-syllabus.gospels.2024.fall_.pdf.txt",
+      "chars": 19486
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-NT5350-syllabus.hebtorev.2024.fall_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5350-syllabus.hebtorev.2024.fall_.pdf.txt",
+      "chars": 20219
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-ON5100-syllabus.hermeneutics.2024.summer.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ON5100-syllabus.hermeneutics.2024.summer.pdf.txt",
+      "chars": 15610
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-OT5100-Hebrew-1-Syllabus-e-file.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5100-Hebrew-1-Syllabus-e-file.pdf.txt",
+      "chars": 6671
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-OT5200-Genesis-to-Deuteronomy-Fall-Syllabus-e-file.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5200-Genesis-to-Deuteronomy-Fall-Syllabus-e-file.pdf.txt",
+      "chars": 7380
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-OT5300-Old-Testament-Poets-e-syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5300-Old-Testament-Poets-e-syllabus.pdf.txt",
+      "chars": 6571
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-PT5125-Preaching-Lab-I-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5125-Preaching-Lab-I-Syllabus.pdf.txt",
+      "chars": 6759
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-PT5400-Syllabus-CPD-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5400-Syllabus-CPD-2024.pdf.txt",
+      "chars": 15202
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-PT6115-Theological-Research.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT6115-Theological-Research.pdf.txt",
+      "chars": 7785
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-PT6513-Bioethics-Course-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT6513-Bioethics-Course-Syllabus.pdf.txt",
+      "chars": 12646
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-PT6516-Effective-Compassion-Syllabus-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT6516-Effective-Compassion-Syllabus-2024.pdf.txt",
+      "chars": 1935
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-ST5150-ST_ScriptureTheoAnthro.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ST5150-ST_ScriptureTheoAnthro.pdf.txt",
+      "chars": 13012
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/DC-ST5600-Christ-Culture-Context.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ST5600-Christ-Culture-Context.pdf.txt",
+      "chars": 11123
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/Dalla-ST51510_Fall-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Dalla-ST51510_Fall-2024.pdf.txt",
+      "chars": 7785
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/Fall-2024-Jackson-Pastoral-coun.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Fall-2024-Jackson-Pastoral-coun.pdf.txt",
+      "chars": 7029
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/HT5100-History-of-Christianity-I-.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5100-History-of-Christianity-I-.pdf.txt",
+      "chars": 17669
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/HT5100-History-of-Christianity-I-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5100-History-of-Christianity-I-Fall-2024-Syllabus.pdf.txt",
+      "chars": 21533
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/HT6161-Classics-of-Pastoral-Thology-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6161-Classics-of-Pastoral-Thology-Fall-2024-Syllabus.pdf.txt",
+      "chars": 15379
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6305-Life-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+      "chars": 21792
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6305-Life-and-Theology-of-Augustine-Fall-2024-Syllabus.pdf.txt",
+      "chars": 21842
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/HT6352-Theology-of-Irenaeus-J-Simons.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6352-Theology-of-Irenaeus-J-Simons.pdf.txt",
+      "chars": 13037
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/JAXN-PRE-2024-2-01CO5550-Psychopathology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "JAXN-PRE-2024-2-01CO5550-Psychopathology.pdf.txt",
+      "chars": 18224
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/Jackson-Fall-2024-GENESIS-TO-DEUTERONOMY.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Jackson-Fall-2024-GENESIS-TO-DEUTERONOMY.pdf.txt",
+      "chars": 10088
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/Missions-RTS-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Missions-RTS-Fall-2024-Syllabus.pdf.txt",
+      "chars": 3603
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/NT-5150-Syllabus-Jackson-F24Th.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT-5150-Syllabus-Jackson-F24Th.pdf.txt",
+      "chars": 18580
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/NT-5150-Syllabus-Jackson-F24W.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT-5150-Syllabus-Jackson-F24W.pdf.txt",
+      "chars": 18579
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/NT5100-Greek-I-Remote-Live.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5100-Greek-I-Remote-Live.pdf.txt",
+      "chars": 10822
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/NT5250-Acts-and-Romans.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5250-Acts-and-Romans.pdf.txt",
+      "chars": 6503
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/NT5350-Hebrews-to-Revelation.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5350-Hebrews-to-Revelation.pdf.txt",
+      "chars": 7800
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/NT6100-Greek-Readings.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6100-Greek-Readings.pdf.txt",
+      "chars": 6764
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/NT6110-Greek-Exegesis-of-Hebrews.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6110-Greek-Exegesis-of-Hebrews.pdf.txt",
+      "chars": 7309
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5200-Genesis-Deuteronomy-Fall-2024-Syllabus.pdf.txt",
+      "chars": 15190
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PRE-2024-01CO5530-Human-Growth-and-Development.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PRE-2024-01CO5530-Human-Growth-and-Development.pdf.txt",
+      "chars": 24562
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PRE-2024-2-01CO5520-Social-and-Cultural-Issues.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PRE-2024-2-01CO5520-Social-and-Cultural-Issues.pdf.txt",
+      "chars": 34604
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PRE-2024-2-01CO5610-Theory-and-Practice-of-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PRE-2024-2-01CO5610-Theory-and-Practice-of-Counseling.pdf.txt",
+      "chars": 21493
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PRE-2024-2-01CO5640-Neuroscience-Informed-Counseling.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PRE-2024-2-01CO5640-Neuroscience-Informed-Counseling.pdf.txt",
+      "chars": 19371
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5100-Communication-I-Fall-24-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5100-Communication-I-Fall-24-Syllabus.pdf.txt",
+      "chars": 13962
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5100-Syllabus-Fall-Jackson-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5100-Syllabus-Fall-Jackson-2024.pdf.txt",
+      "chars": 24668
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5125-syllabus-Fall-Jackson-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5125-syllabus-Fall-Jackson-2024.pdf.txt",
+      "chars": 23194
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5150-Communication-II-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5150-Communication-II-Fall-2024-Syllabus.pdf.txt",
+      "chars": 11112
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5200-Evangelism.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5200-Evangelism.pdf.txt",
+      "chars": 10313
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5225-Missions.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5225-Missions.pdf.txt",
+      "chars": 9484
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5250-Pastoral-Ministry-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5250-Pastoral-Ministry-Fall-2024-Syllabus.pdf.txt",
+      "chars": 7595
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5275-Leadership-Discipleship.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5275-Leadership-Discipleship.pdf.txt",
+      "chars": 6344
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5325-Church-Polity-PCA-Fall-2024-Syllabus.pdf.txt",
+      "chars": 16433
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5350-Pastoral-Counseling-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5350-Pastoral-Counseling-Fall-2024-Syllabus.pdf.txt",
+      "chars": 16170
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5375-Personal-Sanctification-Fall-2024-Syllabus.pdf.txt",
+      "chars": 14178
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5375-Syllabus-Jackson-Fall-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5375-Syllabus-Jackson-Fall-2024.pdf.txt",
+      "chars": 9576
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT5400-Classics-of-Personal-Devotion.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5400-Classics-of-Personal-Devotion.pdf.txt",
+      "chars": 6739
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/PT6352-Marriage-Counseling-in-Pastoral-Ministry-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT6352-Marriage-Counseling-in-Pastoral-Ministry-Fall-2024-Syllabus.pdf.txt",
+      "chars": 15508
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/RTS-Dallas-Fall-2024-Writing-and-Research.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RTS-Dallas-Fall-2024-Writing-and-Research.pdf.txt",
+      "chars": 7787
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/RTS-Jackson-Fall-2024-OTMACsyllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RTS-Jackson-Fall-2024-OTMACsyllabus.pdf.txt",
+      "chars": 10676
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/ST-5250-Syllabus-Jackson-F24.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST-5250-Syllabus-Jackson-F24.pdf.txt",
+      "chars": 19640
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/ST5100-Intro-to-Pastoral-and-Theological-Studies-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5100-Intro-to-Pastoral-and-Theological-Studies-Fall-2024-Syllabus.pdf.txt",
+      "chars": 15038
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/ST5150-Scripture-Theology-Proper-Anthropology-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5150-Scripture-Theology-Proper-Anthropology-Fall-2024-Syllabus.pdf.txt",
+      "chars": 21085
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/ST5250-Ecclesiology-Sacraments-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5250-Ecclesiology-Sacraments-Fall-2024-Syllabus.pdf.txt",
+      "chars": 30272
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/06/ST6360-Anglican-Theology_RTS-Fall-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6360-Anglican-Theology_RTS-Fall-2024.pdf.txt",
+      "chars": 14273
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/05PT6115-Houston-2024-Fall.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "05PT6115-Houston-2024-Fall.pdf.txt",
+      "chars": 7992
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/Catalog_2023-25_mid-update_RTS_070224.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Catalog_2023-25_mid-update_RTS_070224.pdf.txt",
+      "chars": 233627
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/DC-HT5100-History-I-Syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-HT5100-History-I-Syllabus-1.pdf.txt",
+      "chars": 10363
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/DC-HT6105-Theological-Dutch-I-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-HT6105-Theological-Dutch-I-Syllabus.pdf.txt",
+      "chars": 6217
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/DC-ST5100-IPTS-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ST5100-IPTS-Syllabus.pdf.txt",
+      "chars": 5685
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/Evangelism-Houston-Fall-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Evangelism-Houston-Fall-2024.pdf.txt",
+      "chars": 9144
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Fullilove-CLT-DM8100-Preaching-Old-Testament-Narrative.pdf.txt",
+      "chars": 7055
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/GreekExegesisNT5150SyllabusDallasFall-2024docx.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "GreekExegesisNT5150SyllabusDallasFall-2024docx.pdf.txt",
+      "chars": 18225
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/HT5100-History-of-Christianity-I-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5100-History-of-Christianity-I-Fall-2024-Syllabus.pdf.txt",
+      "chars": 19129
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/HT5100_Syllabus_2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5100_Syllabus_2024.pdf.txt",
+      "chars": 17085
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/HT5200_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200_Syllabus.pdf.txt",
+      "chars": 15899
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/HT6125_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6125_Syllabus.pdf.txt",
+      "chars": 23795
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/HT6161-Classics-of-Pastoral-Theology-Fall-2024-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6161-Classics-of-Pastoral-Theology-Fall-2024-Syllabus.pdf.txt",
+      "chars": 15856
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/HT6200_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6200_Syllabus.pdf.txt",
+      "chars": 18308
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/HT6325_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6325_Syllabus.pdf.txt",
+      "chars": 16994
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Holcomb-ORL-DM8431-Abuse-and-the-Church.pdf.txt",
+      "chars": 16002
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/McDowell-ORL-DM8365-Introduction-to-Political-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "McDowell-ORL-DM8365-Introduction-to-Political-Theology.pdf.txt",
+      "chars": 11869
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NT5100_Syllabus_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5100_Syllabus_2023.pdf.txt",
+      "chars": 17541
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NT5125_Syllabus_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5125_Syllabus_2023.pdf.txt",
+      "chars": 17631
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NT5150_Syllabus_2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5150_Syllabus_2024.pdf.txt",
+      "chars": 15885
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NT5250_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5250_Syllabus.pdf.txt",
+      "chars": 18723
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NT6500_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT6500_Syllabus.pdf.txt",
+      "chars": 15805
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-09OT5200-Genesis-Deuteronomy-Syllabus-Fall-2024.pdf.txt",
+      "chars": 19344
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NY-HT5100-History-I-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-HT5100-History-I-Syllabus.pdf.txt",
+      "chars": 18174
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NY-ON5100-syllabus.hermeneutics.2024.fall_.nyc_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-ON5100-syllabus.hermeneutics.2024.fall_.nyc_.pdf.txt",
+      "chars": 16200
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NY-OT5100-Hebrew-I-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-OT5100-Hebrew-I-Syllabus.pdf.txt",
+      "chars": 9595
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NY-PT5200-Evangelism-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-PT5200-Evangelism-Syllabus.pdf.txt",
+      "chars": 2699
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/NY-ST5150-ST_Scripture-Theology-Anthro.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-ST5150-ST_Scripture-Theology-Anthro.pdf.txt",
+      "chars": 12696
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ON5100_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ON5100_Syllabus.pdf.txt",
+      "chars": 16254
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/OT5100_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5100_Syllabus.pdf.txt",
+      "chars": 14258
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/OT5125_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5125_Syllabus.pdf.txt",
+      "chars": 14228
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/OT5150_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5150_Syllabus.pdf.txt",
+      "chars": 25673
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/OT5200_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5200_Syllabus.pdf.txt",
+      "chars": 19077
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/OT5250_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5250_Syllabus.pdf.txt",
+      "chars": 18973
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/OT5300_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5300_Syllabus.pdf.txt",
+      "chars": 19358
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/OT5350_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5350_Syllabus.pdf.txt",
+      "chars": 15420
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/PT5000_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5000_Syllabus.pdf.txt",
+      "chars": 10838
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/PT5275_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5275_Syllabus.pdf.txt",
+      "chars": 14396
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/PT5300_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5300_Syllabus.pdf.txt",
+      "chars": 18603
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/PT5350_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5350_Syllabus.pdf.txt",
+      "chars": 15122
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5375-Personal-Sanctification-Fall-2024-Syllabus-1.pdf.txt",
+      "chars": 16136
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/PT5375_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5375_Syllabus.pdf.txt",
+      "chars": 14921
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/PT5400_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5400_Syllabus.pdf.txt",
+      "chars": 17171
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/Pauline-Epistles-Syllabus-DallasFall-2024docx.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Pauline-Epistles-Syllabus-DallasFall-2024docx.pdf.txt",
+      "chars": 18213
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/Ross-CLT-DM8990-Research-Methodologies-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Ross-CLT-DM8990-Research-Methodologies-Syllabus.pdf.txt",
+      "chars": 7690
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5100_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5100_Syllabus.pdf.txt",
+      "chars": 21033
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5150_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5150_Syllabus.pdf.txt",
+      "chars": 27886
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5200_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5200_Syllabus.pdf.txt",
+      "chars": 15857
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5250_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5250_Syllabus.pdf.txt",
+      "chars": 17553
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5300_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5300_Syllabus.pdf.txt",
+      "chars": 18424
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5400_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5400_Syllabus.pdf.txt",
+      "chars": 19333
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5450_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5450_Syllabus.pdf.txt",
+      "chars": 18702
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5500_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5500_Syllabus.pdf.txt",
+      "chars": 21178
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5550_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5550_Syllabus.pdf.txt",
+      "chars": 21989
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST5600_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5600_Syllabus.pdf.txt",
+      "chars": 18906
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST6100_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6100_Syllabus.pdf.txt",
+      "chars": 18282
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST6370_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6370_Syllabus.pdf.txt",
+      "chars": 18830
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/ST6375_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6375_Syllabus.pdf.txt",
+      "chars": 15579
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/Thomas-CLT-DM8310-Calvins-Pastoral-Theology.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Thomas-CLT-DM8310-Calvins-Pastoral-Theology.pdf.txt",
+      "chars": 17157
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/syllabus.hebtorev.2024.fall_.jackson.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "syllabus.hebtorev.2024.fall_.jackson.pdf.txt",
+      "chars": 20155
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/07/syllabus.poetsrtsj.F2024.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "syllabus.poetsrtsj.F2024.pdf.txt",
+      "chars": 10032
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/Catalog_2023-25_mid-update_RTS_aw_v3_082224-updated-for-FL.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Catalog_2023-25_mid-update_RTS_aw_v3_082224-updated-for-FL.pdf.txt",
+      "chars": 233623
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/DC-NT5100-Greek_1_Fall_2024_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5100-Greek_1_Fall_2024_Syllabus.pdf.txt",
+      "chars": 6808
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/DC-ST5100-IPTS-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ST5100-IPTS-Syllabus.pdf.txt",
+      "chars": 5704
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/GreekExegesisNT5150SyllabusDallasFall-2024docx-1.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "GreekExegesisNT5150SyllabusDallasFall-2024docx-1.pdf.txt",
+      "chars": 20532
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/Hermeneutics-Syllabus-Houston-Fall-2024.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/Houston-Fall-2024-Calvins-Institutes-syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Houston-Fall-2024-Calvins-Institutes-syllabus.pdf.txt",
+      "chars": 14735
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/Houston-Fall-2024-Covenant-Theology-Syllabus-Final.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Houston-Fall-2024-Covenant-Theology-Syllabus-Final.pdf.txt",
+      "chars": 11644
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/Houston-Fall-2024-GREEK-1-Jones.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Houston-Fall-2024-GREEK-1-Jones.pdf.txt",
+      "chars": 10173
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/NT5200_Syllabus_2023.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5200_Syllabus_2023.pdf.txt",
+      "chars": 15614
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/NT5350_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5350_Syllabus.pdf.txt",
+      "chars": 17618
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/NY-ON5100-syllabus.hermeneutics.2024.fall_.nyc_.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-ON5100-syllabus.hermeneutics.2024.fall_.nyc_.pdf.txt",
+      "chars": 16200
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/NY-PT5200-Evangelism-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-PT5200-Evangelism-Syllabus.pdf.txt",
+      "chars": 8263
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/ORL-Student-Handbook-2024-2025.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ORL-Student-Handbook-2024-2025.pdf.txt",
+      "chars": 60842
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/RTS-Dallas-Fall-2024-Pauline-Epistles.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "RTS-Dallas-Fall-2024-Pauline-Epistles.pdf.txt",
+      "chars": 154794
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/atl_lib_guide_2024.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/08/dc_lib_guide_2024.pdf",
+      "campus": "archive-index",
+      "status": "not a syllabus"
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/09/09ST5100-IPTS-Syllabus-RTSNY-Winter-2025_09062024_Final.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "09ST5100-IPTS-Syllabus-RTSNY-Winter-2025_09062024_Final.pdf.txt",
+      "chars": 10443
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/09/DC-PT5225_Missions-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5225_Missions-Syllabus.pdf.txt",
+      "chars": 7576
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/09/NT5300_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT5300_Syllabus.pdf.txt",
+      "chars": 21916
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/09/NY-HT5200-History-of-Christianity-II-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-HT5200-History-of-Christianity-II-Syllabus.pdf.txt",
+      "chars": 16143
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/09/PrayerinBiblesyll2025DallasJan.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PrayerinBiblesyll2025DallasJan.pdf.txt",
+      "chars": 4597
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/09/ST-5250-Syllabus-W25-Houston.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST-5250-Syllabus-W25-Houston.pdf.txt",
+      "chars": 21503
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/DC-CH2-Syllabus-2025.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-CH2-Syllabus-2025.pdf.txt",
+      "chars": 9583
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/DC-NT5200-Gospels-Syllabus-Winter-2025.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5200-Gospels-Syllabus-Winter-2025.pdf.txt",
+      "chars": 16900
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/DC-OT5350-Isaiah-Malachi-Syllabus-FLEX.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-OT5350-Isaiah-Malachi-Syllabus-FLEX.pdf.txt",
+      "chars": 7230
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/DC-PT5250-Pastoral-Ministry-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-PT5250-Pastoral-Ministry-Syllabus.pdf.txt",
+      "chars": 11149
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/DC-ST5250-Course-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-ST5250-Course-Syllabus.pdf.txt",
+      "chars": 21228
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/HT5200-History-of-Christianity-II.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT5200-History-of-Christianity-II.pdf.txt",
+      "chars": 12414
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/Hebrew-Exegesis-Spring-2025.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Hebrew-Exegesis-Spring-2025.pdf.txt",
+      "chars": 7535
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/NT-OT5125-Hebrew-II-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT-OT5125-Hebrew-II-Syllabus.pdf.txt",
+      "chars": 9835
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/NT-OT5250-Joshua_Esther-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NT-OT5250-Joshua_Esther-Syllabus.pdf.txt",
+      "chars": 20238
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-ST5600-Christ-Culture-Contextualization-Syllabus.pdf.txt",
+      "chars": 28315
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/OT5125-Hebrew-II-Winter-2025-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5125-Hebrew-II-Winter-2025-Syllabus.pdf.txt",
+      "chars": 16080
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/OT5125_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5125_Syllabus.pdf.txt",
+      "chars": 14178
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/ST5400-Christian-Thought-and-Philosophy.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5400-Christian-Thought-and-Philosophy.pdf.txt",
+      "chars": 14355
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/10/ST6370_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST6370_Syllabus.pdf.txt",
+      "chars": 18984
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/11OT5125-Hebrew-II-Warstler-RTS-Dallas-SP25-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "11OT5125-Hebrew-II-Warstler-RTS-Dallas-SP25-Syllabus.pdf.txt",
+      "chars": 10913
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/DC-Joshua-to-Esther-e-syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-Joshua-to-Esther-e-syllabus.pdf.txt",
+      "chars": 6129
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/Ferguson_Puritan-2025WinterDallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Ferguson_Puritan-2025WinterDallas.pdf.txt",
+      "chars": 12634
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/HT6346-Theology-of-Samuel-Rutherford.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "HT6346-Theology-of-Samuel-Rutherford.pdf.txt",
+      "chars": 32982
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/Leadership-and-Discipleship-SyllabusDallasSp2025.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Leadership-and-Discipleship-SyllabusDallasSp2025.pdf.txt",
+      "chars": 5977
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/NY-ST5250-ST_EccSac-Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "NY-ST5250-ST_EccSac-Syllabus.pdf.txt",
+      "chars": 10539
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/OT5300-Poets.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT5300-Poets.pdf.txt",
+      "chars": 14156
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/OT6360-Exposition-of-Proverbs.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "OT6360-Exposition-of-Proverbs.pdf.txt",
+      "chars": 4158
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/PT5375_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5375_Syllabus.pdf.txt",
+      "chars": 14892
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/PT5400-Classics-of-Personal-Devotion-.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5400-Classics-of-Personal-Devotion-.pdf.txt",
+      "chars": 12186
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/Preaching-Lab-2-SyllabusSpringDallas2025.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Preaching-Lab-2-SyllabusSpringDallas2025.pdf.txt",
+      "chars": 3367
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/ST-5200_Spring-2025Dallas.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST-5200_Spring-2025Dallas.pdf.txt",
+      "chars": 9233
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/11/ST5600-Christ-Culture-and-Contextualization-11.1-S2025-Jackson.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "ST5600-Christ-Culture-and-Contextualization-11.1-S2025-Jackson.pdf.txt",
+      "chars": 11741
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/12/Catalog_2023-25_mid-update2_RTS_aw_v1_121724-TuitionFees.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Catalog_2023-25_mid-update2_RTS_aw_v1_121724-TuitionFees.pdf.txt",
+      "chars": 233716
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/12/DC-NT5125-Greek_2_2025_Syllabus.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "DC-NT5125-Greek_2_2025_Syllabus.pdf.txt",
+      "chars": 5797
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/12/Gospels-Dallas-Winter-2025-2.0-edit.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "Gospels-Dallas-Winter-2025-2.0-edit.pdf.txt",
+      "chars": 13449
+    },
+    {
+      "url": "https://cdn.rts.edu/wp-content/uploads/2024/12/PT5375_Personal-Sanctification_Adour_Spring-2025.pdf",
+      "campus": "archive-index",
+      "status": "ok",
+      "file": "PT5375_Personal-Sanctification_Adour_Spring-2025.pdf.txt",
+      "chars": 7624
+    }
+  ]
+}

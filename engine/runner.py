@@ -1,0 +1,422 @@
+"""One hourly run: plan the day's work, then lease tasks until the time budget
+is used. Every page is checkpointed, so an interrupted run resumes where it
+stopped. Outcomes are explicit: complete / partial / blocked."""
+from __future__ import annotations
+
+import logging
+import re
+import time
+import traceback
+
+from .adapters import AdapterError, Blocked, Retry, make_adapter
+from .classify import Classifier, RateLimited
+from .db import DB
+from .dedupe import find_match, manuscript_id, text_hash
+from .fetch import Fetcher
+from .lists import lists_for
+from .screen import AuthorIndex, fold, screen
+from .settings import Settings
+
+log = logging.getLogger("engine.run")
+
+
+class TimeUp(Exception):
+    pass
+
+
+class Context:
+    def __init__(self, db: DB, settings: Settings, fetcher: Fetcher, classifier: Classifier | None,
+                 deadline: float, run_id: int):
+        self.db, self.s, self.fetcher, self.classifier = db, settings, fetcher, classifier
+        self.deadline, self.run_id = deadline, run_id
+        self.stats = {"tasks": 0, "complete": 0, "partial": 0, "blocked": 0, "failed": 0, "released": 0,
+                      "lots_seen": 0, "new_lots": 0, "candidates": 0, "classified": 0,
+                      "yes": 0, "maybe": 0, "no": 0, "inserted": 0, "updated": 0, "verify_failed": 0}
+        a = db.authors()
+        self.authors = {r["id"]: r for r in a}
+        self.index = AuthorIndex.build([(r["id"], r["name"], r["aliases"]) for r in a])
+        self._inventory = None
+        self.config = db.config()
+
+    def check_time(self, reserve_s: float = 120):
+        if time.monotonic() > self.deadline - reserve_s:
+            raise TimeUp()
+
+    @property
+    def inventory(self):
+        if self._inventory is None:
+            self._inventory = self.db.inventory()
+        return self._inventory
+
+
+# --------------------------------------------------------------------------
+# Lot intake: store + screen every lot on a page
+# --------------------------------------------------------------------------
+def intake(ctx: Context, source: dict, sale_id: int | None, lots) -> int:
+    n = 0
+    for lot in lots:
+        th = text_hash(lot.title, lot.description)
+        row = ctx.db.upsert_lot(source["id"], sale_id, lot, th)
+        ctx.stats["lots_seen"] += 1
+        ctx.stats["new_lots"] += int(row["inserted"])
+        if row["stage"] == "seen" and lot.availability in ("sold", "withdrawn"):
+            ctx.db.set_screen(row["id"], "screened_out", {"rule": f"not for sale ({lot.availability})"})
+        elif row["stage"] == "seen":
+            res = screen(lot.text, ctx.index)
+            ctx.db.set_screen(row["id"], res.stage, res.hits)
+            if res.candidate:
+                ctx.stats["candidates"] += 1
+                ctx.db.enqueue(f"classify:{row['id']}:{th}", "classify", source["id"],
+                               payload={"lot_id": row["id"]}, priority=30)
+        # A published item that is now sold/withdrawn gets its listing refreshed.
+        if row["manuscript_id"] and lot.availability in ("sold", "withdrawn") and ctx.config.get("status_closed"):
+            cur = ctx.db.get_manuscript(row["manuscript_id"])
+            if cur and cur["status"] != ctx.config["status_closed"]:
+                ctx.db.publish({"id": cur["id"], "author": cur["author"], "description": cur["description"],
+                                "listing_url": cur["listing_url"], "price": lot.price or cur["price"],
+                                "closes_at": lot.closes_at or cur["closes_at"],
+                                "status": ctx.config["status_closed"],
+                                "evidence": {"engine_availability": lot.availability}})
+        n += 1
+    return n
+
+
+def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None = None,
+               query: str | None = None, sale_id: int | None = None,
+               start_cp: dict | None = None, cp_extra: dict | None = None) -> dict:
+    """Page through a listing with checkpoints. Returns counts and whether the end was reached."""
+    cp = dict(task["checkpoint"] or {}) if start_cp is None else dict(start_cp)
+    seen_ids: set[str] = set(cp.get("ids", []))
+    stated = cp.get("stated")
+    max_pages = int(adapter.cfg.get("max_pages", 300))
+    use_numbers = adapter.has_page_param(mode)
+    reached_end = False
+    while True:
+        ctx.check_time()
+        page = adapter.fetch_page(mode, cp, sale=sale, query=query)
+        stated = page.stated_total or stated
+        if sale_id and page.sale_closes_at:
+            ctx.db.q("update engine.sales set closes_at = %s where id = %s", (page.sale_closes_at, sale_id))
+        new = [l for l in page.lots if l.external_id not in seen_ids]
+        intake(ctx, ctx.db.source(task["source_id"]), sale_id, new)
+        seen_ids.update(l.external_id for l in page.lots)
+        if use_numbers:
+            done = not page.lots or not new
+            cp = {"page": page.number + 1, "next_url": None}
+        else:
+            done = not page.next_url
+            cp = {"page": page.number + 1, "next_url": page.next_url}
+        cp.update({"ids": sorted(seen_ids), "stated": stated})
+        ctx.db.checkpoint(task["id"], {**cp, **(cp_extra or {})})
+        if done:
+            reached_end = True
+            break
+        if page.number >= max_pages:
+            break
+    return {"checked": len(seen_ids), "total": stated, "reached_end": reached_end}
+
+
+# --------------------------------------------------------------------------
+# Task handlers -> (outcome, result)
+# --------------------------------------------------------------------------
+def h_discover_sales(ctx, task):
+    src = ctx.db.source(task["source_id"])
+    adapter = make_adapter(src, ctx.fetcher)
+    sales = adapter.discover_sales()
+    new = 0
+    for s in sales:
+        sid, inserted = ctx.db.upsert_sale(src["id"], s)
+        new += int(inserted)
+        ctx.db.enqueue(f"enum:{sid}:{task['cycle_date']}", "enumerate_sale", src["id"], sale_id=sid, priority=40)
+    if not sales:
+        return "partial", {"checked": 0, "reason": "no catalogues found on the sales page — adapter may need repair"}
+    return "complete", {"checked": len(sales), "total": len(sales), "new_sales": new}
+
+
+def h_enumerate_sale(ctx, task):
+    src = ctx.db.source(task["source_id"])
+    sale = ctx.db.sale(task["sale_id"])
+    adapter = make_adapter(src, ctx.fetcher)
+    try:
+        r = walk_pages(ctx, task, adapter, "sale", sale=sale, sale_id=sale["id"])
+    except Blocked as e:
+        ctx.db.set_sale_enum(sale["id"], "blocked", str(e))
+        raise
+    stated, checked = r["total"], r["checked"]
+    if r["reached_end"] and stated is not None and checked >= stated:
+        ctx.db.set_sale_enum(sale["id"], "complete", None, stated)
+        return "complete", r
+    why = ("house did not state a lot count" if stated is None else
+           f"enumerated {checked} of {stated} stated lots" if checked < stated else
+           "did not reach the last page")
+    ctx.db.set_sale_enum(sale["id"], "partial", why, stated)
+    return "partial", {**r, "reason": why}
+
+
+def sitemap_sweep(ctx, task, src, adapter):
+    entries = adapter.sitemap_entries()
+    if not entries:
+        return "partial", {"checked": 0, "reason": "sitemap listed no item pages — settings may need repair"}
+    known = {r["external_id"]: r["last_seen"] for r in ctx.db.q(
+        "select external_id, last_seen from engine.lots where source_id = %s", (src["id"],))}
+    id_re = re.compile(adapter.cfg.get("lot_id_regex", r"(.+)"))
+    cp = dict(task["checkpoint"] or {})
+    done = set(cp.get("done", []))
+    todo = []
+    for url, mod in entries:
+        m = id_re.search(url)
+        lid = m.group(1) if m else url
+        seen = known.get(lid)
+        changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
+        if (seen is None or changed) and url not in done:
+            todo.append(url)
+    for i, url in enumerate(todo):
+        ctx.check_time()
+        try:
+            lot = adapter.detail_lot(url)
+        except AdapterError as e:   # a single vanished page is not a failure of the sweep
+            log.info("skip %s: %s", url, e)
+            done.add(url)
+            continue
+        intake(ctx, src, None, [lot])
+        done.add(url)
+        if i % 10 == 9:
+            ctx.db.checkpoint(task["id"], {"done": sorted(done)})
+    return "complete", {"checked": len(entries), "total": len(entries), "read_now": len(todo)}
+
+
+def query_sweep(ctx, task, src, adapter):
+    """Marketplaces/aggregators: run each configured keyword search to its last page."""
+    queries = adapter.cfg["sweep_queries"]
+    cp = dict(task["checkpoint"] or {})
+    start = int(cp.get("qi", 0))
+    checked, unfinished = int(cp.get("checked", 0)), list(cp.get("unfinished", []))
+    for qi in range(start, len(queries)):
+        sub = cp if qi == start and cp.get("qi") == qi else {}
+        r = walk_pages(ctx, task, adapter, "search", query=queries[qi], start_cp=sub,
+                       cp_extra={"qi": qi, "checked": checked, "unfinished": unfinished})
+        checked += r["checked"]
+        if not r["reached_end"]:
+            unfinished.append(queries[qi])
+        ctx.db.checkpoint(task["id"], {"qi": qi + 1, "checked": checked, "unfinished": unfinished})
+    res = {"checked": checked, "queries": len(queries), "unfinished_queries": unfinished}
+    if unfinished:
+        return "partial", {**res, "reason": "some searches hit the page cap"}
+    return "complete", res
+
+
+def adapter_date(s):
+    from .adapters import parse_date
+    return parse_date(s)
+
+
+def h_sweep(ctx, task):
+    src = ctx.db.source(task["source_id"])
+    adapter = make_adapter(src, ctx.fetcher)
+    if adapter.cfg.get("sitemap_urls"):
+        return sitemap_sweep(ctx, task, src, adapter)
+    if adapter.cfg.get("sweep_queries"):
+        return query_sweep(ctx, task, src, adapter)
+    r = walk_pages(ctx, task, adapter, "sweep")
+    if r["reached_end"]:
+        return "complete", r
+    return "partial", {**r, "reason": "page cap reached before the end of the listing"}
+
+
+def h_name_search(ctx, task):
+    src = ctx.db.source(task["source_id"])
+    author = ctx.authors.get(task["author_id"])
+    if not author:
+        return "complete", {"checked": 0, "reason": "author inactive"}
+    adapter = make_adapter(src, ctx.fetcher)
+    r = walk_pages(ctx, task, adapter, "search", query=author["name"])
+    if r["reached_end"]:
+        return "complete", r
+    return "partial", {**r, "reason": "page cap reached"}
+
+
+def h_classify(ctx, task):
+    if not ctx.classifier:
+        raise Retry("no AI key configured", 3600)
+    lot = ctx.db.lot(task["payload"]["lot_id"])
+    if lot["stage"] == "classified" and lot["verdict"]:
+        return "complete", {"verdict": lot["verdict"], "note": "already classified"}
+    src = ctx.db.source(lot["source_id"])
+    desc = lot["description"] or ""
+    if len(desc) < 400 and lot["url"]:
+        try:
+            full = make_adapter(src, ctx.fetcher).detail_description(lot["url"])
+            if full and len(full) > len(desc):
+                desc = full
+                ctx.db.update_lot_description(lot["id"], desc)
+        except (Blocked, AdapterError) as e:
+            log.info("detail page unavailable for lot %s: %s", lot["id"], e)
+    listing = "\n".join(x for x in (lot["title"], desc, f"Price: {lot['price']}" if lot["price"] else None,
+                                    f"Seller: {src['name']}") if x)
+    try:
+        raw = ctx.classifier.ask(listing)
+    except RateLimited as e:
+        raise Retry(f"AI rate limit: {e}", 300)
+    # The writer must be on the list by CODE's check of the name the AI read, not merely
+    # because some listed name appears somewhere in the lot text.
+    from .classify import PROMPT_VERSION, decide
+    known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
+    d = decide(raw, listing, known_author=bool(known_ids))
+    d.detail.update(model=ctx.classifier.model, prompt_version=PROMPT_VERSION, listed_author_ids=known_ids)
+    ctx.db.set_verdict(lot["id"], d.verdict, d.detail, d.detail["model"], d.detail["prompt_version"])
+    ctx.stats["classified"] += 1
+    ctx.stats[d.verdict] += 1
+    if d.verdict == "yes":
+        publish_lot(ctx, lot, src, d, desc, known_ids)
+    return "complete", {"verdict": d.verdict, "reason": d.reason}
+
+
+HANDLERS = {"discover_sales": h_discover_sales, "enumerate_sale": h_enumerate_sale, "sweep": h_sweep,
+            "name_search": h_name_search, "classify": h_classify}
+
+
+# --------------------------------------------------------------------------
+# Verified writeback
+# --------------------------------------------------------------------------
+def compose_description(summary: str | None, bio: str | None, author: str, lists: list[str],
+                        fallback: str) -> str:
+    """What the site shows: list tags, a short summary, and a one-line author bio."""
+    parts = []
+    if lists:
+        parts.append(" · ".join(f"On {l}" for l in lists))
+    parts.append((summary or fallback).strip())
+    if bio:
+        parts.append(f"About {author}: {bio.strip()} (AI-written bio)")
+    return "\n\n".join(parts)
+
+
+def publish_lot(ctx, lot, src, d, desc, known_ids):
+    author = (ctx.authors[known_ids[0]]["name"] if known_ids else None) or d.detail.get("author") or "Unknown"
+    new_id = manuscript_id(src["name"], lot["external_id"])
+    listing_text = (lot["title"] + " — " if lot["title"] else "") + desc
+    on_lists = lists_for(author, d.detail.get("author"))
+    image = None
+    try:
+        image = make_adapter(src, ctx.fetcher).detail_image(lot["url"])
+    except Exception as e:  # noqa: BLE001 — a missing picture never blocks a find
+        log.info("no image for lot %s: %s", lot["id"], e)
+    description = compose_description(d.detail.get("summary"), d.detail.get("author_bio"), author, on_lists,
+                                       listing_text[:600])
+    row = {"id": new_id, "author": author, "description": description[:4000],
+           "listing_url": lot["url"] or src.get("base_url") or "", "seller": src["name"],
+           "price": lot["price"], "closes_at": lot["closes_at"], "status": None,
+           "evidence": {"engine": {"lot_id": lot["id"], "source": src["name"], "external_id": lot["external_id"],
+                                   "verdict": d.verdict, "reason": d.reason,
+                                   "handwriting": d.detail.get("handwriting"),
+                                   "item_type": d.detail.get("item_type"), "date": d.detail.get("date"),
+                                   "recipient": d.detail.get("recipient"), "quotes": d.detail.get("quotes"),
+                                   "model": d.detail.get("model"), "prompt_version": d.detail.get("prompt_version")},
+                        "summary": d.detail.get("summary"), "author_bio": d.detail.get("author_bio"),
+                        "author_bio_source": "AI (general knowledge)", "lists": on_lists,
+                        "image_url": image, "listing_text": listing_text[:6000]}}
+    match = find_match({"id": new_id, "listing_url": row["listing_url"], "author": author,
+                        "description": desc or description}, ctx.inventory)
+    before = None
+    if match:
+        row["id"] = match[0]
+        row["evidence"]["engine"]["matched_existing"] = match[1]
+        before = next((r for r in ctx.inventory if r["id"] == match[0]), None)
+        before = ctx.db.get_manuscript(match[0]) or before
+    mid, inserted = ctx.db.publish(row)
+    after = ctx.db.get_manuscript(mid)
+    problems = []
+    if not after:
+        problems.append("read-back found nothing")
+    else:
+        if after["description"] != row["description"]:
+            problems.append("description mismatch")
+        if inserted and (after["starred"] or after["hidden"]):
+            problems.append("new item not starred=false/hidden=false")
+        if before and "starred" in before:
+            for f in ("starred", "hidden", "first_found"):
+                if before[f] != after[f]:
+                    problems.append(f"{f} changed")
+    action = "verify_failed" if problems else ("inserted" if inserted else "updated")
+    ctx.db.log_publish(lot["id"], mid, action, ctx.run_id, {"problems": problems, "match": match})
+    ctx.stats[action] += 1
+    ctx._inventory = None
+    if problems:
+        raise RuntimeError(f"writeback verification failed for {mid}: {problems}")
+
+
+def enrich_published(ctx) -> list[dict]:
+    """Re-describe items already published (summary, bio, list tags, picture)."""
+    from .classify import PROMPT_VERSION, decide
+    out = []
+    for lot in ctx.db.q("""select l.*, s.name as source_name from engine.lots l join engine.sources s
+                           on s.id = l.source_id where l.manuscript_id is not null and l.verdict = 'yes'"""):
+        src = ctx.db.source(lot["source_id"])
+        desc = lot["description"] or ""
+        listing = "\n".join(x for x in (lot["title"], desc, f"Seller: {src['name']}") if x)
+        raw = ctx.classifier.ask(listing)
+        known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
+        d = decide(raw, listing, known_author=bool(known_ids))
+        d.detail.update(model=ctx.classifier.model, prompt_version=PROMPT_VERSION)
+        if d.verdict != "yes":
+            out.append({"lot": lot["id"], "skipped": f"now judged {d.verdict}: {d.reason}"})
+            continue
+        lot = dict(lot, external_id=lot["external_id"])
+        publish_lot(ctx, lot, src, d, desc, known_ids)
+        out.append({"lot": lot["id"], "manuscript": lot["manuscript_id"], "lists": lists_for(raw.get("author"))})
+    return out
+
+
+# --------------------------------------------------------------------------
+def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
+    start = time.monotonic()
+    deadline = start + settings.time_budget_min * 60
+    rid, legacy = db.run_start(settings.worker_name)
+    plan = db.enqueue_cycle()
+    classifier = (Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
+                             settings.llm_min_interval_s) if settings.llm_api_key else None)
+    ctx = Context(db, settings, fetcher or Fetcher(settings.user_agent), classifier, deadline, rid)
+    ctx.stats["plan"] = plan
+    status = "ok"
+    try:
+        while time.monotonic() < deadline - 180:
+            task = db.lease(settings.worker_name)
+            if not task:
+                break
+            ctx.stats["tasks"] += 1
+            try:
+                src = db.source(task["source_id"]) if task["source_id"] else None
+                if src and not src["enabled"] and task["kind"] != "classify":
+                    raise Blocked("source switched off (settings not verified)")
+                outcome, result = HANDLERS[task["kind"]](ctx, task)
+                db.complete(task["id"], outcome, result)
+                ctx.stats[outcome] += 1
+            except TimeUp:
+                db.release(task["id"])
+                ctx.stats["released"] += 1
+                break
+            except Blocked as e:
+                db.complete(task["id"], "blocked", {"reason": str(e)})
+                ctx.stats["blocked"] += 1
+            except Retry as e:
+                db.fail(task["id"], str(e), retryable=True)
+                ctx.stats["failed"] += 1
+            except AdapterError as e:
+                db.fail(task["id"], f"adapter: {e}", retryable=True)
+                ctx.stats["failed"] += 1
+            except Exception as e:  # noqa: BLE001 — record everything, keep going
+                db.fail(task["id"], f"{type(e).__name__}: {e}\n{traceback.format_exc()[-1500:]}", retryable=True)
+                ctx.stats["failed"] += 1
+                log.exception("task %s failed", task["id"])
+    finally:
+        try:
+            ctx.stats["coverage_rows"] = db.sync_coverage()
+        except Exception as e:  # noqa: BLE001
+            ctx.stats["coverage_error"] = str(e)
+            status = "partial"
+        left = db.one("select count(*) as n from engine.tasks where state in ('queued','leased')")["n"]
+        ctx.stats["tasks_left"] = left
+        ctx.stats["minutes"] = round((time.monotonic() - start) / 60, 1)
+        if ctx.stats["failed"] or left or ctx.stats.get("verify_failed"):
+            status = "partial"
+        db.run_finish(rid, legacy, status, ctx.stats)
+    return ctx.stats
