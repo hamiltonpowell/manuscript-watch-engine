@@ -5,14 +5,6 @@
     "code": 200,
     "reason": "",
     "file": "rts.edu-00.html",
-    "bytes": 190432
-  },
-  {
-    "url": "https://rts.edu/campuses/charlotte/students/course-syllabi/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "rts.edu-01.html",
-    "bytes": 187999
+    "bytes": 433024
   }
 ]
