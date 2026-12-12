@@ -23,6 +23,7 @@ adapter_config keys (all optional except those a task needs):
   tz               time zone for dates without one (default UTC)
   render           true = load pages in a headless browser (JavaScript sites)
   render_wait_for  selector to wait for before reading a rendered page
+  render_sales     also use the browser for the catalogue list (default: plain fetch)
   sales_click      (render) button pressed to load more catalogues on sales_url
   lots_click       (render) button pressed to go to the next page of lots
   detail_json_key  read the full description from this key in the page's __NEXT_DATA__ JSON
@@ -130,8 +131,8 @@ class HtmlAdapter:
         self.tz = self.cfg.get("tz", "UTC")
 
     # -- fetching ---------------------------------------------------------
-    def _get(self, url: str) -> FetchResult:
-        if self.cfg.get("render"):
+    def _get(self, url: str, render: bool | None = None) -> FetchResult:
+        if self.cfg.get("render") if render is None else render:
             r = self.fetcher.get_rendered(url, self.delay, self.cfg.get("render_wait_for"),
                                           int(self.cfg.get("render_wait_ms", 4000)))
         else:
@@ -166,7 +167,7 @@ class HtmlAdapter:
         if "{page}" in url:
             htmls, seen = [], set()
             for n in range(int(self.cfg.get("first_page", 1)), int(self.cfg.get("max_pages", 300)) + 1):
-                h = self._get(url.format(page=n)).text
+                h = self._get(url.format(page=n), render=bool(self.cfg.get("render_sales"))).text
                 ids = set(re.findall(self.cfg.get("sale_id_regex", r"(.+)"), h))
                 if not ids - seen:
                     break

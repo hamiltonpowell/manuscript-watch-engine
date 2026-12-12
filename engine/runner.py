@@ -251,14 +251,14 @@ def publish_lot(ctx, lot, src, d, desc, known_ids):
 
 
 # --------------------------------------------------------------------------
-def run(settings: Settings, db: DB) -> dict:
+def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
     start = time.monotonic()
     deadline = start + settings.time_budget_min * 60
     rid, legacy = db.run_start(settings.worker_name)
     plan = db.enqueue_cycle()
     classifier = (Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
                              settings.llm_min_interval_s) if settings.llm_api_key else None)
-    ctx = Context(db, settings, Fetcher(settings.user_agent), classifier, deadline, rid)
+    ctx = Context(db, settings, fetcher or Fetcher(settings.user_agent), classifier, deadline, rid)
     ctx.stats["plan"] = plan
     status = "ok"
     try:

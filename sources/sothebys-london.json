@@ -17,7 +17,7 @@
     "lot": "[data-testid='listOfLots'] > div > div",
     "lot_link": "a",
     "lot_id_regex": "/buy/auction/\\d{4}/([^/?#]+/[^/?#]+)",
-    "lot_title": "h5",
+    "lot_title": "a@aria-label",
     "stated_total_regex": "\"totalLotCount\":\\s*(\\d+)",
     "sale_close_regex": "\"(?:startsToClose|closingTime|closeDate|endDate|startDate)\":\\s*\"(20\\d\\d-[^\"]+)\"",
     "detail_json_key": "description",

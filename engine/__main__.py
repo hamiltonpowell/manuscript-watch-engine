@@ -82,10 +82,14 @@ def main(argv: list[str]) -> int:
 
     if cmd == "run":
         from .runner import run
-        report = sources.sync(db, Fetcher(s.user_agent))
-        if report:
-            print("SOURCE SETTINGS:", json.dumps(report, indent=2, default=str))
-        stats = run(s, db)
+        fetcher = Fetcher(s.user_agent)
+        try:
+            report = sources.sync(db, fetcher)
+            if report:
+                print("SOURCE SETTINGS:", json.dumps(report, indent=2, default=str))
+            stats = run(s, db, fetcher)
+        finally:
+            fetcher.close()
         print(json.dumps(stats, indent=2, default=str))
         return 0
 
