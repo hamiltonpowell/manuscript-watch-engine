@@ -1,26 +1,18 @@
 [
   {
-    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406?lotFilter=AllLots&page=3",
+    "url": "https://www.sothebys.com/en/buy/auction/2026/books-manuscripts-music-from-medieval-to-modern-l26406/christopher-clavius-compendium-brevissimum",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sothebys.com-00.html",
-    "bytes": 2021398
+    "bytes": 329883
   },
   {
-    "url": "https://www.sothebys.com/en/calendar",
+    "url": "https://www.sothebys.com/en/calendar?p=2",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sothebys.com-01.html",
-    "bytes": 474151
-  },
-  {
-    "url": "https://maggs.com/search?sort=newest",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "maggs.com-02.html",
-    "bytes": 233104
+    "bytes": 242204
   }
 ]
