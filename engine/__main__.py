@@ -108,7 +108,7 @@ def main(argv: list[str]) -> int:
         fetcher = Fetcher(s.user_agent)
         try:
             ctx = Context(db, s, fetcher, Classifier(s.llm_base_url, s.llm_api_key, s.llm_model,
-                                                     s.llm_min_interval_s), 1e12, 0)
+                                                     s.llm_min_interval_s), 1e12, None)
             print(json.dumps(enrich_published(ctx), indent=2, default=str))
         finally:
             fetcher.close()
