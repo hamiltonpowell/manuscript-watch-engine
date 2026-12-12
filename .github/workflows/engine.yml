@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "run or selftest"
+        description: "run, selftest or list-sources"
         default: run
         required: true
 concurrency:
@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 55
     env:
       MW_SUPABASE_REF: evyczhxqcgahmkzpoank
-      MW_DB_HOST: ${{ vars.MW_DB_HOST }}
+      MW_DB_HOST: ${{ vars.MW_DB_HOST || 'aws-0-us-east-2.pooler.supabase.com' }}
       MW_DB_PASSWORD: ${{ secrets.MW_DB_PASSWORD }}
       MW_LLM_API_KEY: ${{ secrets.MW_LLM_API_KEY }}
       MW_LLM_MODEL: ${{ vars.MW_LLM_MODEL }}

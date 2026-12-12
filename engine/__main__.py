@@ -1,4 +1,4 @@
-"""python -m engine run | selftest | probe URL [URL ...]"""
+"""python -m engine run | selftest | list-sources | probe URL [URL ...]"""
 from __future__ import annotations
 
 import json
@@ -68,6 +68,13 @@ def main(argv: list[str]) -> int:
             ok = False
             print("FAIL  AI: MW_LLM_API_KEY not set")
         return 0 if ok else 1
+
+    if cmd == "list-sources":
+        for r in db.q("""select id, kind, name, base_url, enabled, gap_note from engine.sources
+                         order by kind, name"""):
+            print(f"SRC\t{r['id']}\t{r['kind']}\t{r['name']}\t{r['base_url'] or ''}\t"
+                  f"{'ON' if r['enabled'] else 'off'}\t{r['gap_note'] or ''}")
+        return 0
 
     if cmd == "run":
         from .runner import run
