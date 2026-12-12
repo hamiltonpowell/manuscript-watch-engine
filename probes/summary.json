@@ -1,14 +1,38 @@
 [
   {
-    "url": "https://www.etsy.com/robots.txt",
+    "url": "https://ader-paris.fr/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.etsy.com-00.html",
-    "bytes": 55551
+    "file": "ader-paris.fr-00.html",
+    "bytes": 93606
   },
   {
-    "url": "https://www.etsy.com/listing/4629112587/cs-lewis-signed-letter-1960-psadna",
+    "url": "https://www.kollerauktionen.ch/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.kollerauktionen.ch-01.html",
+    "bytes": 2414
+  },
+  {
+    "url": "https://www.rrauction.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.rrauction.com-02.html",
+    "bytes": 134326
+  },
+  {
+    "url": "https://www.dreweatts.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.dreweatts.com-03.html",
+    "bytes": 138475
+  },
+  {
+    "url": "https://www.dorotheum.com/",
     "status": "blocked",
     "code": 403,
     "reason": "HTTP 403 (refused)",
@@ -16,10 +40,218 @@
     "bytes": 0
   },
   {
-    "url": "https://www.etsy.com/search?q=autograph+letter+signed",
+    "url": "https://drouot.com/",
     "status": "blocked",
     "code": 403,
     "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.ha.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.antiquates.co.uk/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.baumanrarebooks.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.baumanrarebooks.com-08.html",
+    "bytes": 96535
+  },
+  {
+    "url": "https://www.historyforsale.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.historyforsale.com-09.html",
+    "bytes": 95820
+  },
+  {
+    "url": "https://greatsite.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "greatsite.com-10.html",
+    "bytes": 209552
+  },
+  {
+    "url": "https://inlibris.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "inlibris.com-11.html",
+    "bytes": 153143
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-12.html",
+    "bytes": 303229
+  },
+  {
+    "url": "https://www.schilbantiquarian.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.schilbantiquarian.com-13.html",
+    "bytes": 86159
+  },
+  {
+    "url": "https://shapero.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "shapero.com-14.html",
+    "bytes": 689199
+  },
+  {
+    "url": "https://stephenbutler.com/manuscripts-illuminations/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "stephenbutler.com-15.html",
+    "bytes": 181874
+  },
+  {
+    "url": "https://www.alibris.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.alibris.com-16.html",
+    "bytes": 144491
+  },
+  {
+    "url": "https://www.auctionzip.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.bookfinder.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bookfinder.com-18.html",
+    "bytes": 78383
+  },
+  {
+    "url": "https://www.delcampe.net/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.delcampe.net-19.html",
+    "bytes": 355247
+  },
+  {
+    "url": "https://www.ebid.net/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.estatesales.net/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.estatesales.net-21.html",
+    "bytes": 154446
+  },
+  {
+    "url": "https://hibid.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "hibid.com-22.html",
+    "bytes": 254340
+  },
+  {
+    "url": "https://www.rubylane.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.rubylane.com-23.html",
+    "bytes": 8735
+  },
+  {
+    "url": "https://www.vialibri.net/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.vialibri.net-24.html",
+    "bytes": 49768
+  },
+  {
+    "url": "https://www.abaa.org/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.abaa.org-25.html",
+    "bytes": 41336
+  },
+  {
+    "url": "https://ilab.org/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "ilab.org-26.html",
+    "bytes": 33952
+  },
+  {
+    "url": "https://www.quaritch.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.quaritch.com-27.html",
+    "bytes": 72554
+  },
+  {
+    "url": "https://www.argosybooks.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.argosybooks.com-28.html",
+    "bytes": 174629
+  },
+  {
+    "url": "https://www.burnsiderarebooks.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.burnsiderarebooks.com-29.html",
+    "bytes": 83326
+  },
+  {
+    "url": "https://www.lyonandturnbull.com/",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.freemansauction.com/",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
     "file": null,
     "bytes": 0
   }

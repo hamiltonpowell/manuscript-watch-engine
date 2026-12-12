@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/0/rubylane.favicon.ico?cachever=7e37781b33"><script id="grecaptchav3" defer="" src="https://www.google.com/recaptcha/enterprise.js?render=6LdF0XglAAAAADPibhFsu6w6oyx-6TEnyCChDHty" onerror="document.getElementById('rlhatch')?.classList.add('rl-show');window.rlHatchLinks?.()"></script><script>
+						function grecaptcha_ready(cb) {
+							if (typeof grecaptcha === 'undefined') {
+								document.getElementById('grecaptchav3').addEventListener('load', async ev => {
+									grecaptcha.enterprise.ready(cb);
+								});
+							} else {
+								grecaptcha.enterprise.ready(cb);
+							}
+						}
+					</script><style>.grecaptcha-badge {visibility:hidden;}#rlhatch{visibility:hidden;animation:rlhatch 0s 8s forwards;max-width:34em;margin:3em auto;padding:0 1em;font:17px/1.5 Arial,Helvetica,sans-serif;color:#222}#rlhatch.rl-show{visibility:visible;animation:none}@keyframes rlhatch{to{visibility:visible}}.rlhatch-pic{width:280px;max-width:100%;aspect-ratio:1;margin:0 auto 1em;background:center/contain no-repeat;animation:rlpic 0s 8s forwards}.rl-show .rlhatch-pic{background-image:url(/0/botchallenge_gate_2.webp?cachever=7e37781b33);animation:none}@keyframes rlpic{to{background-image:url(/0/botchallenge_gate_2.webp?cachever=7e37781b33)}}.rlhatch-pic-sm{width:180px;margin-top:2em}#rlhatch h1{font-size:1.4em;color:#8a1538}#rlhatch li{margin:.4em 0}#rlhatch a{color:#0b57a4}@media (prefers-color-scheme:dark){body{background:#121212;color:#eee}#rlhatch{color:#eee}#rlhatch h1{color:#f28ca8}#rlhatch a{color:#8cc4ff}.rlhatch-pic{border-radius:18px}}</style></head><body><a href="/_hp" class="hp" rel="nofollow" hidden aria-hidden="true" tabindex="-1" onclick="document.cookie='rl_hp=1;path=/;secure;samesite=lax';document.getElementById('rlhatch')?.remove()">Secret page</a><script type="module">
+			import * as bd from "/0/botd.js?cachever=7e37781b33";
+			
+		function rl_ls(uid) {
+			let s = {state: "blocked"};
+			try {
+				const now = Date.now(), prior = JSON.parse(localStorage.getItem("rl_bc") || "null");
+				const first = prior && Number.isFinite(prior.f) ? prior.f : now;
+				s = prior ? {state: prior.u === uid ? "this" : "earlier", age: Math.round((now - first) / 1000)} : {state: "none"};
+				localStorage.setItem("rl_bc", JSON.stringify({u: uid, t: now, f: first}));
+			} catch (e) {}
+			return s;
+		}
+	
+
+			let gtoken = null;
+			let collected = null;
+			let fpdata = null;
+
+			grecaptcha_ready(async () => {
+				async function botd() {
+					let botd		= await bd.load({monitoring: false});
+					collected		= await botd.collect();
+
+					collected.verdict		= await botd.detect();
+					collected.errorTrace	= undefined;
+					collected.enginekind	= collected.browserEngineKind;
+					collected.browserkind	= collected.browserKind;
+					collected.tok			= "_IynxyQEU27+D32YQWBkrFQ==";
+					collected.ls			= rl_ls("3b9106b1dd5a324");
+				}
+
+				async function gr() {
+					gtoken = await grecaptcha.enterprise.execute("6LdF0XglAAAAADPibhFsu6w6oyx-6TEnyCChDHty", {action: "new_session"});
+				}
+
+				// The escape hatch (hatch_markup) shows itself after a while; a failure shows it now
+				const hatch = () => {document.getElementById('rlhatch')?.classList.add('rl-show'); window.rlHatchLinks?.()};
+				try {
+					// The TLS fingerprint, signed at the edge (edge_fingerprint.tcl): without cookies, and
+					// the challenge goes on without it if it fails or takes more than 2 s
+					async function fp() {
+						if (!null) return;	// /_cr reads them from its own request
+						try {
+							const opts = {credentials: 'omit', cache: 'no-store'};
+							if (AbortSignal.timeout) opts.signal = AbortSignal.timeout(2000);
+							const r = await fetch(null, opts);
+							if (r.ok) fpdata = await r.json();
+						} catch (e) {}
+					}
+
+					await Promise.all([botd(), gr(), fp()]);
+
+					const resp = await fetch('/_cr', {
+						method:		'POST',
+						headers:	{'Content-Type': 'application/json'},
+						body:		JSON.stringify({
+							action:				"new_session",
+							recaptcha_token:	gtoken,
+							req_context:		"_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",
+							botd:				collected,
+							fp:					fpdata,
+							tz:					(() => {try {return Intl.DateTimeFormat().resolvedOptions().timeZone} catch (e) {return null}})()
+						})
+					});
+					if (resp.ok) {
+						document.location = await resp.text();
+					} else {
+						hatch();
+					}
+				} catch (e) {
+					hatch();
+				}
+			});
+		</script><noscript>We're sorry, but Javascript must be enabled to use this site</noscript><div id="rlhatch"><div class="rlhatch-pic"></div><h1>Still on this page?</h1><p>Ruby Lane checks each new visit's browser automatically. It usually takes a moment, then your page opens.</p><p>If it hasn't, <a data-rlh="retry">try again</a>. Members who are signed in skip the check, so you can also <a data-rlh="signin">sign in</a> or <a data-rlh="signup">create an account</a>.</p><p>Still stuck? Your browser may be blocking Google's reCAPTCHA (an ad or privacy blocker can): allow it for rubylane.com, or <a data-rlh="contact">contact us</a>.</p></div><script>(()=>{const L={"contact":"RGxhWVdrYUNqVE5LYnBtdC91dlIzSzBzYlF4TngzVGZRS202dFB6UTk2d1AyQkRWQ3Bmbnk0T1c1aGlBak8zb189Y2I/dGNhdG5vYy9vZm5pLw==","retry":"Lw==","signin":"RGxhWVdrYUNqVE5LYnBtdC91dlIzSzBzYlF4TngzVGZRS202dFB6UTk2d1AyQkRWQ3Bmbnk0T1c1aGlBak8zb189Y2ImLz1scnVucnV0ZXI/cmVzdW5pZ29sL29mbmkvaW4v","signup":"RGxhWVdrYUNqVE5LYnBtdC91dlIzSzBzYlF4TngzVGZRS202dFB6UTk2d1AyQkRWQ3Bmbnk0T1c1aGlBak8zb189Y2ImLz1lZ2FwbnJ1dGVyJnJldHNpZ2VyPW5vaXRjYSZyZXN1PWVsaWZvcnAmMT1zc2VycHhlP25vaXRhcnRzaWdlcl9rcm93dGVuL29mbmkvaW4v"};let on=0;const go=()=>{if(on||/(?:^|;\s*)rl_hp=/.test(document.cookie))return;on=1;for(const a of document.querySelectorAll('#rlhatch a[data-rlh]')){const u=L[a.dataset.rlh];if(u)a.href=new TextDecoder().decode(Uint8Array.from(atob(u),c=>c.charCodeAt(0)).reverse())}};window.rlHatchLinks=go;setTimeout(go,7500)})()</script></body></html>
