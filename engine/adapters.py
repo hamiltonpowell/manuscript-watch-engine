@@ -30,6 +30,9 @@ adapter_config keys (all optional except those a task needs):
   detail_json_typename   ...only from objects of this __typename
   sale_close_regex regex (one group) on a catalogue page's raw HTML giving the closing date/time
   sales_url may contain {page}: pages are read until one adds no new catalogue
+  sitemap_urls     (dealers) list of XML sitemaps; sitemap_url_regex picks item pages.
+                   New or changed item pages are read one by one with detail_title /
+                   detail_desc / detail_price / detail_status / sold_regex.
 """
 from __future__ import annotations
 
@@ -298,6 +301,37 @@ def next_data_text(html: str, key: str, typename: str | None = None) -> str | No
     walk(json.loads(m.group(1)))
     return _txt(BeautifulSoup(best, "html.parser")) if best else None
 
+
+# -- sitemap mode (dealer stock published in XML sitemaps) -------------------------
+def _sitemap_entries(self) -> list[tuple[str, str | None]]:
+    out: list[tuple[str, str | None]] = []
+    rx = re.compile(self.cfg.get("sitemap_url_regex", r".*"))
+    for sm in self.cfg["sitemap_urls"]:
+        xml = self._get(sm, render=False).text
+        for m in re.finditer(r"<url>(.*?)</url>", xml, re.S):
+            loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", m.group(1))
+            mod = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", m.group(1))
+            if loc and rx.search(loc.group(1)):
+                out.append((loc.group(1), mod.group(1) if mod else None))
+    return out
+
+
+def _detail_lot(self, url: str) -> Lot:
+    html = self._get(url).text
+    soup = BeautifulSoup(html, "html.parser")
+    m = re.search(self.cfg.get("lot_id_regex", r"(.+)"), url)
+    status = (_pick(soup, self.cfg.get("detail_status")) or "").lower() if self.cfg.get("detail_status") else ""
+    if self.cfg.get("sold_regex") and re.search(self.cfg["sold_regex"], soup.get_text(" ", strip=True), re.I):
+        status = status or "sold"
+    return Lot(external_id=m.group(1) if m else url, url=url,
+               title=_pick(soup, self.cfg.get("detail_title", "h1")),
+               description=_pick(soup, self.cfg.get("detail_desc")),
+               price=_pick(soup, self.cfg.get("detail_price")),
+               availability="withdrawn" if "withdrawn" in status else "sold" if "sold" in status else "open")
+
+
+HtmlAdapter.sitemap_entries = _sitemap_entries
+HtmlAdapter.detail_lot = _detail_lot
 
 ADAPTERS = {"html": HtmlAdapter}
 

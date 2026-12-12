@@ -4,6 +4,7 @@ stopped. Outcomes are explicit: complete / partial / blocked."""
 from __future__ import annotations
 
 import logging
+import re
 import time
 import traceback
 
@@ -57,7 +58,9 @@ def intake(ctx: Context, source: dict, sale_id: int | None, lots) -> int:
         row = ctx.db.upsert_lot(source["id"], sale_id, lot, th)
         ctx.stats["lots_seen"] += 1
         ctx.stats["new_lots"] += int(row["inserted"])
-        if row["stage"] == "seen":
+        if row["stage"] == "seen" and lot.availability in ("sold", "withdrawn"):
+            ctx.db.set_screen(row["id"], "screened_out", {"rule": f"not for sale ({lot.availability})"})
+        elif row["stage"] == "seen":
             res = screen(lot.text, ctx.index)
             ctx.db.set_screen(row["id"], res.stage, res.hits)
             if res.candidate:
@@ -148,9 +151,48 @@ def h_enumerate_sale(ctx, task):
     return "partial", {**r, "reason": why}
 
 
+def sitemap_sweep(ctx, task, src, adapter):
+    entries = adapter.sitemap_entries()
+    if not entries:
+        return "partial", {"checked": 0, "reason": "sitemap listed no item pages — settings may need repair"}
+    known = {r["external_id"]: r["last_seen"] for r in ctx.db.q(
+        "select external_id, last_seen from engine.lots where source_id = %s", (src["id"],))}
+    id_re = re.compile(adapter.cfg.get("lot_id_regex", r"(.+)"))
+    cp = dict(task["checkpoint"] or {})
+    done = set(cp.get("done", []))
+    todo = []
+    for url, mod in entries:
+        m = id_re.search(url)
+        lid = m.group(1) if m else url
+        seen = known.get(lid)
+        changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
+        if (seen is None or changed) and url not in done:
+            todo.append(url)
+    for i, url in enumerate(todo):
+        ctx.check_time()
+        try:
+            lot = adapter.detail_lot(url)
+        except AdapterError as e:   # a single vanished page is not a failure of the sweep
+            log.info("skip %s: %s", url, e)
+            done.add(url)
+            continue
+        intake(ctx, src, None, [lot])
+        done.add(url)
+        if i % 10 == 9:
+            ctx.db.checkpoint(task["id"], {"done": sorted(done)})
+    return "complete", {"checked": len(entries), "total": len(entries), "read_now": len(todo)}
+
+
+def adapter_date(s):
+    from .adapters import parse_date
+    return parse_date(s)
+
+
 def h_sweep(ctx, task):
     src = ctx.db.source(task["source_id"])
     adapter = make_adapter(src, ctx.fetcher)
+    if adapter.cfg.get("sitemap_urls"):
+        return sitemap_sweep(ctx, task, src, adapter)
     r = walk_pages(ctx, task, adapter, "sweep")
     if r["reached_end"]:
         return "complete", r
