@@ -204,8 +204,13 @@ def query_sweep(ctx, task, src, adapter):
     checked, unfinished = int(cp.get("checked", 0)), list(cp.get("unfinished", []))
     for qi in range(start, len(queries)):
         sub = cp if qi == start and cp.get("qi") == qi else {}
-        r = walk_pages(ctx, task, adapter, "search", query=queries[qi], start_cp=sub,
-                       cp_extra={"qi": qi, "checked": checked, "unfinished": unfinished})
+        try:
+            r = walk_pages(ctx, task, adapter, "search", query=queries[qi], start_cp=sub,
+                           cp_extra={"qi": qi, "checked": checked, "unfinished": unfinished})
+        except AdapterError as e:     # one bad search page shouldn't sink the others
+            unfinished.append(f"{queries[qi]} ({e})")
+            ctx.db.checkpoint(task["id"], {"qi": qi + 1, "checked": checked, "unfinished": unfinished})
+            continue
         checked += r["checked"]
         if not r["reached_end"]:
             unfinished.append(queries[qi])
