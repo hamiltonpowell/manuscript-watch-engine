@@ -150,3 +150,25 @@ def screen(text: str, index: AuthorIndex) -> ScreenResult:
     return ScreenResult(candidate, sorted(authors),
                         {"authors": {str(k): v for k, v in authors.items()}, "strong": strong[:10],
                          "weak": weak[:10], "clergy": clergy[:10], "rule": rule})
+
+
+TITLE_WORDS = {"rev", "reverend", "revd", "dr", "st", "saint", "sir", "the", "mr", "mrs", "bishop", "pastor",
+               "jr", "sr", "ii", "iii", "dd", "d d", "of", "and"}
+
+
+def whole_name_ids(name: str, index: "AuthorIndex") -> list[int]:
+    """Registered authors whose name accounts for the WHOLE name given (titles aside).
+    'Martin Luther King Jr.' is not 'Martin Luther'; 'T. E. Lawrence' is not 'Edward Lawrence'."""
+    t = fold(name)
+    strip = sorted(TITLE_WORDS - {"of", "and", "the", "d d"}, key=len, reverse=True)
+    t = re.sub(r"(?<![a-z])(" + "|".join(strip) + r")\.?(?![a-z])", " ", t)
+    t = re.sub(r"\s+", " ", t).strip(" ,")
+    out = []
+    if not index.regex:
+        return out
+    for m in index.regex.finditer(t):
+        rest = (t[:m.start()] + " " + t[m.end():])
+        words = [w for w in re.findall(r"[a-z]+", rest) if w not in TITLE_WORDS and len(w) > 1]
+        if not words:
+            out.extend(index.variant_to_ids.get(m.group(1), ()))
+    return sorted(set(out))

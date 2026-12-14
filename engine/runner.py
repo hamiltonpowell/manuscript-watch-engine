@@ -14,7 +14,7 @@ from .db import DB
 from .dedupe import find_match, manuscript_id, text_hash
 from .fetch import Fetcher
 from .lists import lists_for
-from .screen import AuthorIndex, fold, screen
+from .screen import AuthorIndex, fold, screen, whole_name_ids
 from .settings import Settings
 
 log = logging.getLogger("engine.run")
@@ -272,7 +272,7 @@ def h_classify(ctx, task):
     # The writer must be on the list by CODE's check of the name the AI read, not merely
     # because some listed name appears somewhere in the lot text.
     from .classify import PROMPT_VERSION, decide
-    known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
+    known_ids = whole_name_ids(raw.get("author") or "", ctx.index) if raw.get("author") else []
     d = decide(raw, listing, known_author=bool(known_ids))
     d.detail.update(model=raw.get("_model", ctx.classifier.model), prompt_version=PROMPT_VERSION,
                     listed_author_ids=known_ids)
@@ -310,7 +310,7 @@ LEAD_STATUS = "verification_lead"
 
 def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
     """Publish a find. lead=True: an uncertain item, shown only under 'Leads to verify'."""
-    author = (ctx.authors[known_ids[0]]["name"] if known_ids else None) or d.detail.get("author") or "Unknown"
+    author = d.detail.get("author") or (ctx.authors[known_ids[0]]["name"] if known_ids else None) or "Unknown writer"
     new_id = manuscript_id(src["name"], lot["external_id"])
     listing_text = (lot["title"] + " — " if lot["title"] else "") + desc
     on_lists = lists_for(author, d.detail.get("author"))
@@ -381,7 +381,7 @@ def enrich_published(ctx) -> list[dict]:
         desc = lot["description"] or ""
         listing = "\n".join(x for x in (lot["title"], desc, f"Seller: {src['name']}") if x)
         raw = ctx.classifier.ask(listing)
-        known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
+        known_ids = whole_name_ids(raw.get("author") or "", ctx.index) if raw.get("author") else []
         d = decide(raw, listing, known_author=bool(known_ids))
         d.detail.update(model=ctx.classifier.model, prompt_version=PROMPT_VERSION)
         if d.verdict == "no":

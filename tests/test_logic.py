@@ -153,3 +153,13 @@ def test_html_adapter_parses_lots_and_total():
 
 def test_parse_date():
     assert parse_date("Closes 14 March 2027 15:00", "Europe/London").tzinfo is not None
+
+
+def test_whole_name_matching():
+    from engine.screen import whole_name_ids
+    idx = AuthorIndex.build([(1, "Martin Luther", []), (2, "Charles Haddon Spurgeon", ["C. H. Spurgeon"])])
+    assert whole_name_ids("Martin Luther King Jr.", idx) == []
+    assert whole_name_ids("Martin Luther", idx) == [1]
+    assert whole_name_ids("Rev. C. H. Spurgeon", idx) == [2]
+    idx2 = AuthorIndex.build([(3, "Bernard of Clairvaux", [])])
+    assert whole_name_ids("St. Bernard of Clairvaux", idx2) == [3]
