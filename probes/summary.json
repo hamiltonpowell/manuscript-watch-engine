@@ -1,146 +1,138 @@
 [
   {
-    "url": "https://www.stargardt.de/en/",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.iaa-auctions.com/",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.universityarchives.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.lionheartautographs.com/",
+    "url": "https://www.lionheartautographs.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.lionheartautographs.com-03.html",
-    "bytes": 154169
+    "file": "www.lionheartautographs.com-00.html",
+    "bytes": 181
   },
   {
-    "url": "https://www.kotte-autographs.com/",
+    "url": "https://www.kotte-autographs.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.kotte-autographs.com-04.html",
-    "bytes": 18482
+    "file": "www.kotte-autographs.com-01.html",
+    "bytes": 18470
   },
   {
-    "url": "https://www.alexautographs.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.sethkaller.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://spink.com/",
+    "url": "https://www.jonathanahill.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "spink.com-07.html",
-    "bytes": 60990
+    "file": "www.jonathanahill.com-02.html",
+    "bytes": 1739
   },
   {
-    "url": "https://www.mullocksauctions.co.uk/",
+    "url": "https://www.baumanrarebooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.mullocksauctions.co.uk-08.html",
-    "bytes": 74882
+    "file": "www.baumanrarebooks.com-03.html",
+    "bytes": 230
   },
   {
-    "url": "https://www.mallams.co.uk/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.jonathanahill.com/",
+    "url": "https://www.historyforsale.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.jonathanahill.com-10.html",
-    "bytes": 78240
+    "file": "www.historyforsale.com-04.html",
+    "bytes": 80
   },
   {
-    "url": "https://www.forumrarebooks.com/",
-    "status": "blocked",
+    "url": "https://shapero.com/robots.txt",
+    "status": "ok",
     "code": 200,
-    "reason": "bot challenge / CAPTCHA page (not bypassed)",
-    "file": "www.forumrarebooks.com-11.html",
-    "bytes": 50926
+    "reason": "",
+    "file": "shapero.com-05.html",
+    "bytes": 3689
   },
   {
-    "url": "https://www.lesenluminures.com/",
+    "url": "https://www.quaritch.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.quaritch.com-06.html",
+    "bytes": 262
+  },
+  {
+    "url": "https://inlibris.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "inlibris.com-07.html",
+    "bytes": 318
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-08.html",
+    "bytes": 313
+  },
+  {
+    "url": "https://www.antiquates.co.uk/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.antiquates.co.uk-09.html",
+    "bytes": 2676
+  },
+  {
+    "url": "https://spink.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "spink.com-10.html",
+    "bytes": 23
+  },
+  {
+    "url": "https://www.mullocksauctions.co.uk/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.mullocksauctions.co.uk-11.html",
+    "bytes": 76
+  },
+  {
+    "url": "https://www.lesenluminures.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.lesenluminures.com-12.html",
-    "bytes": 43745
+    "bytes": 31625
   },
   {
-    "url": "https://www.lot-tissimo.com/",
+    "url": "https://www.schilbantiquarian.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.lot-tissimo.com-13.html",
-    "bytes": 148095
+    "file": "www.schilbantiquarian.com-13.html",
+    "bytes": 328
   },
   {
-    "url": "https://www.interencheres.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.bidsquare.com/",
+    "url": "https://greatsite.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.bidsquare.com-15.html",
-    "bytes": 271818
+    "file": "greatsite.com-14.html",
+    "bytes": 155
   },
   {
-    "url": "https://www.zvab.com/",
+    "url": "https://www.argosybooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.zvab.com-16.html",
-    "bytes": 275193
+    "file": "www.argosybooks.com-15.html",
+    "bytes": 1739
   },
   {
-    "url": "https://www.antiqbook.com/",
+    "url": "https://www.burnsiderarebooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.antiqbook.com-17.html",
-    "bytes": 70515
+    "file": "www.burnsiderarebooks.com-16.html",
+    "bytes": 1739
   }
 ]
