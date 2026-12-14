@@ -97,6 +97,9 @@ def main(argv: list[str]) -> int:
                    "l.verdict_detail->'quotes' as quotes from engine.publish_log p join engine.lots l on l.id = p.lot_id "
                    "order by p.at desc limit 20"):
             print("PUBLISHED", r)
+        for r in db.inventory():
+            if r["status"] == "verification_lead" or r["id"].startswith("mw-"):
+                print("SITE", {k: r[k] for k in ("id", "author", "status", "hidden")})
         for r in q("select runner, started_at, ended_at, status, stats - 'plan' as stats from engine.runs "
                    "order by id desc limit 5"):
             print("RUN", r)
