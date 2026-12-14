@@ -1,86 +1,22 @@
 [
   {
-    "url": "https://www.lot-tissimo.com/en-us/search?q=autograph+letter",
+    "url": "https://www.lot-tissimo.com/en-us/search-results?searchTerm=autograph+letter",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.lot-tissimo.com-00.html",
-    "bytes": 39976
+    "bytes": 967168
   },
   {
-    "url": "https://www.historyforsale.com/",
+    "url": "https://www.kotte-autographs.com/en/autographs/history/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.historyforsale.com-01.html",
-    "bytes": 201120
+    "file": "www.kotte-autographs.com-01.html",
+    "bytes": 245255
   },
   {
-    "url": "https://www.jonathanahill.com/pages/books?page=2",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.mullockjones.co.uk/auctions",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://auctions.dreweatts.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.kotte-autographs.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.kotte-autographs.com-05.html",
-    "bytes": 18491
-  },
-  {
-    "url": "https://spink.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "spink.com-06.html",
-    "bytes": 60990
-  },
-  {
-    "url": "https://www.lesenluminures.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.lesenluminures.com-07.html",
-    "bytes": 43745
-  },
-  {
-    "url": "https://www.schilbantiquarian.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.schilbantiquarian.com-08.html",
-    "bytes": 86159
-  },
-  {
-    "url": "https://www.argosybooks.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.argosybooks.com-09.html",
-    "bytes": 174512
-  },
-  {
-    "url": "https://www.burnsiderarebooks.com/",
+    "url": "https://www.schilbantiquarian.com/wp-sitemap.xml",
     "status": "retry",
     "code": 429,
     "reason": "HTTP 429 (rate limited)",
