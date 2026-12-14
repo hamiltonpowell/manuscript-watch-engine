@@ -1,26 +1,122 @@
 [
   {
-    "url": "https://www.lot-tissimo.com/en-us/search-results?searchTerm=autograph+letter",
+    "url": "https://www.jonathanahill.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.lot-tissimo.com-00.html",
-    "bytes": 967168
+    "file": "www.jonathanahill.com-00.html",
+    "bytes": 314
   },
   {
-    "url": "https://www.kotte-autographs.com/en/autographs/history/",
+    "url": "https://www.argosybooks.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.kotte-autographs.com-01.html",
-    "bytes": 245255
+    "file": "www.argosybooks.com-01.html",
+    "bytes": 458
   },
   {
-    "url": "https://www.schilbantiquarian.com/wp-sitemap.xml",
-    "status": "retry",
-    "code": 429,
-    "reason": "HTTP 429 (rate limited)",
+    "url": "https://www.historyforsale.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
     "file": null,
     "bytes": 0
+  },
+  {
+    "url": "https://spink.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.kotte-autographs.com/sitemap.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.kotte-autographs.com-04.html",
+    "bytes": 18500
+  },
+  {
+    "url": "https://www.rubylane.com/search?q=autograph+letter",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.rubylane.com-05.html",
+    "bytes": 8955
+  },
+  {
+    "url": "https://www.ebid.net/us/perl/search.cgi?words=autograph+letter",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.alibris.com/search/books?keyword=autograph+letter",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.abaa.org/search?keyword=autograph+letter",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://ilab.org/search?q=autograph+letter",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "ilab.org-09.html",
+    "bytes": 27
+  },
+  {
+    "url": "https://www.auctionzip.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.estatesales.net/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.estatesales.net-11.html",
+    "bytes": 152240
+  },
+  {
+    "url": "https://www.vialibri.net/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.vialibri.net-12.html",
+    "bytes": 50618
+  },
+  {
+    "url": "https://www.dorotheum.com/en/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.quaritch.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.quaritch.com-14.html",
+    "bytes": 262
   }
 ]
