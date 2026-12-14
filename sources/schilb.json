@@ -1,0 +1,16 @@
+{
+  "name": "Schilb Antiquarian",
+  "adapter": "html",
+  "crawl_delay_s": 8,
+  "supports_search": false,
+  "gap_note": "Reads Schilb's religion and manuscripts departments in full daily.",
+  "config": {
+    "search_url": "https://www.schilbantiquarian.com/product-category/{q}/page/{page}/",
+    "item_link_regex": "schilbantiquarian\\.com/product/([^/?#]+)/?$",
+    "sweep_queries": [
+      "religion",
+      "manuscripts"
+    ],
+    "max_pages": 60
+  }
+}
