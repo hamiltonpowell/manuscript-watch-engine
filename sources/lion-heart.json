@@ -1,0 +1,12 @@
+{
+  "name": "Lion Heart Autographs",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": false,
+  "config": {
+    "sitemap_index": "https://lionheartautographs.com/sitemap_index.xml",
+    "sitemap_child_regex": "autographs-sitemap",
+    "sitemap_url_regex": "lionheartautographs\\.com/autographs/[^/]+/?$",
+    "lot_id_regex": "/autographs/([^/]+)"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "INLIBRIS",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": false,
+  "config": {
+    "sitemap_index": "https://inlibris.com/sitemap_index.xml",
+    "sitemap_child_regex": "product-sitemap",
+    "sitemap_url_regex": "inlibris\\.com/.+",
+    "lot_id_regex": "inlibris\\.com/(?:[a-z]{2}/)?(?:item|product)?/?([^?#]+?)/?$"
+  }
+}

@@ -47,7 +47,7 @@ def dry_run(source: dict, fetcher: Fetcher) -> tuple[bool, str, dict]:
                 return False, "first catalogue page had no lots", info
             if page.stated_total is None:
                 info["warning"] = "lot count not found: catalogues can never be marked complete"
-        elif a.cfg.get("sitemap_urls"):
+        elif a.cfg.get("sitemap_urls") or a.cfg.get("sitemap_index"):
             entries = a.sitemap_entries()
             info["sitemap_items"] = len(entries)
             if not entries:

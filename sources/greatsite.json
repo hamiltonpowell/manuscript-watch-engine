@@ -1,0 +1,12 @@
+{
+  "name": "GreatSite",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": false,
+  "config": {
+    "sitemap_index": "https://greatsite.com/sitemap.xml",
+    "sitemap_child_regex": "product-sitemap",
+    "sitemap_url_regex": "greatsite\\.com/.+",
+    "lot_id_regex": "greatsite\\.com/(?:product/)?([^?#]+?)/?$"
+  }
+}

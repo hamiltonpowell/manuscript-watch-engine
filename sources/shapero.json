@@ -1,0 +1,12 @@
+{
+  "name": "Shapero",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": false,
+  "config": {
+    "sitemap_index": "https://shapero.com/sitemap.xml",
+    "sitemap_child_regex": "sitemap_products",
+    "sitemap_url_regex": "/products/[^/?#]+$",
+    "lot_id_regex": "/products/([^/?#]+)"
+  }
+}

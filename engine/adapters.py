@@ -305,10 +305,22 @@ def next_data_text(html: str, key: str, typename: str | None = None) -> str | No
 
 
 # -- sitemap mode (dealer stock published in XML sitemaps) -------------------------
+def _sitemap_files(self) -> list[str]:
+    files = list(self.cfg.get("sitemap_urls") or [])
+    if self.cfg.get("sitemap_index"):
+        xml = self._get(self.cfg["sitemap_index"], render=False).text
+        child = re.compile(self.cfg.get("sitemap_child_regex", r".*"))
+        for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml):
+            loc = loc.replace("&amp;", "&")
+            if child.search(loc):
+                files.append(loc)
+    return files
+
+
 def _sitemap_entries(self) -> list[tuple[str, str | None]]:
     out: list[tuple[str, str | None]] = []
     rx = re.compile(self.cfg.get("sitemap_url_regex", r".*"))
-    for sm in self.cfg["sitemap_urls"]:
+    for sm in _sitemap_files(self):
         xml = self._get(sm, render=False).text
         for m in re.finditer(r"<url>(.*?)</url>", xml, re.S):
             loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", m.group(1))
@@ -325,9 +337,21 @@ def _detail_lot(self, url: str) -> Lot:
     status = (_pick(soup, self.cfg.get("detail_status")) or "").lower() if self.cfg.get("detail_status") else ""
     if self.cfg.get("sold_regex") and re.search(self.cfg["sold_regex"], soup.get_text(" ", strip=True), re.I):
         status = status or "sold"
+    title = _pick(soup, self.cfg.get("detail_title", "h1"))
+    desc = _pick(soup, self.cfg["detail_desc"]) if self.cfg.get("detail_desc") else None
+    if not title or not desc:   # generic fallback for dealer pages: share tags + main text
+        def meta(p):
+            tag = soup.find("meta", attrs={"property": p}) or soup.find("meta", attrs={"name": p})
+            return tag.get("content") if tag else None
+        title = title or meta("og:title")
+        if not desc:
+            for t in soup(["script", "style", "nav", "header", "footer", "form", "noscript"]):
+                t.decompose()
+            main = soup.select_one("main") or soup.select_one("article") or soup.body
+            desc = " ".join(x for x in (meta("og:description") or meta("description"), _txt(main)) if x)[:5000]
     return Lot(external_id=m.group(1) if m else url, url=url,
-               title=_pick(soup, self.cfg.get("detail_title", "h1")),
-               description=_pick(soup, self.cfg.get("detail_desc")),
+               title=title,
+               description=desc,
                price=_pick(soup, self.cfg.get("detail_price")),
                availability="withdrawn" if "withdrawn" in status else "sold" if "sold" in status else "open")
 

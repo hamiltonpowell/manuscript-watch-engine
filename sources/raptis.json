@@ -1,0 +1,12 @@
+{
+  "name": "Raptis",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": false,
+  "config": {
+    "sitemap_index": "https://www.raptisrarebooks.com/sitemap_index.xml",
+    "sitemap_child_regex": "product-sitemap",
+    "sitemap_url_regex": "/product/[^/]+/?$",
+    "lot_id_regex": "/product/([^/]+)"
+  }
+}

@@ -127,7 +127,8 @@ def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None =
 def h_discover_sales(ctx, task):
     src = ctx.db.source(task["source_id"])
     adapter = make_adapter(src, ctx.fetcher)
-    if not adapter.cfg.get("sales_url") and (adapter.cfg.get("sweep_url") or adapter.cfg.get("sweep_queries")):
+    if not adapter.cfg.get("sales_url") and (adapter.cfg.get("sweep_url") or adapter.cfg.get("sweep_queries")
+                                             or adapter.cfg.get("sitemap_index") or adapter.cfg.get("sitemap_urls")):
         return h_sweep(ctx, task)   # houses best read as one 'all open lots' listing
     sales = adapter.discover_sales()
     new = 0
@@ -177,6 +178,9 @@ def sitemap_sweep(ctx, task, src, adapter):
         changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
         if (seen is None or changed) and url not in done:
             todo.append(url)
+    # Read the items whose web address already hints at a match first (author name or manuscript word).
+    todo.sort(key=lambda u: 0 if screen(u.replace("-", " ").replace("_", " ").replace("/", " "), ctx.index).author_ids
+              or re.search(r"autograph|manuscript|letter|sermon|holograph|diary|signed|handwritten", u, re.I) else 1)
     for i, url in enumerate(todo):
         ctx.check_time()
         try:
@@ -220,7 +224,7 @@ def adapter_date(s):
 def h_sweep(ctx, task):
     src = ctx.db.source(task["source_id"])
     adapter = make_adapter(src, ctx.fetcher)
-    if adapter.cfg.get("sitemap_urls"):
+    if adapter.cfg.get("sitemap_urls") or adapter.cfg.get("sitemap_index"):
         return sitemap_sweep(ctx, task, src, adapter)
     if adapter.cfg.get("sweep_queries"):
         return query_sweep(ctx, task, src, adapter)
