@@ -400,7 +400,16 @@ def restyle_existing(ctx, only_starred: bool = True) -> list[dict]:
     out = []
     for inv in ctx.db.inventory():
         m = ctx.db.get_manuscript(inv["id"])
-        if not m or (only_starred and not m["starred"]) or (m["evidence"] or {}).get("summary"):
+        if not m or (only_starred and not m["starred"]):
+            continue
+        ev = m["evidence"] or {}
+        if ev.get("summary"):   # already restyled: just bring the list tags up to date
+            new_lists = lists_for(m["author"])
+            if new_lists != ev.get("lists"):
+                ctx.db.publish({"id": m["id"], "author": m["author"], "description": m["description"],
+                                "listing_url": m["listing_url"], "seller": m["seller"], "price": m["price"],
+                                "closes_at": m["closes_at"], "status": None, "evidence": {"lists": new_lists}})
+                out.append({"id": m["id"], "author": m["author"], "lists_now": new_lists})
             continue
         url, page_text, image = m["listing_url"], "", None
         try:
