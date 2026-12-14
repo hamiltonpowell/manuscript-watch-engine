@@ -34,7 +34,7 @@ def dry_run(source: dict, fetcher: Fetcher) -> tuple[bool, str, dict]:
     a = make_adapter(source, fetcher)
     info: dict = {}
     try:
-        if source["kind"] == "auction":
+        if source["kind"] == "auction" and a.cfg.get("sales_url"):
             sales = a.discover_sales()
             info["sales_found"] = len(sales)
             if not sales:

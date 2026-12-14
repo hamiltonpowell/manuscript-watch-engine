@@ -127,6 +127,8 @@ def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None =
 def h_discover_sales(ctx, task):
     src = ctx.db.source(task["source_id"])
     adapter = make_adapter(src, ctx.fetcher)
+    if not adapter.cfg.get("sales_url") and (adapter.cfg.get("sweep_url") or adapter.cfg.get("sweep_queries")):
+        return h_sweep(ctx, task)   # houses best read as one 'all open lots' listing
     sales = adapter.discover_sales()
     new = 0
     for s in sales:

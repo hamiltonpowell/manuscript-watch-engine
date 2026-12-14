@@ -10,6 +10,6 @@
     "lot_id_regex": "/lot-detail/(\\d+)",
     "detail_desc": ".container-full .col-md-8",
     "detail_image": ".auction-item-detail-page img@src",
-    "max_pages": 400
+    "max_pages": 401
   }
 }
