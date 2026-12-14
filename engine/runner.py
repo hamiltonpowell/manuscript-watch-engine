@@ -9,7 +9,7 @@ import time
 import traceback
 
 from .adapters import AdapterError, Blocked, Retry, make_adapter
-from .classify import Classifier, RateLimited
+from .classify import Classifier, QuotaExhausted, RateLimited
 from .db import DB
 from .dedupe import find_match, manuscript_id, text_hash
 from .fetch import Fetcher
@@ -22,6 +22,10 @@ log = logging.getLogger("engine.run")
 
 class TimeUp(Exception):
     pass
+
+
+class AiPaused(Exception):
+    """AI allowance used up for today: hand the item back untouched for a later run."""
 
 
 class Context:
@@ -37,6 +41,7 @@ class Context:
         self.index = AuthorIndex.build([(r["id"], r["name"], r["aliases"]) for r in a])
         self._inventory = None
         self.config = db.config()
+        self.ai_exhausted = False
 
     def check_time(self, reserve_s: float = 120):
         if time.monotonic() > self.deadline - reserve_s:
@@ -253,8 +258,13 @@ def h_classify(ctx, task):
             log.info("detail page unavailable for lot %s: %s", lot["id"], e)
     listing = "\n".join(x for x in (lot["title"], desc, f"Price: {lot['price']}" if lot["price"] else None,
                                     f"Seller: {src['name']}") if x)
+    if ctx.ai_exhausted:
+        raise AiPaused()
     try:
         raw = ctx.classifier.ask(listing)
+    except QuotaExhausted:
+        ctx.ai_exhausted = True     # stop asking this run; the item waits, it is not dropped
+        raise AiPaused()
     except RateLimited as e:
         raise Retry(f"AI rate limit: {e}", 300)
     # The writer must be on the list by CODE's check of the name the AI read, not merely
@@ -262,7 +272,8 @@ def h_classify(ctx, task):
     from .classify import PROMPT_VERSION, decide
     known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
     d = decide(raw, listing, known_author=bool(known_ids))
-    d.detail.update(model=ctx.classifier.model, prompt_version=PROMPT_VERSION, listed_author_ids=known_ids)
+    d.detail.update(model=raw.get("_model", ctx.classifier.model), prompt_version=PROMPT_VERSION,
+                    listed_author_ids=known_ids)
     ctx.db.set_verdict(lot["id"], d.verdict, d.detail, d.detail["model"], d.detail["prompt_version"])
     ctx.stats["classified"] += 1
     ctx.stats[d.verdict] += 1
@@ -372,6 +383,8 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
     deadline = start + settings.time_budget_min * 60
     rid, legacy = db.run_start(settings.worker_name)
     plan = db.enqueue_cycle()
+    db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now()
+             where kind = 'classify' and state = 'dead' and last_error like 'AI rate limit%%'""")
     classifier = (Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
                              settings.llm_min_interval_s) if settings.llm_api_key else None)
     ctx = Context(db, settings, fetcher or Fetcher(settings.user_agent), classifier, deadline, rid)
@@ -394,6 +407,10 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                 db.release(task["id"])
                 ctx.stats["released"] += 1
                 break
+            except AiPaused:
+                db.release(task["id"])
+                db.q("update engine.tasks set not_before = now() + interval '2 hours' where id = %s", (task["id"],))
+                ctx.stats["ai_paused"] = ctx.stats.get("ai_paused", 0) + 1
             except Blocked as e:
                 db.complete(task["id"], "blocked", {"reason": str(e)})
                 ctx.stats["blocked"] += 1

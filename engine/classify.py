@@ -14,7 +14,7 @@ import httpx
 
 from .screen import fold
 
-PROMPT_VERSION = "2026-12-12.2"
+PROMPT_VERSION = "2026-12-14.1"
 
 SYSTEM = """You are a rare-manuscripts cataloguing expert helping a private collector.
 The collector wants ORIGINAL HANDWRITING physically written by Protestant ministers,
@@ -37,6 +37,7 @@ Judge ONLY from the listing text. Do not guess. Reply with ONE JSON object, no p
 {
  "author": "person whose handwriting this is, or null",
  "protestant_christian_author": "yes" | "no" | "unclear",
+ "writer_is_clergy": "yes" | "no" | "unclear"   (is the WRITER himself/herself a minister, preacher, missionary, theologian or hymnwriter? the recipient does not count),
  "handwriting": "confirmed_author_hand" | "attributed" | "uncertain" | "secretarial" | "copy" | "printed" | "not_applicable",
  "signature_only": true | false,
  "item_type": "letter|sermon|diary|notebook|hymn|annotated_book|draft|archive|fragment|music|document|other",
@@ -107,7 +108,7 @@ def decide(model_out: dict, description: str, known_author: bool) -> Decision:
     if hand == "confirmed_author_hand" and hq_good:
         if known_author:
             return out("yes", "listed author's own hand, supported by verified quote")
-        if who == "yes" and CLERGY_EVIDENCE.search(fold(description)):
+        if who == "yes" and model_out.get("writer_is_clergy") == "yes" and CLERGY_EVIDENCE.search(fold(description)):
             return out("yes", "clergy author's own hand (not on list), supported by verified quote")
         return out("maybe", "handwritten, but the writer is not on the list — needs your judgement")
     if hand == "confirmed_author_hand":
@@ -139,19 +140,35 @@ class Classifier:
         self._last = 0.0
         self.client = client or httpx.Client(timeout=90)
 
+    FALLBACKS = ["gemini-flash-lite-latest"]
+
     def ask(self, listing: str) -> dict:
+        """Try the main model; if its free daily quota is used up, try the fallback models."""
+        last = None
+        for m in [self.model] + [f for f in self.FALLBACKS if f != self.model and "gemini" in self.model]:
+            try:
+                out = self._ask(listing, m)
+                out["_model"] = m
+                return out
+            except QuotaExhausted as e:
+                last = e
+        raise last
+
+    def _ask(self, listing: str, model: str) -> dict:
         if not self.key:
             raise RuntimeError("MW_LLM_API_KEY is not set")
         wait = self._last + self.min_interval - time.monotonic()
         if wait > 0:
             time.sleep(wait)
         self._last = time.monotonic()
-        body = {"model": self.model, "temperature": 0,
+        body = {"model": model, "temperature": 0,
                 "response_format": {"type": "json_object"},
                 "messages": [{"role": "system", "content": SYSTEM},
                              {"role": "user", "content": "LISTING:\n" + listing[:12000]}]}
         r = self.client.post(self.base + "chat/completions", json=body,
                              headers={"Authorization": f"Bearer {self.key}"})
+        if r.status_code == 429 and ("quota" in r.text.lower() or "exhausted" in r.text.lower()):
+            raise QuotaExhausted(f"{model}: daily AI quota used up")
         if r.status_code == 429 or r.status_code >= 500:
             raise RateLimited(f"HTTP {r.status_code}: {r.text[:200]}")
         r.raise_for_status()
@@ -167,3 +184,7 @@ class Classifier:
 
 class RateLimited(Exception):
     pass
+
+
+class QuotaExhausted(RateLimited):
+    """Free daily allowance used up: wait for tomorrow, never give up on the item."""

@@ -45,7 +45,9 @@ def test_initials_do_not_match_inside_other_initials():
 def test_unlisted_writer_needs_clergy_evidence():
     out = _out()
     assert decide(out, "James Elroy Flecker, autograph letter signed, written entirely in his hand", False).verdict == "maybe"
-    assert decide(out, "Rev. X, rector of Y, autograph letter, written entirely in his hand", False).verdict == "yes"
+    assert decide(_out(writer_is_clergy="yes"), "Rev. X, rector of Y, autograph letter, written entirely in his hand", False).verdict == "yes"
+    # a layman writing TO a clergyman is not enough
+    assert decide(_out(writer_is_clergy="no"), "Southey, autograph letter to Rev. Elmsley, written entirely in his hand", False).verdict == "maybe"
 
 
 def test_surname_alone_does_not_match_common_words():
