@@ -1,0 +1,3081 @@
+
+
+
+<!doctype html>
+<html lang="en-gb" class="en-gb">
+
+<head>
+
+        <script type="text/javascript" src="https://566d175d0f25.edge.sdk.awswaf.com/566d175d0f25/86bced2c7375/challenge.js" defer></script>
+    
+        
+            <script src="https://cdn-ukwest.onetrust.com/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="11ed1d22-0816-42a4-b1a1-621ef0129f26">
+            </script>
+        
+    <script type="text/javascript">
+        var gapPerformanceConsentOnLoad = false;
+
+        function gapHasOneTrustPerformanceConsent() {
+            try {
+                if (typeof OnetrustActiveGroups !== 'undefined' && OnetrustActiveGroups) {
+                    return OnetrustActiveGroups.indexOf('C0002') !== -1;
+                }
+                var consentMatch = document.cookie.match(/(?:^|;\s*)OptanonConsent=([^;]*)/);
+                if (!consentMatch) {
+                    return false;
+                }
+                var decoded = decodeURIComponent(consentMatch[1]);
+                return /C0002(:|%3A)1/.test(decoded);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        var GAP_CONSENT_REVOKE_RELOAD_GUARD = 'gap_consent_reload_revoked';
+        var GAP_CONSENT_REVOKE_RELOAD_VALUE = '1';
+        var GAP_CONSENT_REVOKE_RELOAD_MAX_AGE_SECONDS = 120;
+
+        function gapIsSessionStorageAvailable() {
+            if (typeof window.sessionStorage === 'undefined' || window.sessionStorage === null) {
+                return false;
+            }
+            try {
+                var testKey = '__gap_storage_test__';
+                window.sessionStorage.setItem(testKey, GAP_CONSENT_REVOKE_RELOAD_VALUE);
+                window.sessionStorage.removeItem(testKey);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function gapGetConsentRevokeReloadFromSessionStorage() {
+            if (!gapIsSessionStorageAvailable()) {
+                return '';
+            }
+            return window.sessionStorage.getItem(GAP_CONSENT_REVOKE_RELOAD_GUARD) || '';
+        }
+
+        function gapGetConsentRevokeReloadFromCookie() {
+            if (typeof GetCookie === 'function') {
+                return GetCookie(GAP_CONSENT_REVOKE_RELOAD_GUARD);
+            }
+            return '';
+        }
+
+        function gapSetConsentRevokeReloadCookie(value) {
+            if (typeof SetCookieWithMaxAge !== 'function') {
+                return;
+            }
+            var maxAge = value
+                ? (typeof GAP_COOKIE_MAX_AGE_TWO_MINUTES !== 'undefined' ? GAP_COOKIE_MAX_AGE_TWO_MINUTES : GAP_CONSENT_REVOKE_RELOAD_MAX_AGE_SECONDS)
+                : 0;
+            SetCookieWithMaxAge(GAP_CONSENT_REVOKE_RELOAD_GUARD, value, maxAge);
+        }
+
+        function gapHasConsentRevokeReloadAttempted() {
+            return gapGetConsentRevokeReloadFromSessionStorage() === GAP_CONSENT_REVOKE_RELOAD_VALUE
+                || gapGetConsentRevokeReloadFromCookie() === GAP_CONSENT_REVOKE_RELOAD_VALUE;
+        }
+
+        function gapMarkConsentRevokeReloadAttempted() {
+            if (gapIsSessionStorageAvailable()) {
+                window.sessionStorage.setItem(GAP_CONSENT_REVOKE_RELOAD_GUARD, GAP_CONSENT_REVOKE_RELOAD_VALUE);
+            }
+            // Cookie survives reload when sessionStorage is unavailable.
+            gapSetConsentRevokeReloadCookie(GAP_CONSENT_REVOKE_RELOAD_VALUE);
+        }
+
+        function gapClearConsentRevokeReloadGuard() {
+            if (gapIsSessionStorageAvailable()) {
+                window.sessionStorage.removeItem(GAP_CONSENT_REVOKE_RELOAD_GUARD);
+            }
+            gapSetConsentRevokeReloadCookie('');
+        }
+
+        // Grant at runtime: inject Amplitude + GTM client-side (no reload — avoids OptanonConsent cookie race).
+        // GTM drives Revive homepage banners; omitting it leaves #ads-slider-homepage empty when the
+        // server baked gapPerformanceConsentOnLoad=false despite C0002 already being granted (GAP-11858).
+        // Revoke at runtime: reload so server stops emitting consent-gated scripts.
+        function OptanonWrapper() {
+            var currentConsent = gapHasOneTrustPerformanceConsent();
+            if (gapPerformanceConsentOnLoad === currentConsent) {
+                gapClearConsentRevokeReloadGuard();
+                return;
+            }
+
+            if (currentConsent && !gapPerformanceConsentOnLoad) {
+                if (typeof window.gapInjectAmplitudeAfterConsent === 'function') {
+                    window.gapInjectAmplitudeAfterConsent();
+                }
+                if (typeof window.gapInjectGtmAfterConsent === 'function') {
+                    window.gapInjectGtmAfterConsent();
+                }
+                return;
+            }
+
+            if (gapHasConsentRevokeReloadAttempted()) {
+                return;
+            }
+
+            gapMarkConsentRevokeReloadAttempted();
+            window.location.reload();
+        }
+    </script>
+
+  
+    
+
+
+
+    <script>
+        window.gapLogAmplitudeError = function (context, err) {
+            if (!window.console || typeof window.console.error !== 'function') {
+                return;
+            }
+            try {
+                console.error('[Amplitude] ' + context, err);
+            } catch (logErr) {
+                try { console.error('[Amplitude] Failed to write Amplitude error log.', logErr); } catch (_) {}
+            }
+        };
+
+        window.gapAmplitudeConfig = {
+            apiKey: "d8418866d2392bb9caec181e3e3888d1",
+            region: 'US',
+            enabled: true,
+            clientScriptUrl: '/scripts/telemetry/amplitude.client.js',
+            debug: false,
+            pageViewedProps: {"Page Type":"Homepage"},
+            customerId: "",
+            isAuthenticated: false,
+            authStatus: 'anonymous',
+            baseProps: {"Page Type":"Homepage","Site Locale":"en-GB","Is Logged In":"False"},
+            clientHints: null,
+            forItem: null,
+            autowire: null,
+            pipeline: ""
+        };
+        window.gapAmplitudeConfig.httpApiUrl = window.gapAmplitudeConfig.region === 'EU'
+            ? 'https://api.eu.amplitude.com/2/httpapi'
+            : 'https://api2.amplitude.com/2/httpapi';
+        window.gapAmplitudeConfig.cdnBaseUrl = window.gapAmplitudeConfig.region === 'EU'
+            ? 'https://cdn.eu.amplitude.com'
+            : 'https://cdn.amplitude.com';
+        try { window.gapAmplitudeConfig.clientHints = null; } catch (e) { window.gapAmplitudeConfig.clientHints = null; window.gapLogAmplitudeError('Failed to parse client hints config.', e); }
+        try { window.gapAmplitudeConfig.forItem = null; } catch (e) { window.gapAmplitudeConfig.forItem = null; window.gapLogAmplitudeError('Failed to parse per-item Amplitude config.', e); }
+        try { window.gapAmplitudeConfig.autowire = null; } catch (e) { window.gapAmplitudeConfig.autowire = null; window.gapLogAmplitudeError('Failed to parse Amplitude autowire config.', e); }
+
+        window.gapExposeAmplitudeConfigGlobals = function () {
+            var c = window.gapAmplitudeConfig;
+            window.GapAmplitudeApiKey = c.apiKey;
+            window.GapAmplitudeRegion = c.region;
+            window.GapAmplitudeEnabled = c.enabled;
+            window.GapAmplitudeHttpApiUrl = c.httpApiUrl;
+            window.GapAmplitudeClientScriptUrl = c.clientScriptUrl;
+            window.gapAmplitudeDebug = c.debug;
+            window.amplitudeDebug = c.debug;
+            window.gapAmplitudePageViewedProps = c.pageViewedProps;
+            window.gapAmplitudeCustomerId = c.customerId;
+            window.gapAmplitudeIsAuthenticated = c.isAuthenticated;
+            window.gapAmplitudeAuthStatus = c.authStatus;
+            window.gapAmplitudeBaseProps = c.baseProps;
+            window.gapAmplitudeClientHints = c.clientHints;
+            window.gapAmplitudeForItem = c.forItem;
+            window.gapAmplitudeAutowire = c.autowire;
+            window.gapAmplitudePipeline = c.pipeline;
+            window.AmplitudePipeline = c.pipeline || '';
+            window.AmplitudeAutowire = c.autowire || null;
+        };
+        window.gapExposeAmplitudeConfigGlobals();
+
+        try {
+            if (document.documentElement && window.gapAmplitudeConfig.pipeline) {
+                document.documentElement.setAttribute('data-amplitude-pipeline', window.gapAmplitudeConfig.pipeline);
+            }
+        } catch (e) { window.gapLogAmplitudeError('Failed to set Amplitude pipeline data attribute.', e); }
+
+        window.gapBootstrapAmplitudeClientHints = function () {
+            if (window.__gapAmplitudeClientHintsBootstrapped) {
+                return;
+            }
+
+            var cfg = window.gapAmplitudeConfig;
+            var pipeline = cfg.pipeline || window.AmplitudePipeline || '';
+            if (pipeline !== 'client-hints' || typeof window.amplitude === 'undefined') {
+                return;
+            }
+
+            var bootstrapCfg = {
+                enabled: true,
+                apiKey: cfg.apiKey,
+                baseProps: cfg.baseProps || {},
+                clientHints: cfg.clientHints || {},
+                perItem: cfg.forItem || {},
+                autowire: cfg.autowire || [],
+                pipeline: pipeline,
+                debug: cfg.debug
+            };
+            var tries = 0;
+            function tryBootstrap() {
+                var ok = (window.Gap && Gap.Portal && Gap.Portal.UI && Gap.Portal.UI.Amplitude && typeof Gap.Portal.UI.Amplitude.bootstrap === 'function');
+                if (ok) {
+                    window.__gapAmplitudeClientHintsBootstrapped = true;
+                    Gap.Portal.UI.Amplitude.bootstrap(bootstrapCfg);
+                } else if (tries < 50) {
+                    tries++;
+                    if (cfg.debug && tries === 1) {
+                        try { console.log('[Amplitude] waiting for telemetry script to load...'); } catch (e) { window.gapLogAmplitudeError('Failed to log telemetry script wait message.', e); }
+                    }
+                    setTimeout(tryBootstrap, 100);
+                } else if (cfg.debug) {
+                    try { console.warn('[Amplitude] telemetry script not available; skipping bootstrap'); } catch (e) { window.gapLogAmplitudeError('Failed to log telemetry script unavailable warning.', e); }
+                }
+            }
+            tryBootstrap();
+        };
+
+        window.gapSetAmplitudeCookies = function () {
+            if (!window.amplitude) {
+                window.gapLogAmplitudeError('Skipping Amplitude cookie sync: SDK not loaded.');
+                return;
+            }
+            if (typeof SetCookieWithMaxAge !== 'function') {
+                window.gapLogAmplitudeError('Skipping Amplitude cookie sync: SetCookieWithMaxAge unavailable (global-libs not loaded yet).');
+                return;
+            }
+            var cfg = window.gapAmplitudeConfig;
+            var deviceId = window.amplitude.getDeviceId();
+            var sessionId = window.amplitude.getSessionId();
+            var userId = window.amplitude.getUserId();
+
+            if (deviceId) {
+                SetCookieWithMaxAge('AmplitudeDeviceId', deviceId, GAP_COOKIE_MAX_AGE_ONE_YEAR);
+            }
+            if (sessionId) {
+                SetCookieWithMaxAge('AmplitudeSessionId', sessionId, GAP_COOKIE_MAX_AGE_ONE_HOUR);
+            }
+            SetCookieWithMaxAge('AmplitudeUserId', userId || '', GAP_COOKIE_MAX_AGE_ONE_YEAR);
+            SetCookieWithMaxAge('AmplitudeAuthStatus', cfg.authStatus, GAP_COOKIE_MAX_AGE_ONE_YEAR);
+        };
+
+        window.gapHasAmplitudeUserChanged = function () {
+            var cfg = window.gapAmplitudeConfig;
+            var currentCustomerId = cfg.customerId || '';
+            var storedCustomerId = typeof GetCookie === 'function' ? GetCookie('AmplitudeCurrentUserId') : '';
+            try {
+                storedCustomerId = decodeURIComponent(storedCustomerId);
+            } catch (e) {
+                window.gapLogAmplitudeError('Failed to decode AmplitudeCurrentUserId cookie.', e);
+                return false;
+            }
+            return currentCustomerId !== storedCustomerId;
+        };
+
+        window.gapSetAmplitudeCurrentUserIdCookie = function () {
+            if (typeof SetCookieWithMaxAge !== 'function') {
+                window.gapLogAmplitudeError('Skipping AmplitudeCurrentUserId cookie write: SetCookieWithMaxAge unavailable (global-libs not loaded yet).');
+                return;
+            }
+            var currentCustomerId = window.gapAmplitudeConfig.customerId || '';
+            SetCookieWithMaxAge('AmplitudeCurrentUserId', currentCustomerId, GAP_COOKIE_MAX_AGE_ONE_YEAR, { encodeValue: true });
+        };
+
+        window.gapCheckAmplitudeUserChange = function () {
+            if (!window.gapHasAmplitudeUserChanged()) {
+                return;
+            }
+            window.gapSetAmplitudeCurrentUserIdCookie();
+        };
+
+        // Mirror SDK device/session/user IDs to cookies for server-side AmplitudeService.
+        // Runs once per page after init (deferred to DOMContentLoaded when global-libs is not ready yet).
+        window.gapSyncAmplitudeCookies = function () {
+            window.gapCheckAmplitudeUserChange();
+            window.gapSetAmplitudeCookies();
+        };
+
+        window.gapScheduleAmplitudeCookieSync = function () {
+            if (window.__gapAmplitudeCookieSyncWired) { return; }
+            window.__gapAmplitudeCookieSyncWired = true;
+            if (document.readyState === 'loading') {
+                function onDomReady() {
+                    document.removeEventListener('DOMContentLoaded', onDomReady);
+                    window.gapSyncAmplitudeCookies();
+                }
+                document.addEventListener('DOMContentLoaded', onDomReady);
+            } else {
+                window.gapSyncAmplitudeCookies();
+            }
+        };
+
+        window.gapInitAmplitude = function () {
+            if (window.__gapAmplitudeInited) {
+                return;
+            }
+            if (typeof window.amplitude === 'undefined') {
+                window.gapLogAmplitudeError('Skipping Amplitude init: SDK not loaded.');
+                return;
+            }
+            window.__gapAmplitudeInited = true;
+
+            var cfg = window.gapAmplitudeConfig;
+            var pageViewEnrichment = {
+                name: 'page-view-enrichment',
+                type: 'enrichment',
+                setup: function () { return undefined; },
+                execute: function (event) {
+                    var pageViewedProps = cfg.pageViewedProps || {};
+                    if (event && event.event_type === '[Amplitude] Page Viewed') {
+                        event.event_properties = event.event_properties || {};
+                        for (var key in pageViewedProps) {
+                            if (pageViewedProps.hasOwnProperty(key)) {
+                                event.event_properties[key] = pageViewedProps[key];
+                            }
+                        }
+                    }
+                    return event;
+                }
+            };
+
+            if (typeof window.amplitude.add === 'function') {
+                window.amplitude.add(pageViewEnrichment);
+            }
+
+            var initOptions = {
+                deviceId: (window.gapResolveAmplitudeDeviceId ? window.gapResolveAmplitudeDeviceId() : undefined),
+                fetchRemoteConfig: true,
+                autocapture: {
+                    attribution: true,
+                    elementInteractions: false,
+                    fileDownloads: false,
+                    formInteractions: false,
+                    pageViews: true,
+                    sessions: false
+                }
+            };
+            if (cfg.region === 'EU') {
+                initOptions.serverZone = 'EU';
+            }
+
+            window.amplitude.init(cfg.apiKey, initOptions);
+
+            if (cfg.isAuthenticated && cfg.customerId) {
+                window.amplitude.setUserId(cfg.customerId);
+            } else {
+                window.amplitude.setUserId(null);
+            }
+
+            window.gapScheduleAmplitudeCookieSync();
+        };
+
+        window.gapLoadAmplitudeScript = function (src) {
+            return new Promise(function (resolve) {
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = false;
+                s.onload = function () { resolve(); };
+                s.onerror = function (err) {
+                    window.gapLogAmplitudeError('Failed to load Amplitude script: ' + src, err);
+                    resolve();
+                };
+                (document.head || document.documentElement).appendChild(s);
+            });
+        };
+
+        window.gapFinishAmplitudeConsentInjection = function () {
+            if (typeof window.gapInitAmplitude === 'function') {
+                window.gapInitAmplitude();
+            }
+            if (typeof window.gapBootstrapAmplitudeClientHints === 'function') {
+                window.gapBootstrapAmplitudeClientHints();
+            }
+            if (typeof window.gapOnHomepageAmplitudeWireReady === 'function') {
+                window.gapOnHomepageAmplitudeWireReady(function () {
+                    window.gapWireHomepageAmplitudeClickListeners();
+                });
+            } else {
+                window.__gapPendingHomepageWire = true;
+            }
+        };
+
+        window.gapInjectAmplitudeAfterConsent = function () {
+            if (window.__gapAmplitudeInjected) { return; }
+            var cfg = window.gapAmplitudeConfig;
+            if (!cfg.enabled || !cfg.apiKey) { return; }
+            window.__gapAmplitudeInjected = true;
+
+            Promise.all([
+                window.gapLoadAmplitudeScript(cfg.cdnBaseUrl + '/script/' + cfg.apiKey + '.experiment.js'),
+                window.gapLoadAmplitudeScript(cfg.cdnBaseUrl + '/script/' + cfg.apiKey + '.js')
+            ]).then(function () {
+                return window.gapLoadAmplitudeScript(cfg.clientScriptUrl);
+            }).then(function () {
+                window.gapExposeAmplitudeConfigGlobals();
+                window.gapFinishAmplitudeConsentInjection();
+            }).catch(function (e) {
+                window.gapLogAmplitudeError('Failed to inject Amplitude after consent.', e);
+            });
+        };
+    </script>
+ 
+    <!-- LegacyLayout - so you know which layout is being used, since there seem to be two -->
+    <!-- 3.1.0.1645 -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, minimal-ui" />
+    <meta name="author" content="lot-tissimo.com" />
+
+    <link href="https://www.googletagmanager.com" rel="dns-prefetch" />
+<link href="https://www.googletagmanager.com" rel="preconnect" />
+<link href="https://images.lot-tissimo.com" rel="dns-prefetch" />
+<link href="https://iamges.lot-tissimo.com" rel="preconnect" />
+<link href="https://cdn-ukwest.onetrust.com" rel="dns-prefetch" />
+<link href="https://cdn-ukwest.onetrust.com" rel="preconnect" />
+<link href="https://d3ig5huo60oqn.cloudfront.net" rel="dns-prefetch" />
+<link href="https://d3ig5huo60oqn.cloudfront.net" rel="preconnect" />
+<link href="https://portal-assets.azureedge.net" rel="dns-prefetch" />
+<link href="https://portal-assets.azureedge.net" rel="preconnect" />
+<link href="https://az416426.vo.msecnd.net" rel="dns-prefetch" />
+<link href="https://az416426.vo.msecnd.net" rel="preconnect" />
+<link href="https://static.zdassets.com" rel="dns-prefetch" />
+<link href="https://static.zdassets.com" rel="preconnect" />
+
+    
+        <link rel="canonical" href="https://www.lot-tissimo.com/en-gb"/>
+
+
+
+
+    
+    
+    
+    <meta name="description" content="Bid online for collectables and antiques at the Web&amp;#32s No.1 online auction site.   Over 100,000 live lots each day!" />
+    <meta name="keyword" content="antiques, auction, online auctions, auction house, collectables, auctioneers, live auctions, buy to auction, bidding site, auction software" />
+
+    <meta property="og:image" content="https://www.lot-tissimo.com/Content/LT/images/site-logo.png"/>
+
+    <title class="notranslate">lot-tissimo - Your Auction Portal, Catalogues, Auctions</title>
+
+    <!-- Data Layer -->
+    <script src="/scripts/abhelper.js?v=639325059826576522"></script>
+<!-- google data layer --->
+<script> window.dataLayer = window.dataLayer || []; 
+window.dataLayer.push({
+"loggedIn" : "False",
+"pageType" : "Homepage",
+"modelName" : "HomePage",
+"platformCode" : "LT",
+"referrer" : "",
+"reskinAuctionRegFlow" : "False",
+"reskinHomepage" : "False",
+"reskinSearchResults" : "False",
+"reskinAuctionCalendar" : "False",
+"reskinAuctionCatalogue" : "False",
+"reskinCurrentLotsTimed" : "False",
+"reskinCurrentLotsLiveCompetitive" : "False",
+"reskinCurrentLotsLiveAutoBid" : "False",
+"reskinCurrentLotsCatalogue" : "False",
+"reskinCurrentLotsTender" : "False",
+"reskinExpiredLots" : "False",
+"reskinAuctioneerDirectory" : "False",
+"reskinPriceGuide" : "False",
+"reskinHeaderFooter" : "False",
+"enhancedSearch" : "False",
+});
+
+           
+          processValues([['globalId','uid'],
+                         ['lastActivity','timeout'],
+                         ['sessionNumber','session'],                  
+                         ['pageNumber','counter'],
+                         ['sessionId','sessionid'],
+                         ['userId','mirror'],
+                         ['userStatus','userStatus'],
+                         ['auctionAlerts','mirror'],
+                         ['watchedItems','mirror']]);
+         // check if we have event to fire
+         //
+         // export processValue for other scripts to add values to ls and datalayer
+        window.processValue = processValue;
+
+            
+
+</script>
+
+    <!-- end data layer  -->
+
+    <script src="/en-gb/script-resources.js?v=639325059826576522"></script>
+
+
+    <!-- TODO: Rename this file to _CookieConsentManager.cshtml and all references. GoogleOptimise is a legacy name for
+when this file was started with Google Optimize + Universal Analytics, which was deprecated in 2023. Was replaced by
+Google Analytics 4 (GA4). -->
+
+<script>
+    window.GA_TRACKING = {
+        COOKIE_GROUPS: {
+            PERFORMANCE: 'C0002',
+            FUNCTIONAL: 'C0003',
+            TARGETING: 'C0004'
+        }
+    };
+</script>
+
+
+
+<script type="text/javascript">
+    window.COOKIE_CONFIG = window.COOKIE_CONFIG || {};
+    window.COOKIE_CONFIG.BLOCKED_COOKIES = {
+        FUNCTIONAL: ["VISITOR_INFO1_LIVE","__zlcid","__zlcmid","__zlcstore","beta","clerk-log-email","deviceType","esOptOut","firedEventIds","gap-lot","i-bidder-search-option","kameleoonVisitorCode","lidc","popup-accepted","rxVisitor"],
+        PERFORMANCE: ["AMP_*","AmplitudeAuthStatus","AmplitudeCurrentUserId","AmplitudeDeviceId","AmplitudeSessionId","AmplitudeUserId","AmplitudeVisitorCode","AnalyticsSyncHistory","YSC","_dd_s","_ga*","_gcl*","_gid","_hjAbsoluteSessionInProgress","_hjFirstSeen","_hjIncludedInSessionSample","_hjSessionUser_1090032","_hjSession_1090032","_hjTLDTest","_zdshared_user_session_analytics","dtCookie","dtPC","dtSa","rxvt","ubpv","ubvs","ubvt","zte2095"],
+        TARGETING: ["AMP_*","AWSALB*","CONSENT","NID","VISITOR_INFO1_LIVE","VISITOR_PRIVACY_METADATA","YSC","__Secure-BUCKET","__Secure-ROLLOUT_TOKEN","__Secure-YEC","__Secure-YNID","_fbp","awxxxx","bcookie","bscookie","li_sugr"],
+        OTHERS: ["li_gc","_zlcstore","VISITOR_PRIVACY_METADATA","TESTCOOKIESENABLED","li_sugr","catbanner","beta","fm-websync-*","globalId","firedEventIds","AnalyticsSyncHistory","hpbanner","i-bidder-search-option","personalisationGroupsNumberOfVisitsSessionStarted","_dd_s","popup-accepted","_detectRootDomain"]
+    };
+</script>
+<script type="text/javascript">
+    const CookieGroups = {
+        FUNCTIONAL: 'FUNCTIONAL',
+        PERFORMANCE: 'PERFORMANCE',
+        TARGETING: 'TARGETING',
+        OTHERS: 'OTHERS'
+};
+</script>
+
+
+
+    <script>
+        if (localStorage.getItem('disableCookieMonitoring') === 'true') {
+            window.startCookieMonitoring = function() { 
+            };
+            window.OnConsentChanged = function() {
+            };
+        } else {
+            // Lists the other Top level domains (other than ".com"), which is only applicable for co.uk (from bidspotter.co.uk)
+            // This is needed because native hostname parsing treats co.uk as a possible domain from www.bidspotter.co.uk, which browsers reject as a cookie domain.
+            // So we need to check for this domain specifically and rewrite it to a correct full domain if found.
+            const multiPartPublicSuffixes = ['co.uk'];
+
+            // Returns domain variants from the browser url
+            // ie: www.bidspotter.co.uk will return ['', '.bidspotter.co.uk', 'bidspotter.co.uk', 'www.bidspotter.co.uk']
+            function getCookieDomains() {
+                const rootDomain = getRootCookieDomain(window.location.hostname);
+                return ['', '.' + rootDomain, rootDomain, window.location.hostname];
+            }
+
+            // Derives the cookie domain attribute from the hostname
+            // Third-party scripts (GTM, AWS WAF, Facebook) often guess wrong domains
+            // If domain is www.bidspotter.co.uk, some scripts will guess every iteration of the domain:
+            //   .www.bidspotter.co.uk, www.bidspotter.co.uk, .bidspotter.co.uk, bidspotter.co.uk, .co.uk, co.uk
+            //   However, .www.* and .co.uk and co.uk are invalid domain values
+            // Examples:
+            //   www.bidspotter.co.uk     -> bidspotter.co.uk
+            //   staging.bidspotter.co.uk -> bidspotter.co.uk
+            //   www.bidspotter.com       -> bidspotter.com
+            //   bidspotter.com           -> bidspotter.com
+            function getRootCookieDomain(hostname) {
+                const lowerHostname = hostname.toLowerCase();
+                for (const suffix of multiPartPublicSuffixes) {
+                    if (lowerHostname === suffix || lowerHostname.endsWith('.' + suffix)) {
+                        const prefix = lowerHostname.slice(0, -(suffix.length + 1));
+                        const label = prefix.split('.').pop();
+                        return label ? label + '.' + suffix : suffix;
+                    }
+                }
+                const parts = lowerHostname.split('.');
+                return parts.length > 2 ? parts.slice(1).join('.') : lowerHostname;
+            }
+
+            // Rewrites invalid "domain=" attributes
+            // www.bidspotter.co.uk is split into [.www.bidspotter.co.uk, www.bidspotter.co.uk, .bidspotter.co.uk, bidspotter.co.uk, .co.uk, co.uk]
+            // Invalid examples where we remap to the correct domain
+            //   domain=co.uk                 -> domain=bidspotter.co.uk
+            //   domain=.co.uk                -> domain=.bidspotter.co.uk
+            //   domain=.www.bidspotter.co.uk -> domain=.bidspotter.co.uk  (AWS WAF sets '.' + hostname)
+            // Valid examples where remapping has the same result
+            //   domain=bidspotter.co.uk      -> domain=bidspotter.co.uk
+            //   domain=www.bidspotter.co.uk  -> domain=www.bidspotter.co.uk
+            //   domain=.bidspotter.co.uk     -> domain=.bidspotter.co.uk
+            function sanitizeCookieDomain(value) {
+                const match = /;\s*domain=([^;]+)/i.exec(value);
+                if (!match) {
+                    return value;
+                }
+
+                const domain = match[1].trim();
+                const bareDomain = domain.toLowerCase().replace(/^\./, '');
+                const hostname = window.location.hostname.toLowerCase();
+                const rootDomain = getRootCookieDomain(hostname);
+                const useLeadingDot = domain.startsWith('.');
+
+                const needsFix =
+                    multiPartPublicSuffixes.includes(bareDomain) ||
+                    (useLeadingDot && bareDomain !== rootDomain && bareDomain.endsWith('.' + rootDomain));
+
+                if (!needsFix) {
+                    return value;
+                }
+
+                const correctedDomain = (useLeadingDot ? '.' : '') + rootDomain;
+                return value.replace(/;\s*domain=[^;]*/i, ';domain=' + correctedDomain);
+            }
+
+            function createCookieInterceptors() {
+                // Early return if feature is disabled
+                if (!false) {
+                    return;
+                }
+
+                // Cache the blocked cookie patterns for faster lookup
+                const blockedPatterns = {
+                    PERFORMANCE: COOKIE_CONFIG.BLOCKED_COOKIES.PERFORMANCE.map(p => p.replace('*', '')),
+                    FUNCTIONAL: COOKIE_CONFIG.BLOCKED_COOKIES.FUNCTIONAL.map(p => p.replace('*', '')),
+                    TARGETING: COOKIE_CONFIG.BLOCKED_COOKIES.TARGETING.map(p => p.replace('*', '')),
+                    OTHERS: COOKIE_CONFIG.BLOCKED_COOKIES.OTHERS.map(p => p.replace('*', ''))
+                };
+
+                const isCookieDeletion = (value) => {
+                    const eqIndex = value.indexOf('=');
+                    if (eqIndex === -1) {
+                        return false;
+                    }
+                    const cookieValue = value.substring(eqIndex + 1);
+                    // checks if the cookie has properties on it defining its expiration. ie:
+                    // expires=Thu, 01 Jan 1970 00:00:00 GMT
+                    // max-age=0
+                    return /^;\s*expires=/i.test(cookieValue) || /^;\s*max-age=0\b/i.test(cookieValue);
+                };
+
+                // Single function to check if cookie is blocked
+                const isCookieBlocked = (cookieName, group) => {
+                    // OTHERS uses TARGETING consent group
+                    const consentGroup = group === 'OTHERS' ? 'TARGETING' : group;
+                    if (!OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS[consentGroup])) {
+                        return blockedPatterns[group].some(pattern => cookieName.startsWith(pattern));
+                    }
+                    return false;
+                };
+
+                // Intercept cookie creation
+                const originalDocumentCookie = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie');
+                Object.defineProperty(document, 'cookie', {
+                    configurable: true,
+                    enumerable: true,
+                    get: function() {
+                        return originalDocumentCookie.get.call(this);
+                    },
+                    set: function(value) {
+                        if (typeof OnetrustActiveGroups === 'undefined') {
+                            return;
+                        }
+
+                        const cookieName = value.split('=')[0].trim();
+                        const sanitizedValue = sanitizeCookieDomain(value);
+
+                        if (isCookieDeletion(sanitizedValue)) {
+                            originalDocumentCookie.set.call(this, sanitizedValue);
+                            return;
+                        }
+
+                        // Check all cookie types in one pass, including OTHERS
+                        if (isCookieBlocked(cookieName, 'PERFORMANCE') ||
+                            isCookieBlocked(cookieName, 'FUNCTIONAL') ||
+                            isCookieBlocked(cookieName, 'TARGETING') ||
+                            isCookieBlocked(cookieName, 'OTHERS')) {
+                            return;
+                        }
+
+                        originalDocumentCookie.set.call(this, sanitizedValue);
+                    }
+                });
+            }
+
+            // blockedEntry is either a blocked cookie or a blocked wildcard pattern
+            // Deletes a single cookie name or all document.cookie names matching a block-list entry (e.g. _ga*)
+            async function deleteCookie(blockedEntry) {
+                var domains = getCookieDomains();
+                var paths = ['/'];
+                var currentPath = window.location.pathname;
+                if (currentPath && currentPath !== '/') {
+                    paths.push(currentPath);
+                }
+                var cookieNamesToDelete = [];
+
+                // if the blocked entry is a wildcard such as _ga*, get all cookies from the full list that match the pattern
+                if (blockedEntry.endsWith('*')) {
+                    var prefix = blockedEntry.slice(0, -1);
+                    document.cookie.split(';').forEach(function (cookie) {
+                        var cookieName = cookie.trim().split('=')[0];
+                        if (cookieName && cookieName.startsWith(prefix)) {
+                            cookieNamesToDelete.push(cookieName);
+                        }
+                    });
+                } else if (cookieExists(blockedEntry)) {
+                    // if the blocked entry is a single cookie name, add it to the list
+                    cookieNamesToDelete.push(blockedEntry);
+                }
+
+                for (var cookieName of cookieNamesToDelete) {
+                    if (!cookieExists(cookieName)) {
+                        continue;
+                    }
+
+                    if (await deleteCookieWithStore(cookieName)) {
+                        continue;
+                    }
+
+                    // if we cannot delete cookie with cookie store, try to expire the cookie manually
+                    for (var path of paths) {
+                        for (var domain of domains) {
+                            setExpiredCookie(cookieName, domain, path);
+                            if (!cookieExists(cookieName)) {
+                                break;
+                            }
+                        }
+                        if (!cookieExists(cookieName)) {
+                            break;
+                        }
+                    }
+                }
+            }
+
+            function cookieExists(cookieName) {
+                return document.cookie.split(';').some(function (cookie) {
+                    return cookie.trim().split('=')[0] === cookieName;
+                });
+            }
+
+            // Cookie Store API exposes domain/path (document.cookie does not). No-op when unavailable in older browsers.
+            async function deleteCookieWithStore(cookieName) {
+                if (!window.cookieStore || !cookieExists(cookieName)) {
+                    return false;
+                }
+
+                try {
+                    var cookies = await cookieStore.getAll({ name: cookieName });
+                    for (var cookie of cookies) {
+                        await cookieStore.delete({
+                            name: cookie.name,
+                            path: cookie.path,
+                            domain: cookie.domain
+                        });
+                    }
+                    return !cookieExists(cookieName);
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            // fallback method to expire a cookie manually if the cookie store API is not available
+            function setExpiredCookie(cookieName, cookieDomain, cookiePath) {
+                var domainAttr = cookieDomain ? ';domain=' + cookieDomain : '';
+                var secureSuffix = window.location.protocol === 'https:' ? ';Secure' : '';
+                var expiry = 'expires=Thu, 01 Jan 1970 00:00:01 GMT';
+                var path = cookiePath || '/';
+                document.cookie = cookieName + '=;' + expiry + ';path=' + path + domainAttr + secureSuffix;
+            }
+
+            async function cleanCookies() {
+                if (window.ApplicationInsights) {
+                    delete window.ApplicationInsights;
+                }
+
+                if (window.dtrum) {  // Dynatrace
+                    delete window.dtrum;
+                }
+
+                if (window.esOptOut) {  // Search OptOut
+                    delete window.esOptOut;
+                }
+
+                if (window.dataLayer) {
+                    window.dataLayer.push({
+                        'event': 'cookie_consent_update',
+                        'functional_storage': 'denied'
+                    });
+                }
+            }
+
+            // Function to delete all Performance, Functional, Targeting, and Other cookies that user has opted out of
+            async function deleteCookiesForGroup(groupKey) {
+                const blockedList = COOKIE_CONFIG.BLOCKED_COOKIES[groupKey];
+                if (!blockedList) return;
+
+                // for each cookie or cookie wildcard pattern in the blocked list, delete the cookie
+                for (var blockedEntry of blockedList) {
+                    await deleteCookie(blockedEntry);
+                }
+
+                cleanCookies();
+            }
+
+            // check for this consent type if there are any existing cookies in the browser that match the blocked list
+            async function hasBlockedCookiesForGroup(groupKey) {
+                const cookies = document.cookie.split(';');
+                const blockedList = COOKIE_CONFIG.BLOCKED_COOKIES[groupKey] || [];
+
+                return cookies.some(cookie => {
+                    const cookieName = cookie.trim().split('=')[0];
+
+                    // blocked is either a blocked cookie or a blocked wildcard pattern
+                    return blockedList.some(blocked => {
+                        if (blocked.endsWith('*')) {
+                            return cookieName.startsWith(blocked.replace('*', ''));
+                        }
+                        return cookieName === blocked;
+                    });
+                });
+            }
+
+            // Function to check consent state
+            async function checkConsentState() {
+                if (await hasBlockedCookiesForGroup(CookieGroups.PERFORMANCE) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.PERFORMANCE)) {
+                    await deleteCookiesForGroup(CookieGroups.PERFORMANCE);
+                }
+
+                if (await hasBlockedCookiesForGroup(CookieGroups.FUNCTIONAL) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.FUNCTIONAL)) {
+                    await deleteCookiesForGroup(CookieGroups.FUNCTIONAL);
+                }
+
+                if (await hasBlockedCookiesForGroup(CookieGroups.TARGETING) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.TARGETING)) {
+                    await deleteCookiesForGroup(CookieGroups.TARGETING);
+                }
+
+                if (await hasBlockedCookiesForGroup(CookieGroups.OTHERS) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.TARGETING)) {
+                    await deleteCookiesForGroup(CookieGroups.OTHERS);
+                }
+            }
+
+            let cookieMonitoringIntervalId;
+            let cookieMonitoringAttemptCount = 0;
+
+            // Function for continuous monitoring
+            function startCookieMonitoring() {
+                createCookieInterceptors();
+
+                if (cookieMonitoringIntervalId) {
+                    clearInterval(cookieMonitoringIntervalId);
+                }
+
+                const INITIAL_ATTEMPTS = 10;
+                const LONG_INTERVAL = 10000; // 10 seconds in milliseconds
+
+                const getCookieMonitoringInterval = (attemptCount) => {
+                    if (attemptCount < INITIAL_ATTEMPTS) {
+                        if (attemptCount === 0) return 100;
+                        if (attemptCount === 1) return 300;
+                        if (attemptCount === 2) return 500;
+                        return 1000;
+                    }
+                    return LONG_INTERVAL;
+                };
+
+                async function checkAndDeleteBlockedCookies() {
+                    if (typeof OnetrustActiveGroups === 'undefined') {
+                        return;
+                    }
+
+                    if (localStorage.getItem('disableCookieDeletion') === 'true') {
+                        return;
+                    }
+
+                    // Add explicit cookie checks and deletions
+                    if (await hasBlockedCookiesForGroup(CookieGroups.PERFORMANCE) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.PERFORMANCE)) {
+                        await deleteCookiesForGroup(CookieGroups.PERFORMANCE);
+                    }
+
+                    if (await hasBlockedCookiesForGroup(CookieGroups.FUNCTIONAL) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.FUNCTIONAL)) {
+                        await deleteCookiesForGroup(CookieGroups.FUNCTIONAL);
+                    }
+
+                    if (await hasBlockedCookiesForGroup(CookieGroups.TARGETING) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.TARGETING)) {
+                        await deleteCookiesForGroup(CookieGroups.TARGETING);
+                    }
+
+                    if (await hasBlockedCookiesForGroup(CookieGroups.OTHERS) && !OnetrustActiveGroups?.includes(GA_TRACKING.COOKIE_GROUPS.TARGETING)) {
+                        await deleteCookiesForGroup(CookieGroups.OTHERS);
+                    }
+
+                    clearInterval(cookieMonitoringIntervalId);
+                    cookieMonitoringAttemptCount++;
+
+                    const nextMonitoringInterval = getCookieMonitoringInterval(cookieMonitoringAttemptCount);
+                    cookieMonitoringIntervalId = setInterval(checkAndDeleteBlockedCookies, nextMonitoringInterval);
+                }
+
+                cookieMonitoringIntervalId = setInterval(checkAndDeleteBlockedCookies, getCookieMonitoringInterval(cookieMonitoringAttemptCount));
+            }
+
+            window.OnConsentChanged = async function () {
+                await checkConsentState();
+                await deleteCookiesByConsent();
+            };
+
+            async function deleteCookiesByConsent() {
+                if ('False' != 'True' && await hasBlockedCookiesForGroup(CookieGroups.FUNCTIONAL)) {
+                    await deleteCookiesForGroup(CookieGroups.FUNCTIONAL);
+                }
+
+                if ('False' != 'True' && await hasBlockedCookiesForGroup(CookieGroups.TARGETING)) {
+                    await deleteCookiesForGroup(CookieGroups.TARGETING);
+                }
+
+                if ('False' != 'True' && await hasBlockedCookiesForGroup(CookieGroups.PERFORMANCE)) {
+                    await deleteCookiesForGroup(CookieGroups.PERFORMANCE);
+                }
+
+                startCookieMonitoring();
+            }
+
+            // Immediate protection when script loads
+            (async function () {
+                createCookieInterceptors();  // First line of defense
+                await deleteCookiesByConsent();
+            })();
+        }
+    </script>
+ 
+
+    
+
+
+    <!-- Google Tag Manager -->
+    <script>
+    (function(w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = '//www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-57G265B');
+    </script>
+    <!-- End Google Tag Manager -->
+
+
+    <!-- FONTS -->
+    <link rel="stylesheet" href="https://portal-assets.azureedge.net/fonts/roboto.css" />
+    <link rel="stylesheet" href="/content/sr/css/icon-fonts.css?v=2.4.0">
+        <link href="https://portal-assets.azureedge.net/fonts/material-icons.css" rel="stylesheet">
+        <!-- CSS -->
+
+    <link rel="stylesheet" href="/css/global?v=yO86YyUBymM24eAEB9ZPsPz6btWL16RMeNzLdx8UCwI1" media="screen"  />
+    <noscript>
+        <link href="/content/app/noscript?v=0-ZML7bd1L3JppVECMP5D6d6KiL82QihcqY4Ikxdx4c1" rel="stylesheet"/>
+
+    </noscript>
+    
+    <link rel="stylesheet" href="/css/print?v=-OSrUGHCBV0WBbFlStG4CTeIuClBCs82_Ln4BXt_hyI1" media="print"  />
+
+<link rel="stylesheet" href="/content/lib/css/mega-nav?v=bSixDVto46PLDlZqV2MQu6kJbLT7Ard-0Of6CoNDeXk1" media="screen"  />
+    <link rel="stylesheet" href="/css/lib/semantic-modal?v=Ru8_qDpl4Ph3JXNeSn0udcGcb_Vbchwrz2Ad0XJlhjE1" media="screen"  />
+
+
+
+    <!-- ICONS -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/content/lt/images/icons/apple-touch-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/content/lt/images/icons/apple-touch-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/content/lt/images/icons/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/content/lt/images/icons/apple-touch-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/content/lt/images/icons/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/content/lt/images/icons/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/content/lt/images/icons/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/content/lt/images/icons/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/content/lt/images/icons/apple-touch-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="196x196" href="/content/lt/images/icons/favicon-196x196.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/content/lt/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/content/lt/images/icons/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/content/lt/images/icons/favicon-16x16.png">
+<link rel="icon" href="/content/lt/images/icons/favicon.ico">
+<link rel='stylesheet prefetch' href='//cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.1.8/components/icon.min.css'>
+<meta name="theme-color" content="#ffd764">
+
+    <!-- JS -->
+    <!--[if lt IE 9]>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/es5-shim/4.5.9/es5-shim.min.js"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+
+    
+<script>
+    (function () {
+        var noop = function () { };
+        var stub = {
+            queue: [],
+            config: {},
+            trackEvent: noop,
+            trackException: noop,
+            trackPageView: noop,
+            trackTrace: noop,
+            trackAjax: noop,
+            flush: noop,
+            setAuthenticatedUserContext: noop,
+            clearAuthenticatedUserContext: noop,
+            context: {
+                addTelemetryInitializer: noop
+            }
+        };
+        window.appInsights = stub;
+        var appInsights = window.appInsights;
+    })();
+</script>
+
+
+    
+
+    
+
+
+    <!-- openreplay config options -->
+    <script>
+    // https://docs.openreplay.com/en/sdk/constructor/#initialization-options
+    var initOpts = {
+        projectKey: "x74QvAZGvIONDp8Kfd2i",
+        ingestPoint: "https://openreplay.auctiontechnologygroup.com/ingest",
+        capturePerformance: false,
+        defaultInputMode: 0,
+        disableStringDict: true,
+        domSanitizer: function (node) {
+            const isPassword = node.getAttribute('password') === 'password';
+
+            if (isPassword) {
+                return 1; // obscured
+            }
+
+            return 0; // plain
+        },
+        network: {
+            failuresOnly: false,
+            sessionTokenHeader: false,
+            ignoreHeaders: false,
+            capturePayload: true,
+            sanitizer: function (data) {
+                return data;
+            },
+            captureInIframes: false
+        }
+    };
+
+    var startOpts = {
+     userID: "",
+     metadata: {
+         name: "",
+         email: "",
+         ip: "10.10.51.138",
+         userAgent: "synthetic-monitoring-agent/v0.72.0 (linux amd64; 04e2275a7f1babfb75ed1d891434d19341c59c39; 2026-12-01T21:44:17Z; +https://github.com/grafana/synthetic-monitoring-agent)",
+         buildNumer: "3.1.0.1645.ea09351"
+         }
+     };
+
+    // boilerplate script tag
+    (function (A, s, a, y, e, r) {
+        r = window.OpenReplay = [e, r, y, [s - 1, e]];
+        s = document.createElement('script'); s.src = A; s.async = !a;
+        document.getElementsByTagName('head')[0].appendChild(s);
+        r.start = function (v) { r.push([0]) };
+        r.stop = function (v) { r.push([1]) };
+        r.setUserID = function (id) { r.push([2, id]) };
+        r.setUserAnonymousID = function (id) { r.push([3, id]) };
+        r.setMetadata = function (k, v) { r.push([4, k, v]) };
+        r.event = function (k, p, i) { r.push([5, k, p, i]) };
+        r.issue = function (k, p) { r.push([6, k, p]) };
+        r.isActive = function () { return false };
+        r.getSessionToken = function () { };
+    })("//static.openreplay.com/11.0.1/openreplay.js", 1, 0, initOpts, startOpts);
+    </script>
+
+
+    <script type="text/javascript">
+        var recentlyViewedLotsCurrentLanguage = 'en';
+        var recentlyViewedLotsMaxCount = 30;
+    </script>
+</head>
+
+<body class="notranslate  "  >
+
+    <script src="/js/layout/firstrun?v=f71bk1VJJQASVToRYnGhTr02EX1_rvbGAkPWnXjjqlA1"></script>
+
+
+    <script>
+        (function () {
+            window.Gap = window.Gap || {};
+            Gap.Portal = Gap.Portal || {};
+            Gap.Portal.UI = Gap.Portal.UI || {};
+            Gap.Portal.UI.Culture = 'en-gb';
+            Gap.Portal.UI.DecimalSeparator = '.';
+            Gap.Portal.UI.NumberGroupSeparator = ',';
+            Gap.Portal.UI.isUpdatingCountdownEnabled =  false;
+            Gap.Portal.UI.isNewUpdatingCountdownEnabled = true;
+            Gap.Portal.UI.isLotStateChangeSignalRUpdateEnabled = true;
+            Gap.Portal.UI.ImageCdnBaseUrl = 'https://cdn.globalauctionplatform.com/';
+        })();
+    </script>
+
+    
+        <!-- Google Tag Manager (noscript) -->
+        <noscript>
+            <iframe src="//www.googletagmanager.com/ns.html?id=GTM-57G265B" height="0" width="0" style="display: none;"></iframe>
+        </noscript>
+        <!-- End Google Tag Manager (noscript) -->
+
+
+
+    
+
+
+
+
+
+
+
+    <!-- Header of User account -->
+    
+
+
+    <div class="site-body">
+        <div class="site-container">
+
+
+
+<link rel="stylesheet" href="/content/lib/css/gap-header?v=WLnbusQK0pZ8CMGOdXqJaCH2RePtwpBkGXyfZiuHvBc1" media="screen"  />
+
+<div class="gap-header">
+    <div class="gap-header__content">
+        <nav class="gap-header__helpers">
+            <ul>
+
+
+
+<li>
+    <div class="gap-header__button">
+        
+
+
+    <a id="nav_help" href="//support.lot-tissimo.com/hc/en-gb" target="_blank">
+        Help Centre
+    </a>
+
+    </div>
+</li>
+<li>
+    <div id="nav_prices" class="gap-header__button">
+        <button type="button"
+                aria-haspopup="true"
+                aria-expanded="true"
+                aria-controls="lt-helpers-sold-prices">
+            Prices<span class="gap-header__button--icon-arrow"></span>
+        </button>
+        <ul class="gap-header__button--dropdown" id="lt-helpers-sold-prices">
+            <li><a id="nav_prices_submenu_price_guide" href="/en-gb/price-guide">Price Guide</a></li>
+            <li><a id="nav_prices_submenu_realised_prices" href="/en-gb/auction-catalogues?auctions=past&AuctionType=Live">Realised Prices</a></li>
+        </ul>
+    </div>
+</li>
+            </ul>
+            <ul>
+                                    <li>
+                        <div class="gap-header__button">
+                            <button type="button"
+                                    aria-haspopup="true"
+                                    aria-expanded="true"
+                                    aria-controls="dropdown1">
+                                <span class="gap-header__culture gap-header__culture--en-gb"></span>
+                            </button>
+                            <ul class="gap-header__button--dropdown gap-header__button--dropdown-left">
+                                    <li><a class="current" onclick="Gap.Common.ReplaceLanguage('en-gb', 'en-gb')" href="#">English</a></li>
+                                    <li><a onclick="Gap.Common.ReplaceLanguage('en-gb', 'de-de')" href="#">Deutsch</a></li>
+                            </ul>
+                        </div>
+                    </li>
+            </ul>
+        </nav>
+        <div class="gap-header__hamburger-menu">
+
+
+
+<nav>
+    <input type="checkbox" id="side-menu" name="side-menu" class="side-menu__checkbox">
+    <label class="side-menu__main-toggle" for="side-menu" onclick="togglePageScrolling()">
+        <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </label>
+    <label class="side-menu__overlay" onClick="closeHamburgerMenu()"></label>
+
+    <div class="side-menu">
+        <div class="side-menu__header">
+            <span>Menu</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+        </div>
+        <ul>
+            <li class="side-menu__label--menu_item">
+                <label class="a-label__chevron" for="item-2">My Account</label>
+                <input type="checkbox" id="item-2" name="item-2" class="side-menu__checkbox">
+                <div class="side-menu">
+                    <div class="side-menu__header">
+                        <label class="side-menu__toggle" for="item-2">
+                            <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                <path d="M19 12H6M12 5l-7 7 7 7" />
+                            </svg>
+                        </label>
+                        <span>My Account</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                    </div>
+                    <ul>
+                        <li class="side-menu__label--menu_item"><span>My Account</span></li>
+                            <li class="side-menu__label--submenu_item"><a id="nav_mobile_account_sign_in" href="#" onclick="showLoginBox();">Sign in</a></li>
+                            <li class="side-menu__label--submenu_item"><a id="nav_mobile_account_register" href="/en-gb/my-account/register?callingPageUrl=/en-gb">Register</a></li>
+                    </ul>
+                </div>
+            </li>
+<li class="side-menu__label--menu_item">
+    <label class="a-label__chevron" for="item-find-auctions">Auctions</label>
+    <input type="checkbox" id="item-find-auctions" name="item-find-auctions" class="side-menu__checkbox">
+    <div class="side-menu">
+        <div class="side-menu__header">
+            <label class="side-menu__toggle" for="item-find-auctions">
+                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                </svg>
+            </label>
+            <span>Auctions</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+        </div>
+        <ul>
+            <li class="side-menu__label--menu_item"><span>Auctions</span></li>
+            <li class="side-menu__label--submenu_item"><a id="nav_mobile_auctions_submenu_current" href="/en-gb/auction-catalogues">Current Auctions</a></li>
+            <li class="side-menu__label--submenu_item"><a id="nav_mobile_auctions_submenu_auctioneers" href="/en-gb/auctioneers">Auctioneers</a></li>
+            <li class="side-menu__label--submenu_item"><a id="nav_mobile_auctions_submenu_featured_lots" href="/en-gb/featured-lots">Featured Lots</a></li>
+        </ul>
+    </div>
+</li>
+            <li class="side-menu__label--menu_item"><a id="nav_mobile_account_alerts" href="/en-gb/auction-alerts">Auction Alerts</a></li>
+            <li class="side-menu__label--menu_item"><span>Categories</span></li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-fine art">Fine art</label>
+                    <input type="checkbox" id="item-fine art" name="item-fine art" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-fine art">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Fine art</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Fine art</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FIA" href="/en-gb/kaufen/kunst">All Fine Art</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FIA_OAP" href="/en-gb/kaufen/kunst/gemaelde-und-mischtechniken">Paintings &amp; Mixed Media</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FIA_SCP" href="/en-gb/kaufen/kunst/skulpturen">Sculptures</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FIA_PHT" href="/en-gb/kaufen/kunst/fotografie">Fine Art Photography</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FIA_PRT" href="/en-gb/kaufen/kunst/druckgrafiken-und-multiples">Prints &amp; Multiples</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FIA_DPS" href="/en-gb/kaufen/kunst/zeichnungen-und-pastelle">Drawings &amp; Pastels</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FIA_WTC" href="/en-gb/kaufen/kunst/aquarelle">Watercolour Paintings</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-collectables">Collectables</label>
+                    <input type="checkbox" id="item-collectables" name="item-collectables" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-collectables">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Collectables</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Collectables</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL" href="/en-gb/kaufen/varia">All Collectables</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_BKP" href="/en-gb/kaufen/varia/buecher-manuskripte-und-schriften">Vintage Books &amp; Periodicals</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_CCE" href="/en-gb/kaufen/varia/kameras-und-fotoausruestungen">Vintage &amp; Antique Cameras &amp; Photography Equipment</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_COI" href="/en-gb/kaufen/varia/muenzen">Coins</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_BNK" href="/en-gb/kaufen/varia/banknoten-und-wertpapiere">Bank Notes</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_STM" href="/en-gb/kaufen/varia/briefmarken">Vintage Stamps</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_ENT" href="/en-gb/kaufen/varia/unterhaltung-memorabilia">Entertainment Memorabilia</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_MAP" href="/en-gb/kaufen/varia/karten-und-atlanten">Antique &amp; Vintage Maps</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_CMA" href="/en-gb/kaufen/varia/oldtimer-motorraeder-und-automobile">Classic Car &amp; Automobilia</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_MUS" href="/en-gb/kaufen/varia/musikinstrumente-und-memorabilia">Music Instruments &amp; Memorabilia</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_SIS" href="/en-gb/kaufen/varia/wissenschaftliche-instrumente">Scientific Instruments</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_RIF" href="/en-gb/kaufen/varia/sakrales-und-volkskunst">Religious Items &amp; Folk Art</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_TNH" href="/en-gb/kaufen/varia/praeparate-und-naturkundliches">Taxidermy &amp; Natural History</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_WIN" href="/en-gb/kaufen/varia/schreibgeraete">Writing Instruments</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_SME" href="/en-gb/kaufen/varia/sport-memorabilia-und-equipment">Sports Memorabilia &amp; Equipment</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_VFT_TXT" href="/en-gb/kaufen/vintage-fashion-und-textilien/textilien">Textiles</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_WSP" href="/en-gb/kaufen/varia/wein-und-spirituosen">Vintage Wine &amp; Spirits</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-jewellery &amp; watches">Jewellery &amp; Watches</label>
+                    <input type="checkbox" id="item-jewellery &amp; watches" name="item-jewellery &amp; watches" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-jewellery &amp; watches">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Jewellery &amp; Watches</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Jewellery &amp; Watches</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_CWJ" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck">All Vintage Jewellery &amp; Watch</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_CWJ_JWL" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck/schmuck">Antique &amp; Vintage Jewellery</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_CWJ_WAT" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck/armbanduhren-taschenuhren-und-zubehoer">Watches &amp; Watch Accessories</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_CWJ_CLK" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck/grossuhren">Antique &amp; Vintage Clocks</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-decorative art">Decorative Art</label>
+                    <input type="checkbox" id="item-decorative art" name="item-decorative art" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-decorative art">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Decorative Art</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Decorative Art</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_DEA" href="/en-gb/kaufen/dekorative-kunst">All Decorative Art</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_DEA_GLS" href="/en-gb/kaufen/dekorative-kunst/glas-und-kristall">Antique &amp; Vintage Glassware</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_DEA_SIL" href="/en-gb/kaufen/dekorative-kunst/silber-und-versilbertes">Antique &amp; Vintage Silver</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_DEA_CER" href="/en-gb/kaufen/dekorative-kunst/keramik-und-glas">Ceramics</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_DEA_PCL" href="/en-gb/kaufen/dekorative-kunst/porzellan">Antique &amp; Vintage Porcelain</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_DEA_MTL" href="/en-gb/kaufen/dekorative-kunst/metalle">Antique &amp; Vintage Metalware</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_DEA_AND" href="/en-gb/kaufen/dekorative-kunst/jugendstil-und-art-deco">Art Nouveau &amp; Art D&#233;co</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-furniture">Furniture</label>
+                    <input type="checkbox" id="item-furniture" name="item-furniture" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-furniture">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Furniture</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Furniture</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FUR" href="/en-gb/kaufen/moebel">All Furniture</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FUR_CRG" href="/en-gb/kaufen/moebel/teppiche-und-laeufer">Vintage Carpets &amp; Rugs</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FUR_SAA" href="/en-gb/kaufen/moebel/historische-baustoffe-und-elemente">Salvage &amp; Architectural Antiques</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FUR_LIT" href="/en-gb/kaufen/moebel/lampen">Lighting</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_FUR_DES" href="/en-gb/kaufen/moebel/design">Design</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-asian art">Asian Art</label>
+                    <input type="checkbox" id="item-asian art" name="item-asian art" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-asian art">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Asian Art</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Asian Art</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_AA" href="/en-gb/kaufen/asiatische-kunst">All Asian Art &amp; Antiques</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_AA_CWA" href="/en-gb/kaufen/asiatische-kunst/china">Chinese Art &amp; Antiques</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_AA_IWA" href="/en-gb/kaufen/asiatische-kunst/indien">Indian Art &amp; Antiques</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_AA_ISL" href="/en-gb/kaufen/asiatische-kunst/islam">Islamic Art &amp; Antiques</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_AA_JAP" href="/en-gb/kaufen/asiatische-kunst/japan">Japanese Art &amp; Antiques</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-toys &amp; dolls">Toys &amp; Dolls</label>
+                    <input type="checkbox" id="item-toys &amp; dolls" name="item-toys &amp; dolls" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-toys &amp; dolls">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Toys &amp; Dolls</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Toys &amp; Dolls</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_MOD" href="/en-gb/kaufen/varia/spielzeug-modelle-und-puppen">All Models, Toys, Dolls &amp; Games</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-vintage fashion">Vintage Fashion</label>
+                    <input type="checkbox" id="item-vintage fashion" name="item-vintage fashion" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-vintage fashion">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Vintage Fashion</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Vintage Fashion</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_VFT" href="/en-gb/kaufen/vintage-fashion-und-textilien">All Vintage Fashion</a></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_VFT_VIN" href="/en-gb/kaufen/vintage-fashion-und-textilien/vintage-fashion">Vintage Fashion</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-menu__label--submenu_item">
+                    <label class="a-label__chevron" for="item-historical items">Historical Items</label>
+                    <input type="checkbox" id="item-historical items" name="item-historical items" class="side-menu__checkbox">
+                    <div class="side-menu">
+                        <div class="side-menu__header">
+                            <label class="side-menu__toggle" for="item-historical items">
+                                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                                </svg>
+                            </label>
+                            <span>Historical Items</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+                        </div>
+                        <ul>
+                                <li class="side-menu__label--menu_item"><span>Historical Items</span></li>
+                                    <li class="side-menu__label--submenu_item"><a id="nav_mobile_gap_header_menu_COL_AAM" href="/en-gb/kaufen/varia/waffen-ruestungen-und-militaria">All Antique Arms, Armour &amp; Militaria</a></li>
+                        </ul>
+                    </div>
+                </li>
+            
+
+<li class="side-menu__label--menu_item">
+    
+
+
+    <a id="nav_help" href="//support.lot-tissimo.com/hc/en-gb" target="_blank">
+        Help Centre
+    </a>
+
+</li>
+
+<li class="side-menu__label--menu_item">
+    <label class="a-label__chevron" for="item-sold-prices">Prices</label>
+    <input type="checkbox" id="item-sold-prices" name="item-sold-prices" class="side-menu__checkbox">
+    <div class="side-menu">
+        <div class="side-menu__header">
+            <label class="side-menu__toggle" for="item-sold-prices">
+                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+                    <path d="M19 12H6M12 5l-7 7 7 7" />
+                </svg>
+            </label>
+            <span>Prices</span>
+<label class="side-menu__toggle" onclick="closeHamburgerMenu()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="butt" stroke-linejoin="arcs">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+</label>
+        </div>
+        <ul>
+            <li class="side-menu__label--menu_item"><span>Prices</span></li>
+            <li class="side-menu__label--submenu_item"><a id="nav_mobile_prices_submenu_price_guide" href="/en-gb/price-guide">Price Guide</a></li>
+            <li class="side-menu__label--submenu_item"><a id="nav_mobile_prices_submenu_realised_prices" href="/en-gb/auction-catalogues?auctions=past&AuctionType=Live">Realised Prices</a></li>
+        </ul>
+    </div>
+</li>
+
+
+        </ul>
+    </div>
+</nav>
+
+<script type="text/javascript">
+    function togglePageScrolling() {
+        $('body').toggleClass('menu-open');
+    }
+
+    function closeHamburgerMenu() {
+        var checkboxes = document.getElementsByClassName('side-menu__checkbox');
+        for (var i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = false;
+        }
+        togglePageScrolling();
+    }
+</script>
+        </div>
+        <div class="gap-header__logo">
+            <a id="logo" href="/en-gb">
+<img src="/Content/LT/images/lt-logo.jpg" />
+            </a>
+        </div>
+        <div class="gap-header__search">
+
+<div class="main-search">
+    <fieldset class="lot-search">
+        <legend class="hide">Search for lots</legend>
+        <form id="main-search-form" class="main-search-form" action="/en-gb/search-results">
+            <label for="main-search-term" aria-label="main-search-term"><span class="a11y">Main Search</span></label>
+            <input id="main-search-term" class="main-search-term top-nav-search" name="searchTerm" type="text" placeholder="Search lots..." value="" data-gap-ac-url="/en-gb/lot-search-autocomplete" autocomplete="off" />
+            <div class="search-auto-complete recent-search search-panel">
+                <div class="container">
+                    <h2>Recent searches</h2>
+                    <ul class="recent-search-select"></ul>
+                    <div class="clear-all">Clear all</div>
+                </div>
+            </div>
+            <div class="search-auto-complete suggested-search search-panel">
+                <div class="container">
+                    <h2>Suggested searches</h2>
+                    <ul class="suggested-search-select"></ul>
+                </div>
+            </div>
+            <button id="main-search_btn" type="button" class="main-search-submit search-button" aria-label="search-button"><span class="icon icon-search"></span></button>
+        </form>
+    </fieldset>
+</div>
+
+<script src="/js/controls/searchassist?v=U1rG3LQbQ1QAoRYxbC594TLlSVIlq66PVHI5VQP1yTs1"></script>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var grs = new GapRecentlySearched("#main-search-form", submitHandler),
+            $form = $('#main-search-form'),
+            $searchTerm = $('#main-search-term', $form);
+
+        $form.attr('onsubmit', 'AddSearchParametersToQuerystring(this);');
+        $('.main-search-submit').on('click', submitHandler);
+
+        function submitHandler() {
+            try {
+                if (typeof window.trackHeaderSearchCompletedFromHeader === 'function') {
+                    window.trackHeaderSearchCompletedFromHeader($searchTerm.val());
+                }
+            }
+            catch (ex) {
+                console.warn('Amplitude: Error tracking search event from header', ex);
+            }
+
+            var modes = { none: 0, recent: 1, suggested: 2 };
+
+            if (window.dataLayer) {
+                window.dataLayer.push({
+                    event: 'PlacedSearch',
+                    searchedItem: $searchTerm.val()
+                });
+            }
+
+            if ($form.data('mode') === modes.recent) {
+                if (window.dataLayer) {
+                    window.dataLayer.push({
+                        event: 'ClickedOnSearchOverlay',
+                        searchedItem: $searchTerm.val(),
+                        searchType: 'Recent search'
+                    });
+                }
+            }
+
+            if ($form.data('mode') === modes.suggested) {
+                if (window.dataLayer) {
+                    window.dataLayer.push({
+                        event: 'ClickedOnSearchOverlay',
+                        searchedItem: $searchTerm.val(),
+                        searchType: 'Suggested search'
+                    });
+                }
+            }
+
+            grs.storeTerm();
+            $searchTerm.val(searchStrip($searchTerm.val()));
+            $form.submit();
+        }
+
+    });
+</script>
+        </div>
+        <div class="gap-header__auction-dropdown">
+<div id="nav_auctions" class="gap-header__button gap-header__button--large gap-header__button--rounded gap-header__button--hover">
+    <button type="button"
+            aria-haspopup="true"
+            aria-expanded="true"
+            aria-controls="lt-auction-dropdown">
+        Find Auctions<span class="gap-header__button--icon-arrow"></span>
+    </button>
+    <ul class="gap-header__button--dropdown" id="lt-auction-dropdown">
+        <li><a id="nav_auctions_submenu_current" href="/en-gb/auction-catalogues">Current Auctions</a></li>
+        <li><a id="nav_auctions_submenu_auctioneers" href="/en-gb/auctioneers">Auctioneers</a></li>
+        <li><a id="nav_auctions_submenu_featured_lots" href="/en-gb/featured-lots">Featured Lots</a></li>
+    </ul>
+</div>
+        </div>
+        <div class="gap-header__content-buttons">
+                <div class="gap-header__button gap-header__button--rounded gap-header__button--large gap-header__button--minwidth-80 gap-header__button--hover">
+                    <a id="account_sign_in" href="#" onclick="showLoginBox();">Sign in</a>
+                </div>
+                <div class="gap-header__button gap-header__button--rounded  gap-header__button--large gap-header__button--minwidth-80 gap-header__button--hover gap-header__button--secondary-color">
+                    <a id="account_register" href="/en-gb/my-account/register?callingPageUrl=/en-gb">Register</a>
+                </div>
+                <div id="gap-header-alerts" class="gap-header__button gap-header__button--large gap-header__button--icon-vertical">
+                    <a id="account_alerts" href="/en-gb/auction-alerts">
+                        <i class="material-icons mi-hover-hidden">notifications_none</i>
+                        <i class="material-icons mi-hover-show">notifications</i>
+                        <span>Alerts</span>
+                    </a>
+                </div>
+        </div>
+        <nav class="gap-header__meganav">
+
+
+
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/kunst">Fine art</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Fine art                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_FIA" href="/en-gb/kaufen/kunst">All Fine Art</a>
+                                <a id="nav_gap_header_menu_FIA_OAP" href="/en-gb/kaufen/kunst/gemaelde-und-mischtechniken">Paintings &amp; Mixed Media</a>
+                                <a id="nav_gap_header_menu_FIA_SCP" href="/en-gb/kaufen/kunst/skulpturen">Sculptures</a>
+                                <a id="nav_gap_header_menu_FIA_PHT" href="/en-gb/kaufen/kunst/fotografie">Fine Art Photography</a>
+                                <a id="nav_gap_header_menu_FIA_PRT" href="/en-gb/kaufen/kunst/druckgrafiken-und-multiples">Prints &amp; Multiples</a>
+                                <a id="nav_gap_header_menu_FIA_DPS" href="/en-gb/kaufen/kunst/zeichnungen-und-pastelle">Drawings &amp; Pastels</a>
+                                <a id="nav_gap_header_menu_FIA_WTC" href="/en-gb/kaufen/kunst/aquarelle">Watercolour Paintings</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/varia">Collectables</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Collectables                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_COL" href="/en-gb/kaufen/varia">All Collectables</a>
+                                <a id="nav_gap_header_menu_COL_BKP" href="/en-gb/kaufen/varia/buecher-manuskripte-und-schriften">Vintage Books &amp; Periodicals</a>
+                                <a id="nav_gap_header_menu_COL_CCE" href="/en-gb/kaufen/varia/kameras-und-fotoausruestungen">Vintage &amp; Antique Cameras &amp; Photography Equipment</a>
+                                <a id="nav_gap_header_menu_COL_COI" href="/en-gb/kaufen/varia/muenzen">Coins</a>
+                                <a id="nav_gap_header_menu_COL_BNK" href="/en-gb/kaufen/varia/banknoten-und-wertpapiere">Bank Notes</a>
+                                <a id="nav_gap_header_menu_COL_STM" href="/en-gb/kaufen/varia/briefmarken">Vintage Stamps</a>
+                                <a id="nav_gap_header_menu_COL_ENT" href="/en-gb/kaufen/varia/unterhaltung-memorabilia">Entertainment Memorabilia</a>
+                        </div>
+                        <div class="gap-header__meganav-section-header">
+                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_COL_MAP" href="/en-gb/kaufen/varia/karten-und-atlanten">Antique &amp; Vintage Maps</a>
+                                <a id="nav_gap_header_menu_COL_CMA" href="/en-gb/kaufen/varia/oldtimer-motorraeder-und-automobile">Classic Car &amp; Automobilia</a>
+                                <a id="nav_gap_header_menu_COL_MUS" href="/en-gb/kaufen/varia/musikinstrumente-und-memorabilia">Music Instruments &amp; Memorabilia</a>
+                                <a id="nav_gap_header_menu_COL_SIS" href="/en-gb/kaufen/varia/wissenschaftliche-instrumente">Scientific Instruments</a>
+                                <a id="nav_gap_header_menu_COL_RIF" href="/en-gb/kaufen/varia/sakrales-und-volkskunst">Religious Items &amp; Folk Art</a>
+                                <a id="nav_gap_header_menu_COL_TNH" href="/en-gb/kaufen/varia/praeparate-und-naturkundliches">Taxidermy &amp; Natural History</a>
+                                <a id="nav_gap_header_menu_COL_WIN" href="/en-gb/kaufen/varia/schreibgeraete">Writing Instruments</a>
+                        </div>
+                        <div class="gap-header__meganav-section-header">
+                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_COL_SME" href="/en-gb/kaufen/varia/sport-memorabilia-und-equipment">Sports Memorabilia &amp; Equipment</a>
+                                <a id="nav_gap_header_menu_VFT_TXT" href="/en-gb/kaufen/vintage-fashion-und-textilien/textilien">Textiles</a>
+                                <a id="nav_gap_header_menu_COL_WSP" href="/en-gb/kaufen/varia/wein-und-spirituosen">Vintage Wine &amp; Spirits</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck">Jewellery &amp; Watches</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Jewellery &amp; Watches                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_CWJ" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck">All Vintage Jewellery &amp; Watch</a>
+                                <a id="nav_gap_header_menu_CWJ_JWL" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck/schmuck">Antique &amp; Vintage Jewellery</a>
+                                <a id="nav_gap_header_menu_CWJ_WAT" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck/armbanduhren-taschenuhren-und-zubehoer">Watches &amp; Watch Accessories</a>
+                                <a id="nav_gap_header_menu_CWJ_CLK" href="/en-gb/kaufen/uhren-armbanduhren-taschenuhren-und-schmuck/grossuhren">Antique &amp; Vintage Clocks</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/dekorative-kunst">Decorative Art</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Decorative Art                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_DEA" href="/en-gb/kaufen/dekorative-kunst">All Decorative Art</a>
+                                <a id="nav_gap_header_menu_DEA_GLS" href="/en-gb/kaufen/dekorative-kunst/glas-und-kristall">Antique &amp; Vintage Glassware</a>
+                                <a id="nav_gap_header_menu_DEA_SIL" href="/en-gb/kaufen/dekorative-kunst/silber-und-versilbertes">Antique &amp; Vintage Silver</a>
+                                <a id="nav_gap_header_menu_DEA_CER" href="/en-gb/kaufen/dekorative-kunst/keramik-und-glas">Ceramics</a>
+                                <a id="nav_gap_header_menu_DEA_PCL" href="/en-gb/kaufen/dekorative-kunst/porzellan">Antique &amp; Vintage Porcelain</a>
+                                <a id="nav_gap_header_menu_DEA_MTL" href="/en-gb/kaufen/dekorative-kunst/metalle">Antique &amp; Vintage Metalware</a>
+                                <a id="nav_gap_header_menu_DEA_AND" href="/en-gb/kaufen/dekorative-kunst/jugendstil-und-art-deco">Art Nouveau &amp; Art D&#233;co</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/moebel">Furniture</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Furniture                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_FUR" href="/en-gb/kaufen/moebel">All Furniture</a>
+                                <a id="nav_gap_header_menu_FUR_CRG" href="/en-gb/kaufen/moebel/teppiche-und-laeufer">Vintage Carpets &amp; Rugs</a>
+                                <a id="nav_gap_header_menu_FUR_SAA" href="/en-gb/kaufen/moebel/historische-baustoffe-und-elemente">Salvage &amp; Architectural Antiques</a>
+                                <a id="nav_gap_header_menu_FUR_LIT" href="/en-gb/kaufen/moebel/lampen">Lighting</a>
+                                <a id="nav_gap_header_menu_FUR_DES" href="/en-gb/kaufen/moebel/design">Design</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/asiatische-kunst">Asian Art</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Asian Art                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_AA" href="/en-gb/kaufen/asiatische-kunst">All Asian Art &amp; Antiques</a>
+                                <a id="nav_gap_header_menu_AA_CWA" href="/en-gb/kaufen/asiatische-kunst/china">Chinese Art &amp; Antiques</a>
+                                <a id="nav_gap_header_menu_AA_IWA" href="/en-gb/kaufen/asiatische-kunst/indien">Indian Art &amp; Antiques</a>
+                                <a id="nav_gap_header_menu_AA_ISL" href="/en-gb/kaufen/asiatische-kunst/islam">Islamic Art &amp; Antiques</a>
+                                <a id="nav_gap_header_menu_AA_JAP" href="/en-gb/kaufen/asiatische-kunst/japan">Japanese Art &amp; Antiques</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/varia/spielzeug-modelle-und-puppen">Toys &amp; Dolls</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Toys &amp; Dolls                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_COL_MOD" href="/en-gb/kaufen/varia/spielzeug-modelle-und-puppen">All Models, Toys, Dolls &amp; Games</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/vintage-fashion-und-textilien">Vintage Fashion</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Vintage Fashion                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_VFT" href="/en-gb/kaufen/vintage-fashion-und-textilien">All Vintage Fashion</a>
+                                <a id="nav_gap_header_menu_VFT_VIN" href="/en-gb/kaufen/vintage-fashion-und-textilien/vintage-fashion">Vintage Fashion</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+    <div class="gap-header__meganav-menu-item">
+        <div class="gap-header__meganav-category">
+            <a href="/en-gb/kaufen/varia/waffen-ruestungen-und-militaria">Historical Items</a>
+        </div>
+        <div class="gap-header__meganav-category-content">
+            <div class="gap-header__meganav-container" style="grid-template-columns: repeat(4, 1fr)">
+                        <div class="gap-header__meganav-section-header">
+Historical Items                        </div>
+                        <div class="gap-header__meganav-section-links">
+                                <a id="nav_gap_header_menu_COL_AAM" href="/en-gb/kaufen/varia/waffen-ruestungen-und-militaria">All Antique Arms, Armour &amp; Militaria</a>
+                        </div>
+            </div>
+        </div>
+    </div>
+
+        </nav>
+    </div>
+</div>            
+
+
+            <div id="homeFullwidth" class="site-page">
+                <!--[if lt IE 8]>
+                    &lt;div id=&quot;weakBrowser&quot;&gt;The browser you are currently using is &lt;strong&gt;not supported&lt;/strong&gt; and there may be some features that do not work. &lt;a target=&quot;_blank&quot; href=&quot;https://www.google.com/chrome&quot;&gt;Download Google Chrome here&lt;/a&gt;.&lt;/div&gt;
+                <![endif]-->
+                <!--// Add fullWidth class only to SR home page -->
+                <main class="primary-content-area ">
+                    
+    <div class="homepage">
+
+        <section class="main-items">
+
+
+<div id="ads-container-homepage" class="ads-container-homepage">
+    <div id="ads-preload-zone-homepage" style="display: none" class="ads-preload-zone">
+            <div id="ad-slot-homepage-1" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-2" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-3" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-4" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-5" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-6" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-7" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-8" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-9" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-10" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-11" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-12" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-13" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-14" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-15" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-16" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-17" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-18" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-19" class="ad-preload-slot"></div>
+            <div id="ad-slot-homepage-20" class="ad-preload-slot"></div>
+    </div>
+    <div id="ads-slider-homepage" class="homepage-banners revive-slick"></div>
+</div>
+<script type="text/javascript">
+
+    initSlider('#ads-slider-homepage');
+
+    function initSlider(id) {
+        if ($.fn.slick !== undefined) {
+
+            $(id).show().slick({
+               dots: true,
+               arrows: true,
+               infinite: true,
+               autoplay: true,
+               speed: 1000,
+               autoplaySpeed: 6000,
+               pauseOnHover: false
+            });
+
+        } else {
+            setTimeout(function() {
+                initSlider(id);
+            }, 300);
+        }
+    }
+
+    var mutationObserver = window.MutationObserver || window.WebKitMutationObserver;
+         $('.ads-container-homepage .ads-preload-zone .ad-preload-slot').each(function () {
+             var observer = new mutationObserver(function (mutationsList) {
+             mutationsList.forEach(function (mutation) {
+                 if (mutation.type === 'childList' || mutation.type === 'subtree') {
+                     var $ad = jQuery(mutation.target);
+                     if ($ad.find('a').size() === 1) {
+                         $('#ads-slider-homepage').slick('slickAdd', $ad.remove().html());
+                         $('.carousel-ads-homepage-title-revive').addClass('revive-title-active');
+                     }
+                 }
+             });
+         });
+
+         // Observe changes in the child nodes and subtree of the sliderAd element
+         observer.observe(this, { childList: true, subtree: true });
+     });
+</script>
+
+
+
+
+            
+
+
+    <section class="panel recently-viewed hide ">
+        <div class='marginsTopBot'>
+
+        <h2 class="recently-viewed-header">Recently Viewed Lots</h2>
+        <button class="clear button transparent" onclick="javascript:recentlyViewedRemoveAll();">Clear all</button>
+        <div id="recentLotCarousel"></div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+<div id="homepageFeaturedAuctionsContainer">
+    <section class="featured-auction-section featured-auctions">
+        <div class="featured-auction-section-container">
+            <h3 class="featured-auction-section-heading">Featured auctions</h3>
+            <div id="FeaturedDivReviveAds" style="display: none;">
+                        <div id="placeholder-featuredAuction-1">
+                        </div>
+                        <div id="placeholder-featuredAuction-2">
+                        </div>
+                        <div id="placeholder-featuredAuction-3">
+                        </div>
+                        <div id="placeholder-featuredAuction-4">
+                        </div>
+                        <div id="placeholder-featuredAuction-5">
+                        </div>
+                        <div id="placeholder-featuredAuction-6">
+                        </div>
+                        <div id="placeholder-featuredAuction-7">
+                        </div>
+                        <div id="placeholder-featuredAuction-8">
+                        </div>
+                        <div id="placeholder-featuredAuction-9">
+                        </div>
+                        <div id="placeholder-featuredAuction-10">
+                        </div>
+                        <div id="placeholder-featuredAuction-11">
+                        </div>
+                        <div id="placeholder-featuredAuction-12">
+                        </div>
+
+                
+            </div>
+
+            <ul class="auction-column-2" id="FeaturedUlReviveAds">
+            </ul>
+        </div>
+    </section>
+</div>
+
+            <lots ng-module="gap.lots"></lots>
+
+            <div class="homepage-auctions">
+                <a name="todaysauctions" class="aucAnchor"></a>
+                <article class="todays-auctions">
+
+
+                    <div class="auctionIndex">
+                        <h1>Today&#39;s Auctions</h1>
+
+                        <ul>
+                                <li><a id="todays_auctions_live" class="todaysAuctionSwitchLink active" href="#liveAuctions">Today&#39;s live auctions (6)</a></li>
+                                                            <li><a id="todays_auctions_timed" class="todaysAuctionSwitchLink " href="#timedAuctions">Today&#39;s timed auctions (36)</a></li>
+                            <li class="allAuctions"><a id="todays_auctions_viewall" href="/en-gb/auction-catalogues">View all</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="auctionListing">
+                            <div class="auctionsContainer liveAuctions active">
+                                            <div class="leftCol rightBorder">
+                <a name="liveAuctions" class="aucAnchor"></a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fellows/catalogue-id-srfel11241">
+            <div class="auction-house">
+                <h3>
+                    Watches
+                </h3>
+                <p>
+                    Fellows
+                </p>
+            </div>
+            <div class="date">
+                3hrs 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/lots-road-auctions/catalogue-id-srlot10686">
+            <div class="auction-house">
+                <h3>
+                    The Interiors Auction
+                </h3>
+                <p>
+                    Lots Road Auctions
+                </p>
+            </div>
+            <div class="date">
+                4hrs 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/finarte/catalogue-id-finart10071">
+            <div class="auction-house">
+                <h3>
+                    Fine Watches
+                </h3>
+                <p>
+                    Finarte Auctions S.r.l.
+                </p>
+            </div>
+            <div class="date">
+                8hrs 49m
+            </div>
+        </a>
+            </div>
+            <div class="rightCol">
+        <a class="auctionItem" href="/en-gb/auction-catalogues/medusa/catalogue-id-medusa10034">
+            <div class="auction-house">
+                <h3>
+                    Christmas Treasures, Over 500 exclusive jewels, watches, coins, and wines for the festive season.
+                </h3>
+                <p>
+                    Medusa Auctioneers
+                </p>
+            </div>
+            <div class="date">
+                10hrs 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/cabral-moncada-leiles/catalogue-id-srcab10064">
+            <div class="auction-house">
+                <h3>
+                    244 - Antiques and Works of Art, rare Books and Manuscripts, Moderns and Contemporary Art
+                </h3>
+                <p>
+                    Cabral Moncada Leil&#245;es
+                </p>
+            </div>
+            <div class="date">
+                11hrs 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/www-aldfryslan-nl/catalogue-id-aldfrysland10005">
+            <div class="auction-house">
+                <h3>
+                    Ald Fryslan #12 - December Auction
+                </h3>
+                <p>
+                    Veilinghuis Ald Frysl&#226;n
+                </p>
+            </div>
+            <div class="date">
+                12hrs 19m
+            </div>
+        </a>
+            </div>
+
+                            </div>
+                                                    <div class="auctionsContainer timedAuctions ">
+                                            <div class="leftCol rightBorder">
+                <a name="timedAuctions" class="aucAnchor"></a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10148">
+            <div class="auction-house">
+                <h3>
+                    Ending from 7th December: Lab-Grown Diamonds from 1ct, Tennis Necklaces, Pendants, Rings, Earrings &amp; Bangles in 9ct &amp; 18ct Gold
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Ending Now
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/dr-fischer/catalogue-id-fischer10113">
+            <div class="auction-house">
+                <h3>
+                    318. Auction - Aftersale
+                </h3>
+                <p>
+                    Dr. Fischer Kunstauktionen
+                </p>
+            </div>
+            <div class="date">
+                Ends 1h 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12470">
+            <div class="auction-house">
+                <h3>
+                    Motorcycles Online - The Winter Sale - Including T
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 5h 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10139">
+            <div class="auction-house">
+                <h3>
+                    Lab-Grown Diamonds &amp; Gold Jewellery Auction
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Ends 6h 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/becker/catalogue-id-becker10005">
+            <div class="auction-house">
+                <h3>
+                    Gro&#223;e Weihnachtsauktion 2026
+                </h3>
+                <p>
+                    Auktionshaus Becker
+                </p>
+            </div>
+            <div class="date">
+                Ends 10h 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/east-bristol-auctions/catalogue-id-sreas11391">
+            <div class="auction-house">
+                <h3>
+                    ASIAN ART, CERAMICS, SCULPTURE &amp; WORKS OF ART - BATH - TIMED
+                </h3>
+                <p>
+                    Auctioneum Ltd - East Bristol &amp; Bath
+                </p>
+            </div>
+            <div class="date">
+                Ends 13h 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12460">
+            <div class="auction-house">
+                <h3>
+                    Native American Art Online
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 13h 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/auctionrevolution/catalogue-id-auctio20-10192">
+            <div class="auction-house">
+                <h3>
+                    THE DECEMBER 2026 WATCHES AUCTION. (TRANSFER PAYMENT ONLY - 48 hours)(FREE POSTAGE WITHIN THE UK)
+                </h3>
+                <p>
+                    Auction Revolution Ltd
+                </p>
+            </div>
+            <div class="date">
+                Ends 13h 50m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12461">
+            <div class="auction-house">
+                <h3>
+                    Effervescent Celebration: Finest &amp; Rarest Wine
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 17h 49m
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/krefeld/catalogue-id-antika10054">
+            <div class="auction-house">
+                <h3>
+                    AFTERSALE - Asian Art, Jewelry, Glass, Silver, Porcelain, Bronzes, Clocks, Fine Art and Modern Art Auction 4./5. December 
+                </h3>
+                <p>
+                    Antikauktion Krefeld
+                </p>
+            </div>
+            <div class="date">
+                Ends 1d 4hr
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12466">
+            <div class="auction-house">
+                <h3>
+                    Online Jewellery, London
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 1d 5hr
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12471">
+            <div class="auction-house">
+                <h3>
+                    The Winter Automobilia Auction
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 1d 5hr
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12450">
+            <div class="auction-house">
+                <h3>
+                    Fine Chinese Snuff Bottles: Featuring the Francine
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 1d 10hr
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12465">
+            <div class="auction-house">
+                <h3>
+                    Fine Netsuke from the Collection of C.S. Reed
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 1d 10hr
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12469">
+            <div class="auction-house">
+                <h3>
+                    Winter Home and Interiors
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 16/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/british-bespoke-auctions/catalogue-id-srbri10213">
+            <div class="auction-house">
+                <h3>
+                    Jewellery, Silver, Watches, Handbags, Postal Interest, Antiques &amp; Collectables
+                </h3>
+                <p>
+                    British Bespoke Auctions
+                </p>
+            </div>
+            <div class="date">
+                Ends 16/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/vonbruehl/catalogue-id-auktio27-10092">
+            <div class="auction-house">
+                <h3>
+                    Nachverkauf Herbstauktion 2026 – Kunst, Antiquit&#228;ten &amp; Schmuck
+                </h3>
+                <p>
+                    Auktionshaus von Br&#252;hl
+                </p>
+            </div>
+            <div class="date">
+                Ends 16/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12467">
+            <div class="auction-house">
+                <h3>
+                    Crosscurrents: Asian Works of Art and Paintings On
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 16/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/hgdauctions/catalogue-id-hgda10039">
+            <div class="auction-house">
+                <h3>
+                    **Hatton Garden Diamond Auction** Luxury Watches, Elegant Jewellery, Loose Natural Diamonds and Gemstone Jewellery !!!
+                </h3>
+                <p>
+                    Hatton Garden Diamond Auctions
+                </p>
+            </div>
+            <div class="date">
+                Ends 17/12
+            </div>
+        </a>
+            </div>
+            <div class="rightCol">
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12457">
+            <div class="auction-house">
+                <h3>
+                    History of Science &amp; Technology
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 17/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12468">
+            <div class="auction-house">
+                <h3>
+                    Fine Books &amp; Manuscripts Featuring Americana, Trav
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 17/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12418">
+            <div class="auction-house">
+                <h3>
+                    The Gold Coast Collection: An important Single Own
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 18/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bonhams/catalogue-id-bonham12474">
+            <div class="auction-house">
+                <h3>
+                    A Single Owner Collection of Writing Instruments
+                </h3>
+                <p>
+                    Bonhams
+                </p>
+            </div>
+            <div class="date">
+                Ends 18/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/bad-homburg/catalogue-id-bad-ho10057">
+            <div class="auction-house">
+                <h3>
+                    Autumn Auction in Bad Homburg: Art, Antiques, Design Classics
+                </h3>
+                <p>
+                    Auktionshaus Bad Homburg
+                </p>
+            </div>
+            <div class="date">
+                Ends 20/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/cnctrading/catalogue-id-cnc-tr10039">
+            <div class="auction-house">
+                <h3>
+                    39. Auktion: Uhren, Porzellan &amp; Antiquit&#228;ten
+                </h3>
+                <p>
+                    CNC Trading GmbH
+                </p>
+            </div>
+            <div class="date">
+                Ends 20/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/schloss-hagenburg/catalogue-id-hagenburg10065">
+            <div class="auction-house">
+                <h3>
+                    Fine Art &amp; Antiques Auction 120 (Nachverkauf)
+                </h3>
+                <p>
+                    Kunst- &amp; Auktionshaus Schloss Hagenburg GmbH
+                </p>
+            </div>
+            <div class="date">
+                Ends 20/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/alistergrant/catalogue-id-aliste10152">
+            <div class="auction-house">
+                <h3>
+                    Luxury Christmas Gifts: Diamond Jewellery, Gemstones &amp; Watches
+                </h3>
+                <p>
+                    Alister Grant
+                </p>
+            </div>
+            <div class="date">
+                Ends 20/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10140">
+            <div class="auction-house">
+                <h3>
+                    Lab-Grown Diamonds &amp; Gold Jewellery Auction
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Starts 14/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/east-bristol-auctions/catalogue-id-sreas11401">
+            <div class="auction-house">
+                <h3>
+                    ANTIQUE, COLLECTABLE &amp; DECORATIVE OBJECTS - BATH - TIMED
+                </h3>
+                <p>
+                    Auctioneum Ltd - East Bristol &amp; Bath
+                </p>
+            </div>
+            <div class="date">
+                Ends 22/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/east-bristol-auctions/catalogue-id-sreas11394">
+            <div class="auction-house">
+                <h3>
+                    MILITARY, TRIBAL &amp; AVIATION - TIMED - BRISTOL
+                </h3>
+                <p>
+                    Auctioneum Ltd - East Bristol &amp; Bath
+                </p>
+            </div>
+            <div class="date">
+                Ends 22/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10141">
+            <div class="auction-house">
+                <h3>
+                    Lab-Grown Diamonds &amp; Gold Jewellery Auction
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Starts 21/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/leininger-auktionshaus/catalogue-id-srlei10109">
+            <div class="auction-house">
+                <h3>
+                    8th Timed Auction
+                </h3>
+                <p>
+                    Leininger Auktionshaus
+                </p>
+            </div>
+            <div class="date">
+                Ends 31/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10149">
+            <div class="auction-house">
+                <h3>
+                    Ending from 4th January: Lab-Grown Diamonds from 1ct, Tennis Necklaces, Pendants, Rings, Earrings &amp; Bangles in 9ct &amp; 18ct Gold
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Starts 28/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/auktionshalle-berlin/catalogue-id-die-au10037">
+            <div class="auction-house">
+                <h3>
+                    Art &amp; Prints: Paintings, Graphics, Photography and Frames
+                </h3>
+                <p>
+                    Die Auktionshalle Berlin
+                </p>
+            </div>
+            <div class="date">
+                Starts 16/12
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10150">
+            <div class="auction-house">
+                <h3>
+                    Ending from 11th January: Lab-Grown Diamonds from 1ct, Tennis Necklaces, Pendants, Rings, Earrings &amp; Bangles in 9ct &amp; 18ct Gold
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Starts 4/01
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10151">
+            <div class="auction-house">
+                <h3>
+                    Ending from 18th January: Lab-Grown Diamonds from 1ct, Tennis Necklaces, Pendants, Rings, Earrings &amp; Bangles in 9ct &amp; 18ct Gold
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Starts 11/01
+            </div>
+        </a>
+        <a class="auctionItem" href="/en-gb/auction-catalogues/fiveways/catalogue-id-fivewa10152">
+            <div class="auction-house">
+                <h3>
+                    Lab-Grown Diamonds &amp; Gold Jewellery Auction
+                </h3>
+                <p>
+                    Fiveways Assets Limited
+                </p>
+            </div>
+            <div class="date">
+                Starts 18/01
+            </div>
+        </a>
+            </div>
+
+                            </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="howItWorks">
+                <div class="container">
+                    <div class="title">
+                        <h2>How it works</h2>
+                    </div>
+                    <div class="bodyText">
+                        <div class="col">
+                            <span id="how_discover">
+                                
+      <dl>
+      <dt>
+      1. Discover
+      </dt>
+      <dd>
+      Delve into our world of unique and amazing finds from the comfort of your sofa - that perfect piece is just waiting for you.
+      </dd>
+      </dl>
+    
+                            </span>
+                        </div>
+                        <div class="col">
+                            <span id="how_bid">
+                                
+      <dl>
+      <dt>
+      2. Bid
+      </dt>
+      <dd>
+      Found something you love? Tell us the maximum you want to pay and we'll do the bidding for you (and always get you the best price).
+      </dd>
+      </dl>
+    
+                            </span>
+                        </div>
+                        <div class="col">
+                            <span id="how_win">
+                                
+      <dl>
+      <dt>
+      3. Win
+      </dt>
+      <dd>
+      The excitement of getting your hands on the item you love will never get old. The thrill of the perfect purchase is addictive!
+      </dd>
+      </dl>
+    
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+                    <!-- jump to top -->
+                    <a href="javascript:" id="jumpToTop"><i class="icon arrow up"></i></a>
+                    <!-- /jump to top -->
+                    
+
+
+
+
+
+
+
+
+
+
+                </main>
+
+
+
+
+<footer class="ui page footer primary-footer" role="contentinfo">
+
+    <div class="ui vertical stripe">
+        <div class="ui container">
+            <div class="contact-and-social">
+                <section>
+                    <h3>Need Help?</h3>
+                    <a href="/en-gb/about-us/contact-us">Contact Customer Service</a>
+                </section>
+                <section class="site-links">
+                    <ul>
+                        <li><a href="https://www.antiquestradegazette.com/" target="_blank">Antiques Trade Gazette</a></li>
+                        <li><a href="https://www.the-saleroom.com/" target="_blank">the-saleroom.com</a></li>
+                        <li><a href="https://www.i-bidder.com/" target="_blank">i-bidder.com</a></li>
+                        <li><a href="https://www.bidspotter.co.uk/" target="_blank">BidSpotter.co.uk</a></li>
+                        <li><a href="https://www.auctiontechnologygroup.com/" target="_blank">Auction Technology Group</a></li>
+                    </ul>
+                </section>
+                <section>
+                    <ul class="glyphs character-mapping">
+                        <li class="sn-facebook">
+                            <a href="https://www.facebook.com/lottissimo" target="_blank" class="icon" data-icon="V" title="Facebook">
+                                <span class="a11y">Facebook</span>
+                            </a>
+                        </li>
+                        <li class="sn-linkedin">
+                            <a href="https://www.linkedin.com/company/atg-media_2/" target="_blank" class="icon" data-icon="Z" title="LinkedIn">
+                                <span class="a11y">LinkedIn</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="ui vertical stripe small navigation">
+        <div class="ui container">
+            <ul role="navigation">
+                <li><a href="/en-gb/about-us/contact-us">Contact Us</a></li>
+                <li><a href="/en-gb/about-us/legal/website-terms-and-conditions">Legal</a></li>
+                <li><a href="https://www.auctiontechnologygroup.com/about-us/">About Us</a></li>
+                <li><a href="/en-gb/sitemap">Site Map</a></li>
+            </ul>
+
+            <form class="change-culture">
+                <label for="cultureList">Select Language <span class="flag flag-en-gb"></span></label>
+                <select id="cultureList" name="cultureList" onchange="Gap.Common.ReplaceLanguage(&#39;en-gb&#39;, this.value);"><option selected="selected" value="en-gb">English</option>
+<option value="de-de">Deutsch</option>
+</select>
+
+            </form>
+
+            <div class="copy">Copyright &copy; Auction Technology Group Germany GmbH 2026</div>
+        </div>
+    </div>
+
+    <div id="welcome-popup" class="welcome-popup__background hide">
+        
+<div class="welcome-popup">
+    <div class="welcome-popup__header">
+        <h2 class="text--bold">
+            Welcome to the new Lot-tissimo beta website
+        </h2>
+    </div>
+    <div class="welcome-popup__content">
+        <div class="popup-content__title">
+            <h4 class="color--secondary text--bold">
+                We redesigned our website for you. We are sure you will like it. Take a look at the new features we have got for you:
+            </h4>
+        </div>
+        <div class="popup-content__container">
+            <div class="content-container__item">
+                <div class="content-container__features-list text--bold">
+                    <span class="features-list__feature">
+                        <span class="feature__number">1</span>
+                        New look and feel
+                    </span>
+                    <span class="features-list__feature">
+                        <span class="feature__number">2</span>
+                        Easier navigation
+                    </span>
+                    <span class="features-list__feature">
+                        <span class="feature__number">3</span>
+                        Mobile friendly
+                    </span>
+                </div>
+            </div>
+            <div class="content-container__item content-container__mobile-showcase">
+                <img src="https://portal-assets.azureedge.net/assets/lot-tissimo/website/images/beta-mobile-showcase.png" alt="" />
+            </div>
+        </div>
+    </div>
+    <div class="welcome-popup__button button button--cta">Try Lot-tissimo beta</div>
+    <div class="welcome-popup__classic-navigation">
+        <span class="text--small text--bold">How to revert back to Lot-tissimo classic website?</span>
+        <span class="color--secondary text--small">You can switch back to Lot-tissimo classic by clicking on the link in the footer:</span>
+        <span class="classic-navigation__link text--small">
+            <img src="/Content/LT/images/undo.svg" alt="" />
+            <a class="switch-page-button" href="https://www.lot-tissimo.com/en-gb/switch-page?url=https%3A%2F%2Fwww.lot-tissimo.com%2Fen-gb">Switch back to classic lot-tissimo</a>
+        </span>
+    </div>
+    <a class="welcome-popup__close color--secondary"></a>
+</div>
+    </div>
+</footer>
+
+<script type="text/javascript">
+    function isMobile() {
+        return navigator.userAgent.match(/Android/i) ||
+            navigator.userAgent.match(/BlackBerry/i) ||
+            navigator.userAgent.match(/iPhone|iPad|iPod/i) ||
+            navigator.userAgent.match(/Opera Mini/i) ||
+            navigator.userAgent.match(/IEMobile/i) ||
+            navigator.userAgent.match(/webOS/i) ||
+            navigator.userAgent.match(/BlackBerry/i) ||
+            navigator.userAgent.match(/Windows Phone/i);
+    }
+
+    function setLottiCookie(name, value) {
+        $.cookie(
+            name,
+            value,
+            {
+                path: "/",
+                domain: ".lot-tissimo.com",
+                expires: 730
+            });
+    }
+
+    function showPopup() {
+        $("#welcome-popup").removeClass("hide");
+    }
+
+    function acceptPopup() {
+        setLottiCookie("popup-accepted", "true");
+        $("#welcome-popup").addClass("hide");
+    }
+
+    function setupButtons() {
+        $(".switch-page-button").one('click', function () {
+            $(this).on('click', function (event) {
+                event.preventDefault();
+            });
+        });
+
+        $(".welcome-popup__close").on("click", acceptPopup);
+        $(".welcome-popup__button").on("click", acceptPopup);
+    }
+
+$(document).ready(function () {
+       try {
+           setupButtons();
+           if (isMobile()) {
+               return;
+           }
+           // Check if functional cookies are allowed
+           var functionalAllowed = false;
+           if (functionalAllowed) {
+               try {
+                   var betaCookie = $.cookie("beta");
+                   var popupCookie = $.cookie("popup-accepted");
+                   var useRedirectionToLottissimoClassicFeature = false;
+                   if (typeof betaCookie === 'undefined' || betaCookie === null) {
+                       setLottiCookie("beta", "true");
+                       setLottiCookie("popup-accepted", "true");
+                   }
+                   else if ((popupCookie !== "true" && popupCookie !== null) &&
+                            useRedirectionToLottissimoClassicFeature === true) {
+                       showPopup();
+                   }
+               } catch (cookieError) {
+                   console.warn('Error handling cookies:', cookieError);
+               }
+           }
+       } catch (error) {
+           console.warn('Error in footer script:', error);
+       }
+   });
+</script>
+            </div>
+        </div>
+
+        
+
+        <!--Responsive JS Flag - Only used for functionality to switch between breakpoints - Do not change styling or remove this as will affect JS Functionality - associated js in breakpoint-checker.js -->
+        <div id="responsive-js-flag"></div>
+    </div>
+
+    
+
+    <!-- JS -->
+    <script src="/js/layout/responsive-sitewidescripts?v=oeVWyXSfnIrwHRN-QScilf4rNkcSyNPLivW4friMpzc1"></script>
+
+    
+<script type="text/javascript" id="loginScript">
+    Gap.Portal.UI.SiteLoginProperties = {
+        anErrorOccured: 'Sorry, an error occurred.',
+        returnURL: ' https://www.lot-tissimo.com/en-gb',
+        resendVerificationLink: '/en-gb/my-account/resendverificationemail',
+        registerLink: '/en-gb/my-account/register',
+        portalName: 'lot-tissimo.com',
+        platformCode: 'LT'
+    };
+</script>
+
+
+
+
+
+
+
+<script type="text/javascript" title="Amplitude Homepage Events - Setup model">
+
+    var amplitudeSearchCompletedConfig = {
+        platformEnabled: false,
+        enabled: false,
+        headerSearchType: 'Header',
+        bannerSearchType: 'Banner',
+        searchCompletedLabel: 'Search Completed',
+        homePageType: 'Homepage',
+        searchTermProperty: 'Search Term'
+    };
+
+    var amplitudeHeroBannerClickedConfig = {
+        platformEnabled: false,
+        enabled: false,
+        eventName: 'Hero Banner Clicked',
+        homePageType: 'Homepage',
+        pageTypeProperty: 'Page Type',
+        listPositionProperty: 'List Position',
+        auctionReferenceProperty: 'Auction Reference'
+    };
+
+    var amplitudeUpcomingAuctionsClickedConfig = {
+        platformEnabled: false,
+        enabled: false,
+        eventName: 'Upcoming Auctions Clicked',
+        homePageType: 'Homepage',
+        pageTypeProperty: 'Page Type',
+        listPositionProperty: 'List Position',
+        auctionTypeProperty: 'Auction Type',
+        auctionIdProperty: 'Auction ID',
+        auctionReferenceProperty: 'Auction Reference'
+    };
+
+    var amplitudeCategoryCardClickedConfig = {
+        platformEnabled: false,
+        enabled: false,
+        platformCode: 'LT',
+        eventName: 'Card Detail Clicked',
+        homePageType: 'Homepage',
+        pageTypeProperty: 'Page Type',
+        cardTypeProperty: 'Card Type',
+        cardTypeValue: 'Category',
+        categoryTypeProperty: 'Category Type',
+        clickTypeProperty: 'Click Type',
+        clickTypeTitle: 'Title',
+        clickTypeLots: 'Lots',
+        clickTypeThumbnail: 'Thumbnail',
+        clickTypeAuctions: 'Auctions'
+    };
+
+</script>
+<script src="/js/amplitude/homepageEvents?v=s45y3T7B1PBmiI0Iqw95fYy8cRdJWHOMzvxq2FOAm4A1"></script>
+
+    <script type="text/javascript">
+    $(function () {
+        window.ssoRedirect = true;
+        window.ssoRedirectLoginUrl = "https://www.lot-tissimo.com/en-gb/my-account/login";
+    });
+</script>
+
+    <script src="/js/lib/semantic-modal?v=w3Tezuo1q_Tr2-Ra4oEutNGzpcHneyrND_tppE-c89c1"></script>
+
+
+
+
+    
+    <script src="/js/filters?v=8VIBSv7uLUzhR6PirXo-BCpNplxEAtN47psWcXEwJQM1"></script>
+
+    <script src="/js/gap.lots?v=-nzhj_5rWGKoXCbAVVwOq2h15TGwHVkRtd2Mcfl93s81"></script>
+
+    <script src="/js/gap.angularcarousel?v=ZuonafafFDnA2Nemxud4EDUH8rxkv7AXnwfBf-gcj-s1"></script>
+
+    <script src="/js/todaysauctions?v=mCu-B1d9tdi4jemm7xlK33k7rI1-VIqAyhCO-01B31A1"></script>
+
+    
+<script src="/js/gap.revivefeaturedauctions?v=7pkdknVM8y22Uv1yry7TuNa44CrdrwBqvVr0IIIDewA1"></script>
+
+    <script type="text/ng-template" id="homepageLotsTemplate">
+        <div class="homepage-items" ng-show="items.length > 0">
+
+    <h2>Popular categories</h2>
+
+    <div class="item-carousel">
+        <ul rn-carousel rn-carousel-controls rn-carousel-index="carousel.index">
+            <li ng-swipe-left="swiping=true" ng-swipe-right="swiping=true" ng-repeat="item in items">
+                <article class="homepage-item">
+                    <a id="{{'mb_' + item.id}}" href="{{item.itemLink}}" class="main-link">
+                        <span class="title-box">
+                            <h3>{{item.heading}}</h3>
+                        </span>
+                        <span class="image">
+                            <span class="image-horizontal">
+                                <span class="image-vertical">
+                                    <img ng-src="{{item.mainImage | image:'' }}" />
+                                </span>
+                            </span>
+                        </span>
+                    </a>
+                </article>
+            </li>
+        </ul>
+        <div rn-carousel-indicators slides="items" rn-carousel-index="carousel.index"></div>
+    </div>
+
+    <section class="lot-items">
+        <article ng-repeat="item in items" class="homepage-item">
+            <a id="{{item.id}}" href="{{item.itemLink}}" class="main-link">
+                <span class="title-box">
+                    <h3>{{item.heading}}</h3>
+                </span>
+                <span class="image">
+                    <span class="image-horizontal">
+                        <span class="image-vertical">
+                            <img ng-src="{{item.mainImage | image:'' }}" />
+                        </span>
+                    </span>
+                </span>
+            </a>
+        </article>
+    </section>
+</div>
+    </script>
+
+    <script type="text/ng-template" id="homepageBannerTemplate">
+        <div class="homepage-banners">
+    <div class="item-carousel">
+        <ul rn-carousel rn-carousel-controls rn-carousel-index="carousel.index" rn-carousel-auto-slide="6">
+            <li ng-swipe-left="swiping=true" ng-swipe-right="swiping=true" ng-repeat="item in items">
+                <article class="homepage-banner-item">
+                    <a href="{{::item.itemLink}}" class="main-link" ng-attr-data-list-position="{{$index + 1}}">
+                        <span class="title-box" ng-if="::item.heading || item.date">
+                            <h2>{{::item.heading}}</h2>
+                            <p>{{::item.date}}</p>
+                        </span>
+                        <span class="image">
+                            <span class="image-horizontal">
+                                <span class="image-vertical" ng-style="{'background-image':'url({{item.mainImage | image:''}})'}"></span>
+                            </span>
+                        </span>
+                    </a>
+                </article>
+            </li>
+        </ul>
+        <div rn-carousel-indicators slides="items" rn-carousel-index="carousel.index"></div>
+    </div>
+</div>
+    </script>
+    <script type="text/javascript">
+        var lotConstantsModule = angular.module('gap.lots.constants', []);
+        lotConstantsModule.constant('configUrl', 'https://www.lot-tissimo.com/en-gb/marketplace-content/lots');
+        lotConstantsModule.constant('staticTemplate', $('script#homepageLotsTemplate').html());
+
+        var carouselConstantModule = angular.module('gap.angularcarousel.constants', []);
+        carouselConstantModule.constant('configUrl', 'https://www.lot-tissimo.com/en-gb/marketplace-content/banners');
+        carouselConstantModule.constant('staticTemplate', $('script#homepageBannerTemplate').html());
+    </script>
+
+
+
+
+<script src="/js/google-origin-trial?v=dV5zfzqcQzc_AKik3UNQ48MYnFx1jR4Ptsuo61UTPI41"></script>
+</body>
+
+
+
+    </html>
+
+

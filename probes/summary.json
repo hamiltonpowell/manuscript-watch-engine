@@ -1,10 +1,146 @@
 [
   {
-    "url": "https://www.rrauction.com/auctions/lot-detail/352060007613002-london-1948-summer-olympics-torch/",
+    "url": "https://www.stargardt.de/en/",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.iaa-auctions.com/",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.universityarchives.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.lionheartautographs.com/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.rrauction.com-00.html",
-    "bytes": 139354
+    "file": "www.lionheartautographs.com-03.html",
+    "bytes": 154169
+  },
+  {
+    "url": "https://www.kotte-autographs.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.kotte-autographs.com-04.html",
+    "bytes": 18482
+  },
+  {
+    "url": "https://www.alexautographs.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.sethkaller.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://spink.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "spink.com-07.html",
+    "bytes": 60990
+  },
+  {
+    "url": "https://www.mullocksauctions.co.uk/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.mullocksauctions.co.uk-08.html",
+    "bytes": 74882
+  },
+  {
+    "url": "https://www.mallams.co.uk/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.jonathanahill.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.jonathanahill.com-10.html",
+    "bytes": 78240
+  },
+  {
+    "url": "https://www.forumrarebooks.com/",
+    "status": "blocked",
+    "code": 200,
+    "reason": "bot challenge / CAPTCHA page (not bypassed)",
+    "file": "www.forumrarebooks.com-11.html",
+    "bytes": 50926
+  },
+  {
+    "url": "https://www.lesenluminures.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.lesenluminures.com-12.html",
+    "bytes": 43745
+  },
+  {
+    "url": "https://www.lot-tissimo.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.lot-tissimo.com-13.html",
+    "bytes": 148095
+  },
+  {
+    "url": "https://www.interencheres.com/",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.bidsquare.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bidsquare.com-15.html",
+    "bytes": 271818
+  },
+  {
+    "url": "https://www.zvab.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.zvab.com-16.html",
+    "bytes": 275193
+  },
+  {
+    "url": "https://www.antiqbook.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.antiqbook.com-17.html",
+    "bytes": 70515
   }
 ]
