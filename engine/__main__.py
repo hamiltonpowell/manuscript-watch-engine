@@ -117,6 +117,20 @@ def main(argv: list[str]) -> int:
             fetcher.close()
         return 0
 
+    if cmd in ("restyle-starred", "restyle-all"):
+        from .classify import Classifier
+        from .runner import Context, restyle_existing
+        fetcher = Fetcher(s.user_agent)
+        try:
+            ctx = Context(db, s, fetcher, Classifier(s.llm_base_url, s.llm_api_key, s.llm_model,
+                                                     s.llm_min_interval_s), 1e12, None)
+            res = restyle_existing(ctx, only_starred=(cmd == "restyle-starred"))
+            for r in res:
+                print("RESTYLED", json.dumps(r, default=str))
+        finally:
+            fetcher.close()
+        return 0
+
     if cmd == "run":
         from .runner import run
         fetcher = Fetcher(s.user_agent)

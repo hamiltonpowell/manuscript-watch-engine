@@ -392,6 +392,57 @@ def enrich_published(ctx) -> list[dict]:
     return out
 
 
+def restyle_existing(ctx, only_starred: bool = True) -> list[dict]:
+    """Give items found before the engine (e.g. your starred ones) the new look:
+    photo, short summary, author bio and list tags. Their own description, price,
+    dates, stars and hides are left as they are."""
+    from bs4 import BeautifulSoup
+    out = []
+    for inv in ctx.db.inventory():
+        m = ctx.db.get_manuscript(inv["id"])
+        if not m or (only_starred and not m["starred"]) or (m["evidence"] or {}).get("summary"):
+            continue
+        url, page_text, image = m["listing_url"], "", None
+        try:
+            r = ctx.fetcher.get(url, 3) if url and url.startswith("http") else None
+            if r is not None and r.ok:
+                soup = BeautifulSoup(r.text, "html.parser")
+                for prop in ("og:image", "twitter:image"):
+                    tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+                    if tag and tag.get("content"):
+                        image = tag["content"]
+                        break
+                for t in soup(["script", "style", "nav", "header", "footer"]):
+                    t.decompose()
+                page_text = soup.get_text(" ", strip=True)[:6000]
+            page_status = r.status if r is not None else "no link"
+        except Exception as e:  # noqa: BLE001
+            page_status = f"error: {e}"
+        listing = "\n".join(x for x in (f"Author: {m['author']}", m["description"],
+                                          f"Seller: {m['seller']}" if m["seller"] else None,
+                                          "Listing page text: " + page_text if page_text else None) if x)
+        try:
+            raw = ctx.classifier.ask(listing)
+        except QuotaExhausted:
+            out.append({"id": m["id"], "stopped": "AI allowance used up"})
+            break
+        bio = raw.get("author_bio")
+        on_lists = lists_for(m["author"], raw.get("author"))
+        ctx.db.publish({"id": m["id"], "author": m["author"], "description": m["description"],
+                        "listing_url": m["listing_url"], "seller": m["seller"], "price": m["price"],
+                        "closes_at": m["closes_at"], "status": None,
+                        "evidence": {"summary": raw.get("summary"), "author_bio": bio,
+                                     "author_bio_source": "AI (general knowledge)", "lists": on_lists,
+                                     "image_url": image, "listing_text": m["description"],
+                                     "restyled": {"page": str(page_status), "model": raw.get("_model")}}})
+        after = ctx.db.get_manuscript(m["id"])
+        ok = after and after["starred"] == m["starred"] and after["hidden"] == m["hidden"] \
+            and after["description"] == m["description"]
+        out.append({"id": m["id"], "author": m["author"], "photo": bool(image), "lists": on_lists,
+                    "page": str(page_status), "verified": bool(ok)})
+    return out
+
+
 # --------------------------------------------------------------------------
 def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
     start = time.monotonic()
