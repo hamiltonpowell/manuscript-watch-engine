@@ -452,12 +452,30 @@ def restyle_existing(ctx, only_starred: bool = True) -> list[dict]:
     return out
 
 
+def promote_confirmed_leads(db: DB) -> int:
+    """A lead you confirmed on the site (it gets starred) becomes a normal find."""
+    n = 0
+    cfg = db.config()
+    for inv in db.inventory():
+        if inv["status"] != LEAD_STATUS:
+            continue
+        m = db.get_manuscript(inv["id"])
+        if m and m["starred"]:
+            db.publish({"id": m["id"], "author": m["author"], "description": m["description"],
+                        "listing_url": m["listing_url"], "seller": m["seller"], "price": m["price"],
+                        "closes_at": m["closes_at"], "status": cfg["status_new"],
+                        "evidence": {"lead_confirmed_by_owner": True}})
+            n += 1
+    return n
+
+
 # --------------------------------------------------------------------------
 def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
     start = time.monotonic()
     deadline = start + settings.time_budget_min * 60
     rid, legacy = db.run_start(settings.worker_name)
     plan = db.enqueue_cycle()
+    promote_confirmed_leads(db)
     db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now()
              where kind = 'classify' and state = 'dead' and last_error like 'AI rate limit%%'""")
     classifier = (Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
