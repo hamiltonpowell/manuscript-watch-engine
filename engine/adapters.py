@@ -211,6 +211,24 @@ class HtmlAdapter:
         soup = BeautifulSoup(html, "html.parser")
         page = Page(number=number, url=url)
         id_re = re.compile(self.cfg.get("lot_id_regex", r"(.+)"))
+        if self.cfg.get("item_link_regex") and not self.cfg.get("lot"):
+            # Simple mode: every link to an item page is a listing; its link text is the title.
+            link_re = re.compile(self.cfg["item_link_regex"])
+            seen = {}
+            for a in soup.find_all("a", href=True):
+                href = urljoin(url, a["href"]).split("#")[0]
+                m = link_re.search(href)
+                if not m:
+                    continue
+                lid = (id_re.search(href) if self.cfg.get("lot_id_regex") else m).group(1)
+                text = _txt(a) or a.get("title") or a.get("aria-label")
+                if lid not in seen or (text and len(text) > len(seen[lid].title or "")):
+                    seen[lid] = Lot(external_id=lid, url=href, title=text)
+            page.lots = list(seen.values())
+            nxt = soup.select_one(self.cfg["next_page"]) if self.cfg.get("next_page") else None
+            if nxt is not None and nxt.get("href"):
+                page.next_url = urljoin(url, nxt["href"])
+            return page
         for el in soup.select(self.cfg.get("lot", "article")):
             ll = self.cfg.get("lot_link") or "a"
             link = _pick(el, ll if "@" in ll else ll + "@href")
@@ -274,12 +292,14 @@ class HtmlAdapter:
 
     def detail_description(self, url: str) -> str | None:
         sel = self.cfg.get("detail_desc")
-        if not (sel or self.cfg.get("detail_json_key")) or not url:
+        if not url:
             return None
         html = self._get(url).text
         if self.cfg.get("detail_json_key"):
             return next_data_text(html, self.cfg["detail_json_key"], self.cfg.get("detail_json_typename"))
-        return _txt(BeautifulSoup(html, "html.parser").select_one(sel))
+        if sel:
+            return _txt(BeautifulSoup(html, "html.parser").select_one(sel))
+        return self.detail_lot_from_html(html, url).description
 
 
 def next_data_text(html: str, key: str, typename: str | None = None) -> str | None:
@@ -331,7 +351,10 @@ def _sitemap_entries(self, limit_files: int | None = None) -> list[tuple[str, st
 
 
 def _detail_lot(self, url: str) -> Lot:
-    html = self._get(url).text
+    return _detail_lot_from_html(self, self._get(url).text, url)
+
+
+def _detail_lot_from_html(self, html: str, url: str) -> Lot:
     soup = BeautifulSoup(html, "html.parser")
     m = re.search(self.cfg.get("lot_id_regex", r"(.+)"), url)
     status = (_pick(soup, self.cfg.get("detail_status")) or "").lower() if self.cfg.get("detail_status") else ""
@@ -375,6 +398,7 @@ def _detail_image(self, url: str) -> str | None:
 HtmlAdapter.detail_image = _detail_image
 HtmlAdapter.sitemap_entries = _sitemap_entries
 HtmlAdapter.detail_lot = _detail_lot
+HtmlAdapter.detail_lot_from_html = _detail_lot_from_html
 
 ADAPTERS = {"html": HtmlAdapter}
 
