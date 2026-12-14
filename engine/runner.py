@@ -281,6 +281,8 @@ def h_classify(ctx, task):
     ctx.stats[d.verdict] += 1
     if d.verdict == "yes":
         publish_lot(ctx, lot, src, d, desc, known_ids)
+    elif d.verdict == "maybe" and lot.get("availability") not in ("sold", "withdrawn"):
+        publish_lot(ctx, lot, src, d, desc, known_ids, lead=True)
     return "complete", {"verdict": d.verdict, "reason": d.reason}
 
 
@@ -303,7 +305,11 @@ def compose_description(summary: str | None, bio: str | None, author: str, lists
     return "\n\n".join(parts)
 
 
-def publish_lot(ctx, lot, src, d, desc, known_ids):
+LEAD_STATUS = "verification_lead"
+
+
+def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
+    """Publish a find. lead=True: an uncertain item, shown only under 'Leads to verify'."""
     author = (ctx.authors[known_ids[0]]["name"] if known_ids else None) or d.detail.get("author") or "Unknown"
     new_id = manuscript_id(src["name"], lot["external_id"])
     listing_text = (lot["title"] + " — " if lot["title"] else "") + desc
@@ -317,7 +323,7 @@ def publish_lot(ctx, lot, src, d, desc, known_ids):
                                        listing_text[:600])
     row = {"id": new_id, "author": author, "description": description[:4000],
            "listing_url": lot["url"] or src.get("base_url") or "", "seller": src["name"],
-           "price": lot["price"], "closes_at": lot["closes_at"], "status": None,
+           "price": lot["price"], "closes_at": lot["closes_at"], "status": LEAD_STATUS if lead else None,
            "evidence": {"engine": {"lot_id": lot["id"], "source": src["name"], "external_id": lot["external_id"],
                                    "verdict": d.verdict, "reason": d.reason,
                                    "handwriting": d.detail.get("handwriting"),
@@ -335,6 +341,12 @@ def publish_lot(ctx, lot, src, d, desc, known_ids):
         row["evidence"]["engine"]["matched_existing"] = match[1]
         before = next((r for r in ctx.inventory if r["id"] == match[0]), None)
         before = ctx.db.get_manuscript(match[0]) or before
+    if before and not lead and before.get("status") == LEAD_STATUS:
+        row["status"] = ctx.config["status_new"]          # a lead now confirmed: promote it
+    if before and lead and before.get("status") != LEAD_STATUS:
+        row["status"] = None                               # never demote an item already on the main list
+    if lead:
+        row["evidence"]["lead_reason"] = d.reason
     mid, inserted = ctx.db.publish(row)
     after = ctx.db.get_manuscript(mid)
     problems = []
@@ -362,7 +374,9 @@ def enrich_published(ctx) -> list[dict]:
     from .classify import PROMPT_VERSION, decide
     out = []
     for lot in ctx.db.q("""select l.*, s.name as source_name from engine.lots l join engine.sources s
-                           on s.id = l.source_id where l.manuscript_id is not null and l.verdict = 'yes'"""):
+                           on s.id = l.source_id where (l.manuscript_id is not null and l.verdict = 'yes')
+                           or (l.verdict = 'maybe' and l.manuscript_id is null
+                               and coalesce(l.availability, 'open') not in ('sold','withdrawn'))"""):
         src = ctx.db.source(lot["source_id"])
         desc = lot["description"] or ""
         listing = "\n".join(x for x in (lot["title"], desc, f"Seller: {src['name']}") if x)
@@ -370,11 +384,10 @@ def enrich_published(ctx) -> list[dict]:
         known_ids = sorted(ctx.index.find(fold(raw.get("author") or ""))) if raw.get("author") else []
         d = decide(raw, listing, known_author=bool(known_ids))
         d.detail.update(model=ctx.classifier.model, prompt_version=PROMPT_VERSION)
-        if d.verdict != "yes":
-            out.append({"lot": lot["id"], "skipped": f"now judged {d.verdict}: {d.reason}"})
+        if d.verdict == "no":
+            out.append({"lot": lot["id"], "skipped": f"now judged no: {d.reason}"})
             continue
-        lot = dict(lot, external_id=lot["external_id"])
-        publish_lot(ctx, lot, src, d, desc, known_ids)
+        publish_lot(ctx, lot, src, d, desc, known_ids, lead=(d.verdict == "maybe"))
         out.append({"lot": lot["id"], "manuscript": lot["manuscript_id"], "lists": lists_for(raw.get("author"))})
     return out
 
