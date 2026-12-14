@@ -26,6 +26,7 @@ jobs:
       MW_LLM_API_KEY: ${{ secrets.MW_LLM_API_KEY }}
       MW_LLM_MODEL: ${{ vars.MW_LLM_MODEL }}
       MW_TIME_BUDGET_MIN: "48"
+      MW_LLM_MIN_INTERVAL_S: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
