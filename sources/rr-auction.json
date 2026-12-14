@@ -1,0 +1,15 @@
+{
+  "name": "RR Auction",
+  "adapter": "html",
+  "crawl_delay_s": 5,
+  "supports_search": false,
+  "config": {
+    "sweep_url": "https://www.rrauction.com/auctions/categories/0-all-active-lots?page={page}",
+    "lot": "div.auction-item",
+    "lot_link": "a[href*='/lot-detail/']",
+    "lot_id_regex": "/lot-detail/(\\d+)",
+    "detail_desc": ".container-full .col-md-8",
+    "detail_image": ".auction-item-detail-page img@src",
+    "max_pages": 400
+  }
+}
