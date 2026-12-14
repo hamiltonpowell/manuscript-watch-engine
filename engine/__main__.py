@@ -147,6 +147,13 @@ def main(argv: list[str]) -> int:
                 print("FIXED", m["id"], u, "->", fixed)
         return 0
 
+    if cmd.startswith("author:"):
+        q = "%" + cmd[7:] + "%"
+        for r in db.q("select name, aliases, tier, active from engine.authors where name ilike %s "
+                      "or array_to_string(aliases, '|') ilike %s", (q, q)):
+            print("AUTHOR", r)
+        return 0
+
     if cmd.startswith("show:"):
         m = db.get_manuscript(cmd[5:])
         print("SHOW", json.dumps({k: m[k] for k in ("id", "author", "listing_url", "seller", "price", "description")}
