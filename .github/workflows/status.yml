@@ -2,6 +2,10 @@ name: status
 # Read-only report of what the engine has found and covered. Safe to run any time.
 on:
   workflow_dispatch:
+    inputs:
+      command:
+        description: "status or show:<id> (read-only)"
+        default: status
 permissions:
   contents: read
 jobs:

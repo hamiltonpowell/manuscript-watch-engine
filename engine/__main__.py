@@ -131,6 +131,12 @@ def main(argv: list[str]) -> int:
             fetcher.close()
         return 0
 
+    if cmd.startswith("show:"):
+        m = db.get_manuscript(cmd[5:])
+        print("SHOW", json.dumps({k: m[k] for k in ("id", "author", "listing_url", "seller", "price", "description")}
+                                 if m else None, default=str))
+        return 0
+
     if cmd == "run":
         from .runner import run
         fetcher = Fetcher(s.user_agent)
