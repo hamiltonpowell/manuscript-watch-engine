@@ -1,138 +1,74 @@
 [
   {
-    "url": "https://www.lionheartautographs.com/robots.txt",
+    "url": "https://lionheartautographs.com/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.lionheartautographs.com-00.html",
-    "bytes": 181
+    "file": "lionheartautographs.com-00.html",
+    "bytes": 1105
   },
   {
-    "url": "https://www.kotte-autographs.com/robots.txt",
+    "url": "https://www.baumanrarebooks.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.kotte-autographs.com-01.html",
-    "bytes": 18470
+    "file": "www.baumanrarebooks.com-01.html",
+    "bytes": 253684
   },
   {
-    "url": "https://www.jonathanahill.com/robots.txt",
+    "url": "https://shapero.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.jonathanahill.com-02.html",
-    "bytes": 1739
+    "file": "shapero.com-02.html",
+    "bytes": 3022
   },
   {
-    "url": "https://www.baumanrarebooks.com/robots.txt",
+    "url": "https://www.quaritch.com/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.baumanrarebooks.com-03.html",
-    "bytes": 230
+    "file": "www.quaritch.com-03.html",
+    "bytes": 1278
   },
   {
-    "url": "https://www.historyforsale.com/robots.txt",
+    "url": "https://inlibris.com/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.historyforsale.com-04.html",
-    "bytes": 80
+    "file": "inlibris.com-04.html",
+    "bytes": 41776
   },
   {
-    "url": "https://shapero.com/robots.txt",
+    "url": "https://www.raptisrarebooks.com/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "shapero.com-05.html",
-    "bytes": 3689
+    "file": "www.raptisrarebooks.com-05.html",
+    "bytes": 11081
   },
   {
-    "url": "https://www.quaritch.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.quaritch.com-06.html",
-    "bytes": 262
+    "url": "https://www.lesenluminures.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
   },
   {
-    "url": "https://inlibris.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "inlibris.com-07.html",
-    "bytes": 318
+    "url": "https://www.schilbantiquarian.com/wp-sitemap.xml",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
+    "file": null,
+    "bytes": 0
   },
   {
-    "url": "https://www.raptisrarebooks.com/robots.txt",
+    "url": "https://greatsite.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-08.html",
-    "bytes": 313
-  },
-  {
-    "url": "https://www.antiquates.co.uk/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.antiquates.co.uk-09.html",
-    "bytes": 2676
-  },
-  {
-    "url": "https://spink.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "spink.com-10.html",
-    "bytes": 23
-  },
-  {
-    "url": "https://www.mullocksauctions.co.uk/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.mullocksauctions.co.uk-11.html",
-    "bytes": 76
-  },
-  {
-    "url": "https://www.lesenluminures.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.lesenluminures.com-12.html",
-    "bytes": 31625
-  },
-  {
-    "url": "https://www.schilbantiquarian.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.schilbantiquarian.com-13.html",
-    "bytes": 328
-  },
-  {
-    "url": "https://greatsite.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "greatsite.com-14.html",
-    "bytes": 155
-  },
-  {
-    "url": "https://www.argosybooks.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.argosybooks.com-15.html",
-    "bytes": 1739
-  },
-  {
-    "url": "https://www.burnsiderarebooks.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.burnsiderarebooks.com-16.html",
-    "bytes": 1739
+    "file": "greatsite.com-08.html",
+    "bytes": 831
   }
 ]
