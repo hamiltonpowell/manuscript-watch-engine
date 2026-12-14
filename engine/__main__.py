@@ -147,6 +147,16 @@ def main(argv: list[str]) -> int:
                 print("FIXED", m["id"], u, "->", fixed)
         return 0
 
+    if cmd.startswith("add-author:"):
+        name, *rest = [x.strip() for x in cmd[11:].split("|")]
+        tier = int(rest.pop()) if rest and rest[-1].isdigit() else 2
+        if db.one("select 1 as x from engine.authors where lower(name) = lower(%s)", (name,)):
+            print("AUTHOR exists", name)
+        else:
+            db.q("insert into engine.authors (name, aliases, tier) values (%s, %s, %s)", (name, rest, tier))
+            print("AUTHOR added", name, rest, "tier", tier)
+        return 0
+
     if cmd.startswith("author:"):
         q = "%" + cmd[7:] + "%"
         for r in db.q("select name, aliases, tier, active from engine.authors where name ilike %s "
