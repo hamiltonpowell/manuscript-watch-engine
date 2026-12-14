@@ -1,94 +1,38 @@
 [
   {
-    "url": "https://www.bidsquare.com/search?q=autograph+letter",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.lot-tissimo.com/en-us/search?q=autograph",
+    "url": "https://www.lot-tissimo.com/en-us/search?q=autograph+letter",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.lot-tissimo.com-01.html",
-    "bytes": 38243
-  },
-  {
-    "url": "https://www.antiqbook.com/search.php?keywords=autograph+letter",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.antiqbook.com-02.html",
-    "bytes": 119375
-  },
-  {
-    "url": "https://www.zvab.com/servlet/SearchResults?kn=autograph+letter",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://hibid.com/lots?q=autograph+letter",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "hibid.com-04.html",
-    "bytes": 634082
-  },
-  {
-    "url": "https://www.delcampe.net/en_US/collectibles/search?terms=autograph+letter",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.delcampe.net-05.html",
-    "bytes": 548427
-  },
-  {
-    "url": "https://www.kotte-autographs.com/en/autographs/",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.jonathanahill.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.jonathanahill.com-07.html",
-    "bytes": 78230
-  },
-  {
-    "url": "https://spink.com/auctions",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.mullocksauctions.co.uk/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.mullocksauctions.co.uk-09.html",
-    "bytes": 74882
+    "file": "www.lot-tissimo.com-00.html",
+    "bytes": 39976
   },
   {
     "url": "https://www.historyforsale.com/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.historyforsale.com-10.html",
-    "bytes": 192
+    "file": "www.historyforsale.com-01.html",
+    "bytes": 201120
   },
   {
-    "url": "https://www.antiquates.co.uk/",
+    "url": "https://www.jonathanahill.com/pages/books?page=2",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.mullockjones.co.uk/auctions",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://auctions.dreweatts.com/",
     "status": "blocked",
     "code": 403,
     "reason": "HTTP 403 (refused)",
@@ -96,35 +40,51 @@
     "bytes": 0
   },
   {
-    "url": "https://stephenbutler.com/manuscripts-illuminations/",
-    "status": "blocked",
-    "code": 401,
-    "reason": "HTTP 401 (refused)",
+    "url": "https://www.kotte-autographs.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.kotte-autographs.com-05.html",
+    "bytes": 18491
+  },
+  {
+    "url": "https://spink.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "spink.com-06.html",
+    "bytes": 60990
+  },
+  {
+    "url": "https://www.lesenluminures.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.lesenluminures.com-07.html",
+    "bytes": 43745
+  },
+  {
+    "url": "https://www.schilbantiquarian.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.schilbantiquarian.com-08.html",
+    "bytes": 86159
+  },
+  {
+    "url": "https://www.argosybooks.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.argosybooks.com-09.html",
+    "bytes": 174512
+  },
+  {
+    "url": "https://www.burnsiderarebooks.com/",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
     "file": null,
     "bytes": 0
-  },
-  {
-    "url": "https://ader-paris.fr/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "ader-paris.fr-13.html",
-    "bytes": 90858
-  },
-  {
-    "url": "https://www.dreweatts.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.dreweatts.com-14.html",
-    "bytes": 138475
-  },
-  {
-    "url": "https://www.kollerauktionen.ch/en/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.kollerauktionen.ch-15.html",
-    "bytes": 2401
   }
 ]
