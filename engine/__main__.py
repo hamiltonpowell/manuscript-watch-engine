@@ -131,6 +131,22 @@ def main(argv: list[str]) -> int:
             fetcher.close()
         return 0
 
+    if cmd == "fix-links":
+        # Old records copied from a dealer's test server ('dev.' addresses) point nowhere.
+        # The site can't change listing_url, so the working address is stored beside it.
+        import re as _re
+        for inv in db.inventory():
+            u = inv["listing_url"] or ""
+            if _re.match(r"https?://dev\.", u):
+                m = db.get_manuscript(inv["id"])
+                fixed = _re.sub(r"^(https?://)dev\.", r"\1www.", u)
+                db.publish({"id": m["id"], "author": m["author"], "description": m["description"],
+                            "listing_url": m["listing_url"], "seller": m["seller"], "price": m["price"],
+                            "closes_at": m["closes_at"], "status": None,
+                            "evidence": {"listing_url_fixed": fixed}})
+                print("FIXED", m["id"], u, "->", fixed)
+        return 0
+
     if cmd.startswith("show:"):
         m = db.get_manuscript(cmd[5:])
         print("SHOW", json.dumps({k: m[k] for k in ("id", "author", "listing_url", "seller", "price", "description")}
