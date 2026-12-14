@@ -1,0 +1,33 @@
+{
+  "name": "Antiqbook",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": true,
+  "gap_note": "Keyword and author-name searches (marketplace too large to read in full); results beyond 10 pages per search are not read.",
+  "config": {
+    "search_url": "https://www.antiqbook.com/search.php?keywords={q}&page={page}",
+    "item_link_regex": "antiqbook\\.com/book/(\\d+)",
+    "sweep_queries": [
+      "autograph letter signed",
+      "autograph letter",
+      "handwritten sermon",
+      "manuscript sermon",
+      "sermon manuscript",
+      "holograph letter",
+      "reverend letter",
+      "minister letter",
+      "missionary letter",
+      "clergyman letter",
+      "puritan manuscript",
+      "methodist letter",
+      "baptist minister letter",
+      "presbyterian minister letter",
+      "hymn manuscript",
+      "theologian letter",
+      "annotated bible",
+      "diary manuscript",
+      "manuscript notebook"
+    ],
+    "max_pages": 10
+  }
+}

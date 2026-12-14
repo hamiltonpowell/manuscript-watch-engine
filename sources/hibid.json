@@ -1,0 +1,33 @@
+{
+  "name": "HiBid",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": true,
+  "gap_note": "Keyword and author-name searches (marketplace too large to read in full); results beyond 10 pages per search are not read.",
+  "config": {
+    "search_url": "https://hibid.com/lots?q={q}&apage={page}",
+    "item_link_regex": "hibid\\.com/lot/(\\d+)",
+    "sweep_queries": [
+      "autograph letter signed",
+      "autograph letter",
+      "handwritten sermon",
+      "manuscript sermon",
+      "sermon manuscript",
+      "holograph letter",
+      "reverend letter",
+      "minister letter",
+      "missionary letter",
+      "clergyman letter",
+      "puritan manuscript",
+      "methodist letter",
+      "baptist minister letter",
+      "presbyterian minister letter",
+      "hymn manuscript",
+      "theologian letter",
+      "annotated bible",
+      "diary manuscript",
+      "manuscript notebook"
+    ],
+    "max_pages": 10
+  }
+}

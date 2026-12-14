@@ -13,7 +13,7 @@ CHALLENGE_MARKERS = (
     "g-recaptcha", "h-captcha", "cf-challenge", "challenge-platform", "/cdn-cgi/challenge",
     "please verify you are a human", "are you a robot", "just a moment...", "access denied",
     "datadome", "perimeterx", "px-captcha", "javascript is required to continue", "bpbc-fallback",
-    "enable javascript and cookies to continue", "checking your browser",
+    "enable javascript and cookies to continue", "checking your browser", "leastfactor(",
 )
 
 
