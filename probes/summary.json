@@ -1,26 +1,10 @@
 [
   {
-    "url": "https://www.rrauction.com/robots.txt",
+    "url": "https://www.rrauction.com/auctions/lot-detail/352060007613002-london-1948-summer-olympics-torch/",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.rrauction.com-00.html",
-    "bytes": 107
-  },
-  {
-    "url": "https://www.rrauction.com/auctions/categories/0-all-active-lots",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.rrauction.com-01.html",
-    "bytes": 158467
-  },
-  {
-    "url": "https://www.rrauction.com/auctions/categories/0-all-active-lots?page=2",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.rrauction.com-02.html",
-    "bytes": 159386
+    "bytes": 139354
   }
 ]
