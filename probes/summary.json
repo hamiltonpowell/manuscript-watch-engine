@@ -1,50 +1,18 @@
 [
   {
-    "url": "https://www.lesenluminures.com/",
+    "url": "https://www.mullockjones.co.uk/auctions?auction=409",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.lesenluminures.com-00.html",
-    "bytes": 43745
+    "file": "www.mullockjones.co.uk-00.html",
+    "bytes": 62814
   },
   {
-    "url": "https://spink.com/",
+    "url": "https://www.mullockjones.co.uk/future-auctions",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "spink.com-01.html",
-    "bytes": 60990
-  },
-  {
-    "url": "https://www.mullockjones.co.uk/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.mullockjones.co.uk-02.html",
-    "bytes": 74882
-  },
-  {
-    "url": "https://www.quaritch.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.quaritch.com-03.html",
-    "bytes": 73808
-  },
-  {
-    "url": "https://www.vialibri.net/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.vialibri.net-04.html",
-    "bytes": 483
-  },
-  {
-    "url": "https://www.schilbantiquarian.com/product-category/religion/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.schilbantiquarian.com-05.html",
-    "bytes": 99624
+    "file": "www.mullockjones.co.uk-01.html",
+    "bytes": 51839
   }
 ]
