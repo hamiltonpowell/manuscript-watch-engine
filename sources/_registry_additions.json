@@ -1,0 +1,20 @@
+[
+  {"name": "J. A. Stargardt", "kind": "auction", "base_url": "https://www.stargardt.de/en/"},
+  {"name": "International Autograph Auctions (IAA)", "kind": "auction", "base_url": "https://www.iaa-auctions.com/"},
+  {"name": "University Archives", "kind": "auction", "base_url": "https://www.universityarchives.com/"},
+  {"name": "Lion Heart Autographs", "kind": "dealer", "base_url": "https://www.lionheartautographs.com/"},
+  {"name": "Kotte Autographs", "kind": "dealer", "base_url": "https://www.kotte-autographs.com/"},
+  {"name": "Alexander Historical Auctions", "kind": "auction", "base_url": "https://www.alexautographs.com/"},
+  {"name": "Seth Kaller", "kind": "dealer", "base_url": "https://www.sethkaller.com/"},
+  {"name": "Spink", "kind": "auction", "base_url": "https://spink.com/"},
+  {"name": "Mullock's", "kind": "auction", "base_url": "https://www.mullocksauctions.co.uk/"},
+  {"name": "Mallams", "kind": "auction", "base_url": "https://www.mallams.co.uk/"},
+  {"name": "Jonathan A. Hill", "kind": "dealer", "base_url": "https://www.jonathanahill.com/"},
+  {"name": "Antiquariaat Forum", "kind": "dealer", "base_url": "https://www.forumrarebooks.com/"},
+  {"name": "Les Enluminures", "kind": "dealer", "base_url": "https://www.lesenluminures.com/"},
+  {"name": "Lot-tissimo", "kind": "marketplace", "base_url": "https://www.lot-tissimo.com/"},
+  {"name": "Interencheres", "kind": "marketplace", "base_url": "https://www.interencheres.com/"},
+  {"name": "Bidsquare", "kind": "marketplace", "base_url": "https://www.bidsquare.com/"},
+  {"name": "ZVAB", "kind": "marketplace", "base_url": "https://www.zvab.com/"},
+  {"name": "Antiqbook", "kind": "marketplace", "base_url": "https://www.antiqbook.com/"}
+]

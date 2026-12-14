@@ -72,9 +72,25 @@ def dry_run(source: dict, fetcher: Fetcher) -> tuple[bool, str, dict]:
         return False, f"error: {e}", info
 
 
+def add_new_sources(db: DB, folder: str | Path = "sources") -> int:
+    """Sources the collector added beyond the original registry (sources/_registry_additions.json)."""
+    p = Path(folder) / "_registry_additions.json"
+    if not p.exists():
+        return 0
+    n = 0
+    for s in json.loads(p.read_text()):
+        if not db.one("select 1 as x from engine.sources where lower(name) = lower(%s)", (s["name"],)):
+            db.q("insert into engine.sources (name, kind, base_url, gap_note) values (%s, %s, %s, %s)",
+                 (s["name"], s["kind"], s.get("base_url"), "added Dec 2026; settings not written yet"))
+            n += 1
+    return n
+
+
 def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources") -> list[dict]:
-    report = []
+    report = [{"added_sources": n} for n in [add_new_sources(db, folder)] if n]
     for path in sorted(Path(folder).glob("*.json")):
+        if path.name.startswith("_"):
+            continue
         raw = path.read_text()
         spec = json.loads(raw)
         h = hashlib.sha1(raw.encode()).hexdigest()
