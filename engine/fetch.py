@@ -17,6 +17,9 @@ CHALLENGE_MARKERS = (
 )
 
 
+MAX_POLITE_DELAY_S = 60
+
+
 @dataclass
 class FetchResult:
     status: str            # 'ok' | 'blocked' | 'retry' | 'error'
@@ -81,6 +84,9 @@ class Fetcher:
         ok, robots_delay = self.allowed(url)
         if not ok:
             return FetchResult("blocked", url, reason="disallowed by robots.txt")
+        if robots_delay and robots_delay > MAX_POLITE_DELAY_S:
+            return FetchResult("blocked", url, reason=f"site asks robots to wait {int(robots_delay)}s between pages "
+                                                      "— too slow to cover; needs another route")
         host = urlsplit(url).netloc
         self._throttle(host, max(delay_s, robots_delay or 0))
         try:

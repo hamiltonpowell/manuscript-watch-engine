@@ -305,7 +305,7 @@ def next_data_text(html: str, key: str, typename: str | None = None) -> str | No
 
 
 # -- sitemap mode (dealer stock published in XML sitemaps) -------------------------
-def _sitemap_files(self) -> list[str]:
+def _sitemap_files(self, limit: int | None = None) -> list[str]:
     files = list(self.cfg.get("sitemap_urls") or [])
     if self.cfg.get("sitemap_index"):
         xml = self._get(self.cfg["sitemap_index"], render=False).text
@@ -314,13 +314,13 @@ def _sitemap_files(self) -> list[str]:
             loc = loc.replace("&amp;", "&")
             if child.search(loc):
                 files.append(loc)
-    return files
+    return files[:limit] if limit else files
 
 
-def _sitemap_entries(self) -> list[tuple[str, str | None]]:
+def _sitemap_entries(self, limit_files: int | None = None) -> list[tuple[str, str | None]]:
     out: list[tuple[str, str | None]] = []
     rx = re.compile(self.cfg.get("sitemap_url_regex", r".*"))
-    for sm in _sitemap_files(self):
+    for sm in _sitemap_files(self, limit_files):
         xml = self._get(sm, render=False).text
         for m in re.finditer(r"<url>(.*?)</url>", xml, re.S):
             loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", m.group(1))

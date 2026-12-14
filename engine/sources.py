@@ -48,8 +48,8 @@ def dry_run(source: dict, fetcher: Fetcher) -> tuple[bool, str, dict]:
             if page.stated_total is None:
                 info["warning"] = "lot count not found: catalogues can never be marked complete"
         elif a.cfg.get("sitemap_urls") or a.cfg.get("sitemap_index"):
-            entries = a.sitemap_entries()
-            info["sitemap_items"] = len(entries)
+            entries = a.sitemap_entries(limit_files=1)      # a sample is enough to verify the settings
+            info["sitemap_items_in_first_file"] = len(entries)
             if not entries:
                 return False, "sitemap listed no item pages", info
             lot = a.detail_lot(entries[-1][0])
@@ -86,11 +86,16 @@ def add_new_sources(db: DB, folder: str | Path = "sources") -> int:
     return n
 
 
-def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources") -> list[dict]:
+def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources", budget_s: float = 600) -> list[dict]:
     report = [{"added_sources": n} for n in [add_new_sources(db, folder)] if n]
+    import time as _t
+    start = _t.monotonic()
     for path in sorted(Path(folder).glob("*.json")):
         if path.name.startswith("_"):
             continue
+        if _t.monotonic() - start > budget_s:
+            report.append({"note": "source checks paused for this run; the rest are checked next run"})
+            break
         raw = path.read_text()
         spec = json.loads(raw)
         h = hashlib.sha1(raw.encode()).hexdigest()
