@@ -1,0 +1,12 @@
+{
+  "name": "Argosy",
+  "adapter": "html",
+  "crawl_delay_s": 4,
+  "supports_search": false,
+  "config": {
+    "sitemap_index": "https://www.argosybooks.com/sitemap.xml",
+    "sitemap_child_regex": "/xml/sitemap\\d+\\.xml",
+    "sitemap_url_regex": "/pages/books/\\d+",
+    "lot_id_regex": "/pages/books/(\\d+)"
+  }
+}

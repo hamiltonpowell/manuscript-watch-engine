@@ -216,11 +216,12 @@ class HtmlAdapter:
             link_re = re.compile(self.cfg["item_link_regex"])
             seen = {}
             for a in soup.find_all("a", href=True):
-                href = urljoin(url, a["href"]).split("#")[0]
-                m = link_re.search(href)
+                full = urljoin(url, a["href"])
+                m = link_re.search(full)
                 if not m:
                     continue
-                lid = (id_re.search(href) if self.cfg.get("lot_id_regex") else m).group(1)
+                href = full.split("#")[0]
+                lid = (id_re.search(full) if self.cfg.get("lot_id_regex") else m).group(1)
                 text = _txt(a) or a.get("title") or a.get("aria-label")
                 if lid not in seen or (text and len(text) > len(seen[lid].title or "")):
                     seen[lid] = Lot(external_id=lid, url=href, title=text)
