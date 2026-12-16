@@ -1,18 +1,26 @@
 [
   {
-    "url": "https://www.mullockjones.co.uk/auctions?auction=409",
+    "url": "https://www.argosybooks.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.mullockjones.co.uk-00.html",
-    "bytes": 62814
+    "file": "www.argosybooks.com-00.html",
+    "bytes": 458
   },
   {
-    "url": "https://www.mullockjones.co.uk/future-auctions",
+    "url": "https://www.jonathanahill.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.mullockjones.co.uk-01.html",
-    "bytes": 51839
+    "file": "www.jonathanahill.com-01.html",
+    "bytes": 314
+  },
+  {
+    "url": "https://www.kotte-autographs.com/en/autographs/history/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.kotte-autographs.com-02.html",
+    "bytes": 245255
   }
 ]
