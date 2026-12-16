@@ -1,7 +1,7 @@
 {
   "name": "Jonathan A. Hill",
   "adapter": "html",
-  "crawl_delay_s": 4,
+  "crawl_delay_s": 12,
   "supports_search": false,
   "config": {
     "sitemap_index": "https://www.jonathanahill.com/sitemap.xml",
@@ -9,5 +9,5 @@
     "sitemap_url_regex": "/pages/books/\\d+",
     "lot_id_regex": "/pages/books/(\\d+)"
   },
-  "recheck": 2
+  "recheck": 3
 }
