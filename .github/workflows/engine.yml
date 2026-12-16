@@ -24,6 +24,8 @@ jobs:
       MW_DB_HOST: ${{ vars.MW_DB_HOST || 'aws-0-us-east-2.pooler.supabase.com' }}
       MW_DB_PASSWORD: ${{ secrets.MW_DB_PASSWORD }}
       MW_LLM_API_KEY: ${{ secrets.MW_LLM_API_KEY }}
+      MW_ALERTS_EMAIL: ${{ secrets.MW_ALERTS_EMAIL }}
+      MW_ALERTS_PASSWORD: ${{ secrets.MW_ALERTS_PASSWORD }}
       MW_LLM_MODEL: ${{ vars.MW_LLM_MODEL }}
       MW_TIME_BUDGET_MIN: "48"
       MW_LLM_MIN_INTERVAL_S: "1"

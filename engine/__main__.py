@@ -18,6 +18,27 @@ def main(argv: list[str]) -> int:
     cmd = argv[0] if argv else "run"
     s = Settings()
 
+    if cmd == "alerts-check":
+        # Read-only: sign in, count waiting emails, show what the parser would take from them.
+        import httpx
+        from . import alerts
+        if not (s.alerts_email and s.alerts_password):
+            print("ALERTS no inbox configured"); return 1
+        try:
+            box = alerts.Inbox(s.alerts_email, s.alerts_password)
+        except Exception as e:  # noqa: BLE001
+            print("ALERTS sign-in FAILED:", e); return 1
+        uids = box.unprocessed()
+        print(f"ALERTS signed in OK as {s.alerts_email.split('@')[0][:3]}***; {len(uids)} unread-by-engine emails")
+        with httpx.Client(headers={"User-Agent": s.user_agent}) as c:
+            for uid in uids[-10:]:
+                meta, lots = alerts.lots_from_message(box.fetch(uid), c)
+                print("ALERTS EMAIL", meta)
+                for l in lots[:4]:
+                    print("   ITEM", l.url, "|", (l.title or "")[:100])
+        box.close()
+        return 0
+
     if cmd == "probe":
         # Save raw pages so Claude can read a site's structure and write its settings.
         f = Fetcher(s.user_agent)

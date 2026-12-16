@@ -1,0 +1,180 @@
+"""Read the alerts inbox: new-listing emails that auction houses, dealers and marketplaces
+send for saved searches. Each listing in an email becomes a lot of the "Email alerts"
+source and goes through the same screening, AI check and publishing as everything else.
+
+Only the email itself is read. Click-tracking links are followed only through the
+mail-tracking hops to learn the listing's address; the house's own page is never
+fetched here (many of these sites refuse automated reading).
+
+Processed emails get the Gmail label "mw-processed"; nothing is deleted or marked read.
+"""
+from __future__ import annotations
+
+import email
+import hashlib
+import imaplib
+import logging
+import re
+from email.header import decode_header, make_header
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlsplit, urljoin
+
+import httpx
+from bs4 import BeautifulSoup
+
+from .adapters import Lot
+
+log = logging.getLogger(__name__)
+
+SOURCE_NAME = "Email alerts (saved searches)"
+LABEL = "mw-processed"
+FOOTER = re.compile(r"unsubscribe|privacy|preferences|view (this )?(email|in (your )?browser)|terms|"
+                    r"facebook|instagram|twitter|linkedin|youtube|pinterest|app store|google play|"
+                    r"contact us|help|manage (your )?(alerts|subscriptions)|forward to a friend|"
+                    r"mailto:|tel:|sign in|log ?in|my account", re.I)
+TRACKER = re.compile(r"(^|\.)(click|clicks|track|trk|links?|email|e|em|mail|go|t|r|url\d*|"
+                     r"list-manage|sendgrid|mailchimp|ct|link|lnk|elink|mandrillapp|"
+                     r"rs6|hubspotlinks|exacttarget|sailthru|klclick\d*|cmail\d+)\.", re.I)
+CONFIRM = re.compile(r"confirm|verify|activate|complete your (registration|sign.?up)", re.I)
+
+
+def _hdr(v) -> str:
+    try:
+        return str(make_header(decode_header(v or "")))
+    except Exception:  # noqa: BLE001
+        return v or ""
+
+
+def resolve(url: str, client: httpx.Client, hops: int = 5) -> str:
+    """Follow mail-tracking redirects only; stop as soon as the next hop is the real site."""
+    for _ in range(hops):
+        host = urlsplit(url).netloc.lower()
+        if not TRACKER.search(host + "."):
+            return url
+        try:
+            r = client.get(url, follow_redirects=False, timeout=15)
+        except httpx.HTTPError:
+            return url
+        loc = r.headers.get("location")
+        if r.status_code not in (301, 302, 303, 307, 308) or not loc:
+            return url
+        url = urljoin(url, loc)
+    return url
+
+
+def _blocks_from_html(html: str) -> list[tuple[str, str, str | None]]:
+    """(href, text block, image) per listing link in an HTML email."""
+    soup = BeautifulSoup(html, "html.parser")
+    for t in soup(["style", "script", "head"]):
+        t.decompose()
+    anchors = [a for a in soup.find_all("a", href=True)
+               if a["href"].startswith("http") and not FOOTER.search(a["href"] + " " + a.get_text(" "))]
+    item_hrefs = {a["href"] for a in anchors}
+    out, seen = [], set()
+    for a in anchors:
+        href = a["href"]
+        if href in seen:
+            continue
+        node = a
+        # Widest surrounding block that holds this listing and no other listing.
+        while node.parent is not None and node.parent.name not in ("body", "html", "[document]"):
+            parent = node.parent
+            others = {x["href"] for x in parent.find_all("a", href=True)} & item_hrefs
+            if others - {href} or len(parent.get_text(" ", strip=True)) > 1500:
+                break
+            node = parent
+        text = re.sub(r"\s+", " ", node.get_text(" ", strip=True))[:1500]
+        if len(text) < 25:
+            continue
+        img = node.find("img", src=True) if hasattr(node, "find") else None
+        seen.add(href)
+        out.append((href, text, img["src"] if img and img["src"].startswith("http") else None))
+    return out
+
+
+def _blocks_from_text(body: str) -> list[tuple[str, str, str | None]]:
+    out, last = [], 0
+    for m in re.finditer(r"https?://\S+", body):
+        href = m.group(0).rstrip(").,>]")
+        chunk = re.sub(r"\s+", " ", body[last:m.start()]).strip()[-600:]
+        last = m.end()
+        if len(chunk) >= 25 and not FOOTER.search(href + " " + chunk[-80:]):
+            out.append((href, chunk, None))
+    return out
+
+
+def parse_message(msg: email.message.Message) -> tuple[str, str, list[tuple[str, str, str | None]]]:
+    sender = _hdr(msg.get("From"))
+    subject = _hdr(msg.get("Subject"))
+    html = plain = None
+    for part in msg.walk():
+        ct = part.get_content_type()
+        if part.get_content_maintype() == "multipart" or part.get("Content-Disposition", "").startswith("attachment"):
+            continue
+        try:
+            payload = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            continue
+        if ct == "text/html" and html is None:
+            html = payload
+        elif ct == "text/plain" and plain is None:
+            plain = payload
+    blocks = _blocks_from_html(html) if html else []
+    if not blocks and plain:
+        blocks = _blocks_from_text(plain)
+    return sender, subject, blocks
+
+
+def lots_from_message(msg, client: httpx.Client) -> tuple[dict, list[Lot]]:
+    sender, subject, blocks = parse_message(msg)
+    lots = []
+    for href, text, img in blocks[:60]:
+        url = resolve(href, client)
+        title = text[:160]
+        key = re.sub(r"[?#].*$", "", url) if not TRACKER.search(urlsplit(url).netloc + ".") else text
+        ext = "em-" + hashlib.sha1(key.encode()).hexdigest()[:16]
+        seller = re.sub(r"\s*<[^>]*>\s*$", "", sender).strip('" ') or sender
+        desc = f"{text}\n\n[From new-listing email: {subject} — seller: {seller}]"
+        if img:
+            desc += f"\n[image: {img}]"
+        lots.append(Lot(external_id=ext, url=url, title=title, description=desc))
+    meta = {"from": sender, "subject": subject, "items": len(lots)}
+    try:
+        meta["date"] = parsedate_to_datetime(msg.get("Date")).isoformat()
+    except Exception:  # noqa: BLE001
+        pass
+    return meta, lots
+
+
+class Inbox:
+    def __init__(self, address: str, password: str, host: str | None = None):
+        host = host or ("imap.gmail.com" if address.lower().endswith(("@gmail.com", "@googlemail.com"))
+                        else "imap.mail.yahoo.com" if "@yahoo." in address.lower()
+                        else "imap." + address.split("@")[1])
+        self.gmail = host == "imap.gmail.com"
+        self.imap = imaplib.IMAP4_SSL(host, 993)
+        self.imap.login(address, password)
+        self.imap.select("INBOX")
+
+    def unprocessed(self, days: int = 30) -> list[bytes]:
+        if self.gmail:
+            typ, data = self.imap.uid("SEARCH", "X-GM-RAW", f'"-label:{LABEL} newer_than:{days}d"')
+        else:
+            typ, data = self.imap.uid("SEARCH", "UNKEYWORD", LABEL)
+        return data[0].split() if typ == "OK" and data and data[0] else []
+
+    def fetch(self, uid: bytes) -> email.message.Message:
+        typ, data = self.imap.uid("FETCH", uid, "(BODY.PEEK[])")   # PEEK: does not mark as read
+        return email.message_from_bytes(data[0][1])
+
+    def mark_done(self, uid: bytes):
+        if self.gmail:
+            self.imap.uid("STORE", uid, "+X-GM-LABELS", LABEL)
+        else:
+            self.imap.uid("STORE", uid, "+FLAGS", LABEL)
+
+    def close(self):
+        try:
+            self.imap.logout()
+        except Exception:  # noqa: BLE001
+            pass

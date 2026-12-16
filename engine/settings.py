@@ -25,6 +25,9 @@ class Settings:
     llm_model: str = field(default_factory=lambda: _env("MW_LLM_MODEL", "gemini-flash-latest"))
     llm_min_interval_s: float = field(default_factory=lambda: float(_env("MW_LLM_MIN_INTERVAL_S", "7")))
 
+    alerts_email: str | None = field(default_factory=lambda: _env("MW_ALERTS_EMAIL"))
+    alerts_password: str | None = field(default_factory=lambda: (_env("MW_ALERTS_PASSWORD") or "").replace(" ", "") or None)
+
     contact: str = field(default_factory=lambda: _env(
         "MW_CONTACT", "https://manuscript-watch-site.vercel.app/"))
     time_budget_min: float = field(default_factory=lambda: float(_env("MW_TIME_BUDGET_MIN", "45")))
