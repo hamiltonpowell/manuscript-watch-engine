@@ -15,5 +15,6 @@
     ],
     "max_pages": 1
   },
-  "gap_note": "Reads Kotte's full category listings daily."
+  "gap_note": "Reads Kotte's full category listings daily.",
+  "recheck": 2
 }

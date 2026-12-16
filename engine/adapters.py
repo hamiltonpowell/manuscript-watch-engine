@@ -338,7 +338,8 @@ def _sitemap_files(self, limit: int | None = None) -> list[str]:
     return files[:limit] if limit else files
 
 
-def _sitemap_entries(self, limit_files: int | None = None) -> list[tuple[str, str | None]]:
+def _sitemap_entries(self, limit_files: int | None = None,
+                     first_nonempty: bool = False) -> list[tuple[str, str | None]]:
     out: list[tuple[str, str | None]] = []
     rx = re.compile(self.cfg.get("sitemap_url_regex", r".*"))
     for sm in _sitemap_files(self, limit_files):
@@ -348,6 +349,8 @@ def _sitemap_entries(self, limit_files: int | None = None) -> list[tuple[str, st
             mod = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", m.group(1))
             if loc and rx.search(loc.group(1)):
                 out.append((loc.group(1), mod.group(1) if mod else None))
+        if first_nonempty and out:      # dry runs: stop at the first file that lists items
+            break
     return out
 
 

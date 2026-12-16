@@ -48,7 +48,7 @@ def dry_run(source: dict, fetcher: Fetcher) -> tuple[bool, str, dict]:
             if page.stated_total is None:
                 info["warning"] = "lot count not found: catalogues can never be marked complete"
         elif a.cfg.get("sitemap_urls") or a.cfg.get("sitemap_index"):
-            entries = a.sitemap_entries(limit_files=1)      # a sample is enough to verify the settings
+            entries = a.sitemap_entries(limit_files=8, first_nonempty=True)   # a sample is enough
             info["sitemap_items_in_first_file"] = len(entries)
             if not entries:
                 return False, "sitemap listed no item pages", info
@@ -58,7 +58,7 @@ def dry_run(source: dict, fetcher: Fetcher) -> tuple[bool, str, dict]:
                 return False, "item page title/description not found", info
             return True, "dry run passed", info
         else:
-            page = a.fetch_page("sweep" if a.cfg.get("sweep_url") else "search", {}, query="sermon")
+            page = a.fetch_page("sweep" if a.cfg.get("sweep_url") else "search", {}, query=(a.cfg.get("sweep_queries") or ["sermon"])[0])
             info.update(items_on_first_page=len(page.lots), sample=[l.title for l in page.lots[:3]])
             if not page.lots:
                 return False, "first listing page had no items", info
