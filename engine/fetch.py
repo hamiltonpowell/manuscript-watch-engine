@@ -20,6 +20,18 @@ CHALLENGE_MARKERS = (
 MAX_POLITE_DELAY_S = 60
 
 
+def _load_permissions() -> dict:
+    """sources/_permissions.json: hosts whose owners gave permission (as reported by
+    Hamilton) to read their listings regardless of robots.txt. Challenge pages, logins
+    and CAPTCHAs are still treated as blocked."""
+    import json, pathlib
+    p = pathlib.Path(__file__).resolve().parent.parent / "sources" / "_permissions.json"
+    try:
+        return {h.lower().removeprefix("www."): v for h, v in json.loads(p.read_text()).items()}
+    except (OSError, ValueError):
+        return {}
+
+
 @dataclass
 class FetchResult:
     status: str            # 'ok' | 'blocked' | 'retry' | 'error'
@@ -41,6 +53,7 @@ class Fetcher:
             headers={"User-Agent": user_agent, "Accept-Language": "en,de;q=0.8,fr;q=0.7"},
             follow_redirects=True, timeout=httpx.Timeout(30.0, connect=15.0))
         self._robots: dict[str, urllib.robotparser.RobotFileParser | str] = {}
+        self.permitted = _load_permissions()
         self._last: dict[str, float] = {}
 
     # -- robots ------------------------------------------------------------
@@ -66,6 +79,9 @@ class Fetcher:
         return result
 
     def allowed(self, url: str) -> tuple[bool, float | None]:
+        host = urlsplit(url).netloc.lower().removeprefix("www.")
+        if host in self.permitted:      # site owner gave permission: robots.txt does not apply
+            return True, None
         rp = self._robots_for(url)
         if rp == "disallow_all":
             return False, None
