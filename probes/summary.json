@@ -1,26 +1,18 @@
 [
   {
-    "url": "https://www.argosybooks.com/sitemap.xml",
+    "url": "https://www.argosybooks.com/xml/sitemap1.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.argosybooks.com-00.html",
-    "bytes": 458
+    "bytes": 3914
   },
   {
-    "url": "https://www.jonathanahill.com/sitemap.xml",
+    "url": "https://www.argosybooks.com/xml/sitemap2.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.jonathanahill.com-01.html",
-    "bytes": 314
-  },
-  {
-    "url": "https://www.kotte-autographs.com/en/autographs/history/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.kotte-autographs.com-02.html",
-    "bytes": 245255
+    "file": "www.argosybooks.com-01.html",
+    "bytes": 225355
   }
 ]
