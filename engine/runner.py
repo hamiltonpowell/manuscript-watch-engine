@@ -230,8 +230,8 @@ def adapter_date(s):
 def email_source(db: DB) -> dict:
     src = db.one("select * from engine.sources where name = %s", (alerts.SOURCE_NAME,))
     if not src:
-        src = db.one("""insert into engine.sources (name, kind, base_url, enabled, gap_note)
-                        values (%s, 'marketplace', null, true, %s) returning *""",
+        src = db.one("""insert into engine.sources (name, kind, base_url, enabled, verified_at, gap_note)
+                        values (%s, 'marketplace', null, true, now(), %s) returning *""",
                      (alerts.SOURCE_NAME, "New-listing emails from saved searches at houses, dealers and "
                       "marketplaces, read hourly from the alerts inbox. Covers only what those alerts send."))
     return src
@@ -550,7 +550,11 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                              settings.llm_min_interval_s) if settings.llm_api_key else None)
     ctx = Context(db, settings, fetcher or Fetcher(settings.user_agent), classifier, deadline, rid)
     ctx.stats["plan"] = plan
-    ctx.stats["alerts"] = read_alerts(ctx)
+    try:                                    # the inbox must never stop a run
+        ctx.stats["alerts"] = read_alerts(ctx)
+    except Exception as e:  # noqa: BLE001
+        log.exception("alerts inbox step failed")
+        ctx.stats["alerts"] = {"error": f"{type(e).__name__}: {e}"[:300]}
     status = "ok"
     try:
         while time.monotonic() < deadline - 180:
