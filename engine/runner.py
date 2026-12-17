@@ -9,7 +9,7 @@ import time
 import traceback
 
 from . import alerts
-from .adapters import AdapterError, Blocked, Retry, make_adapter
+from .adapters import AdapterError, Blocked, HtmlAdapter, Retry, make_adapter
 from .classify import Classifier, QuotaExhausted, RateLimited
 from .db import DB
 from .dedupe import find_match, manuscript_id, text_hash
@@ -257,6 +257,19 @@ def read_alerts(ctx) -> dict:
                 try:
                     msg = box.fetch(uid)
                     meta, lots = alerts.lots_from_message(msg, client)
+                    for lot in lots:            # a bare link (e.g. one Hamilton forwarded): read the listing
+                        own_text = (lot.description or "").split("\n\n[From new-listing email")[0]
+                        if len(own_text) < 300 and lot.url and not alerts.TRACKER.search(
+                                alerts.urlsplit(lot.url).netloc + "."):
+                            try:
+                                page = HtmlAdapter({"adapter_config": {}, "crawl_delay_s": 5},
+                                                   ctx.fetcher).detail_lot(lot.url)
+                                if page.title or page.description:
+                                    lot.title = page.title or lot.title
+                                    lot.description = ((page.description or "") + "\n\n" +
+                                                       lot.description)[:8000]
+                            except Exception as e:  # noqa: BLE001 — blocked sites keep the email text
+                                log.info("listing page not read for %s: %s", lot.url, e)
                     if alerts.CONFIRM.search(meta["subject"]):
                         out["confirm_emails"].append(f'{meta["from"]}: {meta["subject"]}'[:200])
                     intake(ctx, src, None, lots)

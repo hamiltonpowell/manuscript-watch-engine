@@ -32,7 +32,9 @@ FOOTER = re.compile(r"unsubscribe|privacy|preferences|view (this )?(email|in (yo
                     r"facebook|instagram|twitter|linkedin|youtube|pinterest|app store|google play|"
                     r"contact us|help|manage (your )?(alerts|subscriptions)|forward to a friend|"
                     r"mailto:|tel:|sign in|log ?in|my account", re.I)
-TRACKER = re.compile(r"(^|\.)(click|clicks|track|trk|links?|email|e|em|mail|go|t|r|url\d*|"
+SKIP_HOSTS = re.compile(r"(^|\.)(powersupportpartners|premiergenerators|bosgenerators|aka\.ms|google\.com|"
+                        r"gle|apple\.com|microsoft\.com|outlook\.com|office\.com|yahoo\.com|gmail\.com)", re.I)
+TRACKER = re.compile(r"(^|\.)(urldefense|inky|safelinks|click|clicks|track|trk|links?|email|e|em|mail|go|t|r|url\d*|"
                      r"list-manage|sendgrid|mailchimp|ct|link|lnk|elink|mandrillapp|"
                      r"rs6|hubspotlinks|exacttarget|sailthru|klclick\d*|cmail\d+)\.", re.I)
 CONFIRM = re.compile(r"confirm|verify|activate|complete your (registration|sign.?up)", re.I)
@@ -45,8 +47,27 @@ def _hdr(v) -> str:
         return v or ""
 
 
+def unwrap(url: str) -> str:
+    """Decode link wrappers that carry the real address inside them (Proofpoint, Outlook Safe Links)."""
+    from urllib.parse import parse_qs, unquote
+    for _ in range(4):
+        q = parse_qs(urlsplit(url).query)
+        host = urlsplit(url).netloc.lower()
+        if "urldefense" in host and "/v2/" in url and q.get("u"):
+            u = q["u"][0].replace("_", "/")
+            url = re.sub(r"-([0-9A-F]{2})", lambda m: chr(int(m.group(1), 16)), u)
+        elif "urldefense" in host and "/v3/__" in url:
+            url = re.sub(r"__;.*$", "", url.split("/v3/__", 1)[1])
+        elif "safelinks" in host and q.get("url"):
+            url = unquote(q["url"][0])
+        else:
+            break
+    return url
+
+
 def resolve(url: str, client: httpx.Client, hops: int = 5) -> str:
     """Follow mail-tracking redirects only; stop as soon as the next hop is the real site."""
+    url = unwrap(url)
     for _ in range(hops):
         host = urlsplit(url).netloc.lower()
         if not TRACKER.search(host + "."):
@@ -58,7 +79,7 @@ def resolve(url: str, client: httpx.Client, hops: int = 5) -> str:
         loc = r.headers.get("location")
         if r.status_code not in (301, 302, 303, 307, 308) or not loc:
             return url
-        url = urljoin(url, loc)
+        url = unwrap(urljoin(url, loc))
     return url
 
 
@@ -89,6 +110,12 @@ def _blocks_from_html(html: str) -> list[tuple[str, str, str | None]]:
         img = node.find("img", src=True) if hasattr(node, "find") else None
         seen.add(href)
         out.append((href, text, img["src"] if img and img["src"].startswith("http") else None))
+    # Links pasted as plain text (not clickable) in the email body.
+    body = soup.get_text("\n", strip=True)
+    for href, text, _ in _blocks_from_text(body):
+        if href not in seen:
+            seen.add(href)
+            out.append((href, text, None))
     return out
 
 
@@ -98,7 +125,7 @@ def _blocks_from_text(body: str) -> list[tuple[str, str, str | None]]:
         href = m.group(0).rstrip(").,>]")
         chunk = re.sub(r"\s+", " ", body[last:m.start()]).strip()[-600:]
         last = m.end()
-        if len(chunk) >= 25 and not FOOTER.search(href + " " + chunk[-80:]):
+        if not FOOTER.search(href):
             out.append((href, chunk, None))
     return out
 
@@ -130,6 +157,8 @@ def lots_from_message(msg, client: httpx.Client) -> tuple[dict, list[Lot]]:
     lots = []
     for href, text, img in blocks[:60]:
         url = resolve(href, client)
+        if SKIP_HOSTS.search(urlsplit(url).netloc.lower()):
+            continue
         title = text[:160]
         key = re.sub(r"[?#].*$", "", url) if not TRACKER.search(urlsplit(url).netloc + ".") else text
         ext = "em-" + hashlib.sha1(key.encode()).hexdigest()[:16]
