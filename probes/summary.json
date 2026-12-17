@@ -1,42 +1,26 @@
 [
   {
-    "url": "https://www.richardfordmanuscripts.co.uk/",
-    "status": "retry",
-    "code": null,
-    "reason": "network error: ConnectError",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.richardfordmanuscripts.co.uk/sitemap.xml",
-    "status": "retry",
-    "code": null,
-    "reason": "network error: ConnectError",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.peterharrington.co.uk/sitemap.xml",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.peterharrington.co.uk/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.raptisrarebooks.com/sitemap_index.xml",
+    "url": "https://specsfinebooks.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-04.html",
-    "bytes": 11081
+    "file": "specsfinebooks.com-00.html",
+    "bytes": 1671
+  },
+  {
+    "url": "https://specsfinebooks.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "specsfinebooks.com-01.html",
+    "bytes": 3722
+  },
+  {
+    "url": "https://specsfinebooks.com/products/1636-thomas-brooks-very-scarce-signed-document-by-prominent-puritan-divine-author",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "specsfinebooks.com-02.html",
+    "bytes": 598456
   }
 ]
