@@ -34,6 +34,10 @@ def main(argv: list[str]) -> int:
             for uid in uids[-10:]:
                 meta, lots = alerts.lots_from_message(box.fetch(uid), c)
                 print("ALERTS EMAIL", meta)
+                msg = box.fetch(uid)
+                parts = [(p.get_content_type(), p.get_filename()) for p in msg.walk()
+                         if p.get_content_maintype() != "multipart"]
+                print("   PARTS", parts)
                 for l in lots[:4]:
                     print("   ITEM", l.url, "|", (l.title or "")[:100])
         box.close()
