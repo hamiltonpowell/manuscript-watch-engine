@@ -269,9 +269,9 @@ def read_alerts(ctx) -> dict:
                                     lot.description = ((page.description or "") + "\n\n" +
                                                        lot.description)[:8000]
                             except Exception as e:  # noqa: BLE001 — blocked sites keep the email text
-                                log.info("listing page not read for %s: %s", lot.url, e)
+                                log.info("listing page not read: %s", type(e).__name__)
                     if alerts.CONFIRM.search(meta["subject"]):
-                        out["confirm_emails"].append(f'{meta["from"]}: {meta["subject"]}'[:200])
+                        out["confirm_emails"].append(len(out["confirm_emails"]) + 1)   # count only (public logs)
                     intake(ctx, src, None, lots)
                     box.mark_done(uid)
                     out["emails"] += 1
@@ -279,7 +279,7 @@ def read_alerts(ctx) -> dict:
                 except TimeUp:
                     raise
                 except Exception as e:  # noqa: BLE001 — one bad email never stops the rest
-                    out["errors"].append(f"{uid!r}: {type(e).__name__}: {e}"[:300])
+                    out["errors"].append(type(e).__name__)
     except TimeUp:
         out["note"] = "time limit; remaining emails are read next run"
     finally:

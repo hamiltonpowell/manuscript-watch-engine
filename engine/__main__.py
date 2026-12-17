@@ -29,17 +29,13 @@ def main(argv: list[str]) -> int:
         except Exception as e:  # noqa: BLE001
             print("ALERTS sign-in FAILED:", e); return 1
         uids = box.unprocessed()
-        print(f"ALERTS signed in OK as {s.alerts_email.split('@')[0][:3]}***; {len(uids)} unread-by-engine emails")
+        # Counts only: workflow logs of a public repository are visible to anyone.
+        n_items = 0
         with httpx.Client(headers={"User-Agent": s.user_agent}) as c:
             for uid in uids[-10:]:
-                meta, lots = alerts.lots_from_message(box.fetch(uid), c)
-                print("ALERTS EMAIL", meta)
-                msg = box.fetch(uid)
-                parts = [(p.get_content_type(), p.get_filename()) for p in msg.walk()
-                         if p.get_content_maintype() != "multipart"]
-                print("   PARTS", parts)
-                for l in lots[:4]:
-                    print("   ITEM", l.url, "|", (l.title or "")[:100])
+                _, lots = alerts.lots_from_message(box.fetch(uid), c)
+                n_items += len(lots)
+        print(f"ALERTS signed in OK; {len(uids)} emails waiting; {n_items} listing links in the latest 10")
         box.close()
         return 0
 
