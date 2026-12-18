@@ -186,6 +186,42 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd == "fix-prices":
+        # Fill in missing prices on items already on the site, from their listing text or
+        # listing page. Only the price changes; starred, hidden and everything else stay.
+        import time
+        from . import price as pricing
+        f = Fetcher(s.user_agent)
+        t0, done, tried, why = time.time(), 0, 0, {}
+        for r in db.inventory():
+            if r.get("status") == "duplicate" or (r.get("price") and re.search(r"\d", r["price"])):
+                continue
+            if time.time() - t0 > 40 * 60:
+                why["time limit, rest next time"] = why.get("time limit, rest next time", 0) + 1
+                continue
+            tried += 1
+            full = db.get_manuscript(r["id"])
+            url = (full.get("evidence") or {}).get("listing_url_fixed") or full["listing_url"]
+            p = pricing.from_text(full.get("description") or "")
+            if not p and url:
+                res = f.get(url, delay_s=5)
+                p = pricing.from_html(res.text) if res.ok else None
+                k = f"{urlsplit(url).netloc}: " + ("no price on page" if res.ok else res.status)
+                if not p:
+                    why[k] = why.get(k, 0) + 1
+            elif not p:
+                why["no link"] = why.get("no link", 0) + 1
+            if p:
+                db.publish({"id": full["id"], "author": full["author"], "description": full["description"],
+                            "listing_url": full["listing_url"], "seller": full.get("seller"), "price": p,
+                            "closes_at": full.get("closes_at"), "status": None,
+                            "evidence": {"price_found": time.strftime("%Y-%m-%d")}})
+                done += 1
+        print(f"PRICES filled {done} of {tried} items without a price")
+        for k, v in sorted(why.items(), key=lambda kv: -kv[1]):
+            print("PRICES not found:", v, k)
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.

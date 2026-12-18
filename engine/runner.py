@@ -9,6 +9,7 @@ import time
 import traceback
 
 from . import alerts
+from . import price as pricing
 from .adapters import AdapterError, Blocked, HtmlAdapter, Retry, make_adapter
 from .classify import Classifier, QuotaExhausted, RateLimited
 from .db import DB
@@ -79,7 +80,7 @@ def intake(ctx: Context, source: dict, sale_id: int | None, lots) -> int:
             cur = ctx.db.get_manuscript(row["manuscript_id"])
             if cur and cur["status"] != ctx.config["status_closed"]:
                 ctx.db.publish({"id": cur["id"], "author": cur["author"], "description": cur["description"],
-                                "listing_url": cur["listing_url"], "price": lot.price or cur["price"],
+                                "listing_url": cur["listing_url"], "price": lot.price or cur["price"] or pricing.from_text(lot.description or ""),
                                 "closes_at": lot.closes_at or cur["closes_at"],
                                 "status": ctx.config["status_closed"],
                                 "evidence": {"engine_availability": lot.availability}})
@@ -225,6 +226,19 @@ def query_sweep(ctx, task, src, adapter):
 def adapter_date(s):
     from .adapters import parse_date
     return parse_date(s)
+
+
+def find_price(ctx, src: dict, url: str | None, text: str | None) -> str | None:
+    """Price from the listing text, else from the listing page (robots.txt respected)."""
+    p = pricing.from_text(text or "")
+    if p or not url:
+        return p
+    try:
+        r = ctx.fetcher.get(url, delay_s=float(src.get("crawl_delay_s") or 5))
+        return pricing.from_html(r.text) if r.ok else None
+    except Exception as e:  # noqa: BLE001 — a missing price never blocks a find
+        log.info("price not read: %s", type(e).__name__)
+        return None
 
 
 def email_source(db: DB) -> dict:
@@ -404,7 +418,8 @@ def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
                                        listing_text[:600])
     row = {"id": new_id, "author": author, "description": description[:4000],
            "listing_url": lot["url"] or src.get("base_url") or "", "seller": seller,
-           "price": lot["price"], "closes_at": lot["closes_at"], "status": LEAD_STATUS if lead else None,
+           "price": lot["price"] or find_price(ctx, src, lot["url"], lot["description"]),
+           "closes_at": lot["closes_at"], "status": LEAD_STATUS if lead else None,
            "evidence": {"engine": {"lot_id": lot["id"], "source": src["name"], "external_id": lot["external_id"],
                                    "verdict": d.verdict, "reason": d.reason,
                                    "handwriting": d.detail.get("handwriting"),
