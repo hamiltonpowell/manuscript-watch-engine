@@ -186,6 +186,13 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd == "price-sample":
+        # Read-only spot check of prices on the site, to verify the price finder.
+        rows = [r for r in db.inventory() if r.get("price") and r.get("status") != "duplicate"]
+        for r in rows[:400]:
+            print("PRICE", r.get("seller"), "|", r["price"], "|", (r.get("author") or "")[:40])
+        return 0
+
     if cmd == "fix-prices":
         # Fill in missing prices on items already on the site, from their listing text or
         # listing page. Only the price changes; starred, hidden and everything else stay.
