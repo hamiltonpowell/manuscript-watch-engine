@@ -186,3 +186,11 @@ def test_publish_never_changes_preferences(dbs):
                      values ('other','22222222-2222-2222-2222-222222222222','A','B','C')""")
     with pytest.raises(psycopg.Error):
         db.publish({"id": "other", "author": "x", "description": "y", "listing_url": "z"})
+
+
+def test_email_source_can_be_created(dbs):
+    from engine.runner import email_source
+    a, db, _ = dbs
+    src = email_source(db)
+    assert src["enabled"] and src["verified_at"] is not None
+    assert email_source(db)["id"] == src["id"]      # second call finds the same row

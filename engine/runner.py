@@ -230,8 +230,8 @@ def adapter_date(s):
 def email_source(db: DB) -> dict:
     src = db.one("select * from engine.sources where name = %s", (alerts.SOURCE_NAME,))
     if not src:
-        src = db.one("""insert into engine.sources (name, kind, base_url, enabled, verified_at, gap_note)
-                        values (%s, 'marketplace', null, true, now(), %s) returning *""",
+        src = db.one("""insert into engine.sources (name, kind, base_url, adapter, enabled, verified_at, gap_note)
+                        values (%s, 'marketplace', null, 'email', true, now(), %s) returning *""",
                      (alerts.SOURCE_NAME, "New-listing emails from saved searches at houses, dealers and "
                       "marketplaces, read hourly from the alerts inbox. Covers only what those alerts send."))
     return src
