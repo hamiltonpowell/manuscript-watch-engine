@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import logging
 import sys
 from pathlib import Path
@@ -183,6 +184,26 @@ def main(argv: list[str]) -> int:
         for r in db.q("select name, aliases, tier, active from engine.authors where name ilike %s "
                       "or array_to_string(aliases, '|') ilike %s", (q, q)):
             print("AUTHOR", r)
+        return 0
+
+    if cmd == "mark-dupes":
+        # Same item listed twice by one seller in two languages: keep the English page,
+        # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
+        inv = db.inventory()
+        urls = {(r.get("listing_url") or "").rstrip("/"): r for r in inv}
+        n = 0
+        for r in inv:
+            u = (r.get("listing_url") or "").rstrip("/")
+            m = re.match(r"(https?://[^/]+)/[a-z]{2}(/item/[a-z0-9]+)_[a-z]{2}$", u)
+            if not m or r.get("status") == "duplicate" or m.group(1) + m.group(2) not in urls:
+                continue
+            full = db.get_manuscript(r["id"])
+            db.publish({"id": full["id"], "author": full["author"], "description": full["description"],
+                        "listing_url": full["listing_url"], "seller": full.get("seller"),
+                        "price": full.get("price"), "closes_at": full.get("closes_at"),
+                        "status": "duplicate", "evidence": {"duplicate_of": m.group(1) + m.group(2) + "/"}})
+            n += 1
+        print("DUPES marked", n)
         return 0
 
     if cmd.startswith("show:"):

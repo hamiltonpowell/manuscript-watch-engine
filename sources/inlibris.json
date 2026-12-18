@@ -6,7 +6,8 @@
   "config": {
     "sitemap_index": "https://inlibris.com/sitemap_index.xml",
     "sitemap_child_regex": "product-sitemap",
-    "sitemap_url_regex": "inlibris\\.com/.+",
-    "lot_id_regex": "inlibris\\.com/(?:[a-z]{2}/)?(?:item|product)?/?([^?#]+?)/?$"
-  }
+    "sitemap_url_regex": "inlibris\\.com/item/[^/]+/?$",
+    "lot_id_regex": "inlibris\\.com/(?:[a-z]{2}/)?item/([a-z0-9]+?)(?:_[a-z]{2})?/?$"
+  },
+  "gap_note": "Reads INLIBRIS's full stock (English item pages only; the German pages are the same items)."
 }

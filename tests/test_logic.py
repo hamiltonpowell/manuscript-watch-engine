@@ -163,3 +163,13 @@ def test_whole_name_matching():
     assert whole_name_ids("Rev. C. H. Spurgeon", idx) == [2]
     idx2 = AuthorIndex.build([(3, "Bernard of Clairvaux", [])])
     assert whole_name_ids("St. Bernard of Clairvaux", idx2) == [3]
+
+
+def test_printed_book_rejected_unless_listed_authors_annotations():
+    from engine.classify import decide
+    desc = 'First edition, 1782. With "grammatical handnotes" in an early hand.'
+    base = {"handwriting": "uncertain", "availability": "open", "is_printed_book": True,
+            "protestant_christian_author": "yes", "handwriting_quotes": ["grammatical handnotes"]}
+    assert decide(base, desc, known_author=False).verdict == "no"
+    ann = {**base, "handwriting": "confirmed_author_hand"}
+    assert decide(ann, desc, known_author=True).verdict == "yes"

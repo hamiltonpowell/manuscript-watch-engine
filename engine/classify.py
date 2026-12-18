@@ -14,7 +14,7 @@ import httpx
 
 from .screen import fold
 
-PROMPT_VERSION = "2026-12-14.1"
+PROMPT_VERSION = "2026-12-17.1"
 
 SYSTEM = """You are a rare-manuscripts cataloguing expert helping a private collector.
 The collector wants ORIGINAL HANDWRITING physically written by Protestant ministers,
@@ -40,6 +40,7 @@ Judge ONLY from the listing text. Do not guess. Reply with ONE JSON object, no p
  "writer_is_clergy": "yes" | "no" | "unclear"   (is the WRITER himself/herself a minister, preacher, missionary, theologian or hymnwriter? the recipient does not count),
  "handwriting": "confirmed_author_hand" | "attributed" | "uncertain" | "secretarial" | "copy" | "printed" | "not_applicable",
  "signature_only": true | false,
+ "is_printed_book": true | false   (is the item itself mainly a printed book, pamphlet or printed document, even if it carries handwritten notes, an inscription or marginalia?),
  "item_type": "letter|sermon|diary|notebook|hymn|annotated_book|draft|archive|fragment|music|document|other",
  "date": "as stated, or null",
  "pages": "as stated, or null",
@@ -103,6 +104,10 @@ def decide(model_out: dict, description: str, known_author: bool) -> Decision:
         return out("no", "signature only")
     if hand in ("secretarial", "copy", "printed", "not_applicable"):
         return out("no", f"handwriting={hand}")
+    if model_out.get("is_printed_book") is True and not (
+            known_author and hand == "confirmed_author_hand" and hq_good):
+        # Printed books qualify only as a listed author's own annotated copy, proven by a quote.
+        return out("no", "printed book")
     if not known_author and who == "no":
         return out("no", "not a Protestant/Christian author")
     if hand == "confirmed_author_hand" and hq_good:
