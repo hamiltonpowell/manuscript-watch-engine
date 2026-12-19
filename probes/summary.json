@@ -1,34 +1,26 @@
 [
   {
-    "url": "https://inlibris.com/item/bn60277/",
+    "url": "https://www.humberbooks.co.uk/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "inlibris.com-00.html",
-    "bytes": 219042
+    "file": "www.humberbooks.co.uk-00.html",
+    "bytes": 179
   },
   {
-    "url": "https://inlibris.com/item/bn67630/",
+    "url": "https://www.humberbooks.co.uk/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "inlibris.com-01.html",
-    "bytes": 154808
+    "file": "www.humberbooks.co.uk-01.html",
+    "bytes": 552
   },
   {
-    "url": "https://www.kotte-autographs.com/en/autograph/cromwell-oliver/",
+    "url": "https://www.humberbooks.co.uk/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.kotte-autographs.com-02.html",
-    "bytes": 20295
-  },
-  {
-    "url": "https://maggs.com/item/letter-from-birmingham-city-jail-ejxgcaeg",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "maggs.com-03.html",
-    "bytes": 108426
+    "file": "www.humberbooks.co.uk-02.html",
+    "bytes": 160397
   }
 ]
