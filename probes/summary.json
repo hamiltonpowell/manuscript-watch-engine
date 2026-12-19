@@ -1,10 +1,26 @@
 [
   {
-    "url": "https://www.humberbooks.co.uk/rare-books-for-sale/",
+    "url": "https://www.historyforsale.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.humberbooks.co.uk-00.html",
-    "bytes": 143811
+    "file": "www.historyforsale.com-00.html",
+    "bytes": 80
+  },
+  {
+    "url": "https://www.historyforsale.com/religion-collectibles",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.historyforsale.com-01.html",
+    "bytes": 196635
+  },
+  {
+    "url": "https://www.historyforsale.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
   }
 ]
