@@ -105,12 +105,22 @@ class Fetcher:
                                                       "— too slow to cover; needs another route")
         host = urlsplit(url).netloc
         self._throttle(host, max(delay_s, robots_delay or 0))
-        try:
-            r = self.client.get(url)
-        except httpx.TimeoutException:
-            return FetchResult("retry", url, reason="timeout")
-        except httpx.HTTPError as e:
-            return FetchResult("retry", url, reason=f"network error: {type(e).__name__}")
+        for attempt in range(3):
+            try:
+                r = self.client.get(url)
+            except httpx.TimeoutException:
+                return FetchResult("retry", url, reason="timeout")
+            except httpx.HTTPError as e:
+                return FetchResult("retry", url, reason=f"network error: {type(e).__name__}")
+            if r.status_code == 429 and attempt < 2:
+                # Told to slow down: wait as asked (or 30s, then 90s) and try once more.
+                try:
+                    wait = min(float(r.headers.get("retry-after") or 0), 120) or (30 if attempt == 0 else 90)
+                except ValueError:
+                    wait = 30 if attempt == 0 else 90
+                time.sleep(wait)
+                continue
+            break
         return classify_response(url, r.status_code, r.text, r.headers.get("retry-after"))
 
     # -- headless browser, for sites that build their lists with JavaScript --

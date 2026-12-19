@@ -9,5 +9,5 @@
     "sitemap_url_regex": "/pages/books/\\d+",
     "lot_id_regex": "/pages/books/(\\d+)"
   },
-  "recheck": 3
+  "recheck": 4
 }
