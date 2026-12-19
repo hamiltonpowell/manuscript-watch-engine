@@ -186,6 +186,35 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd == "sold-audit":
+        # Read-only: for every source, how many lots were turned away as sold/withdrawn, and a
+        # re-check of a sample of them with today's rules (seller's stock data, hidden labels removed).
+        from .adapters import make_adapter
+        rows = db.q("""select s.id sid, s.name, s.adapter,
+                              count(*) filter (where l.availability in ('sold','withdrawn')) page_sold,
+                              count(*) filter (where l.verdict_detail->>'reason_code' like 'listing %%') ai_sold,
+                              count(*) total
+                         from engine.lots l join engine.sources s on s.id = l.source_id
+                        group by 1,2,3 order by 2""")
+        f = Fetcher(s.user_agent)
+        for r in rows:
+            print("AUDIT", r["name"], "| lots", r["total"], "| page says sold", r["page_sold"],
+                  "| AI says sold", r["ai_sold"])
+            if not (r["page_sold"] or r["ai_sold"]) or r["adapter"] in (None, "email"):
+                continue
+            src = db.source(r["sid"])
+            sample = db.q("""select id, url, availability, verdict_detail->>'reason_code' rc from engine.lots
+                              where source_id = %s and (availability in ('sold','withdrawn')
+                                    or verdict_detail->>'reason_code' like 'listing %%') and url is not null
+                              order by random() limit 4""", (r["sid"],))
+            for l in sample:
+                try:
+                    now = make_adapter(src, f).detail_lot(l["url"]).availability
+                except Exception as e:  # noqa: BLE001
+                    now = f"unreadable ({type(e).__name__})"
+                print("   SAMPLE", l["id"], "| stored:", l["availability"], l["rc"], "| re-read now:", now, "|", l["url"][:120])
+        return 0
+
     if cmd.startswith("reclassify-sold:"):
         # Lots the AI turned down only because it thought they were sold: check them again.
         name = cmd.split(":", 1)[1]
