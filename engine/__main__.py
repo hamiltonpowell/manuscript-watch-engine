@@ -310,6 +310,13 @@ def main(argv: list[str]) -> int:
             print("LOT", {k: (str(v)[:600] if v is not None else None) for k, v in r.items()})
         return 0
 
+    if cmd.startswith("add-text:"):
+        import json as _json
+        from .runner import add_url
+        d = _json.loads(cmd[len("add-text:"):])
+        print("ADDURL", add_url(s, db, d["url"], d))
+        return 0
+
     if cmd.startswith("add-url:"):
         from .runner import add_url
         print("ADDURL", add_url(s, db, cmd[len("add-url:"):].strip()))

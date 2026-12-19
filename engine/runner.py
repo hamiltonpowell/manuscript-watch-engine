@@ -655,7 +655,7 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
     return ctx.stats
 
 
-def add_url(settings: Settings, db: DB, url: str) -> str:
+def add_url(settings: Settings, db: DB, url: str, given: dict | None = None) -> str:
     """Hamilton asked for this listing on his site: read it, describe it, publish it.
     It goes on the main list whatever the AI thinks of it; the AI's view is kept in the evidence."""
     from urllib.parse import urlsplit
@@ -673,7 +673,14 @@ def add_url(settings: Settings, db: DB, url: str) -> str:
             """insert into engine.sources (name, kind, base_url, adapter, enabled, gap_note)
                values ('Manual additions', 'dealer', null, null, false,
                        'Listings Hamilton asked to add by hand.') returning *""")
-    page = HtmlAdapter({"adapter_config": {}, "crawl_delay_s": 3}, fetcher).detail_lot(url)
+    try:
+        page = HtmlAdapter({"adapter_config": {}, "crawl_delay_s": 3}, fetcher).detail_lot(url)
+    except Exception:  # noqa: BLE001 — e.g. a site that refuses automated reading
+        page = Lot(external_id=url, url=url, title=None, description=None)
+    if given:                       # details read from the page by hand, for sites the engine may not read
+        page.title = page.title or given.get("title")
+        page.description = page.description or given.get("description")
+        page.price = page.price or given.get("price")
     if not (page.title or page.description):
         return f"could not read {url}"
     lot_obj = Lot(external_id="url-" + normalize_url(url)[-60:], url=url, title=page.title,
