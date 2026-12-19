@@ -417,20 +417,65 @@ def _detail_lot_from_html(self, html: str, url: str) -> Lot:
                availability=availability)
 
 
+SKIP_IMG = re.compile(r"logo|icon|sprite|favicon|placeholder|spinner|loading|badge|flag|avatar|banner|"
+                      r"payment|paypal|visa|mastercard|social|facebook|twitter|instagram|pinterest|blank|pixel|\.svg", re.I)
+
+
+def find_image(html: str, url: str) -> str | None:
+    """The listing's main picture: share image, product data, then the largest real photo on the page."""
+    soup = BeautifulSoup(html, "html.parser")
+    for attrs in ({"property": "og:image"}, {"name": "og:image"}, {"property": "og:image:secure_url"},
+                  {"name": "twitter:image"}, {"property": "twitter:image"}, {"itemprop": "image"}):
+        m = soup.find("meta", attrs=attrs)
+        if m and m.get("content") and not SKIP_IMG.search(m["content"]):
+            return urljoin(url, m["content"].strip())
+    link = soup.find("link", rel="image_src")
+    if link and link.get("href"):
+        return urljoin(url, link["href"])
+    import json as _json
+    for tag in soup.find_all("script", type=re.compile("ld\\+json", re.I)):
+        try:
+            data = _json.loads(tag.string or "")
+        except (ValueError, TypeError):
+            continue
+        for d in (data if isinstance(data, list) else [data]):
+            img = d.get("image") if isinstance(d, dict) else None
+            if isinstance(img, list):
+                img = img[0] if img else None
+            if isinstance(img, dict):
+                img = img.get("url")
+            if isinstance(img, str) and img:
+                return urljoin(url, img)
+    best, best_score = None, 0
+    main = soup.find("main") or soup.find(attrs={"role": "main"}) or soup
+    for im in main.find_all("img"):
+        src = im.get("data-src") or im.get("data-large_image") or im.get("data-zoom-image") or im.get("src") or ""
+        if not src and im.get("srcset"):
+            src = im["srcset"].split(",")[-1].strip().split(" ")[0]
+        if not src or src.startswith("data:") or SKIP_IMG.search(src + " " + " ".join(im.get("class", []))):
+            continue
+        try:
+            w, h = int(im.get("width") or 0), int(im.get("height") or 0)
+        except ValueError:
+            w = h = 0
+        if 0 < w < 120 or 0 < h < 120:
+            continue
+        score = (w * h) or (50000 if re.search(r"\.(jpe?g|webp|png)", src, re.I) else 1000)
+        if score > best_score:
+            best, best_score = src, score
+    return urljoin(url, best) if best else None
+
+
 def _detail_image(self, url: str) -> str | None:
-    """Main picture of a lot page: the page's own share image (og:image) or cfg detail_image."""
+    """Main picture of a lot page: cfg detail_image, else find_image()."""
     if not url:
         return None
-    soup = BeautifulSoup(self._get(url).text, "html.parser")
+    html = self._get(url).text
     if self.cfg.get("detail_image"):
-        src = _pick(soup, self.cfg["detail_image"])
+        src = _pick(BeautifulSoup(html, "html.parser"), self.cfg["detail_image"])
         if src:
             return urljoin(url, src)
-    for prop in ("og:image", "twitter:image"):
-        m = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
-        if m and m.get("content"):
-            return urljoin(url, m["content"])
-    return None
+    return find_image(html, url)
 
 
 HtmlAdapter.detail_image = _detail_image

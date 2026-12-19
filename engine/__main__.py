@@ -281,6 +281,52 @@ def main(argv: list[str]) -> int:
             print("MISMATCH", r)
         return 0
 
+    if cmd == "fix-images":
+        # Add a photo to every listing on the site that has none. Only the photo changes.
+        import time
+        from .adapters import find_image, make_adapter
+        f, t0, done, tried, why = Fetcher(s.user_agent), time.time(), 0, 0, {}
+        srcs = {x["name"]: x for x in db.q("select * from engine.sources")}
+        for r in db.inventory():
+            if r.get("status") == "duplicate":
+                continue
+            m = db.get_manuscript(r["id"])
+            ev = m.get("evidence") or {}
+            if ev.get("image_url") or time.time() - t0 > 25 * 60:
+                continue
+            tried += 1
+            url = ev.get("listing_url_fixed") or m["listing_url"]
+            img = None
+            hit = re.search(r"\[image: (\S+)\]", (ev.get("listing_text") or "") + (m.get("description") or ""))
+            if hit:
+                img = hit.group(1)
+            elif url and url.startswith("http"):
+                src = srcs.get(m.get("seller") or "")
+                try:
+                    if src and src.get("adapter") == "html":
+                        img = make_adapter(src, f).detail_image(url)
+                    else:
+                        res = f.get(url, delay_s=4)
+                        img = find_image(res.text, url) if res.ok else None
+                        if not res.ok:
+                            k = f"{urlsplit(url).netloc}: {res.status}"
+                            why[k] = why.get(k, 0) + 1
+                except Exception as e:  # noqa: BLE001
+                    k = f"{urlsplit(url).netloc}: {type(e).__name__}"
+                    why[k] = why.get(k, 0) + 1
+            if img:
+                db.publish({"id": m["id"], "author": m["author"], "description": m["description"],
+                            "listing_url": m["listing_url"], "seller": m.get("seller"), "price": m.get("price"),
+                            "closes_at": m.get("closes_at"), "status": None, "evidence": {"image_url": img}})
+                done += 1
+            elif url and not any(urlsplit(url).netloc in k for k in why):
+                k = f"{urlsplit(url).netloc}: no photo on page"
+                why[k] = why.get(k, 0) + 1
+        print(f"IMAGES added {done} of {tried} listings without a photo")
+        for k, v in sorted(why.items(), key=lambda kv: -kv[1]):
+            print("IMAGES not found:", v, k)
+        return 0
+
     if cmd == "inbox-sites":
         # Read-only: which websites the alert emails have brought listings from, and when last.
         for r in db.q("""select split_part(split_part(l.url, '://', 2), '/', 1) host, count(*) n,
