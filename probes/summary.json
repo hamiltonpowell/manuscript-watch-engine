@@ -1,26 +1,26 @@
 [
   {
-    "url": "https://www.historyforsale.com/robots.txt",
+    "url": "https://www.historyforsale.com/religion-collectibles?page=2",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.historyforsale.com-00.html",
-    "bytes": 80
+    "bytes": 196635
   },
   {
-    "url": "https://www.historyforsale.com/religion-collectibles",
+    "url": "https://www.historyforsale.com/religion-collectibles/letters",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.historyforsale.com-01.html",
-    "bytes": 196635
+    "bytes": 197448
   },
   {
-    "url": "https://www.historyforsale.com/sitemap.xml",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
+    "url": "https://www.historyforsale.com/signer-memorabilia/hannah-more/12129",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.historyforsale.com-02.html",
+    "bytes": 109156
   }
 ]
