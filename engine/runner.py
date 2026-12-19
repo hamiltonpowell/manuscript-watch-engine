@@ -415,6 +415,13 @@ def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
     if src["name"] == alerts.SOURCE_NAME:       # never fetch the house page; use what the email gave
         m = re.search(r"\[image: (\S+)\]", lot["description"] or "")
         image = m.group(1) if m else None
+        if not image and lot["url"]:     # no photo in the email: try the listing page (robots.txt respected)
+            try:
+                from .adapters import find_image
+                r = ctx.fetcher.get(lot["url"], delay_s=4)
+                image = find_image(r.text, lot["url"]) if r.ok else None
+            except Exception:  # noqa: BLE001
+                image = None
         m = re.search(r"seller: ([^\]]+)\]", lot["description"] or "")
         seller = (m.group(1).strip() if m else None) or src["name"]
     else:
