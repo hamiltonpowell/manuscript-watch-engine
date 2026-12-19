@@ -246,6 +246,33 @@ def main(argv: list[str]) -> int:
         print("RECLASSIFY", len(rows))
         return 0
 
+    if cmd.startswith("verify-sold:"):
+        # Re-read every lot of a source that the AI turned down as sold. If the live page says it
+        # is for sale, store the cleaned text and queue a fresh check.
+        from .adapters import make_adapter
+        name = cmd.split(":", 1)[1]
+        f, really_sold, for_sale, unreadable = Fetcher(s.user_agent), 0, 0, 0
+        for l in db.q("""select l.id, l.url, l.source_id, l.text_hash from engine.lots l
+                           join engine.sources s on s.id = l.source_id
+                          where s.name ilike %s and l.verdict_detail->>'reason_code' like 'listing %%'""",
+                      (f"%{name}%",)):
+            try:
+                lot = make_adapter(db.source(l["source_id"]), f).detail_lot(l["url"])
+            except Exception:  # noqa: BLE001
+                unreadable += 1
+                continue
+            if lot.availability != "open":
+                really_sold += 1
+                db.q("update engine.lots set availability = %s where id = %s", (lot.availability, l["id"]))
+                continue
+            for_sale += 1
+            db.q("""update engine.lots set description = %s, availability = 'open', stage = 'candidate',
+                           verdict = null where id = %s""", (lot.description, l["id"]))
+            db.enqueue(f"reclass2:{l['id']}", "classify", l["source_id"], payload={"lot_id": l["id"]}, priority=30)
+            print("FORSALE", l["url"][:140])
+        print(f"VERIFY {name}: really sold {really_sold}, for sale (queued for recheck) {for_sale}, unreadable {unreadable}")
+        return 0
+
     if cmd == "sold-mismatch":
         # Read-only: lots the AI called sold while the page's own data says in stock.
         for r in db.q("""select s.name, count(*) n from engine.lots l join engine.sources s on s.id=l.source_id
