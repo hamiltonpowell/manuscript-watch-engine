@@ -186,6 +186,12 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd == "queue":
+        for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
+                           from engine.tasks group by 1,2,3 order by 3,1,2"""):
+            print("QUEUE", r)
+        return 0
+
     if cmd.startswith("source-progress:"):
         name = cmd.split(":", 1)[1]
         for r in db.q("""select s.name, count(l.*) lots, max(l.last_seen) last_seen,
