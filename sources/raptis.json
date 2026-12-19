@@ -7,7 +7,8 @@
     "sitemap_index": "https://www.raptisrarebooks.com/sitemap_index.xml",
     "sitemap_child_regex": "product-sitemap",
     "sitemap_url_regex": "/product/[^/]+/?$",
-    "lot_id_regex": "/product/([^/]+)"
+    "lot_id_regex": "/product/([^/]+)",
+    "sold_regex": "this item has sold"
   },
   "recheck": 2,
   "gap_note": "Reads Raptis's full stock (sitemap) \u2014 owner permission reported 2026-12-15."

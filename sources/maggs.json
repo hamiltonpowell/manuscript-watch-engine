@@ -12,6 +12,7 @@
     "lot_desc": ".vendor",
     "lot_price": ".price",
     "detail_desc": "section.item",
-    "max_pages": 400
+    "max_pages": 400,
+    "sold_regex": "\\bSold\\s+Enquire\\b"
   }
 }

@@ -246,6 +246,14 @@ def main(argv: list[str]) -> int:
         print("RECLASSIFY", len(rows))
         return 0
 
+    if cmd == "sold-mismatch":
+        # Read-only: lots the AI called sold while the page's own data says in stock.
+        for r in db.q("""select s.name, count(*) n from engine.lots l join engine.sources s on s.id=l.source_id
+                          where l.verdict_detail->>'reason_code' like 'listing %%' and l.availability = 'open'
+                          group by 1 order by 2 desc"""):
+            print("MISMATCH", r)
+        return 0
+
     if cmd == "queue":
         for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
                            from engine.tasks group by 1,2,3 order by 3,1,2"""):
