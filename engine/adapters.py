@@ -299,7 +299,12 @@ class HtmlAdapter:
         if self.cfg.get("detail_json_key"):
             return next_data_text(html, self.cfg["detail_json_key"], self.cfg.get("detail_json_typename"))
         if sel:
-            return _txt(BeautifulSoup(html, "html.parser").select_one(sel))
+            soup = BeautifulSoup(html, "html.parser")
+            avail = structured_availability(soup)
+            for t in soup.select(HIDDEN_SEL):
+                t.decompose()
+            text = _txt(soup.select_one(sel))
+            return SOLD_BOILERPLATE.sub("", text) if (text and avail == "open") else text
         return self.detail_lot_from_html(html, url).description
 
 
@@ -358,6 +363,7 @@ def _detail_lot(self, url: str) -> Lot:
     return _detail_lot_from_html(self, self._get(url).text, url)
 
 
+HIDDEN_SEL = "[hidden], [aria-hidden=true], .hidden, .visually-hidden, [style*='display:none'], [style*='display: none']"
 SOLD_BOILERPLATE = re.compile(r"\b(sold out|ausverkauft|épuisé|unavailable)\b", re.I)
 
 
@@ -381,7 +387,7 @@ def structured_availability(soup) -> str | None:
 def _detail_lot_from_html(self, html: str, url: str) -> Lot:
     soup = BeautifulSoup(html, "html.parser")
     struct_avail = structured_availability(soup)
-    for t in soup.select("[hidden], [aria-hidden=true], .hidden, .visually-hidden, [style*='display:none'], [style*='display: none']"):
+    for t in soup.select(HIDDEN_SEL):
         t.decompose()               # hidden template text (e.g. a 'Sold out' label kept for later use)
     m = re.search(self.cfg.get("lot_id_regex", r"(.+)"), url)
     status = (_pick(soup, self.cfg.get("detail_status")) or "").lower() if self.cfg.get("detail_status") else ""

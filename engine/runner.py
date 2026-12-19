@@ -345,7 +345,7 @@ def h_classify(ctx, task):
         return "complete", {"verdict": lot["verdict"], "note": "already classified"}
     src = ctx.db.source(lot["source_id"])
     desc = lot["description"] or ""
-    if len(desc) < 400 and lot["url"]:
+    if (len(desc) < 400 or str(task.get("key", "")).startswith("reclass:")) and lot["url"]:
         try:
             full = make_adapter(src, ctx.fetcher).detail_description(lot["url"])
             if full and len(full) > len(desc):
