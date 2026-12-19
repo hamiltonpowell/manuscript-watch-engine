@@ -1,10 +1,34 @@
 [
   {
-    "url": "https://www.raptisrarebooks.com/product/winston-s-churchill-signed-photograph-rare-harrods/",
+    "url": "https://inlibris.com/item/bn60277/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-00.html",
-    "bytes": 447240
+    "file": "inlibris.com-00.html",
+    "bytes": 219042
+  },
+  {
+    "url": "https://inlibris.com/item/bn67630/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "inlibris.com-01.html",
+    "bytes": 154808
+  },
+  {
+    "url": "https://www.kotte-autographs.com/en/autograph/cromwell-oliver/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.kotte-autographs.com-02.html",
+    "bytes": 20295
+  },
+  {
+    "url": "https://maggs.com/item/letter-from-birmingham-city-jail-ejxgcaeg",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "maggs.com-03.html",
+    "bytes": 108426
   }
 ]
