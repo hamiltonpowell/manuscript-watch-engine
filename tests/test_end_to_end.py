@@ -194,3 +194,15 @@ def test_email_source_can_be_created(dbs):
     src = email_source(db)
     assert src["enabled"] and src["verified_at"] is not None
     assert email_source(db)["id"] == src["id"]      # second call finds the same row
+
+
+def test_slice_check_raises_sliceup():
+    import time as _t
+    from engine.runner import Context, SliceUp
+    c = Context.__new__(Context)
+    c.deadline, c.task_deadline = _t.monotonic() + 3600, _t.monotonic() - 1
+    try:
+        c.check_time()
+        assert False, "expected SliceUp"
+    except SliceUp:
+        pass

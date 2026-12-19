@@ -22,6 +22,10 @@ from .settings import Settings
 log = logging.getLogger("engine.run")
 
 
+class SliceUp(Exception):
+    """This task has had its turn; it goes to the back of the line with its progress kept."""
+
+
 class TimeUp(Exception):
     pass
 
@@ -44,10 +48,13 @@ class Context:
         self._inventory = None
         self.config = db.config()
         self.ai_exhausted = False
+        self.task_deadline = None       # per-task time slice, so one big source can't hog every run
 
     def check_time(self, reserve_s: float = 120):
         if time.monotonic() > self.deadline - reserve_s:
             raise TimeUp()
+        if self.task_deadline and time.monotonic() > self.task_deadline:
+            raise SliceUp()
 
     @property
     def inventory(self):
@@ -394,6 +401,7 @@ def compose_description(summary: str | None, bio: str | None, author: str, lists
 
 
 LEAD_STATUS = "verification_lead"
+TASK_SLICE_S = 8 * 60
 
 
 def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
@@ -572,6 +580,15 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
     rid, legacy = db.run_start(settings.worker_name)
     plan = db.enqueue_cycle()
     promote_confirmed_leads(db)
+    # One open sweep/discovery per source: keep the one with progress (or the oldest), close repeats.
+    db.q("""with ranked as (
+              select id, row_number() over (partition by source_id, kind
+                       order by (checkpoint is not null and checkpoint::text <> '{}') desc, id) rn
+                from engine.tasks where state = 'queued' and kind in ('sweep', 'discover_sales'))
+            update engine.tasks t set state = 'done', outcome = 'partial',
+                   result = '{"superseded": "an earlier pass for this source is still running"}'::jsonb,
+                   updated_at = now()
+              from ranked r where t.id = r.id and r.rn > 1""")
     db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now()
              where kind = 'classify' and state = 'dead' and last_error like 'AI rate limit%%'""")
     classifier = (Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
@@ -594,9 +611,14 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                 src = db.source(task["source_id"]) if task["source_id"] else None
                 if src and not src["enabled"] and task["kind"] != "classify":
                     raise Blocked("source switched off (settings not verified)")
+                ctx.task_deadline = (time.monotonic() + TASK_SLICE_S) if task["kind"] != "classify" else None
                 outcome, result = HANDLERS[task["kind"]](ctx, task)
                 db.complete(task["id"], outcome, result)
                 ctx.stats[outcome] += 1
+            except SliceUp:
+                db.release(task["id"])
+                db.q("update engine.tasks set not_before = now() where id = %s", (task["id"],))
+                ctx.stats["sliced"] = ctx.stats.get("sliced", 0) + 1
             except TimeUp:
                 db.release(task["id"])
                 ctx.stats["released"] += 1
