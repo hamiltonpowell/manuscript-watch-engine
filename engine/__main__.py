@@ -298,6 +298,10 @@ def main(argv: list[str]) -> int:
             url = ev.get("listing_url_fixed") or m["listing_url"]
             img = None
             hit = re.search(r"\[image: (\S+)\]", (ev.get("listing_text") or "") + (m.get("description") or ""))
+            if not hit and url:             # the alert email that brought it may have carried a photo
+                row = db.one("""select description from engine.lots where url = %s
+                                 and description like %s order by id desc limit 1""", (url, "%[image: %"))
+                hit = re.search(r"\[image: (\S+)\]", row["description"]) if row else None
             if hit:
                 img = hit.group(1)
             elif url and url.startswith("http"):
