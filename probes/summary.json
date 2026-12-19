@@ -1,18 +1,10 @@
 [
   {
-    "url": "https://specsfinebooks.com/products/1878-c-h-spurgeon-1p-manuscript-corrected-sermon-the-immovability-of-the-believer-no",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://specsfinebooks.com/products/1688-richard-baxter-unpublished-manuscript-hymn-written-shortly-before-his-death-superb-copy",
+    "url": "https://www.raptisrarebooks.com/product/winston-s-churchill-signed-photograph-rare-harrods/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "specsfinebooks.com-01.html",
-    "bytes": 647361
+    "file": "www.raptisrarebooks.com-00.html",
+    "bytes": 447240
   }
 ]
