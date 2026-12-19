@@ -186,6 +186,23 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd.startswith("refresh-candidates:"):
+        # Re-read the pages of lots waiting for a recheck, so the AI sees today's cleaned text.
+        from .adapters import make_adapter
+        name = cmd.split(":", 1)[1]
+        f, n = Fetcher(s.user_agent), 0
+        for l in db.q("""select l.id, l.url, l.source_id from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.name ilike %s and l.stage = 'candidate' and l.verdict is null""", (f"%{name}%",)):
+            try:
+                lot = make_adapter(db.source(l["source_id"]), f).detail_lot(l["url"])
+                db.q("update engine.lots set description = %s, availability = %s where id = %s",
+                     (lot.description, lot.availability, l["id"]))
+                n += 1
+            except Exception as e:  # noqa: BLE001
+                print("REFRESH skip", l["id"], type(e).__name__)
+        print("REFRESH", name, n)
+        return 0
+
     if cmd == "sold-audit":
         # Read-only: for every source, how many lots were turned away as sold/withdrawn, and a
         # re-check of a sample of them with today's rules (seller's stock data, hidden labels removed).
