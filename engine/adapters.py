@@ -358,8 +358,31 @@ def _detail_lot(self, url: str) -> Lot:
     return _detail_lot_from_html(self, self._get(url).text, url)
 
 
+SOLD_BOILERPLATE = re.compile(r"\b(sold out|ausverkauft|épuisé|unavailable)\b", re.I)
+
+
+def structured_availability(soup) -> str | None:
+    """'open' / 'sold' from the seller's own product data (JSON-LD or meta), if the page has it."""
+    vals = []
+    for tag in soup.find_all("script", type=re.compile("ld\\+json", re.I)):
+        vals += re.findall(r'"availability"\s*:\s*"([^"]+)"', tag.string or "")
+    for p in ("product:availability", "og:availability"):
+        t = soup.find("meta", attrs={"property": p})
+        if t and t.get("content"):
+            vals.append(t["content"])
+    vals = [v.lower() for v in vals]
+    if any(("instock" in v or "in stock" in v or "preorder" in v) for v in vals):
+        return "open"
+    if any(("outofstock" in v or "soldout" in v or "out of stock" in v or "discontinued" in v) for v in vals):
+        return "sold"
+    return None
+
+
 def _detail_lot_from_html(self, html: str, url: str) -> Lot:
     soup = BeautifulSoup(html, "html.parser")
+    struct_avail = structured_availability(soup)
+    for t in soup.select("[hidden], [aria-hidden=true], .hidden, .visually-hidden, [style*='display:none'], [style*='display: none']"):
+        t.decompose()               # hidden template text (e.g. a 'Sold out' label kept for later use)
     m = re.search(self.cfg.get("lot_id_regex", r"(.+)"), url)
     status = (_pick(soup, self.cfg.get("detail_status")) or "").lower() if self.cfg.get("detail_status") else ""
     if self.cfg.get("sold_regex") and re.search(self.cfg["sold_regex"], soup.get_text(" ", strip=True), re.I):
@@ -376,11 +399,16 @@ def _detail_lot_from_html(self, html: str, url: str) -> Lot:
                 t.decompose()
             main = soup.select_one("main") or soup.select_one("article") or soup.body
             desc = " ".join(x for x in (meta("og:description") or meta("description"), _txt(main)) if x)[:5000]
+    availability = "withdrawn" if "withdrawn" in status else "sold" if "sold" in status else "open"
+    if struct_avail:                # the seller's own product data wins over loose page text
+        availability = struct_avail
+    if availability == "open" and desc:
+        desc = SOLD_BOILERPLATE.sub("", desc)   # stray button labels must not mislead the AI
     return Lot(external_id=m.group(1) if m else url, url=url,
                title=title,
                description=desc,
                price=_pick(soup, self.cfg.get("detail_price")),
-               availability="withdrawn" if "withdrawn" in status else "sold" if "sold" in status else "open")
+               availability=availability)
 
 
 def _detail_image(self, url: str) -> str | None:

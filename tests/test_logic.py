@@ -173,3 +173,12 @@ def test_printed_book_rejected_unless_listed_authors_annotations():
     assert decide(base, desc, known_author=False).verdict == "no"
     ann = {**base, "handwriting": "confirmed_author_hand"}
     assert decide(ann, desc, known_author=True).verdict == "yes"
+
+
+def test_hidden_sold_out_label_ignored_when_in_stock():
+    from engine.adapters import HtmlAdapter
+    html = ('<script type="application/ld+json">{"offers":{"availability":"https://schema.org/InStock"}}</script>'
+            '<main><h1>1688 Baxter hymn</h1><p>Autograph manuscript hymn.</p>'
+            '<span class="hidden">Sold out</span><button>Add to cart</button></main>')
+    lot = HtmlAdapter({"adapter_config": {}}, None).detail_lot_from_html(html, "https://x/products/a")
+    assert lot.availability == "open" and "Sold out" not in (lot.description or "")

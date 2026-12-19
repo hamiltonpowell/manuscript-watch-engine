@@ -186,6 +186,20 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd.startswith("reclassify-sold:"):
+        # Lots the AI turned down only because it thought they were sold: check them again.
+        name = cmd.split(":", 1)[1]
+        rows = db.q("""update engine.lots l set stage = 'candidate', verdict = null
+                         from engine.sources s
+                        where s.id = l.source_id and s.name ilike %s and l.verdict = 'no'
+                          and l.verdict_detail->>'reason_code' like 'listing %%'
+                       returning l.id, l.text_hash, l.source_id""", (f"%{name}%",))
+        for r in rows:
+            db.enqueue(f"reclass:{r['id']}:{r['text_hash']}", "classify", r["source_id"],
+                       payload={"lot_id": r["id"]}, priority=30)
+        print("RECLASSIFY", len(rows))
+        return 0
+
     if cmd == "queue":
         for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
                            from engine.tasks group by 1,2,3 order by 3,1,2"""):
