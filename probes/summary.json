@@ -1,18 +1,18 @@
 [
   {
-    "url": "https://www.biblio.com/robots.txt",
+    "url": "https://specsfinebooks.com/products/1878-c-h-spurgeon-1p-manuscript-corrected-sermon-the-immovability-of-the-believer-no",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://specsfinebooks.com/products/1688-richard-baxter-unpublished-manuscript-hymn-written-shortly-before-his-death-superb-copy",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.biblio.com-00.html",
-    "bytes": 2117
-  },
-  {
-    "url": "https://www.biblio.com/book/william-wilberforce-autograph-letter-signed-wilberforce/d/1769757117",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
+    "file": "specsfinebooks.com-01.html",
+    "bytes": 647361
   }
 ]
