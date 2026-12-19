@@ -186,6 +186,11 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd.startswith("add-url:"):
+        from .runner import add_url
+        print("ADDURL", add_url(s, db, cmd[len("add-url:"):].strip()))
+        return 0
+
     if cmd == "price-sample":
         # Read-only spot check of prices on the site, to verify the price finder.
         rows = [r for r in db.inventory() if r.get("price") and r.get("status") != "duplicate"]

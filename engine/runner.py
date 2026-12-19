@@ -10,7 +10,7 @@ import traceback
 
 from . import alerts
 from . import price as pricing
-from .adapters import AdapterError, Blocked, HtmlAdapter, Retry, make_adapter
+from .adapters import AdapterError, Blocked, HtmlAdapter, Lot, Retry, make_adapter
 from .classify import Classifier, QuotaExhausted, RateLimited
 from .db import DB
 from .dedupe import find_match, manuscript_id, text_hash
@@ -631,3 +631,40 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
             status = "partial"
         db.run_finish(rid, legacy, status, ctx.stats)
     return ctx.stats
+
+
+def add_url(settings: Settings, db: DB, url: str) -> str:
+    """Hamilton asked for this listing on his site: read it, describe it, publish it.
+    It goes on the main list whatever the AI thinks of it; the AI's view is kept in the evidence."""
+    from urllib.parse import urlsplit
+    from .classify import PROMPT_VERSION, decide
+    from .dedupe import normalize_url
+    host = urlsplit(url).netloc.lower().removeprefix("www.")
+    fetcher = Fetcher(settings.user_agent)
+    classifier = Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
+                            settings.llm_min_interval_s)
+    ctx = Context(db, settings, fetcher, classifier, time.monotonic() + 600, None)
+    src = next((s for s in db.q("select * from engine.sources")
+                if s.get("base_url") and urlsplit(s["base_url"]).netloc.lower().removeprefix("www.") == host), None)
+    if not src:
+        src = db.one("select * from engine.sources where name = 'Manual additions'") or db.one(
+            """insert into engine.sources (name, kind, base_url, adapter, enabled, gap_note)
+               values ('Manual additions', 'dealer', null, null, false,
+                       'Listings Hamilton asked to add by hand.') returning *""")
+    page = HtmlAdapter({"adapter_config": {}, "crawl_delay_s": 3}, fetcher).detail_lot(url)
+    if not (page.title or page.description):
+        return f"could not read {url}"
+    lot_obj = Lot(external_id="url-" + normalize_url(url)[-60:], url=url, title=page.title,
+                  description=page.description, price=page.price)
+    row = db.upsert_lot(src["id"], None, lot_obj, text_hash(lot_obj.title, lot_obj.description))
+    lot = db.lot(row["id"])
+    listing = "\n".join(x for x in (lot["title"], lot["description"], f"Seller: {src['name']}") if x)
+    raw = classifier.ask(listing)
+    known_ids = whole_name_ids(raw.get("author") or "", ctx.index) if raw.get("author") else []
+    d = decide(raw, listing, known_author=bool(known_ids))
+    d.detail.update(model=raw.get("_model", classifier.model), prompt_version=PROMPT_VERSION,
+                    listed_author_ids=known_ids)
+    db.set_verdict(lot["id"], d.verdict, d.detail, d.detail["model"], d.detail["prompt_version"])
+    d.reason = f"added by Hamilton (AI view: {d.verdict}, {d.reason})"
+    publish_lot(ctx, lot, src, d, lot["description"] or "", known_ids, lead=False)
+    return f"added: {d.detail.get('author')} — AI view {d.verdict} ({d.detail.get('handwriting')})"
