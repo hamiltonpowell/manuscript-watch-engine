@@ -1,26 +1,10 @@
 [
   {
-    "url": "https://www.humberbooks.co.uk/robots.txt",
+    "url": "https://www.humberbooks.co.uk/rare-books-for-sale/",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.humberbooks.co.uk-00.html",
-    "bytes": 179
-  },
-  {
-    "url": "https://www.humberbooks.co.uk/sitemap.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.humberbooks.co.uk-01.html",
-    "bytes": 552
-  },
-  {
-    "url": "https://www.humberbooks.co.uk/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.humberbooks.co.uk-02.html",
-    "bytes": 160397
+    "bytes": 143811
   }
 ]
