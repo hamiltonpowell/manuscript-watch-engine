@@ -186,6 +186,15 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd.startswith("lot-url:"):
+        # Read-only: what the engine did with one listing.
+        frag = cmd[len("lot-url:"):].strip().split("?")[0].rstrip("/").split("/")[-1]
+        for r in db.q("""select l.id, l.stage, l.verdict, l.availability, l.screen_hits, l.detail,
+                                l.first_seen, l.url, s.name from engine.lots l join engine.sources s on s.id=l.source_id
+                          where l.url like %s""", (f"%{frag}%",)):
+            print("LOT", {k: (str(v)[:600] if v is not None else None) for k, v in r.items()})
+        return 0
+
     if cmd.startswith("add-url:"):
         from .runner import add_url
         print("ADDURL", add_url(s, db, cmd[len("add-url:"):].strip()))
