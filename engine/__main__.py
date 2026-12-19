@@ -186,6 +186,20 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd.startswith("source-progress:"):
+        name = cmd.split(":", 1)[1]
+        for r in db.q("""select s.name, count(l.*) lots, max(l.last_seen) last_seen,
+                                count(*) filter (where l.stage='screened_out') screened_out,
+                                count(*) filter (where l.verdict is not null) classified
+                           from engine.sources s left join engine.lots l on l.source_id=s.id
+                          where s.name ilike %s group by s.name""", (f"%{name}%",)):
+            print("PROGRESS", r)
+        for r in db.q("""select t.kind, t.state, t.attempts, t.last_error, t.checkpoint::text cp, t.updated_at
+                           from engine.tasks t join engine.sources s on s.id=t.source_id
+                          where s.name ilike %s order by t.updated_at desc limit 6""", (f"%{name}%",)):
+            print("TASK", {k: (str(v)[:300] if v is not None else None) for k, v in r.items()})
+        return 0
+
     if cmd.startswith("lot-url:"):
         # Read-only: what the engine did with one listing.
         frag = cmd[len("lot-url:"):].strip().split("?")[0].rstrip("/").split("/")[-1]
