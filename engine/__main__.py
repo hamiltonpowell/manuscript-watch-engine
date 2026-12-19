@@ -281,6 +281,15 @@ def main(argv: list[str]) -> int:
             print("MISMATCH", r)
         return 0
 
+    if cmd == "inbox-sites":
+        # Read-only: which websites the alert emails have brought listings from, and when last.
+        for r in db.q("""select split_part(split_part(l.url, '://', 2), '/', 1) host, count(*) n,
+                                max(l.first_seen) latest
+                           from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.name = 'Email alerts (saved searches)' group by 1 order by 3 desc limit 25"""):
+            print("INBOX", r["host"], r["n"], r["latest"])
+        return 0
+
     if cmd == "queue":
         for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
                            from engine.tasks group by 1,2,3 order by 3,1,2"""):
