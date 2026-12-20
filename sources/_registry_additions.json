@@ -93,5 +93,10 @@
     "name": "Raptis — Religion",
     "kind": "dealer",
     "base_url": "https://www.raptisrarebooks.com/product-category/religion/"
+  },
+  {
+    "name": "Charles Agvent",
+    "kind": "dealer",
+    "base_url": "https://www.charlesagvent.com/"
   }
 ]
