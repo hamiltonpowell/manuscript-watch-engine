@@ -1,18 +1,26 @@
 [
   {
-    "url": "https://www.raptisrarebooks.com/product-category/religion/",
+    "url": "https://www.charlesagvent.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-00.html",
-    "bytes": 731782
+    "file": "www.charlesagvent.com-00.html",
+    "bytes": 1739
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/religion/page/2/",
+    "url": "https://www.charlesagvent.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-01.html",
-    "bytes": 741973
+    "file": "www.charlesagvent.com-01.html",
+    "bytes": 314
+  },
+  {
+    "url": "https://www.charlesagvent.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.charlesagvent.com-02.html",
+    "bytes": 134488
   }
 ]
