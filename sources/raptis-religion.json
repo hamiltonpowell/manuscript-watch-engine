@@ -1,0 +1,14 @@
+{
+  "name": "Raptis \u2014 Religion",
+  "adapter": "html",
+  "crawl_delay_s": 10,
+  "supports_search": false,
+  "config": {
+    "search_url": "https://www.raptisrarebooks.com/product-category/{q}/page/{page}/",
+    "sweep_queries": ["religion"],
+    "item_link_regex": "https://www\\.raptisrarebooks\\.com/product/([^/\"#?]+)/",
+    "max_pages": 20,
+    "sold_regex": "this item has sold"
+  },
+  "gap_note": "Reads all of Raptis's Religion category daily (about 13 pages), on top of the full-stock read. Owner permission reported 2026-12-15."
+}
