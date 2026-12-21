@@ -1,0 +1,1326 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+    <head><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="google-signin-client_id" content="453551886800-09q0r9ke91ke90jcoah8gqal03fjqqam.apps.googleusercontent.com" /><title>
+	Bauman Rare Books / First Editions, Signed and Inscribed Rare Book Dealers in New York, Las Vegas and Philadelphia
+</title>
+            <meta name="description" content="Bauman Rare Books offers an extraordinary selection of rare books and autographs in all fields. Visit us online, at our galleries in New York or Las Vegas, or call us at 1-800-99-BAUMAN" />
+        <meta name="og:title" content="Bauman Rare Books / First Editions, Signed and Inscribed Rare Book Dealers in New York, Las Vegas and Philadelphia" /><meta name="og:type" content="website" /><meta name="og:image" content="https://www.baumanrarebooks.com/Resources/StyledFrontend/assets/img/about-image.jpg" /><meta name="og:url" content="https://www.baumanrarebooks.com/" /><meta name="og:description" content="Bauman Rare Books offers an extraordinary selection of rare books and autographs in all fields. Visit us online, at our galleries in New York or Las Vegas, or call us at 1-800-99-BAUMAN" /><meta name="og:locale" content="en_US" /><meta name="og:site_name" content="Bauman Rare Books" /><link href="/Resources/StyledFrontend/assets/css/bundle-2-0-0-0?v=dAQdfWefLTuomZbkfnzb_VqyHkjmWf53CKmaOIUvaa81" rel="stylesheet"/>
+
+
+        <script type="text/javascript" src="/Resources/StyledFrontend/assets/js/libs/modernizr-2.6.2.min.js"></script>        
+        <script type="text/javascript" src="/Resources/StyledFrontend/assets/js/jquery.1.9.1.min.js"></script>
+        
+        <script src="/Resources/StyledFrontend/assets/js/bundle-2-0-0-0?v=9Do2DSMfdmaubm2o0PAYT9EIPFuYO0asgK1ikmUsg6I1"></script>
+<script src="/Resources/js/jquery-autocomplete/bundle-2-0-0-0?v=-Yk6TBwgXvgc4KjX8JZPFDtFAuz7YC-QuGbUDXr5xDk1"></script>
+<link href="/Resources/js/jquery-autocomplete-css/bundle-2-0-0-0?v=RPYtTSDcy1SZeXDdhQOYKhR-P3luA7L1T_rmpk26jn41" rel="stylesheet"/>
+<script src="/Resources/StyledFrontend/assets/complementary-js/bundle-2-0-0-0?v=sFHDHzqknfNP-58GculGoXrj2IfSW8bzegHS6oyosEg1"></script>
+<script src="https://app.termly.io/resource-blocker/dbf80170-a79e-4bec-86e2-0e207cb5712d?autoBlock=on"></script><!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T2CKN9S');</script>
+<!-- End Google Tag Manager -->
+<script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/375fced41fc5f5abbe7f59fde/92944cf62c2faab7f04880961.js");</script>
+
+        <script type="text/javascript" >
+            var validNavigation = false;
+
+            $(document).ready(function () {
+                InitializeValidations();
+                InitQuickSearch();
+                InitBackToTop();
+                ConfigureBlogUrl();
+                BindNavigationMobile();
+                if ($.isFunction(window.customDocumentReady))
+                    customDocumentReady();
+
+                ShowMessage();
+            });
+
+            function ShowMessage() {
+                var cookieName = '';
+                var message = $("#" + "ctl00_spanOneTimeNotification").text();
+                if (cookieName != '' && message != '' && !readCookie(cookieName)) {
+                    $.prompt(message,
+                        {
+                            buttons: { Confirm: false }
+                        });
+                    createCookie(cookieName, true, 365)
+                }
+            }
+
+            function createCookie(name, value, days) {
+                if (days) {
+                    var date = new Date();
+                    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                    var expires = "; expires=" + date.toGMTString();
+                }
+                else var expires = "";
+                document.cookie = name + "=" + value + expires + "; path=/";
+            }
+
+            function readCookie(name) {
+                var nameEQ = name + "=";
+                var ca = document.cookie.split(';');
+                for (var i = 0; i < ca.length; i++) {
+                    var c = ca[i];
+                    while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            }
+
+            function eraseCookie(name) {
+                createCookie(name, "", -1);
+            }
+
+            function InitializeCurrency(currency) {
+                if (CurrencyConverterWS.InitializeExchangeRate != undefined)
+                    CurrencyConverterWS.InitializeExchangeRate(currency);
+            }
+
+            function ChangeCurrency(currencyLink) {
+                
+                var currency = $(currencyLink).attr('data-option');
+                if ($('#ddlCurrency').val() == currency)
+                    return;
+                
+                $('#loadingScreen').fadeIn();
+                
+                InitializeCurrency(currency);
+
+                var symbol = $(currencyLink).attr('data-symbol');
+
+                $('.iCurrency').html(symbol);
+
+                CurrencyConverterWS.StoreCurrency(currency, symbol, function () {
+
+                    ConvertShoppingCartPrices(currency, symbol);
+
+                    if ($.isFunction(window.customCurrencyConvert))
+                        customCurrencyConvert(currency, symbol);
+                    else
+                        $('#loadingScreen').fadeOut();
+                }, function() {});
+            }
+
+            function ConvertShoppingCartPrices(currency, symbol) {
+                var bookIds = [];
+                $('#tblItems').find('.pric').each(function () {
+                    bookIds.push($(this).parent().attr('class'));
+                });
+
+                if (bookIds.length > 0) {
+                    CurrencyConverterWS.CurrencyConversionForBookIds(bookIds, currency, symbol,
+                        function (result) {
+                            $(result).each(function (index, value) {
+                                $('#tblItems tr td[class="' + value.BookId + '"]').find('.pric').text(value.Price);
+                            });
+                        }, function () { });
+
+                    CurrencyConverterWS.CurrencyConversionForBooksSum(bookIds, currency, symbol, function (result) {
+                        $('#ctl00_floating_lblTotal').text('Total: ' + result);
+                    }, function () { });
+                }
+            }
+
+            var bookDiscountsContent = {};
+            function ConfigureBookDiscountTip() {
+                $('.DiscountedListPrice').each(function() {
+                    $(this).qtip({
+                        content: bookDiscountsContent[$(this).attr('item-id')],
+                        position: { corner: { target: 'leftTop', tooltip: 'bottomRight' } },
+                        show: { when: 'mouseover' },
+                        hide: { when: 'mouseleave' },
+                        style: {
+                            border: { width: 2, radius: 4 },
+                            width: 450,
+                            padding: 3,
+                            textAlign: 'center',
+                            tip: true,
+                            name: 'light',
+                            classes: { tooltip: 'rightArrow' }
+                        }
+                    });
+                });
+            }
+
+            function TrackBlog() {
+                BspaceIntegrationWS.TrackExternalLink(23, 'Blog', '"https://www.baumanrarebooks.com/blog"');
+            }
+
+            function BindNavigationMobile() {
+                $("#nav-open-btn").on("click", function () {
+                    $("html").toggleClass("sideMenuOpened");
+                    if (!$("html").hasClass("sideMenuOpened"))
+                        $("#nav #menu li").removeClass("open");
+                });
+
+                $("#nav #menu > li > a").on("click", function (e) {
+                    var $li = $(this).parent();
+                    if ($li.find("ul").length > 0 && $(window).width() <= 767) {
+                        if ($li.hasClass("open")) {
+                            window.location.href = $(this).attr("href");
+                            return;
+                        }
+                        e.preventDefault();
+                        $li.addClass("open");
+                    }
+                });
+            }
+
+            function ConfigureBlogUrl() {
+                var blogLink = $('#menu').find('a[href="https://www.baumanrarebooks.com/blog"]');
+                blogLink.removeAttr('href');
+                blogLink.css('cursor', 'pointer');
+                blogLink.click(function() {
+                    TrackBlog();
+                    window.location.href = 'http://' + 'www.baumanrarebooks.com' + "/blog/";
+                });
+            }
+
+            function wireUpEvents(bookIds) {
+                $(window).on("beforeunload", function () {
+                    if (!validNavigation)
+                        BspaceIntegrationWS.TrackCartAbandon(bookIds);
+                });
+
+                // Attach the event keypress to exclude the F5 refresh
+                $(document).bind('keypress', function (e) {
+                    if (e.keyCode == 116) {
+                        validNavigation = true;
+                    }
+                });
+
+                // Attach the event click for all links in the page
+                $("a").bind("click", function () {
+                    validNavigation = true;
+                });
+
+                // Attach the event submit for all forms in the page
+                $("form").bind("submit", function () {
+                    validNavigation = true;
+                });
+
+                // Attach the event click for all inputs in the page
+                $("input[type=submit]").bind("click", function () {
+                    validNavigation = true;
+                });
+            }
+
+            var accepted = false;
+            function ConfirmSignUp() {
+                var enteredValue = $('#ctl00_txtNewsletterSignupName').val() != '' && $('ctl00_txtNewsletterSignupEmail').val() != '';
+                if (!accepted && enteredValue) {
+                    $.prompt('Thank you for subscribing to receive our emails. Please note that we respect your privacy and will not share your information. All emails will contain an option to unsubscribe at any time. Please confirm below.',
+                    {
+                        buttons: { Confirm: true, Cancel: false },
+                        callback: function(v, m, f) {
+                            accepted = v;
+                            if (v)
+                                $('#ctl00_btnewletter')[0].click();
+                        }
+                    });
+                }
+                else
+                    if(enteredValue)
+                        $('#ctl00_btnewletter')[0].click();
+            }
+
+            function InitBackToTop() {
+                var offset = 220;
+                var duration = 500;
+                jQuery(window).scroll(function () {
+                    if (jQuery(this).scrollTop() > offset) {
+                        jQuery('.back-to-top').fadeIn(duration);
+                    } else {
+                        jQuery('.back-to-top').fadeOut(duration);
+                    }
+                });
+
+                jQuery('.back-to-top').click(function (event) {
+                    event.preventDefault();
+                    jQuery('html, body').animate({ scrollTop: 0 }, duration);
+                    return false;
+                });
+            }
+
+            function ConfigureQuickSearch(txtBox, hdn, btn) {
+                mvnAlgoliaPrediction.initialize();
+                // The autocomplete function is called on the input textbox with id input_element
+                $("#" + txtBox).autocomplete({
+                    // minLength is the minimal number of input characters before starting showing
+                    // the autocomplete
+                    minLength: 1,
+                    source: mvnAlgoliaPrediction.search,
+                    // This function is executed when a suggestion is selected
+                    select: function (event, ui) {
+                        // Sets the text of the input textbox to the title of the object referenced
+                        // by the selected list item
+                        $(this).val(ui.item.label);
+                        $('#' + hdn).val(ui.item.ItemID);
+                        $('#' + btn).click();
+                        //return false;
+                    },
+                    open: function (event, ui) {
+                        //$('#divGrayOut').fadeIn();
+                    },
+                    close: function (event, ui) {
+                        $('#divGrayOut').fadeOut();
+                    }
+                });
+                if (typeof $("#" + txtBox).autocomplete().data("ui-autocomplete") !== 'undefined') {
+                    $("#" + txtBox).autocomplete().data("ui-autocomplete")._renderItem = function (ul, item) {
+                        // ul is the unordered suggestion list
+                        // item is a object in the data object that was send to the response function
+                        // after the JSON request
+                        // We append a custom formatted list item to the suggestion list
+                        var html = mvnAlgoliaPrediction.getDisplayTerm(item);
+                        return $("<li></li>").data("item.autocomplete", item).append(html).appendTo(ul);
+                    };                    
+                }
+            }
+
+            function GreyOut(txt, e, btn) {
+                if ($(txt).val() != "" && e.keyCode != 27) {
+                    $('#divGrayOut').fadeIn();
+                }
+            }
+
+            function InitQuickSearch() {
+                ConfigureQuickSearch('ctl00_txtQuickSearchFloating', 'ctl00_hdListSelectFloat', 'ctl00_btnQuickSearchFloating');
+                ConfigureQuickSearch('ctl00_txtQuickSearch', 'ctl00_hdListSelect', 'ctl00_btnQuickSearch');
+
+                $('#ctl00_txtQuickSearch').keydown(function (event) {
+                    if (event.keyCode == 13) {
+                        $("#ctl00_btnQuickSearch").click();
+                        return false;
+                    }
+                });
+
+                $('#ctl00_txtQuickSearchFloating').keydown(function (event) {
+                    if (event.keyCode == 13) {
+                        $("#ctl00_btnQuickSearchFloating").click();
+                        return false;
+                    }
+                });
+            }
+
+            function BindCollapsible(barContainerSelector, colapse, closedMsg, openedMsg) {
+
+                $(barContainerSelector).keypress(function (e) {
+                    if (e.keyCode == 13) {
+                        $(barContainerSelector).click();
+                    }
+                });
+
+                $(barContainerSelector).on("click", function () {
+                    $(colapse).slideToggle("slow", function () {
+                        var spanSelector = barContainerSelector + " span";
+                        var iconSelector = barContainerSelector + " em";
+                        if ($(this).css('display') == "none") {
+                            $(spanSelector).fadeOut(function () {
+                                $(spanSelector).text(closedMsg);
+                                $(spanSelector).fadeIn();
+                            });
+
+                            $(iconSelector).fadeOut(function () {
+                                $(iconSelector).removeClass('fa-minus-circle');
+                                $(iconSelector).addClass('fa-plus-circle');
+                                $(iconSelector).fadeIn();
+                            });
+                        } else {
+                            ExpandContainer(spanSelector, iconSelector, openedMsg);
+                        }
+                    });
+                });
+            }
+
+            function ExpandContainer(spanSelector, iconSelector, openedMsg) {
+                $(spanSelector).fadeOut(function () {
+                    $(spanSelector).text(openedMsg);
+                    $(spanSelector).fadeIn();
+                });
+
+                $(iconSelector).fadeOut(function () {
+                    $(iconSelector).addClass('fa-minus-circle');
+                    $(iconSelector).removeClass('fa-plus-circle');
+                    $(iconSelector).fadeIn();
+                });
+            }
+        </script>
+        <script type="text/javascript"  src="/Resources/StyledFrontend/assets/js/retina-1.1.0.js"></script>
+        
+    
+	<script type="application/ld+json">
+		{
+			"@context": "http://schema.org",
+			"@type": "Organization",
+			"name": "Bauman Rare Books",
+			"url": "https://www.baumanrarebooks.com",
+			"logo": "https://www.baumanrarebooks.com/resources/styledfrontend/assets/img/logomini@2x.png",
+			"sameAs": [
+				"http://www.youtube.com/user/baumanrarebooks",
+				"http://www.twitter.com/baumanrarebooks",
+				"http://www.facebook.com/baumanrarebooks",
+				"http://www.pinterest.com/baumanrarebooks/",
+				"https://plus.google.com/+Baumanrarebooks"
+			]
+		}
+	</script>		
+    
+    <link href="/Resources/StyledFrontend/assets/home-css/bundle-2-0-0-0?v=AILYvWZKIPRa3o_xapAhvkAT4Qok4FH_fhChgMWz7Qo1" rel="stylesheet"/>
+
+    <script src="/Resources/StyledFrontend/assets/home-js/bundle-2-0-0-0?v=c2ZmZ6u_HhP2VKLM7S__gpNYjE3lbFawq6INlNqkTeo1"></script>
+
+    
+    <script type="text/javascript" src="/Resources/js/qtip/jquery.qtip-1.0.0-rc3.min.js"></script>
+
+<script type="text/javascript">
+/* ======== FOR RESPONSIVE ======== */
+jQuery(function(){
+	function equalHeight(group) {
+		tallest = 0;
+		$(window).on("load resize", function(){		
+				group.each(function() {
+					thisHeight = $(this).height();
+					if(thisHeight > tallest) {
+						tallest = thisHeight;
+					}
+				});
+				group.height(tallest);
+		});
+	}
+	equalHeight($(".eqHeight"));
+});
+</script>
+	<style>
+		
+		.rsContent.img__right img{max-width: 60%;}
+		@media (min-width:1440px){
+			.rsContent.img__right img{max-width: 65%;}
+		}
+		@media (max-width : 975px){
+			.rsContent.img__right img {
+				max-width: 54%;
+			}
+		}
+		@media (max-width : 1260px){
+			.infoBlockLeftGrey{max-width:450px;}
+		}
+
+		@media (max-width : 1185px){
+			.infoBlockLeftGrey{max-width: 400px;}
+		}
+		@media (max-width : 960px){
+			.infoBlockLeftGrey {max-width: 348px;}
+		}
+		
+		.rsSliderText {
+		  -webkit-backface-visibility: hidden;
+		  -webkit-transform: translateZ(0);
+		}
+		
+		/*Hidden issue solution on ipad8*/
+		.infoBlock.rsABlock{
+			display: block !important;
+		} 
+		
+		@media (max-width : 1025px){
+			.infoBlockLeftGrey{
+				padding-top: 20px;
+			}
+			#browse_row ul li figure{
+				height: 180px;
+			}
+		}
+		
+		/*========== BROWSER TOPICS ======*/
+		/*EqualHeight adjustment on browse topic*/
+			#browse_row ul li{
+				height: auto;
+				min-height: 0;
+			}
+		@media (max-width: 797px){
+			#browse_row ul li{
+				  width: 210px;
+			}
+			#browse_row ul li .desc span{
+				display: none;
+			}	
+			#browse_row ul li figure{
+				height: 140px;
+			}
+		}
+	
+          /* ======== ADDITIONAL CAPTION BG COLOR ======== */
+		.bgBlack {
+		  background: black !important;
+		  color: white !important;
+		}
+		.bgBlack.infoBlock p, .bgBlack p, .bgBlack.infoBlock h4 {
+		  color: white !important;
+		}
+
+		.bgYellow {
+		  background: #ebcb45 !important;
+		}
+		.bgYellow .btn_ylw, .bgYellow .btn_black {
+		  background: black !important;
+		  color: white !important;
+		}
+
+		.bgGrey {
+		  background: #ececec !important;
+		}
+
+		.bgWhite {
+		  background: white !important;
+		}
+
+        .rsContent.img__full
+        {
+          background-repeat: no-repeat;
+          background-position: center center;
+          background-size: cover;
+        }
+
+	        .rsContent.img__full img {
+	            width: 100% !important;
+	            height: auto !important;
+	            opacity: 0;
+	        }
+
+	    .rsContent {
+	        background-repeat: no-repeat;
+	        background-position: center center;
+	        background-size: cover;
+	        -moz-background-size: cover;
+	        -webkit-background-size: cover;
+	    }
+	            .rsContent img {
+	                opacity: 0;
+	            }
+	            .rsContent.img__right img, .rsContent.img__left img {
+	                max-width: none;
+	                height: auto !important;
+	                width: 100% !important;
+	            }
+	            .rsContent.img__right {
+	                text-align: left;
+	            }
+	</style>
+    <script type="text/javascript">
+             function ConfigureTrackForSlider(){
+                 $('#intro').find('a').each(function () {
+                     $(this).on('click', function () {
+                         ga('send', 'event', 'slide button', 'click', $(this).text());
+                     });
+                 });
+
+                 $('.intro-mobile').find('a').each(function () {
+                     $(this).on('click', function () {
+                         ga('send', 'event', 'slide button', 'click', $(this).text());
+                     });
+                 });		
+             }
+
+             function customDocumentReady() {
+                 ConfigureTrackForSlider();
+
+                 CustomizeSliderImages();
+
+                 jQuery.rsCSS3Easing.easeOutBack = 'cubic-bezier(0.175, 0.885, 0.320, 1.275)';
+                 var royalSlider = $('#ctl00_ContentPlaceHolder_royalSlider').royalSlider({
+                     arrowsNav: false,
+                     loop: true,
+                     keyboardNavEnabled: true,
+                     controlsInside: false,
+                     imageScaleMode: 'fill',
+                     arrowsNavAutoHide: false,
+                     autoScaleSlider: true,
+                     autoScaleSliderWidth: 1180,
+                     autoScaleSliderHeight: 500, //rs-edited
+                     controlNavigation: 'none',
+                     thumbsFitInViewport: false,
+                     navigateByClick: true,
+                     startSlideId: 0,
+                     transitionType: 'fade',
+                     globalCaption: false,
+                     sliderDrag: true,
+                     sliderTouch: true,
+                     imageAlignCenter: true,
+                     deeplinking: {
+                         enabled: true,
+                         change: false
+                     },
+                     autoPlay: {
+                         enabled: true,
+                         delay: 3000,
+                         pauseOnHover: true
+                     },
+                     addActiveClass: true,
+                     imgWidth: 1400,
+                     imgHeight: 500  //rs-edited
+                 });
+
+                 var slider = royalSlider.data('royalSlider');
+
+                 slider.ev.on('rsBeforeMove', function (event, type, userAction) {
+                     $('.rsBullets').fadeOut();
+                 });
+                 slider.ev.on('rsAfterSlideChange', function(event) {
+                     SetCustomClassToBullets(); 
+                 });
+				 slider.ev.on('rsAfterContentSet', function (event) {
+					 SetCustomClassToBullets();
+				 });
+				  slider.ev.on('rsBeforeSizeSet', function(event) {
+						SetCustomClassToBullets();
+				  });
+			
+				  $(".newscrollpane").mCustomScrollbar({
+				      scrollButtons: { enable: true, scrollType: "stepped" },
+				      axis: "x",
+				      autoExpandScrollbar: false,
+				      advanced: { autoExpandHorizontalScroll: true },
+				      mouseWheel: {
+				          enable: false,
+				      }
+				  });
+
+				  FeaturedBooks();
+             }
+
+             function CustomizeSliderImages() {
+                 jQuery('.rsContent img').each(function () {
+                     var imgSrc = jQuery(this).attr('src');
+                     $(this).closest('.rsContent').css('background-image', 'url("' + imgSrc + '")');
+                 });
+             }
+
+             function SetCustomClassToBullets() {
+                 var div = $('.rsActiveSlide').find('div.rsABlock');
+                 if (div.length == 0) {
+                     $('.rsBullets').fadeIn();
+                     return;
+                 }
+                 var bullets = $('.rsBullets');
+                 bullets.removeClass('bullets_infoBlockRightGrey');
+                 bullets.removeClass('bullets_infoBlockLeftGrey');
+                 bullets.removeClass('bullets_infoBlockBottom');
+                 bullets.removeClass('bullets_infoBlockRtWhite');
+                 bullets.removeClass('bullets_infoBlockNoBg');
+                 bullets.addClass('bullets_' + div.attr('class').split(' ')[0]);
+                 $('.rsBullets').fadeIn();
+             }
+			 
+             function ValidateUserCreation(evt, btn) {
+                 if (submitcount > 0){
+                     $.prompt('We are creating your account, please be patient.');
+                     return false;
+                 }
+
+                 var $group = $(btn).parents('.validationGroup');
+
+                 var isValid = true;
+
+                 // Descending from that .validationGroup element, find any input
+                 //  elements within it, iterate over them, and run validation on 
+                 //  each of them.
+                 var itemCount = 0;
+                 var firstItem = null;
+                 $group.find(':input').each(function(i, item) {
+                     if (!$(item).valid()) {
+                         if (firstItem == null)
+                             firstItem = item;
+                         itemCount++;
+                         isValid = false;
+                     }
+                 });
+
+                 if (!isValid) {
+                     evt.preventDefault();
+                     jQuery('html, body').animate({ scrollTop: $(firstItem).offset().top - 100 }, 500, function () { $(firstItem).focus(); });
+                     $(firstItem).focus();
+                 } else {
+                     $('#loadingScreen').fadeIn();
+                     submitcount++;
+                 }
+                 return isValid;
+             }
+
+             function HideLoading() {
+                 $('#loadingScreen').fadeOut();
+             }
+
+             function AccountCreated(customerId) {
+                 HideLoading();
+                 $.prompt('We have sent you an email so you can activate your account.');
+             }
+
+             function customCurrencyConvert(currency, symbol) {
+                 var bookIds = [];
+                 $('.itemIdInfo').each(function () {
+                     bookIds.push($(this).attr('itemid'));
+                 });
+
+                 CurrencyConverterWS.CurrencyConversionForBookIds(bookIds, currency, symbol,
+                     function (result) {
+                         $(result).each(function (index, value) {
+                             $('.itemIdInfo[itemid="' + value.BookId + '"]').find('.ListPrice').text(value.Price);
+                         });
+                         $('#loadingScreen').fadeOut();
+                     }, function () { });
+             }
+
+             function FeaturedBooks() {
+                 $('.ft-bookItem .desc p').find('i').remove();
+             }
+
+             var currentImage = '.ny-gallery';
+             function ChangeImage(image, toHide) {
+                 if (image != currentImage) {
+                     $(toHide).hide();
+                     $(image).fadeIn();
+                     currentImage = image;
+                 }
+             }
+
+             var submitcount = 0;
+             function pageLoad(sender, args) {
+                 if (args.get_isPartialLoad()) {
+                     jQuery('#cxBox input[type=checkbox]').customRadioCheck();
+                     submitcount = 0;
+                 }
+             }
+             $.placeholder.shim();
+	
+             //(function(doc) {
+
+             //    var addEvent = 'addEventListener',
+             //        type = 'gesturestart',
+             //        qsa = 'querySelectorAll',
+             //        scales = [1, 1],
+             //        meta = qsa in doc ? doc[qsa]('meta[name=viewport]') : [];
+
+             //    function fix() {
+             //        meta.content = 'width=device-width,minimum-scale=' + scales[0] + ',maximum-scale=' + scales[1];
+             //        doc.removeEventListener(type, fix, true);
+             //    }
+
+             //    if ((meta = meta[meta.length - 1]) && addEvent in doc) {
+             //        fix();
+             //        scales = [.25, 1.6];
+             //        doc[addEvent](type, fix, true);
+             //    }
+             //}(document));   
+    </script>
+</head>
+    <body>
+        
+        <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2CKN9S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+        <form name="aspnetForm" method="post" action="./" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+
+<script src="/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvgSHhrdoSEjFgigZdvrugJAvJicDTuewDlIPSB2FksMaupaV2pqzxZc28e0MCxbBYMIZ24g3RxUP05tL5XXcKC4x8uLc198cdVu3wyclsVDi5A0NQXxr52ioCEM8mSw81EfSn1QzI7EGgMV4Xbu8UL81&amp;t=1aa034c7" type="text/javascript"></script>
+<script src="Resources/js/UI/Checkout/CheckOutGlobal.js?version=2.0" type="text/javascript"></script>
+<script src="Resources/js/UI/CheckOut/BookListingsUI.js?version=2.0" type="text/javascript"></script>
+<script src="AutoCompleteWS.asmx/js" type="text/javascript"></script>
+<script src="CurrencyConverterWS.asmx/js" type="text/javascript"></script>
+<script src="BspaceIntegrationWS.asmx/js" type="text/javascript"></script>
+<script src="ManageItemsWS.asmx/js" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="h9ZSGYLXiYG0C3Y1H2hcWKRBtyC+2TKjl4u3aosjmt9lVwsVSdi3AIxjzkJtsnaDK4xodEMNvdrIrwRjkk+TYT+ZAYziovdZRwHzkrwtpzh5aUbbOaTXZSbutrgVepBcGQ+VQ9WyG6x0dJAHNGv43Cy1p3cruN1A+YYVDKHIb2De7xrlJMdsKPYUst3rFqkSp5i0JWTro/FIzuGo2sZxxxfVisz5oriEmm8TdBt9LeRENny10cH68j6GEn3J0vS9Bd21YYMsvDinm7VROG4EQw4CSMhklGNxY3OtXmywPjEKeQpcqrQlR5AJ9LHCUuqHXPZznbMjnSkYsS+6Zq7+8oFPUfAU8k2on1I/rX9s2GvGScARmCFBwGv83fri6lxP" />
+
+            <input type="hidden" name="ctl00$hdnGA4IntegrationEnabled" id="ctl00_hdnGA4IntegrationEnabled" value="True" />
+
+            
+            <div id="container">
+                <div id="inner-wrap">   
+                    <header id="header">
+                       <div class="container">
+							<div class="row">
+								<div id="toprow" class="clearfix hidden-xs">
+									<div id="leftTop" class="col-md-6">
+										<div id="logo-alt" class="hidden-xs">
+											<a id="ctl00_hyperLogo" href="https://www.baumanrarebooks.com/">
+											<img width="379" height="49" src="/Resources/StyledFrontend/assets/img/logo.png" alt="Bauman Rare Books">
+											</a>                                    
+										</div>
+										<ul class="menu-logo">
+											<li><a href="https://www.baumanrarebooks.com/about-us/locations.aspx?location=newyork">New York</a></li> 
+											<li><a href="https://www.baumanrarebooks.com/about-us/locations.aspx?location=philly">Philadelphia</a></li> 
+											<li><a href="https://www.baumanrarebooks.com/about-us/locations.aspx?location=lasvegas"> Las Vegas</a></li>
+										</ul>
+									</div><!-- //leftTop -->
+								
+									<div id="rightop" class="col-md-6">
+										<div class="listop" >
+											
+
+<div id="message_bar">
+    <!-- The content will be dynamically loaded in here -->
+</div>
+
+<ul>
+    <li  style="vertical-align:top; float: left;width:130px" class="cartToggle"><a href="javascript:void(0);"><em class="fa fa-shopping-cart" ></em> Shopping Bag (<span id="ctl00_floating_lblCount">0</span>)</a></li>                       
+    <li   style="vertical-align:top;"><a href="https://www.baumanrarebooks.com/account/wish-list.aspx"><em class="fa fa-star"></em> WishlisT</a></li>
+
+    <li id="ctl00_floating_siginLi" style="vertical-align:top;"><a id="ctl00_floating_signinlink" href="https://www.baumanrarebooks.com/account/login.aspx"><em class="fa fa-user"></em> Sign in</a></li>             
+    <li id="ctl00_floating_liCurrencies" style="vertical-align:middle;">
+        <div class="bfh-selectbox bfh-currencies" data-currency="USD" data-blank="false" data-flags="true">
+            <input type="hidden" value="" id="ddlCurrency" class="hdnCurrency">
+            <input type="hidden" value="" id="ddlSymbol" class="hdnSymbol">
+            <a class="bfh-selectbox-toggle" role="button" data-toggle="bfh-selectbox" href="#">
+                <em class="fa iCurrency">$</em>
+                <span class="bfh-selectbox-option input-medium" data-option=""></span>
+                <strong class="caret"></strong>
+            </a>
+            <div class="bfh-selectbox-options">
+                <div role="listbox">
+                    <ul role="option">
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </li>
+</ul>
+<input type="hidden" name="ctl00$floating$hdnBookId" id="ctl00_floating_hdnBookId" />
+<div class="nav-top">
+    <div class="bag-box popCart" id="popCart" >
+		<h3>Shopping Bag</h3>
+		<a href="#" class="close" onClick="CloseBag(event)" title="Close Bag"><span style="display:none;">Close</span></a>
+        <div id="itemsContainer" class="items tabwrap scroll-pane">
+            <table id="tblItems" border="0" cellpadding="0" cellspacing="0" class="table">
+                <tbody>
+                    
+                </tbody>
+            </table>
+            <p class="EmptyItems" style=''>
+                You have 0 items in your shopping bag, please add an item to continue.
+            </p>
+        </div>
+        <!--items-->
+        <footer>
+            <span id="ctl00_floating_lblTotal" class="total">$0.00</span>
+            <br />
+            <p class="btn_wrap">
+                <input type="button" class="btn_grey" id="continueShopping" value="Continue shopping" />&nbsp;&nbsp;
+                <input type="submit" name="ctl00$floating$checkOut" value="Go to shopping cart" id="ctl00_floating_checkOut" class="btn_mgenta checkOut" style="display:none;" />
+            </p>
+        </footer>
+    </div>
+    <!--bag-box-->
+</div>
+<!--nav-top-->
+
+									    </div><!-- //listop -->
+										
+										<div class="fsearch">
+											<div role="search" aria-label="search">  
+												<input name="ctl00$txtQuickSearch" type="text" id="ctl00_txtQuickSearch" title="SEARCH BY AUTHOR OR TITLE" class="form-control" aria-label="SEARCH BY AUTHOR OR TITLE" placeholder="SEARCH BY AUTHOR OR TITLE" onkeyup="GreyOut(this, event, &#39;ctl00_btnQuickSearch&#39;);" />
+												<input type="submit" name="ctl00$btnQuickSearch" value="Quick Search" id="ctl00_btnQuickSearch" title="Quick Search" style="display:none" />
+												<input type="hidden" name="ctl00$hdListSelect" id="ctl00_hdListSelect" />
+												<div class="clearfix"></div>
+												<p class="advsrc"><a href="https://www.baumanrarebooks.com/browse-books.aspx?isAdvancedSearch=1">Advanced Search</a></p>
+											</div>
+										</div><!-- //search -->
+									</div><!-- //rightop -->
+								</div> <!-- // Toprow-->
+							</div>
+
+                           <div style="display:none;">
+                               <span id="ctl00_spanOneTimeNotification"></span>
+                               <span id="ctl00_spanOneTimeNotificationCookieName"></span>
+                           </div>
+
+                            <div id="header-xs" class="visible-xs">
+                                <a class="nav-btn" id="nav-open-btn" style="cursor: pointer"></a>
+                                <div id="log-xs"><a id="ctl00_hyperLogoMobile" href="https://www.baumanrarebooks.com/"><img src="/Resources/StyledFrontend/assets/img/logo_mbl@2x.png" width="52" height="46" alt="Bauman Rare Books"></a></div>
+                                <p class="phone-xs"><a href="tel://80099228626"><em class="fa fa-phone"></em>  1-800-99-BAUMAN</a></p>
+                                <a id="ctl00_hyperMobLog" class="user-xs" href="https://www.baumanrarebooks.com/account/login.aspx"><em class="fa fa-user"></em><span style="display:none;">Login</span></a>
+                            </div><!-- //header-xs -->
+                        </div>
+						
+						<div id="fixed-toprow">
+							<div class="container">
+								<div class="row">
+								   
+									<div class="col-md-6">
+										<div id="logomini"><a id="ctl00_HyperLink1" href="https://www.baumanrarebooks.com/"><img src="/Resources/StyledFrontend/assets/img/logomini@2x.png" alt="Bauman Rare Books" width="83" height="89"></a></div>
+										<div class="socSign">
+											<ul>
+												<li class="cartToggle" >
+													<a href="javascript:void(0);" ><em class="fa fa-shopping-cart"></em>&nbsp; Shopping Bag (<span id="ctl00_lblCount"></span>)</a>
+												</li>
+                                                <li id="ctl00_liCurrencies">
+                                                    <div class="bfh-selectbox bfh-currencies" data-currency="USD" data-blank="false" data-flags="true">
+                                                        <input type="hidden" value="" id="ddlCurrencyFloat" class="hdnCurrency">
+                                                        <input type="hidden" value="" id="ddlSymbolFloat" class="hdnSymbol">
+                                                        <a class="bfh-selectbox-toggle" role="button" data-toggle="bfh-selectbox" href="#">
+                                                            <em class="fa iCurrency">$</em>
+                                                            <span class="bfh-selectbox-option input-medium" data-option=""></span>
+                                                            <strong class="caret" style="margin-top: 10px; margin-right: 7px;"></strong>
+                                                        </a>
+                                                        <div class="bfh-selectbox-options" style="top: 50%;">
+                                                            <div role="listbox">
+                                                                <ul role="option">
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </li>
+												<li><a href="https://www.baumanrarebooks.com/account/wish-list.aspx"><em class="fa fa-star"></em> WishlisT</a></li>
+												<li id="ctl00_siginLi"><a id="ctl00_signinlink" href="https://www.baumanrarebooks.com/account/login.aspx"><em class="fa fa-user"></em> My Account</a></li>             
+											</ul>
+										 </div><!-- //socSign -->
+									</div>
+
+									 <div class="fsearch col-md-6">
+									   <div role="search">  
+                                            <input name="ctl00$txtQuickSearchFloating" type="text" id="ctl00_txtQuickSearchFloating" title="SEARCH BY AUTHOR OR TITLE" class="form-control" aria-label="SEARCH BY AUTHOR OR TITLE" placeholder="SEARCH BY AUTHOR OR TITLE" onkeyup="GreyOut(this, event, &#39;ctl00_btnQuickSearchFloating&#39;);" />
+                                            <input type="submit" name="ctl00$btnQuickSearchFloating" value="Quick Search" id="ctl00_btnQuickSearchFloating" title="Quick Search" style="display:none" />
+											<input type="hidden" name="ctl00$hdListSelectFloat" id="ctl00_hdListSelectFloat" />
+											<div class="clearfix"></div>
+											<p class="advsrc"><a href="https://www.baumanrarebooks.com/browse-books.aspx?isAdvancedSearch=1">Advanced Search</a></p>
+										</div>
+									</div><!-- //search -->
+
+								</div>
+							</div>
+						 </div><!-- //fixed-toprow -->
+
+                        <nav id="nav" role="navigation">
+                            <span class="strip"></span>
+                            
+                            
+                                    <ul id="menu">        
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl01_hypMenuItem" href="https://www.baumanrarebooks.com/">home</a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl02_hypMenuItem" href="https://www.baumanrarebooks.com/browse-books.aspx">browse</a>
+                                        
+                                                <ul>
+                                            
+                                                <li id="ctl00_rptMenu_ctl02_rptSecondLevelMenu_ctl01_li">
+                                                    <a id="ctl00_rptMenu_ctl02_rptSecondLevelMenu_ctl01_hypSecondLevelMenuItem" href="https://www.baumanrarebooks.com/browse-books.aspx">Browse All Topics</a>
+                                                    
+                                                </li>
+                                            
+                                                <li id="ctl00_rptMenu_ctl02_rptSecondLevelMenu_ctl02_li">
+                                                    <a id="ctl00_rptMenu_ctl02_rptSecondLevelMenu_ctl02_hypSecondLevelMenuItem" href="https://www.baumanrarebooks.com/rare-books/featured/">Featured Books</a>
+                                                    
+                                                </li>
+                                            
+                                                </ul>
+                                            
+                                    </li>
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl03_hypMenuItem" href="https://www.baumanrarebooks.com/bauman-gifts">gifts</a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl04_hypMenuItem" href="https://www.baumanrarebooks.com/catalogs.aspx">catalogues</a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl05_hypMenuItem" href="https://www.baumanrarebooks.com/selling-something.aspx">sell my books</a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl06_hypMenuItem" href="https://www.baumanrarebooks.com/about-us.aspx">about</a>
+                                        
+                                                <ul>
+                                            
+                                                <li id="ctl00_rptMenu_ctl06_rptSecondLevelMenu_ctl01_li">
+                                                    <a id="ctl00_rptMenu_ctl06_rptSecondLevelMenu_ctl01_hypSecondLevelMenuItem" href="https://www.baumanrarebooks.com/about-us/our-staff.aspx">Staff</a>
+                                                    
+                                                </li>
+                                            
+                                                <li id="ctl00_rptMenu_ctl06_rptSecondLevelMenu_ctl02_li">
+                                                    <a id="ctl00_rptMenu_ctl06_rptSecondLevelMenu_ctl02_hypSecondLevelMenuItem" href="https://www.baumanrarebooks.com/about-us/locations.aspx">Locations</a>
+                                                    
+                                                </li>
+                                            
+                                                <li id="ctl00_rptMenu_ctl06_rptSecondLevelMenu_ctl03_li">
+                                                    <a id="ctl00_rptMenu_ctl06_rptSecondLevelMenu_ctl03_hypSecondLevelMenuItem" href="https://www.baumanrarebooks.com/customer-service/faq.aspx">FAQs</a>
+                                                    
+                                                </li>
+                                            
+                                                </ul>
+                                            
+                                    </li>
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl07_hypMenuItem" href="https://www.baumanrarebooks.com/contact-us.aspx">contact</a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        <a id="ctl00_rptMenu_ctl08_hypMenuItem" href="https://www.baumanrarebooks.com/account/login.aspx">my account</a>
+                                        
+                                    </li>
+                                
+                                    </ul>
+                                
+                        </nav><!-- //navigation -->
+                    </header><!-- //header -->                
+                
+                <div style="display: none">
+                    <span aria-label="Contact me by fax"><input id="ctl00_contact_me_by_fax_only" type="checkbox" name="ctl00$contact_me_by_fax_only" tabindex="-1" /><label for="ctl00_contact_me_by_fax_only">Contact me by fax</label></span>
+                </div>
+                    
+	<section id="intro" class="hidden-xs">
+        <div id="ctl00_ContentPlaceHolder_royalSlider" class="royalSlider heroSlider rsMinW">
+            
+                  <div id="ctl00_ContentPlaceHolder_rptRoyalSlider_ctl00_divrsContent" class="rsContent img__left" tabindex="0">
+                      <img src="https://webdiag547.blob.core.windows.net/live/images/elements/bf74af4c-f8ea-4711-8122-9a4f2b0c7da7.jpg?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptRoyalSlider_ctl00_slideImg" class="rsImg" alt="New York Gallery" />
+                      <div id="ctl00_ContentPlaceHolder_rptRoyalSlider_ctl00_divDescription" class="featured-books-banner bottom-right">
+                          
+                                 <div style="padding:10px; max-width:300px; float:left">
+                                    <div class="inner">
+                                            <h2>Our New York Gallery</h2>
+                                             <p><span style="color: rgb(94, 94, 94); font-family: proxima-nova, Arial, sans-serif; font-size: 14px; text-align: center;">485 Madison Avenue</span><br style="box-sizing: border-box; padding: 0px; margin: 0px; color: rgb(94, 94, 94); font-family: proxima-nova, Arial, sans-serif; font-size: 14px; text-align: center;" />
+<span style="color: rgb(94, 94, 94); font-family: proxima-nova, Arial, sans-serif; font-size: 14px; text-align: center;">New York, NY 10022</span></p>
+                                    </div>
+                                    
+                                 </div>
+                             
+                        </div>
+                      </div><!-- /rsContent -->
+                
+        </div>
+      </section> <!-- //intro -->
+        
+    
+        
+        <div id="main" role="main">
+        <div class="grey-drk box-scrollpane" id="content-scroll">
+                  <!-- //Edited Elements -->
+                  <div class="container">
+
+                     <h1 class="title_line">Browse Bauman Rare Books</h1>
+                     <div class="item-scroll-inline row">
+                         
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/americana/" id="ctl00_ContentPlaceHolder_rptCategories_ctl00_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/1.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl00_imgCategory" alt="Americana" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/americana/" id="ctl00_ContentPlaceHolder_rptCategories_ctl00_aNameCategory">Americana</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/art-achitecture-design/" id="ctl00_ContentPlaceHolder_rptCategories_ctl01_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/2.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl01_imgCategory" alt="Art, Architecture and Design" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/art-achitecture-design/" id="ctl00_ContentPlaceHolder_rptCategories_ctl01_aNameCategory">Art, Architecture and Design</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/autographs-signed/" id="ctl00_ContentPlaceHolder_rptCategories_ctl02_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/3.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl02_imgCategory" alt="Autographs &amp; Signed Books" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/autographs-signed/" id="ctl00_ContentPlaceHolder_rptCategories_ctl02_aNameCategory">Autographs & Signed Books</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/children/" id="ctl00_ContentPlaceHolder_rptCategories_ctl03_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/4.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl03_imgCategory" alt="Children&#39;s Books" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/children/" id="ctl00_ContentPlaceHolder_rptCategories_ctl03_aNameCategory">Children's Books</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/literature/" id="ctl00_ContentPlaceHolder_rptCategories_ctl04_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/6.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl04_imgCategory" alt="Literature" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/literature/" id="ctl00_ContentPlaceHolder_rptCategories_ctl04_aNameCategory">Literature</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/music/" id="ctl00_ContentPlaceHolder_rptCategories_ctl05_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/7.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl05_imgCategory" alt="Music" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/music/" id="ctl00_ContentPlaceHolder_rptCategories_ctl05_aNameCategory">Music</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/history-government-thought/" id="ctl00_ContentPlaceHolder_rptCategories_ctl06_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/9.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl06_imgCategory" alt="History, Government and Thought" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/history-government-thought/" id="ctl00_ContentPlaceHolder_rptCategories_ctl06_aNameCategory">History, Government and Thought</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/religion/" id="ctl00_ContentPlaceHolder_rptCategories_ctl07_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/10.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl07_imgCategory" alt="Religion" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/religion/" id="ctl00_ContentPlaceHolder_rptCategories_ctl07_aNameCategory">Religion</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/science-medicine-and-natural-history/" id="ctl00_ContentPlaceHolder_rptCategories_ctl08_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/11.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl08_imgCategory" alt="Science, Medicine &amp; Natural History" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/science-medicine-and-natural-history/" id="ctl00_ContentPlaceHolder_rptCategories_ctl08_aNameCategory">Science, Medicine & Natural History</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/sport-and-leisure/" id="ctl00_ContentPlaceHolder_rptCategories_ctl09_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/13.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl09_imgCategory" alt="Sport and Leisure" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/sport-and-leisure/" id="ctl00_ContentPlaceHolder_rptCategories_ctl09_aNameCategory">Sport and Leisure</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/travel-and-exploration/" id="ctl00_ContentPlaceHolder_rptCategories_ctl10_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/14.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl10_imgCategory" alt="Travel &amp; Exploration" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/travel-and-exploration/" id="ctl00_ContentPlaceHolder_rptCategories_ctl10_aNameCategory">Travel & Exploration</a></h2>
+                              </div>
+                           </div>
+                            
+                           <div class="item-scroll eqHeight">
+                              <a href="https://www.baumanrarebooks.com/rare-books/photography/" id="ctl00_ContentPlaceHolder_rptCategories_ctl11_aImgCategory">
+                                  <img src="https://webdiag547.blob.core.windows.net/live/images/categories/big/16.gif?sv=2020-04-08&st=2026-12-21T20%3A20%3A04Z&se=2026-12-22T01%3A25%3A04Z&sr=c&sp=r&sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" id="ctl00_ContentPlaceHolder_rptCategories_ctl11_imgCategory" alt="Photography" />
+                              </a>
+                              <div class="scroll-desc">
+                                 <h2><a href="https://www.baumanrarebooks.com/rare-books/photography/" id="ctl00_ContentPlaceHolder_rptCategories_ctl11_aNameCategory">Photography</a></h2>
+                              </div>
+                           </div>
+                            
+                        </div>
+                    </div>
+            </div>
+            </div>
+        
+        <div class="cat-news">
+                  <div class="container">
+                      <div class="row">
+                          <div id="ctl00_ContentPlaceHolder_divLatestCat" class="col-md-12 pre2col">
+                              <h3 class="title_line">catalogue</h3>
+                              <div class=" clearfix">
+                                  <figure>
+                                      <img id="ctl00_ContentPlaceHolder_imgFeatCat" src="https://webdiag547.blob.core.windows.net/live/images/elements/a869f946-b0c9-4a75-bba8-3552004e0013.jpg?sv=2020-04-08&amp;st=2026-12-21T20%3A20%3A04Z&amp;se=2026-12-22T01%3A25%3A04Z&amp;sr=c&amp;sp=r&amp;sig=ajvXQZsRrsXQc%2BzIHtJbykcsujE1TMXB6Mn0wbbEMHY%3D" alt="Holiday 2026 Catalogue" border="0" style="max-width: 220px; width: 100%; height: auto;" />
+                                  </figure>
+                                  <div class="desc" style="margin-left: 20px;">
+                                      <h4 style="font-size: 22px; font-weight: bold; margin-bottom: 12px;">
+                                          Holiday 2026 Catalogue
+                                      </h4>
+                                      <p style="font-size: 16px; line-height: 1.6;">Browse items from our Holiday 2026 Gifts Catalogue</p>
+                                    <ul class="btnList">
+
+                                        <li style="text-align:center; width: 100%;"><a class="btn_mgenta btm" style="text-decoration: none;" href="https://www.baumanrarebooks.com/current-catalog">Browse Online</a></li>
+                                    </ul>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+          
+    
+    <div id="ctl00_ContentPlaceHolder_divFeatBooks">
+        <section class="grey-drk ft-bookItem">
+            <div class="container">
+                <h3 class="title_line">featured books</h3>
+                <div class="row">
+                    
+                            <article id="ctl00_ContentPlaceHolder_rptFeatBook_ctl00_artFeatBook" class="ft-bookItem col-md-4 itemIdInfo" itemid="131694">
+                                <figure>
+                                    <a href="https://www.baumanrarebooks.com/rare-books/austen-jane/pride-and-prejudice/131694.aspx" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl00_featLinkImg">
+                                        <img src="https://webdiag547.blob.core.windows.net/live/images%2Fbooks%2F131694.jpg?sv=2020-04-08&st=2026-12-21T00%3A20%3A02Z&se=2031-12-21T00%3A25%3A02Z&sr=c&sp=r&sig=be948MgitoT97fMN%2B6d11CIKxxY5uydYejOCX4A%2FvMM%3D" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl00_bookImg" alt="Pride and Prejudice" />
+                                    </a>
+                                </figure>
+                                <div class="desc">
+                                    <p style="text-align:center;width:100%;margin-top:0px;" id="Headline"><strong>"IT IS A TRUTH UNIVERSALLY ACKNOWLEDGED, THAT A SINGLE MAN IN POSSESSION OF A GOOD FORTUNE, MUST BE IN WANT OF A WIFE"</strong></p><p style="text-align:justify;" align="justify"><span>AUSTEN, Jane. </span><strong>   Pride and Prejudice. </strong>London, 1833. </p><p><em>First Bentley edition, fourth overall, of Austen's most popular novel and the author's favorite of all her works, the first to list Austen as the author by name and the first illustrated edition, with engraved frontispiece illustration and engraved vignette title page, handsomely bound in contemporary calf. </em><span style="float:right;" class="ListPrice">$13,500.</span></p>
+                                    <br/>
+                                    <a href="https://www.baumanrarebooks.com/rare-books/austen-jane/pride-and-prejudice/131694.aspx" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl00_featBookLink" class="link-up" title="Pride and Prejudice">READ MORE</a>
+                                </div>
+                            </article>
+                        
+                            <article id="ctl00_ContentPlaceHolder_rptFeatBook_ctl01_artFeatBook" class="ft-bookItem col-md-4 itemIdInfo" itemid="131332">
+                                <figure>
+                                    <a href="https://www.baumanrarebooks.com/rare-books/ali-muhammad-leifer-neil/photograph-signed-vs-sonny-liston/131332.aspx" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl01_featLinkImg">
+                                        <img src="https://webdiag547.blob.core.windows.net/live/images%2Fbooks%2F131332.jpg?sv=2020-04-08&st=2026-12-21T00%3A20%3A02Z&se=2031-12-21T00%3A25%3A02Z&sr=c&sp=r&sig=be948MgitoT97fMN%2B6d11CIKxxY5uydYejOCX4A%2FvMM%3D" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl01_bookImg" alt="Photograph signed (vs. Sonny Liston)" />
+                                    </a>
+                                </figure>
+                                <div class="desc">
+                                    <p style="text-align:center;width:100%;margin-top:0px;" id="Headline"><strong>THE MOST FAMOUS PHOTOGRAPH OF MUHAMMAD ALI, SIGNED BY BOTH ALI AND PHOTOGRAPHER NEIL LEIFER</strong></p><p style="text-align:justify;" align="justify"><span>(ALI, Muhammad) LEIFER, Neil. </span><strong>   Photograph signed (vs. Sonny Liston). </strong>No place, November 8, 1993. </p><p><em>Extraordinary large color photograph of Muhammad Ali towering over a knocked-out Sonny Liston during their May 25, 1965, championship match—generally considered one of the greatest sports photographs of all time—number 60 of only 350 copies signed by photographer Neil Leifer, additionally signed by Muhammad Ali. </em><span style="float:right;" class="ListPrice">$13,500.</span></p>
+                                    <br/>
+                                    <a href="https://www.baumanrarebooks.com/rare-books/ali-muhammad-leifer-neil/photograph-signed-vs-sonny-liston/131332.aspx" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl01_featBookLink" class="link-up" title="Photograph signed (vs. Sonny Liston)">READ MORE</a>
+                                </div>
+                            </article>
+                        
+                            <article id="ctl00_ContentPlaceHolder_rptFeatBook_ctl02_artFeatBook" class="ft-bookItem col-md-4 itemIdInfo" itemid="131714">
+                                <figure>
+                                    <a href="https://www.baumanrarebooks.com/rare-books/picasso-pablo-diehl-gaston/picasso/131714.aspx" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl02_featLinkImg">
+                                        <img src="https://webdiag547.blob.core.windows.net/live/images%2Fbooks%2F131714.jpg?sv=2020-04-08&st=2026-12-21T00%3A20%3A02Z&se=2031-12-21T00%3A25%3A02Z&sr=c&sp=r&sig=be948MgitoT97fMN%2B6d11CIKxxY5uydYejOCX4A%2FvMM%3D" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl02_bookImg" alt="Picasso" />
+                                    </a>
+                                </figure>
+                                <div class="desc">
+                                    <p style="text-align:center;width:100%;margin-top:0px;" id="Headline"><strong>BOLDLY INSCRIBED BY PICASSO</strong></p><p style="text-align:justify;" align="justify"><span>DIEHL, Gaston. </span><strong>   Picasso. </strong>Milan, circa 1964. </p><p><em>Early edition in English of this generously illustrated treatise on Picasso's works, boldly signed and dated ("28.11.66") by Picasso on the half title in red felt-tip pen. </em><span style="float:right;" class="ListPrice">$13,500.</span></p>
+                                    <br/>
+                                    <a href="https://www.baumanrarebooks.com/rare-books/picasso-pablo-diehl-gaston/picasso/131714.aspx" id="ctl00_ContentPlaceHolder_rptFeatBook_ctl02_featBookLink" class="link-up" title="Picasso">READ MORE</a>
+                                </div>
+                            </article>
+                        
+
+                    <div class="clearfix"></div>
+                    <br/><br/>
+                    <p class="btn_wrap"> <a href="https://www.baumanrarebooks.com/rare-books/featured/" class="btn_ylw">browse our books</a></p>
+                </div>
+            </div>
+        </section><!-- //feat-book -->
+    </div>
+        
+        
+        <div class="sell">
+                   <div class="container">
+                       <h3>do you have a book to sell?</h3>
+                       <p>Contact us with details of the book you are interested in or selling and we will contact you</p>
+                       <a class="btn_ylw" href="https://www.baumanrarebooks.com/selling-something.aspx">sell to us</a>
+                   </div>
+               </div>
+
+
+                    <!-- start: Back to Top -->
+	                <a class="back-to-top" title="Back to top"><em class="sprite-top-arrow"></em></a>
+	                <!-- end: Back to Top -->
+                    
+                    <div class="fancybox-overlay fancybox-overlay-fixed" style="display: none; z-index: 5000;" id="divGrayOut"></div>
+                    <div class="fancybox-overlay fancybox-overlay-fixed" style="display: none; z-index: 6000;" id="divGrayOutBag"></div>
+                    
+                    <div id="loadingScreen" class="fancybox-overlay fancybox-overlay-fixed" style="width: auto; height: auto; display: none;">
+                        <div id="fancybox-loading">
+                            <div></div>
+                        </div>
+                    </div>
+
+                    <footer id="footer">
+                        <div class="container">
+                            <div class="hidden-xs">
+                            <div class="f-catlog">
+                                <h4>Receive Electronic Catalogues</h4>
+                                
+                                <div class="form-inline validationGroup" role="form">
+                                    <div class="form-group" style="vertical-align: top;">
+                                        <input name="ctl00$txtNewsletterSignupName" type="text" id="ctl00_txtNewsletterSignupName" class="form-control required" placeholder="Full Name" title="Full name is required." aria-label="Full name" />
+                                    </div>
+                                    <div class="form-group" style="vertical-align: top;">
+                                        <input name="ctl00$txtNewsletterSignupEmail" type="text" id="ctl00_txtNewsletterSignupEmail" class="form-control required email" placeholder="Email" title="Please enter a valid email address." aria-label="Email" />
+                                    </div>
+                                    <div class="form-group btnblackwrap" style="vertical-align: top;">
+                                        <a class="btn_black causesValidation" onclick="ConfirmSignUp();" style="cursor: pointer;" tabindex="0" role="button">SIGN UP&nbsp;<em class="fa fa-caret-right"></em></a>
+
+                                    <a id="ctl00_btnewletter" class="btn_black" href="javascript:__doPostBack(&#39;ctl00$btnewletter&#39;,&#39;&#39;)" style="display:none">SIGN UP&nbsp;<em class="fa fa-caret-right"></em></a>
+                                    </div>
+                                </div>
+                            </div> <!-- //f-catlog -->
+
+                            <div class="row">
+                                <div class="wdg-foot col-md-3 col-sm-3">
+                                    <h4 class="ft-title">customer care</h4>
+                                    <ul>
+                                        <li><a href="https://www.baumanrarebooks.com/about-us.aspx">About</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/contact-us.aspx">Contact</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/customer-service/gift-services.aspx">Gift Services</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/customer-service/shipping.aspx">Shipping and Guarantee</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/gift-certificates.aspx">Gift Certificates</a></li>
+                                    </ul>
+                                </div><!-- //wdg-foot -->
+                                <div class="wdg-foot col-md-3 col-sm-3">
+                                    <h4 class="ft-title">books</h4>
+                                    <ul>
+                                        <li><a href="https://www.baumanrarebooks.com/bauman-gifts">Gifts</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/browse-books.aspx">Browse</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/catalogs.aspx">Catalogues</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/selling-something.aspx">Books To Sell</a></li>
+										<li><a href="https://www.baumanrarebooks.com/customer-service/glossary.aspx">Glossary</a></li>
+                                    </ul>
+                                </div><!-- //wdg-foot -->
+
+
+
+                                <div class="wdg-foot col-md-3 col-sm-3">
+                                    <h4 class="ft-title">Connect</h4>
+                                    <ul>
+                                        <li><a href="https://www.baumanrarebooks.com/blog/" onclick="TrackBlog();">Articles</a></li>
+                                        <li><a href="http://www.facebook.com/baumanrarebooks" target="_blank">Facebook</a></li>
+                                        <li><a href="https://www.instagram.com/baumanrarebooks" target="_blank">Instagram</a></li>
+                                    </ul>
+                                </div><!-- //wdg-foot -->
+                                <div class="wdg-foot locate col-md-3 col-sm-3">
+                                    <h4 class="ft-title">locations</h4>
+                                    <ul>
+                                        <li><a href="https://www.baumanrarebooks.com/about-us/locations.aspx?location=newyork"><em class="fa fa-map-marker"></em>&nbsp;  New York</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/about-us/locations.aspx?location=philly"> <em class="fa fa-map-marker"></em>&nbsp; Philadelphia</a></li>
+                                        <li><a href="https://www.baumanrarebooks.com/about-us/locations.aspx?location=lasvegas"><em class="fa fa-map-marker"></em>&nbsp; Las Vegas</a></li>
+                                    </ul>
+                                </div><!-- //wdg-foot -->
+                            </div>
+
+                            <div class="row">
+                                    <div class="left-btm col-md-7 col-sm-7">
+                                    <figure><img src="/Resources/StyledFrontend/assets/img/logo_btm.png" alt=""></figure>
+                                    <p class="copyright"> &copy; Copyright 2026, Bauman Rare Books | <a href="https://www.baumanrarebooks.com/privacy-policy.aspx">Privacy Policy</a> | <a href="https://www.baumanrarebooks.com/accessibility.aspx">Accessibility</a></p>
+                                    </div>
+                            </div>
+                            </div>
+
+                            <div id="footMobile" class="visible-xs">
+                            <ul class="listmenu-xs">
+                                <li><a href="https://www.baumanrarebooks.com/contact-us.aspx">Contact Us <em class="fa fa-plus"></em> </a></li>
+                                <li><a href="https://www.baumanrarebooks.com/account/create-account.aspx">Create An Account <em class="fa fa-plus"></em> </a></li>
+                            </ul>
+
+                            <p class="copyright-xs">&copy; Copyright 2026 Bauman Rare Books <br><a href="https://www.baumanrarebooks.com/privacy-policy.aspx">Privacy Policy</a><br><a href="https://www.baumanrarebooks.com/accessibility.aspx">Accessibility</a></p>
+
+                            </div> <!-- //footMobile -->
+                        </div>
+                     </footer><!-- //footer -->
+                </div>
+            </div>
+        </form>
+        
+    </body>
+</html>
