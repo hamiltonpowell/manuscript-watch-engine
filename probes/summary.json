@@ -1,26 +1,18 @@
 [
   {
-    "url": "https://sanderusmaps.com/robots.txt",
+    "url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "sanderusmaps.com-00.html",
-    "bytes": 585
-  },
-  {
-    "url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts/text-leaf/leaf-from-a-french-book-of-hours-32416",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "sanderusmaps.com-01.html",
-    "bytes": 50007
+    "bytes": 48047
   },
   {
     "url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts/text-leaf",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "sanderusmaps.com-02.html",
+    "file": "sanderusmaps.com-01.html",
     "bytes": 75042
   }
 ]
