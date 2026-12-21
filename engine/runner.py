@@ -619,6 +619,8 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                 if src and not src["enabled"] and task["kind"] != "classify":
                     raise Blocked("source switched off (settings not verified)")
                 ctx.task_deadline = (time.monotonic() + TASK_SLICE_S) if task["kind"] != "classify" else None
+                if task["kind"] != "classify":
+                    log.warning("task %s %s source=%s", task["id"], task["kind"], task.get("source_id"))
                 outcome, result = HANDLERS[task["kind"]](ctx, task)
                 db.complete(task["id"], outcome, result)
                 ctx.stats[outcome] += 1

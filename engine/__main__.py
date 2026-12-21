@@ -451,7 +451,15 @@ def main(argv: list[str]) -> int:
         return 0
 
     if cmd == "run":
-        from .runner import run
+        import faulthandler, signal, sys as _sys
+        from .runner import run, TimeUp
+        budget_s = int(s.time_budget_min * 60)
+        # If anything hangs, write where (for diagnosis) and stop cleanly before GitHub cancels the job.
+        faulthandler.dump_traceback_later(budget_s + 30, exit=False, file=_sys.stderr)
+        def _overrun(*_):
+            raise TimeUp()
+        signal.signal(signal.SIGALRM, _overrun)
+        signal.alarm(budget_s + 60)
         fetcher = Fetcher(s.user_agent)
         try:
             report = sources.sync(db, fetcher)
