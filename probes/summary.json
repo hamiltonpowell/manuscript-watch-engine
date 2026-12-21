@@ -1,18 +1,18 @@
 [
   {
-    "url": "https://www.burnsiderarebooks.com/xml/sitemap2.xml",
+    "url": "https://www.burnsiderarebooks.com/xml/sitemap3.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.burnsiderarebooks.com-00.html",
-    "bytes": 22306
+    "bytes": 1464080
   },
   {
-    "url": "https://katzfinemanuscripts.com/sitemap_products_1.xml?from=7578274726122&to=7578311360746",
+    "url": "https://www.andrusierautographs.com/product-sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "katzfinemanuscripts.com-01.html",
-    "bytes": 565658
+    "file": "www.andrusierautographs.com-01.html",
+    "bytes": 115571
   }
 ]
