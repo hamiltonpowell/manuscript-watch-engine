@@ -1,26 +1,138 @@
 [
   {
-    "url": "https://www.charlesagvent.com/robots.txt",
+    "url": "https://www.sophiedupreautographs.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.charlesagvent.com-00.html",
+    "file": "www.sophiedupreautographs.com-00.html",
+    "bytes": 176
+  },
+  {
+    "url": "https://www.historicalautographs.co.uk/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.historicalautographs.co.uk-01.html",
+    "bytes": 128
+  },
+  {
+    "url": "https://www.andrusierautographs.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.andrusierautographs.com-02.html",
+    "bytes": 303
+  },
+  {
+    "url": "https://www.christianwhiterarebooks.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.christianwhiterarebooks.com-03.html",
+    "bytes": 1
+  },
+  {
+    "url": "https://www.lakinandmarley.com/robots.txt",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.lyonandturnbull.com/robots.txt",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.mallams.co.uk/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.mallams.co.uk-06.html",
+    "bytes": 455
+  },
+  {
+    "url": "https://www.mullocksauctions.co.uk/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.mullocksauctions.co.uk-07.html",
+    "bytes": 76
+  },
+  {
+    "url": "https://spink.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "spink.com-08.html",
+    "bytes": 23
+  },
+  {
+    "url": "https://www.lesenluminures.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.lesenluminures.com-09.html",
+    "bytes": 31625
+  },
+  {
+    "url": "https://www.quaritch.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.quaritch.com-10.html",
+    "bytes": 262
+  },
+  {
+    "url": "https://www.burnsiderarebooks.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.burnsiderarebooks.com-11.html",
     "bytes": 1739
   },
   {
-    "url": "https://www.charlesagvent.com/sitemap.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.charlesagvent.com-01.html",
-    "bytes": 314
+    "url": "https://www.bloomsburyauctions.com/robots.txt",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
   },
   {
-    "url": "https://www.charlesagvent.com/",
+    "url": "https://www.universityarchives.com/robots.txt",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.alexautographs.com/robots.txt",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.sethkaller.com/robots.txt",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.katzfinemanuscripts.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.charlesagvent.com-02.html",
-    "bytes": 134488
+    "file": "www.katzfinemanuscripts.com-16.html",
+    "bytes": 3749
   }
 ]
