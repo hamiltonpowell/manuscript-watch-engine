@@ -1,0 +1,13 @@
+{
+  "name": "Schulson Autographs",
+  "adapter": "html",
+  "crawl_delay_s": 10,
+  "supports_search": false,
+  "gap_note": "Reads Schulson Autographs' full stock (Bibliopolis sitemap) daily.",
+  "config": {
+    "sitemap_index": "https://www.schulsonautographs.com/sitemap.xml",
+    "sitemap_child_regex": "/xml/sitemap\\d+\\.xml",
+    "sitemap_url_regex": "/pages/books/\\d+",
+    "lot_id_regex": "/pages/books/(\\d+)"
+  }
+}

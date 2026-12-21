@@ -113,5 +113,20 @@
     "name": "Sanderus (medieval manuscripts)",
     "kind": "dealer",
     "base_url": "https://sanderusmaps.com/"
+  },
+  {
+    "name": "John Windle",
+    "kind": "dealer",
+    "base_url": "https://www.johnwindle.com/"
+  },
+  {
+    "name": "Schulson Autographs",
+    "kind": "dealer",
+    "base_url": "https://www.schulsonautographs.com/"
+  },
+  {
+    "name": "Christian Bookshop Ossett",
+    "kind": "dealer",
+    "base_url": "https://christianbookshopossett.co.uk/"
   }
 ]
