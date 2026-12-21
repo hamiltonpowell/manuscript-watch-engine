@@ -1,0 +1,13 @@
+{
+  "name": "Sanderus (medieval manuscripts)",
+  "adapter": "html",
+  "crawl_delay_s": 6,
+  "supports_search": false,
+  "gap_note": "Reads Sanderus Antique Maps' medieval manuscripts section (text leaves, antiphonary leaves, miniatures) daily; the map stock is skipped.",
+  "config": {
+    "search_url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts/{q}",
+    "sweep_queries": ["text-leaf", "antiphonary-leaf", "miniature"],
+    "item_link_regex": "/our-catalogue/medieval-manuscripts/[a-z-]+/[a-z0-9-]+-(\\d{4,6})$",
+    "max_pages": 1
+  }
+}

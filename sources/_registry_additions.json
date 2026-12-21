@@ -108,5 +108,10 @@
     "name": "Bauer Rare Books",
     "kind": "dealer",
     "base_url": "https://www.bauerrarebooks.com/"
+  },
+  {
+    "name": "Sanderus (medieval manuscripts)",
+    "kind": "dealer",
+    "base_url": "https://sanderusmaps.com/"
   }
 ]
