@@ -469,6 +469,61 @@ def main(argv: list[str]) -> int:
         print("FILTER done: kept", kept, "filtered out", cut, "skipped (starred/on lists/your adds)", skipped)
         return 0
 
+    if cmd.startswith("mail-check:"):
+        # How many messages to or from a sender/domain are in the alerts mailbox (dates only: logs are public).
+        import imaplib
+        term = cmd.split(":", 1)[1].strip()
+        im = imaplib.IMAP4_SSL("imap.gmail.com", 993)
+        im.login(s.alerts_email, s.alerts_password)
+        im.select('"[Gmail]/All Mail"', readonly=True)
+        for kind in ("to", "from"):
+            typ, data = im.uid("SEARCH", "X-GM-RAW", f'"{kind}:{term}"')
+            uids = data[0].split() if typ == "OK" and data and data[0] else []
+            dates = []
+            for u in uids[-5:]:
+                t, d = im.uid("FETCH", u, "(INTERNALDATE)")
+                m = re.search(rb'INTERNALDATE "([^"]+)"', d[0] if isinstance(d[0], bytes) else d[0][0])
+                dates.append(m.group(1).decode() if m else "?")
+            print("MAILCHECK", kind, term, "count", len(uids), "latest", dates)
+        im.logout()
+        return 0
+
+    if cmd == "send-wantlist":
+        # Hamilton's want-list email, one copy per dealer, from the alerts address.
+        # Skips anyone who already received it. Logs counts only (the logs are public).
+        import imaplib, smtplib, time
+        from email.message import EmailMessage
+        from pathlib import Path
+        subject = "Want list: handwritten manuscripts by Protestant ministers and theologians"
+        root = Path(__file__).resolve().parent.parent / "wantlist"
+        people = json.loads((root / "recipients.json").read_text())
+        body = (root / "body.txt").read_text()
+        im = imaplib.IMAP4_SSL("imap.gmail.com", 993)
+        im.login(s.alerts_email, s.alerts_password)
+        im.select('"[Gmail]/Sent Mail"', readonly=True)
+        sent = skipped = failed = 0
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+            smtp.login(s.alerts_email, s.alerts_password)
+            for p in people:
+                typ, data = im.uid("SEARCH", "X-GM-RAW", f'"to:{p["email"]} subject:(Want list)"')
+                if typ == "OK" and data and data[0]:
+                    skipped += 1
+                    continue
+                msg = EmailMessage()
+                msg["From"] = f"Hamilton Powell <{s.alerts_email}>"
+                msg["To"] = p["email"]
+                msg["Subject"] = subject
+                msg.set_content(p["greeting"] + ",\n\n" + body)
+                try:
+                    smtp.send_message(msg)
+                    sent += 1
+                except Exception:  # noqa: BLE001
+                    failed += 1
+                time.sleep(3)
+        im.logout()
+        print("WANTLIST sent", sent, "already sent", skipped, "failed", failed, "of", len(people))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
