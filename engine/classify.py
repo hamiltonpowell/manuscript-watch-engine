@@ -14,7 +14,7 @@ import httpx
 
 from .screen import fold
 
-PROMPT_VERSION = "2026-12-17.1"
+PROMPT_VERSION = "2026-12-21.1"
 
 SYSTEM = """You are a rare-manuscripts cataloguing expert helping a private collector.
 The collector wants ORIGINAL HANDWRITING physically written by Protestant ministers,
@@ -50,7 +50,9 @@ Judge ONLY from the listing text. Do not guess. Reply with ONE JSON object, no p
  "other_quotes": ["exact words supporting type/date/recipient/availability"],
  "reason": "one short sentence",
  "summary": "at most two plain sentences saying what the item is (type, writer, recipient/subject, date, extent)",
- "author_bio": "one or two lines on the writer from general knowledge, starting with life dates, e.g. '(1834–1892) English Baptist preacher...'; null if you do not know who they are"
+ "author_bio": "one or two lines on the writer from general knowledge, starting with life dates, e.g. '(1834–1892) English Baptist preacher...'; null if you do not know who they are",
+ "reformed_writers_discuss": "substantial" | "some" | "little_or_none" | "unknown_person"   (have Reformed or evangelical Protestant authors — theologians, church historians, biographers, publishers such as Banner of Truth or Reformation Heritage — written about this writer? "unknown_person" if the writer is anonymous or you do not know who they are),
+ "reformed_writers_examples": ["up to three real books, articles or authors that discuss this writer, from general knowledge; empty if none"]
 }
 Quotes MUST be copied character-for-character from the listing (short phrases are best)."""
 
@@ -84,6 +86,24 @@ CLERGY_EVIDENCE = re.compile(r"(?<![a-z])(rev|reverend|rector|vicar|curate|minis
                              r"hymn ?writer|theologian|reformer|puritan)(?![a-z])")
 
 
+def reformed_interest(model_out: dict) -> bool:
+    """Hamilton's own test: have Reformed authors written about this person? Writers on his
+    lists are exempt; everyone else needs a 'some' or 'substantial' answer with an example."""
+    level = model_out.get("reformed_writers_discuss")
+    if level is None:                       # answer from an older prompt: do not judge on it
+        return True
+    examples = [x for x in (model_out.get("reformed_writers_examples") or []) if isinstance(x, str) and x.strip()]
+    return level in ("substantial", "some") and bool(examples)
+
+
+NOTABILITY = """You help a Reformed Protestant manuscript collector. For the person named, answer from
+general knowledge: have Reformed or evangelical Protestant authors (theologians, church historians,
+biographers, publishers such as Banner of Truth or Reformation Heritage) written about this person?
+Reply with ONE JSON object: {"reformed_writers_discuss": "substantial" | "some" | "little_or_none" | "unknown_person",
+"reformed_writers_examples": ["up to three real books, articles or authors that discuss this person; empty if none"],
+"reason": "one short sentence"}"""
+
+
 def decide(model_out: dict, description: str, known_author: bool) -> Decision:
     """known_author: the handwriting is by someone on the collector's list (checked by code)."""
     hq_good, hq_bad = verify_quotes(model_out.get("handwriting_quotes"), description)
@@ -110,6 +130,8 @@ def decide(model_out: dict, description: str, known_author: bool) -> Decision:
         return out("no", "printed book")
     if not known_author and who == "no":
         return out("no", "not a Protestant/Christian author")
+    if not known_author and not reformed_interest(model_out):
+        return out("no", "Reformed writers have written little or nothing about this writer")
     if hand == "confirmed_author_hand" and hq_good:
         if known_author:
             return out("yes", "listed author's own hand, supported by verified quote")
@@ -159,7 +181,17 @@ class Classifier:
                 last = e
         raise last
 
-    def _ask(self, listing: str, model: str) -> dict:
+    def notability(self, who: str) -> dict:
+        """The Reformed-interest question alone, for items already on the site."""
+        last = None
+        for m in [self.model] + [f for f in self.FALLBACKS if f != self.model and "gemini" in self.model]:
+            try:
+                return self._ask(who, m, system=NOTABILITY, prefix="PERSON:\n")
+            except QuotaExhausted as e:
+                last = e
+        raise last
+
+    def _ask(self, listing: str, model: str, system: str = SYSTEM, prefix: str = "LISTING:\n") -> dict:
         if not self.key:
             raise RuntimeError("MW_LLM_API_KEY is not set")
         wait = self._last + self.min_interval - time.monotonic()
@@ -168,8 +200,8 @@ class Classifier:
         self._last = time.monotonic()
         body = {"model": model, "temperature": 0,
                 "response_format": {"type": "json_object"},
-                "messages": [{"role": "system", "content": SYSTEM},
-                             {"role": "user", "content": "LISTING:\n" + listing[:12000]}]}
+                "messages": [{"role": "system", "content": system},
+                             {"role": "user", "content": prefix + listing[:12000]}]}
         r = self.client.post(self.base + "chat/completions", json=body,
                              headers={"Authorization": f"Bearer {self.key}"})
         if r.status_code == 429 and ("quota" in r.text.lower() or "exhausted" in r.text.lower()):

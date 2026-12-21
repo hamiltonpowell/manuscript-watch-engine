@@ -424,6 +424,51 @@ def main(argv: list[str]) -> int:
             print("PRICES not found:", v, k)
         return 0
 
+    if cmd.startswith("filter-reformed"):
+        # Hamilton's test applied to items already on the site: have Reformed writers written about
+        # this person? Items that fail get status "filtered_out" (the site moves them to their own tab).
+        # Skipped: starred, hidden, on his lists, items he added himself. Starred/hidden never change.
+        # "filter-reformed:dry" reports without changing anything.
+        import time
+        from .classify import Classifier, reformed_interest
+        dry = cmd.endswith(":dry")
+        clf = Classifier(s.llm_base_url, s.llm_api_key, s.llm_model, s.llm_min_interval_s)
+        t0, cache, kept, cut, skipped = time.time(), {}, 0, 0, 0
+        for r in db.inventory():
+            if time.time() - t0 > 24 * 60:
+                print("FILTER stopped at time limit; run again to continue"); break
+            if r.get("hidden") or r.get("status") in ("duplicate", "filtered_out"):
+                continue
+            m = db.get_manuscript(r["id"])
+            ev = m.get("evidence") or {}
+            if m.get("starred") or ev.get("lists") or "added by Hamilton" in json.dumps(ev) \
+                    or ev.get("reformed_check"):
+                skipped += 1
+                continue
+            who = (m.get("author") or "").strip()
+            key = who.lower()
+            if key not in cache:
+                q = who + ("\n" + ev["author_bio"] if ev.get("author_bio") else "")
+                try:
+                    cache[key] = clf.notability(q)
+                except Exception as e:  # noqa: BLE001
+                    print("FILTER AI unavailable:", type(e).__name__); break
+            out = cache[key]
+            ok = reformed_interest(out)
+            print("FILTER", "keep" if ok else "CUT", "|", who[:50], "|", out.get("reformed_writers_discuss"), "|", (m.get("seller") or "")[:30])
+            if ok:
+                kept += 1
+            else:
+                cut += 1
+            if dry:
+                continue
+            db.publish({"id": m["id"], "author": m["author"], "description": m["description"],
+                        "listing_url": m["listing_url"], "seller": m.get("seller"), "price": m.get("price"),
+                        "closes_at": m.get("closes_at"), "status": None if ok else "filtered_out",
+                        "evidence": {"reformed_check": {**out, "passed": ok}}})
+        print("FILTER done: kept", kept, "filtered out", cut, "skipped (starred/on lists/your adds)", skipped)
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
