@@ -103,5 +103,10 @@
     "name": "Sophia Rare Books",
     "kind": "dealer",
     "base_url": "https://www.sophiararebooks.com/"
+  },
+  {
+    "name": "Bauer Rare Books",
+    "kind": "dealer",
+    "base_url": "https://www.bauerrarebooks.com/"
   }
 ]
