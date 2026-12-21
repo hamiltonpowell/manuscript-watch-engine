@@ -1,18 +1,26 @@
 [
   {
-    "url": "https://www.burnsiderarebooks.com/xml/sitemap3.xml",
+    "url": "https://butlerrarebooks.co.uk/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.burnsiderarebooks.com-00.html",
-    "bytes": 1464080
+    "file": "butlerrarebooks.co.uk-00.html",
+    "bytes": 323
   },
   {
-    "url": "https://www.andrusierautographs.com/product-sitemap.xml",
+    "url": "https://butlerrarebooks.co.uk/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.andrusierautographs.com-01.html",
-    "bytes": 115571
+    "file": "butlerrarebooks.co.uk-01.html",
+    "bytes": 928
+  },
+  {
+    "url": "https://butlerrarebooks.co.uk/sitemap_index.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "butlerrarebooks.co.uk-02.html",
+    "bytes": 928
   }
 ]
