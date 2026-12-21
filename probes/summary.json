@@ -1,22 +1,14 @@
 [
   {
-    "url": "https://www.jvprice.com/robots.txt",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.kenspelman.com/robots.txt",
+    "url": "https://www.kenspelman.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.kenspelman.com-01.html",
-    "bytes": 44
+    "file": "www.kenspelman.com-00.html",
+    "bytes": 1001
   },
   {
-    "url": "https://www.prbm.com/robots.txt",
+    "url": "https://www.prbm.com/sitemap.xml",
     "status": "error",
     "code": 404,
     "reason": "HTTP 404 (not found)",
@@ -24,83 +16,67 @@
     "bytes": 0
   },
   {
-    "url": "https://christianbookshopossett.co.uk/robots.txt",
+    "url": "https://christianbookshopossett.co.uk/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "christianbookshopossett.co.uk-03.html",
-    "bytes": 349
+    "file": "christianbookshopossett.co.uk-02.html",
+    "bytes": 5032
   },
   {
-    "url": "https://www.johnwindle.com/robots.txt",
+    "url": "https://www.johnwindle.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.johnwindle.com-04.html",
-    "bytes": 1739
+    "file": "www.johnwindle.com-03.html",
+    "bytes": 305
   },
   {
-    "url": "https://www.stuartlutzdocuments.com/robots.txt",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
+    "url": "https://www.momentsintime.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
     "file": null,
     "bytes": 0
   },
   {
-    "url": "https://www.momentsintime.com/robots.txt",
+    "url": "https://www.schulsonautographs.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.momentsintime.com-06.html",
-    "bytes": 35
+    "file": "www.schulsonautographs.com-05.html",
+    "bytes": 329
   },
   {
-    "url": "https://www.schulsonautographs.com/robots.txt",
+    "url": "https://doyle.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.schulsonautographs.com-07.html",
-    "bytes": 1739
+    "file": "doyle.com-06.html",
+    "bytes": 281
   },
   {
-    "url": "https://www.swanngalleries.com/robots.txt",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
+    "url": "https://www.pbagalleries.com/wp-sitemap.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.pbagalleries.com-07.html",
+    "bytes": 582
+  },
+  {
+    "url": "https://www.chiswickauctions.co.uk/sitemap.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.chiswickauctions.co.uk-08.html",
+    "bytes": 315
+  },
+  {
+    "url": "https://hindmanauctions.com/",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
     "file": null,
     "bytes": 0
-  },
-  {
-    "url": "https://doyle.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "doyle.com-09.html",
-    "bytes": 447
-  },
-  {
-    "url": "https://hindmanauctions.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "hindmanauctions.com-10.html",
-    "bytes": 124
-  },
-  {
-    "url": "https://www.pbagalleries.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.pbagalleries.com-11.html",
-    "bytes": 136
-  },
-  {
-    "url": "https://www.chiswickauctions.co.uk/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.chiswickauctions.co.uk-12.html",
-    "bytes": 464
   }
 ]
