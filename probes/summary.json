@@ -1,18 +1,106 @@
 [
   {
-    "url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "sanderusmaps.com-00.html",
-    "bytes": 48047
+    "url": "https://www.jvprice.com/robots.txt",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
   },
   {
-    "url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts/text-leaf",
+    "url": "https://www.kenspelman.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "sanderusmaps.com-01.html",
-    "bytes": 75042
+    "file": "www.kenspelman.com-01.html",
+    "bytes": 44
+  },
+  {
+    "url": "https://www.prbm.com/robots.txt",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://christianbookshopossett.co.uk/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "christianbookshopossett.co.uk-03.html",
+    "bytes": 349
+  },
+  {
+    "url": "https://www.johnwindle.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.johnwindle.com-04.html",
+    "bytes": 1739
+  },
+  {
+    "url": "https://www.stuartlutzdocuments.com/robots.txt",
+    "status": "blocked",
+    "code": null,
+    "reason": "disallowed by robots.txt",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.momentsintime.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.momentsintime.com-06.html",
+    "bytes": 35
+  },
+  {
+    "url": "https://www.schulsonautographs.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.schulsonautographs.com-07.html",
+    "bytes": 1739
+  },
+  {
+    "url": "https://www.swanngalleries.com/robots.txt",
+    "status": "blocked",
+    "code": 403,
+    "reason": "HTTP 403 (refused)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://doyle.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "doyle.com-09.html",
+    "bytes": 447
+  },
+  {
+    "url": "https://hindmanauctions.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "hindmanauctions.com-10.html",
+    "bytes": 124
+  },
+  {
+    "url": "https://www.pbagalleries.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.pbagalleries.com-11.html",
+    "bytes": 136
+  },
+  {
+    "url": "https://www.chiswickauctions.co.uk/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.chiswickauctions.co.uk-12.html",
+    "bytes": 464
   }
 ]
