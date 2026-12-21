@@ -98,5 +98,10 @@
     "name": "Charles Agvent",
     "kind": "dealer",
     "base_url": "https://www.charlesagvent.com/"
+  },
+  {
+    "name": "Sophia Rare Books",
+    "kind": "dealer",
+    "base_url": "https://www.sophiararebooks.com/"
   }
 ]
