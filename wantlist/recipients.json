@@ -118,5 +118,25 @@
   "name": "GreatSite",
   "greeting": "Dear GreatSite",
   "email": "director@greatsite.com"
+ },
+ {
+  "name": "Maggs Bros",
+  "greeting": "Dear Maggs Bros",
+  "email": "enquiries@maggs.com"
+ },
+ {
+  "name": "Raab Collection",
+  "greeting": "Dear Raab Collection",
+  "email": "questions@raabcollection.com"
+ },
+ {
+  "name": "Kotte Autographs",
+  "greeting": "Dear Kotte Autographs",
+  "email": "info@autographenhandlung.de"
+ },
+ {
+  "name": "Raptis Rare Books",
+  "greeting": "Dear Raptis Rare Books",
+  "email": "mail@raptisrarebooks.com"
  }
 ]
