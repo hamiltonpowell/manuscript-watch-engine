@@ -47,6 +47,20 @@ class FetchResult:
 
 
 class Fetcher:
+    def _get_capped(self, url: str, total_s: float = 120.0, max_bytes: int = 60_000_000) -> httpx.Response:
+        """GET with a cap on the whole download. A server that trickles bytes slowly never trips
+        the per-read timeout, and once held an entire hourly run for 20+ minutes."""
+        import time as _t
+        start = _t.monotonic()
+        with self.client.stream("GET", url) as r:
+            body = bytearray()
+            for chunk in r.iter_bytes():
+                body += chunk
+                if _t.monotonic() - start > total_s or len(body) > max_bytes:
+                    raise httpx.ReadTimeout(f"download exceeded {int(total_s)}s / {max_bytes} bytes")
+            r._content = bytes(body)
+        return r
+
     def __init__(self, user_agent: str, client: httpx.Client | None = None):
         self.ua = user_agent
         self.client = client or httpx.Client(
@@ -107,7 +121,7 @@ class Fetcher:
         self._throttle(host, max(delay_s, robots_delay or 0))
         for attempt in range(3):
             try:
-                r = self.client.get(url)
+                r = self._get_capped(url)
             except httpx.TimeoutException:
                 return FetchResult("retry", url, reason="timeout")
             except httpx.HTTPError as e:
