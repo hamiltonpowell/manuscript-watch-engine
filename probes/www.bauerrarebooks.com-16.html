@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<title>Bauer Rare Books</title>
+<meta name="description" content="Welcome to the website of Bauer Rare Books" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta property="og:site_name" content="Bauer Rare Books" />
+<meta property="og:url" content="https://www.bauerrarebooks.com/" />
+<meta name="author" content="www.bibliopolis.com" />
+<meta name="robots" content="index, follow" />
+<link href="https://www.bauerrarebooks.com/" rel="canonical" />
+<link rel="apple-touch-icon" sizes="57x57" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-57x57.png" />
+<link rel="apple-touch-icon" sizes="114x114" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-114x114.png" />
+<link rel="apple-touch-icon" sizes="72x72" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-72x72.png" />
+<link rel="apple-touch-icon" sizes="144x144" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-144x144.png" />
+<link rel="apple-touch-icon" sizes="60x60" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-60x60.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-120x120.png" />
+<link rel="apple-touch-icon" sizes="76x76" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-76x76.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-152x152.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://bauerrarebooks.cdn.bibliopolis.com/apple-touch-icon-180x180.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="https://bauerrarebooks.cdn.bibliopolis.com/favicon-96x96.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://bauerrarebooks.cdn.bibliopolis.com/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://bauerrarebooks.cdn.bibliopolis.com/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="194x194" href="https://bauerrarebooks.cdn.bibliopolis.com/favicon-194x194.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="https://bauerrarebooks.cdn.bibliopolis.com/android-chrome-192x192.png" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="msapplication-TileColor" content="#da532c" />
+<meta name="msapplication-TileImage" content="https://bauerrarebooks.cdn.bibliopolis.com/mstile-144x144.png" />
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bauer Rare Books","@id":"https://www.bauerrarebooks.com/","url":"https://www.bauerrarebooks.com/","address":"6187 Syracuse Way, San Diego CA 92122","email":"info@bauerrarebooks.com","logo":"https://www.bauerrarebooks.com/images/logo.png"}</script>
+<script type="text/javascript">
+	var current_url = 'https%3A%2F%2Fwww.bauerrarebooks.com%2Findex.php';
+		var cim_refresh_url = '/manage-payment-profiles.php';
+	var pkd_is_payment_page = false;
+    var use_3dsecure = false;
+    var disable_right_click = false;</script>
+
+
+<script crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/jquery/jquery-3.5.1.min.js?cors=1"></script>
+<script crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/jquery/jquery-migrate-3.3.0.min.js?cors=1"></script><script>var order_id = '0';
+//all globals should go here
+var FS_APP_VERSION = "2.1";
+var company_name = 'Bauer Rare Books';
+var old_type = '';		//used for old_type of cc in validation
+var modals = {};		//global of all modals used in a site
+
+var pkd_loc = { httppath: "https://www.bauerrarebooks.com/", locale: "en_US", multilocale: 0, currency_loc: "en-US", currency: "USD" };
+
+//paypal vars
+var paypal_currency = 'USD';
+
+//cc globals
+var pay_type = '', is_valid = false, $cc_num = '';
+
+//allowed data variables through ajax template
+var allowed_tpl_ajax_data = ['sku', 'order_item_id', 'tpl'];
+
+var pkd_gateway = "None";
+var currency = 'USD';
+
+//cart errors/messages
+var general_cart_error = "Oops, something went wrong. Please try again.";
+var general_ajax_error = "Oops, there was an error with the page request.";
+var ajax_error = "We’re having trouble connecting. Please try again.";
+var ajax_template_error = "There was a problem loading the content. Please try again.";
+var payment_form_error = "<strong>There was an issue loading the payment form</strong>%msg%Please <a href=\"javascript:window.location.reload();\" class=\"alert-link\">reload</a> the page.";
+var delete_confirm_msg = "Are you sure you want to remove this item?";
+var general_liability_error = "We are unable to process your credit card. Please try again or enter a different payment method.";
+var credit_card_expired_error = "Credit card has expired.";
+var credit_card_select_error = "Please select a credit card.";
+var credit_card_required_error = "Please complete all credit card fields.";
+var gift_card_required_error = "Please select a gift card or enter a gift card number.";
+var missing_address_id_error = "Please select an existing address or add a new address.";
+var cart_cvv_amex_error = "Please enter a valid CVV. The CVV code is the four-digit code on the front of your card.";
+var cart_cvv_error = "Please enter a valid CVV. The CVV code is the three-digit code on the back of your card.";
+var cart_item_label = "(%d item)";
+var cart_item_label_plural = "(%d items)";
+var valid_amount_error = "Please enter a valid amount.";
+var valid_credit_card_error = "Please enter a valid credit card.";
+var paypal_signin_required_error = "You must sign into PayPal for payment.";
+var gw_default_edit_label = "Edit gift options";
+var gw_default_label = "Make it a Gift";
+var profile_delete_confirm = "Are you sure you want to delete this profile?";
+var square_verify_error = "Please verify that your card information is correct. If you continue to have problems, please contact us.";
+var square_verify_gift_error = "Please verify that your gift card information is correct.";
+var cart_hide_label = "Hide Cart";
+var cart_show_label = "Show Cart";
+var purchase_order_num_error = "Please enter a purchase order number.";
+var paypal_general_error = "There was an error communicating with PayPal. Please try again, or contact us if you continue to have problems.";
+var expires_text = "Expires";
+var cart_cc_ending_in_text = "ending in";
+var po_number_text = "Purchase Order Number";
+var payment_form_confirm = "You are about to submit a payment in the amount of %s. Are you sure?";
+var saved_items_empty = "You have no saved items.";
+
+//general labels, errors, messages
+var required_fields_error = "Please fill in all required fields.";
+var wish_remove_confirm = "Are you sure you want to remove this item?";
+var close_label = "Close";
+var loading_label = "Loading...";
+var previous_label = "Previous";
+var next_label = "Next";
+var primary_label = "Primary";
+var secondary_label = "Secondary";
+var sidebar_primary_label = "Primary Sidebar";
+var sidebar_secondary_label = "Secondary Sidebar";
+var sidebar_label = "Sidebar";
+var slider_next_label = "Show Next Slide";
+var slider_prev_label = "Show Previous Slide";
+var gallery_view_image_alt = "Image %1$d of %2$d for %3$s";
+var gallery_view_image_aria = "View Image %1$d of %2$d for %3$s";
+var show_all_label = "Show All";
+
+var wizard_finish_label = "Save and Close";
+var google_recaptcha_response = "Google ReCaptcha Response";
+
+//custom lightbox stuff
+//used with custom lightbox code
+var last_max_height = 0;		//this is used for adding the inline max-height back onto image after it has been shrunk
+var enlarge_enabled = false;		//will check on open if the enlarge/shrink toggle is enabled
+var boxed_enabled = false;		//will check on open of the popup is boxed
+var custom_title_src = 'title';		//should be an attribute on the element selecting or a custom function
+//magnific popup language
+var magnific_popup_config = {
+	tClose: close_label,
+	tLoading: loading_label,
+	gallery: {
+		tPrev: previous_label,
+		tNext: next_label,
+		tCounter: "%curr% of %total%"
+	},
+	image: {
+		tError: "<a href=\"%url%\">The image</a> could not be loaded."
+	},
+	ajax: {
+		tError: "<a href=\"%url%\">The content</a> could not be loaded."
+	}}
+
+//bootbox
+bootbox_confirm_label = 'Confirm';
+bootbox_cancel_label = 'Cancel';
+
+function ajax_handler_app(params, args, data_dir, callback, debug = false) {
+	//console.log("ajax_handler_app called");
+	if(typeof params !== 'undefined') {
+		args = (typeof args !== 'undefined' ? args : '');
+		callback = callback || function (data, debug) {
+			var response = JSON.parse(data);
+			if(debug) console.log('Response:', response);
+			if (response.success) {
+				if(debug) console.log('Request successful:', response);
+			} else {
+				if(debug) console.log('Request failed:', response.msg);
+			}
+		};
+		args = json_to_args(args);
+		// Send AJAX request
+		$.ajax({
+			type: "POST",
+			url: "/manager/include/ajax_call.php",  // Actual path to your ajax_call.php
+			data: {
+				a_func: 'ajax_handler_app',   // The PHP function to call
+				a_params: params + '|' + args,  // Base64-encoded args, concatenated with the type
+				data_dir: data_dir            // Pass the data_dir as a separate parameter
+			},
+			success: callback,
+			error: function(xhr, status, error) {
+				console.error('Error occurred:', error);
+			}
+		});
+	}
+}
+
+function json_to_args(json) {
+	let args = JSON.stringify(json);
+
+	//encode ~ specifically because they break JSON strings
+	//reserved for pointers in JSON
+	let args_encoded = args.replace('~', '&#x7E;');
+
+	//base64 encode
+	return encodeUnicode( args_encoded );
+}
+
+function encodeUnicode(str) {
+	// first we use encodeURIComponent to get percent-encoded UTF-8,
+	// then we convert the percent encodings into raw bytes which
+	// can be fed into btoa.
+	return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g,
+		function toSolidBytes(match, p1) {
+			return String.fromCharCode('0x' + p1);
+		}));
+}
+
+function query_string_to_json() {
+	var pairs = location.search.slice(1).split('&');
+
+	var result = {};
+	pairs.forEach(function(pair) {
+		pair = pair.split('=');
+		result[pair[0]] = decodeURIComponent(pair[1] || '');
+	});
+
+	return JSON.parse(JSON.stringify(result));
+}
+
+function uniqid() {
+	function s4() {
+		return Math.floor((1 + Math.random()) * 0x10000)
+			.toString(16)
+			.substring(1);
+	}
+	return s4() + s4() + '-' + s4() + '-' + s4() + '-' +
+		s4() + '-' + s4() + s4() + s4();
+}
+
+/**
+ *  Replace Url Param or add it on if not there
+ *  @param string url			The url to replace the param in
+ *  @param string paramName		The name of the param to replace
+ *  @param string paramValue	The value to replace the param with
+ *  @return string				The new url
+ **/
+function replaceUrlParam(url, paramName, paramValue) {
+	if (paramValue == null) {
+		paramValue = '';
+	}
+	var pattern = new RegExp('\\b('+paramName+'=).*?(&|#|$)');
+	if (url.search(pattern)>=0) {
+		return url.replace(pattern,'$1' + paramValue + '$2');
+	}
+	url = url.replace(/[?#]$/,'');
+	return url + (url.indexOf('?')>0 ? '&' : '?') + paramName + '=' + paramValue;
+}
+
+function append_tn_modal(callback) {
+	if($('#topic-notification-list-wrap').length == 0) {
+		$.ajax({
+			url: "/modal-topic-notification.php",
+			success: function (data) {
+				$('#lyr-topic .modal-body').remove();
+				$('#lyr-topic .modal-content').append(data);
+
+				if ( $.isFunction(callback) ) {
+					callback.call({
+						data:data
+					});
+				}
+			},
+			dataType: 'html'
+		});
+	} else {
+		if ( $.isFunction(callback) ) {
+			callback.call();
+		}
+	}
+}
+function pkd_init_card_validator() {
+	if($('#fld_cardNumber').length > 0) {
+		$cc_num = $('#fld_cardNumber');
+		var validateCCCallback = function (result) {
+			$(this).parent().removeClass('valid not-valid ' + old_type);
+			old_type = (result.card_type == null ? '' : result.card_type.name);
+			$('.card-number-validator').data('type', old_type);
+			is_valid = (result.valid && result.length_valid && result.luhn_valid);
+			$(this).parent().addClass((result.card_type == null ? '' : result.card_type.name) + (is_valid ? ' valid' : ' not-valid'));
+			if($("#cc_type").length > 0 && result.card_type != null) {
+				$("#cc_type").val(result.card_type.name);
+			}
+		};
+		$('#fld_cardNumber').validateCreditCard(validateCCCallback);
+	}
+}
+
+//extended jquery functions always in use globally
+$.fn.extend({
+	/**********************************************************
+	 * Placeholder replacement for older browsers
+	 * TODO: Remove this when we drop support for IE8
+	 * @return void
+	 **********************************************************/
+	placeholder: function() {
+		$(this).find('input[type="text"], input[type="password"], textarea').each(function(ev){
+			var placeholder = $(this).attr("placeholder");
+			var is_textarea = $(this).is("textarea");
+			if(typeof placeholder !== "undefined" && placeholder != "" && ($(this).val() == "") || (is_textarea && $(this).text() == "")) {
+
+				$t = $(this);
+				$t.addClass('hasPlaceholder');
+				$t.attr("value", placeholder);
+
+				$t.bind("focus", function(){
+					if( this.value == placeholder )
+						this.value = "";
+				});
+
+				$t.bind("blur", function(){
+					if( this.value == "" )
+						this.value = placeholder;
+				});
+
+				$(this).parents("form:first").submit(function(){
+
+					var _t = $(this).find('.hasPlaceholder');
+					if( _t.val() == placeholder )
+						_t.val("");
+				});
+			}
+		});
+	},
+	/**********************************************************
+	 * Clear form of all data
+	 * TODO: Remove need for global.js clearForm()
+	 * @return void
+	 **********************************************************/
+	clearForm: function(){
+		this.each(function() {
+			$(this).click(function() {
+
+				var form = this;
+				while (form.nodeName != "FORM" && form.parentNode) {
+					form = form.parentNode;
+				}
+
+				clearForm(form);
+				with(form){
+					if(typeof recordsLength !== 'undefined')
+						recordsLength.selectedIndex = 1;
+
+					if(typeof kwconj !== 'undefined')
+						kwconj[0].checked = true;
+				}
+
+				$(form).parent().find('.alert').remove();
+			});
+		});
+	},
+	/**********************************************************
+	 * Allow alerts to show/hide depending on user cookie
+	 * @param string key	The key to use for the cookie
+	 * @return void
+	 **********************************************************/
+	alert_cookie: function(key) {
+		this.each(function() {
+			//if key is not passed we'll just use default global message
+			key = key || 'global_message';
+
+			//setup cookie if this is first time for user
+			if(typeof $.cookie(key) == "undefined")
+				$.cookie(key,'open',{path:'/'});
+
+			//when we close the alert, set the cookie to closed for other interactions
+			$alert = $(this).find('.alert');
+			if (key === 'global_message') {
+				$('body').on('closed.bs.alert', '#global-message', function() {
+					$.cookie(key, 'closed', { path: '/' });
+				});
+			} else {
+				$alert.bind('closed.bs.alert', function () {
+					$.cookie(key, 'closed', {path: '/'});
+				});
+			}
+		});
+	},
+	/**********************************************************
+	 * Gets the natural width and height for an image
+	 * @return object	Has two keys width and height
+	 **********************************************************/
+	real_size: function() {
+		var $img = $(this);
+		if ($img.prop('naturalWidth') == undefined) {
+			var $tmpImg = $('<img/>').attr('src', $img.attr('src'));
+			$img.prop('naturalWidth', $tmpImg[0].width);
+			$img.prop('naturalHeight', $tmpImg[0].height);
+		}
+		return { width: $img.prop('naturalWidth'), height: $img.prop('naturalHeight') };
+	},
+    ajax_template: function(data, callback, callbackError) {
+		var $_this = $(this);
+        data = data || null;
+        callback = callback || null;
+        callbackError = callbackError || null;
+		if(data !== null) {
+			//only get parameters allowed by our application
+			var params = JSON.stringify(data, allowed_tpl_ajax_data);
+			//encode the parameters
+			var encoded_params = btoa(data.tpl+"|"+params);
+			data.tpl_action = data.tpl_action || 'html';
+			$.ajax({
+				type: "POST",
+				url: "/manager/include/ajax_call.php",
+				data: "a_func=pkd_get_template&a_params="+encoded_params,
+				success: function (response) {
+					switch(data.tpl_action) {
+						case 'append':
+							$_this.append(response);
+							break;
+						case 'prepend':
+							$_this.prepend(response);
+							break;
+						default:
+							$_this.html(response);
+					}
+
+                    //setup callback for finished request
+                    if ( $.isFunction(callback) ) {
+                        callback.call({
+                            data:data,
+                            target: $_this
+                        });
+                    }
+				},
+                error: function(jqXHR, textStatus, errorThrown) {
+                    let statuscode = jqXHR.status || '000';
+
+                    if ( window.console && console.log )
+                        console.log('[ajax_template] [' + statuscode + '] '+(errorThrown != '' ? '['+errorThrown+'] ' : '') + ajax_template_error);
+
+                    let data_tpl = (typeof data !== 'undefined' && 'tpl' in data ? data.tpl : 'no_tpl');
+                    let _params = btoa(JSON.stringify({action:'ajax_template_'+data_tpl}));
+                    $.ajax({type: "POST",
+                        url: "/manager/include/ajax_cart.php",
+                        data: "a_func=update_connection_error&a_params="+_params});
+
+                    let error = `<div class="alert alert-danger">${ajax_template_error} <small>Error code:A${statuscode}</small></div>`;
+                    if ( $.isFunction(callbackError) ) {
+                        callbackError(error, $_this);
+                    } else {
+                        $_this.html(error);
+                    }
+                }
+			});
+		} else {
+			//setup callback for finished request
+			if ( $.isFunction(callback) ) {
+				callback.call();
+			}
+		}
+	},
+	//Counts down the number of remaining characters left
+	countCharValidation: function (num, selector) {
+		this.each(function () {
+			var
+				chars = "",
+				charCount = 0;
+
+			$(selector).text(num);
+			chars = $(this).val();
+			var $remaining_chars = $(this).parent().find(selector);
+			$(this).keyup(function () {
+				chars = $(this).val();
+				$.fn.countChar(chars, num, $remaining_chars);
+			});
+			$.fn.countChar(chars, num, $remaining_chars);
+		});
+	},
+	countChar: function (str, num, selector) {
+		str = $.trim(str);
+		var charCount = (str == "" ? 0 : str.length);
+		var remaing = num - parseInt(charCount);
+		$(selector).text(remaing);
+	}
+	});
+
+function escapeHtml(str){
+	var entityMap = {
+		'&': '&amp;',
+		'<': '&lt;',
+		'>': '&gt;',
+		'"': '&quot;',
+		"'": '&#39;',
+		'/': '&#x2F;',
+		'`': '&#x60;',
+		'=': '&#x3D;'
+	};
+	return String(str).replace(/[&<>"'`=\/]/g, function (s) {
+		return entityMap[s];
+	});
+}
+
+/**
+ * Intl.NumberFormat as currencyFormatter
+ * Creates a proper price out of the entered amount.
+ *
+ */
+const currencyFormatter = new Intl.NumberFormat(pkd_loc.currency_loc, {
+	style: 'currency',
+	currency: pkd_loc.currency,
+	minimumFractionDigits: 2
+});
+
+/**
+ * Number.prototype.truncateToDecimals(dec)
+ * Truncates a number to only two decimal places without rounding
+ * Should do validation before using this function
+ *
+ * @param integer dec: length of decimal
+ *
+ */
+Number.prototype.truncateToDecimals = function(dec) {
+	var dec = dec || 2;
+	var regex = /\./g;
+	var num_str = this.toString();
+
+	if(num_str.match(regex)) {
+		// we have a number with a decimal
+		// cut the digits off the decimal STRING: float math made 4.10 * 100 = 409.99999999999994,
+		// so a typed 4.10 was sent as 4.09 (Dec 14 2026)
+		var fixed = this.toFixed(dec + 6);
+		return parseFloat(fixed.substring(0, fixed.length - 6));
+	} else {
+		return this.toFixed(dec);
+	}
+};
+
+const populate_wishlist_items = function(records){
+    //console.log(typeof ajax_handler_app);  // Should log 'function'
+    console.log('Records to filter for wishlist:', records);  // Logs the returned SKUs
+    ajax_handler_app(
+        'wishlist|filter_records', // Params: Corresponds to the PHP file and action
+        { records: records }, // Arguments: Pass the records array
+        'search',            // Data directory: Specify 'search' or any other directory
+        function(data, debug) {  // Callback to handle success
+            let response = $.parseJSON(data);
+            if(debug) console.log('Response:', response);  // Logs the returned SKUs
+            if (response.success) {
+                //if(debug)
+                console.log('Filtered records:', response.records);  // Logs the returned SKUs
+                response.records.forEach(function(id) {
+                    let wishlisthtml = '<span class="fa" aria-hidden="true"></span>Added to Wish List';
+                    if($('.wish-link[data-sku="' + id + '"] .wishlink-active-html').length > 0) {
+                        wishlisthtml = $('.wish-link[data-sku="' + id + '"] .wishlink-active-html').html();
+                    }
+                    let resethtml = '<span class="fa" aria-hidden="true"></span>Add to Wish List';
+                    $('.wish-link[data-sku="' + id + '"]').attr('href', '/cart.php').attr('aria-label', 'Added to Wish List').data('reset-html', resethtml).removeClass('wish-link-add').addClass('wish-link-added').html(wishlisthtml);
+                });
+            } else {
+                console.log('Error:', response.msg);
+            }
+        }
+    );
+}
+
+$(function(){
+	//bootstrap
+	$.fn.button.Constructor.DEFAULTS = {
+		loadingText: 'Loading...'
+	}
+
+    //disable right click on anything marked with nocontextmenu
+    let nocontexters = document.getElementsByClassName('nocontextmenu');
+    if(nocontexters.length > 0) {
+        for (let i = 0; i < nocontexters.length; i++) {
+            nocontexters[i].oncontextmenu = function(event) {
+                event.preventDefault(); // Prevent default context menu
+            };
+        }
+    }
+
+    //disable right click on all parents of anything marked with nocontextmenu-parent
+    let parentnocontexters = document.getElementsByClassName('nocontextmenu-parent');
+    if(parentnocontexters.length > 0) {
+        for (let i = 0; i < parentnocontexters.length; i++) {
+            let ele = parentnocontexters[i].parentNode; //get the parent node
+            ele.oncontextmenu = function(event) {
+                event.preventDefault(); // Prevent default context menu
+            };
+        }
+    }
+
+	if (!("placeholder" in document.createElement("input")))
+		$("form").placeholder();
+
+	if($('#pkd_locale').length > 0) {
+		$('#pkd_locale').selectpicker({style: 'btn-link'});
+		$('#pkd_locale').on('change', function (e) {
+			var url = $(this).find("option:selected").data('target') || '';
+			if(url != '') {
+				try {
+					window.location.replace(url);
+				} catch (e) {
+					window.location = url;
+				}
+			}
+		});
+	}
+
+	//setup lightbox in gallery mode
+	magnific_popup_config.type = 'image';
+	magnific_popup_config.zoom = {
+		enabled: true,
+		opener: function(openerElement) {
+			//if the opener element is an image than use that to zoom
+			//else if there is no image inside the openerElement than find the image up a couple parents(used for detail page)
+			return (openerElement.is('img') ? openerElement : (openerElement.find('img').length > 0 ? openerElement.find('img') : openerElement.parent().parent().find('img')));
+		}
+	};
+	magnific_popup_config.gallery = {
+		enabled:true
+	};
+	magnific_popup_config.image.markup = '<div class="mfp-figure">'+
+		'<div class="mfp-close"></div>'+
+		'<div class="mfp-enlarge"><a href="javascript:;" class="mfp-enlarge-link"></a></div>'+
+		'<div class="mfp-img"></div>'+
+		'<div class="mfp-bottom-bar">'+
+		'<div class="mfp-title"></div>'+
+		'<div class="mfp-counter"></div>'+
+		'</div>'+
+		'</div>';
+	magnific_popup_config.image.titleSrc = custom_title_src;
+	magnific_popup_config.callbacks = {
+		open: function() {
+			$self = this;
+			if($self.wrap.find('.mfp-figure').css('position') != 'static') {
+				boxed_enabled = true;
+			}
+
+            $self.wrap.on('click', '.mfp-enlarge-link', function() {
+
+                let $img_ele = $(this).parent().parent().find('.mfp-img');
+                $self.wrap.toggleClass('mfp-enlarged');
+                if($self.wrap.hasClass('mfp-enlarged')) {
+                    last_max_height = $img_ele.css('max-height');
+                    $img_ele.css('max-height', 'none');
+                } else {
+                    $img_ele.css('max-height', last_max_height);
+                }
+            });
+
+		},
+		beforeClose: function() {
+			if(enlarge_enabled) {
+				this.wrap.off('click', '.mfp-enlarge-link');
+				this.wrap.removeClass('mfp-enlarged');
+			}
+		},
+		change: function() {
+			if(boxed_enabled) {
+				$.magnificPopup.instance.resizeImage.call(this);
+			}
+		},
+		imageLoadComplete: function() {
+			$self = this;
+			if(boxed_enabled) {
+				$.magnificPopup.instance.resizeImage.call(this);
+			}
+			if($self.wrap.find('.mfp-enlarge').is(':visible')) {
+				enlarge_enabled = true;
+			}
+
+            let img_id = 'mfp-img-'+uniqid();
+            let $img_ele = $self.wrap.find('.mfp-img');
+            $img_ele.attr('id', img_id);
+
+
+            $self.wrap.removeClass('mfp-enlarged');
+            var img_size = $img_ele.real_size();
+            if(img_size.width <= $img_ele.width() ) {
+                $self.wrap.find(".mfp-enlarge").hide();
+            } else {
+                $self.wrap.find(".mfp-enlarge").show();
+            }
+
+            if(disable_right_click) {
+                let theimg = document.getElementById(img_id);
+                theimg.oncontextmenu = function (event) {
+                    event.preventDefault(); // Prevent default context menu
+                };
+            }
+		}
+	};
+	$('.lightbox').magnificPopup(magnific_popup_config);
+	$.magnificPopup.instance.resizeImage = function() {
+		var mfp = $.magnificPopup.instance;
+		var item = mfp.currItem;
+		if(!item || !item.img) return;
+
+		if(mfp.st.image.verticalFit) {
+			var decr = 0;
+			// fix box-sizing in ie7/8
+			if(mfp.isLowIE) {
+				decr = parseInt(item.img.css('padding-top'), 10) + parseInt(item.img.css('padding-bottom'),10);
+			}
+			var maxHeight = (mfp.wH-decr);
+			if(boxed_enabled) {
+				var bottomBarHeight = ( $('.mfp-title').outerHeight(true) + ($('.mfp-bottom-bar').outerHeight(true) - $('.mfp-bottom-bar').height() ) );
+				var mfpFigure = $('.mfp-figure');
+				maxHeight = maxHeight - ( ( (mfpFigure.outerHeight(true) - mfpFigure.height() )  + bottomBarHeight ) );
+			}
+			item.img.css('max-height', maxHeight);
+
+		}
+
+	};
+
+	//setup sharing tooltips
+	$('.share-icon').tooltip();
+	$('.st_sharethis span').tooltip();
+
+	//toggle login layer
+	$(".topic-notification-login").on('click', function(){
+		$_tn_login_ele = $('.topic-notification-list-login-hide');
+		$_tn_login_ele.parent().toggleClass('open');
+		$_tn_login_ele.slideToggle();
+	});
+
+	//setup popovers for shipping links on order detail
+	if($(".ship-link-popover").length > 0 ) {
+		$(".ship-link-popover").each(function(){
+			var popover_html = $(this).next().html();
+			var options = {
+				html:true,
+				content:popover_html,
+				placement:'auto'
+			};
+			$(this).popover(options);
+		});
+	}
+
+	$('a[rel="external"]').on('click', function(e) {
+		e.preventDefault();
+		window.open( $(this).attr('href') );
+	});
+
+	if( $(".clearForm").length > 0 ) {
+		$(".clearForm").clearForm();
+	}
+
+	// see if referrer is a page within site
+	if($("#backHistory").length > 0) {
+		if(document.referrer.indexOf(window.location.hostname) != -1)
+			$('#backHistory').show();
+		else
+			$('#backHistory').hide();
+	}
+
+	//setup global namespace for modals
+	if($('#coupon_rules_modal').length > 0) modals.coupon = $('#coupon_rules_modal');
+	if($('#cvv_modal').length > 0) modals.cvv = $('#cvv_modal');
+	if($('#print_modal').length > 0) modals.print = $('#print_modal');
+	if($('#order_history_modal').length > 0) {
+		modals.orderhistory = $('#order_history_modal');
+		modals.orderhistory.on('hide.bs.modal', function () {
+			$(this).removeData('bs.modal');
+		});
+	}
+
+	if($('#lang_modal').length > 0) {
+		modals.lang = $('#lang_modal');
+		modals.lang.on('hide.bs.modal', function () {
+			$('#modal-response-lang').html('');
+		});
+		$('#pkd_locale_preferred').selectpicker();
+		$('.pkd-locale-preferred-dropdown .btn').append('<span class="fa fa-spinner fa-spin" />');
+		$("#pkd_locale_preferred").on('change', function(e){
+			var val = $(this).val();
+			//only get parameters allowed by our application
+			if(val != '') {
+				var $icon = $(".pkd-locale-preferred-dropdown").find('.fa');
+				var $response = $('#modal-response-lang');
+				$icon.css('display', 'inline-block');
+				$(this).prop('disabled', true);
+				$.ajax({
+					type: "POST",
+					url: "/manager/include/ajax_call.php",
+					data: "a_func="+ajax_registered_calls.setpreferredlocale+"&a_params="+val+"|",
+					success: function (response) {
+						$response.html(response);
+					},
+					error: function(jqXHR, textStatus, error) {
+						if ( window.console && console.log )
+							console.log('[set_preferred_locale] [' + textStatus + '] '+(error != '' ? '['+error+'] ' : '') + general_ajax_error);
+						$response.html('<div class="alert alert-sm alert-danger">'+general_ajax_error+'</div>');
+					},
+					complete: function(){
+						$("#pkd_locale_preferred").prop('disabled', false);
+						$icon.css('display', 'none');
+					}
+				});
+			}
+		});
+	}
+
+	/* Setup Topic Notification */
+	if($('#lyr-topic').length > 0) {
+		modals.topics = $('#lyr-topic');
+		modals.topics.on('hide.bs.modal', function (e) {
+			window.location.hash = "";
+		});
+	}
+
+	$('.topic-notification-link').on('click', function(e){
+        e.preventDefault();
+		$opener = $(this);
+		if( $opener.hasClass("mobile") && $opener.data('mobile') != '' ) {
+			window.location = $opener.data('mobile');
+		} else if( ! $.isEmptyObject(modals.topics) ) {
+            append_tn_modal(function(){
+                modals.topics.modal('show');
+
+                //set hash to topics
+                if(!window.location.hash) {
+                    window.location.hash = "topics";
+                }
+
+                if($(".widget_el_email_wrap_loggedin").length > 0) {
+                    var url = $(".widget_el_email_wrap_loggedin a").attr("href");
+                    if(url.indexOf("topics") == "-1")
+                        $(".widget_el_email_wrap_loggedin a").attr("href", url+"#topics");
+                }
+            });
+		}
+	});
+
+	//if we have a hash tag
+	if(window.location.hash)
+	{
+		switch(window.location.hash)
+		{
+			//when hash is topics then open topic modal
+			case "#topics":
+				append_tn_modal(function(){
+                    if( ! $.isEmptyObject(modals.topics) )
+                    {
+                        modals.topics.modal('show');
+                    }
+                });
+				break;
+		}
+	}
+	$('.want-link-remove').on('click', function(e){
+		e.preventDefault();
+		if(confirm(wish_remove_confirm)){
+			window.location=$(this).attr('href');
+		}
+	});
+
+
+	$(document).on('click', '.mock-anchor', function(e) {
+		var url = $(this).data('url') || '';
+		var target = $(this).data('url-target') || '';
+		if($.trim(url) != '') {
+			if($.trim(target) == '') {
+				window.location = url;
+			} else {
+				window.open(url,target);
+			}
+		}
+	});
+
+	if($('.flex-form').length > 0) {
+
+		$(".flex-form-link").on('click', function(e){
+			e.preventDefault();
+
+			var target = $(this).attr('href');
+
+			//show flex form layer
+			$(target).addClass('display-flex');
+
+			//flex layer no longer hidden to user
+			$(target).attr('aria-hidden', 'false');
+
+			//keyup event for closing the popup once opened
+			$(document).keyup(function(e) {
+				// esc to close flex form
+				if (e.keyCode === 27) $(target).trigger('click');
+			});
+
+			//wait a short very brief moment to show the form
+			setTimeout(function(){
+				//make form active and visible
+				$(target).find('.flex-form-inner').addClass('active');
+
+				//focus on first element
+				var $form = $(target).find('form');
+				$form.find("input[type!='hidden'],select,textarea").first().focus();
+			}, 50);
+		});
+
+		$('.flex-form').on('click', function(e) {
+			//hide the form and form layer
+			$(this).removeClass('display-flex').attr('aria-hidden', 'true');
+			$(this).find(".flex-form-inner").removeClass('active');
+
+			//unbind esc keyup event
+			$(document).off('keyup');
+		});
+
+		$(".flex-form form").each(function(idx,obj){
+			$(this).addClass('is-flex');
+			$(this).on('click', function(e){
+				//allow you to click inside the form without closing the layer
+				e.stopPropagation();
+			});
+		});
+	}
+
+	/* Fix for Accessibilty */
+	$('.btn-group-fix .btn').on('click', function(){
+		$parent = $(this).parent();
+		$parent.find('input').prop('checked', false);
+		$(this).next().prop('checked',true);
+		$(this).closest('form').submit();
+	});
+
+	/* Load cached content */
+	// Define the mapping array
+	const cacheMap = [
+		{ cacheFile: '/cache.site_message.php', target: '#global-message', classToAdd: (typeof $.cookie('global_message') == "undefined" ? 'open' : $.cookie('global_message')) },
+		{ cacheFile: '/cache.vacation.php', target: '#vacation-message' },
+	];
+
+	// Function to load content via AJAX
+	function loadCacheContent(cacheFile, target, classToAdd) {
+		$.ajax({
+			url: cacheFile, // The cache file URL
+			method: 'GET',
+			success: function (response) {
+				//console.log('Raw response:', response); // Log the response to see exactly what we're getting
+				// Wrap the response in a jQuery object
+				const $responseHTML = $(response);
+
+				// Check if the response contains the target element directly
+				const $content = $responseHTML.is(target) ? $responseHTML : $responseHTML.find(target);
+
+				if ($content.length) {
+					// Inject content into the page
+					$(target).html($content.html());
+					// Check if classToAdd is provided and add the class if needed
+					if (classToAdd) {
+						$(target).addClass(classToAdd);
+					}
+					// Remove the display:none inline style if it exists
+					$(target).css('display', ''); // Reset to default (removes inline display setting)
+					// a banner that may not be dismissed shows whatever an earlier dismissal cookie says (Sept 2026)
+					if ($(target).find('.ann-no-dismiss').length) {
+						$(target).removeClass('closed').addClass('open');
+					}
+				} /* else {
+					console.error('Target not found in the response');
+				} */
+			},
+			error: function () {
+				console.error('Failed to load content from ' + cacheFile);
+			}
+		});
+	}
+
+	// Loop through the mapping array and load content if the target is found on the page
+	cacheMap.forEach(function (item) {
+		// a placeholder rendered INLINE under a content-preview token is the preview: never overwrite it
+		if ($(item.target).length && !$(item.target).is('[data-ann-preview]')) { // Check if the target exists on the page
+			loadCacheContent(item.cacheFile, item.target, item.classToAdd);
+		}
+	});
+
+	/* Global content slots — fill every [data-global-content] placeholder from the
+	   externalized manifest (cache.global_content[.locale].json). Keeps editable global
+	   blocks (footer, announcement bar, …) out of the cached page HTML so an edit needs
+	   no page purge. See pkd_publish_global_content() / pkd_global_content() in PHP. */
+	loadGlobalContent();
+	function loadGlobalContent() {
+		var $slots = $('[data-global-content]');
+		if (!$slots.length) return;
+		var loc = (typeof pkd_loc === 'object' && pkd_loc && pkd_loc.multilocale && pkd_loc.locale) ? pkd_loc.locale : '';
+		var url = '/cache.global_content' + (loc ? '.' + loc : '') + '.json';
+		function fill(map) {
+			if (!map || typeof map !== 'object') return;
+			$slots.each(function () {
+				var name = $(this).attr('data-global-content');
+				if (map.hasOwnProperty(name)) $(this).html(map[name]);
+			});
+		}
+		/* No-cache REQUEST header: the static .json otherwise gets heuristically
+		   cached by the browser (Last-Modified present) and an edited slot looks
+		   stale for hours — this forces revalidation (cheap 304s) while the URL
+		   stays stable so the CDN still edge-caches it (purged on edit). */
+		function fetchManifest(u) {
+			return $.ajax({ url: u, dataType: 'json', cache: true, headers: { 'Cache-Control': 'no-cache' } });
+		}
+		fetchManifest(url).done(fill).fail(function () {
+			// locale-specific manifest missing → fall back to the base file
+			if (loc) fetchManifest('/cache.global_content.json').done(fill);
+		});
+	}
+
+        $('.wish-link').remove();
+    $('.booklisting-wishlist').remove();
+    if($('#utils-wishlist').next('span').length > 0) {
+        $('#utils-wishlist').next('span').remove();
+    } else {
+        $('#utils-wishlist').before('span').remove();
+    }
+    $('#utils-wishlist').remove();
+    
+    $('.tpl-load').each(function(){
+        var $this = $(this);
+        $this.ajax_template({
+            'tpl': $this.data('tpl')
+        }, function(){
+            cart = $("#utils-cart").pkdcart('update_values');
+            if($('#pkd_locale').length > 0) {
+                $('#pkd_locale').selectpicker({style: 'btn-link'});
+                $('#pkd_locale').on('change', function (e) {
+                    var url = $(this).find("option:selected").data('target') || '';
+                    if(url != '') {
+                        try {
+                            window.location.replace(url);
+                        } catch (e) {
+                            window.location = url;
+                        }
+                    }
+                });
+            }
+        });
+    });
+
+	// Display the cookie consent banner if enabled
+	
+});
+
+function modal_error_callback(error, target) {
+    console.log(error);
+    console.log(target);
+    $(target).html(`<div class="modal-dialog">
+		<div class="modal-content">
+		      	<div class="modal-body">
+				<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+
+                ${error}
+                </div>
+        </div>
+</div>`);
+
+    target.modal('show');
+}</script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/sprintf.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/global.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/browser-detection.js?v=1775748982&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/bootstrap.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/bootstrap-hover-dropdown.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/bootbox.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/pkd.accessibility.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.magnific.lightbox.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.touchSwipe.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.ba-throttle-debounce.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.mmenu.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.superfish.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.cookie.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery-ui-1.10.4-slider-only.custom.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.mmenu.header.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/cycle.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.creditCardValidator.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.easing.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.transit.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.create.plugin.min.js?v=1697161894&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.pkd.cart.min.js?v=1775744060&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/jquery.modmb.wizard.min.js?v=1758203350&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/pkd.cart.min.js?v=1794248176&cors=1"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/lib/pkd.cart.payment.min.js?v=1793128846&cors=1"></script>
+<script type="text/javascript" src="/manager/include/scripts/scripts.js?v=1752693000"></script>
+
+<link rel="stylesheet" href="/css/custom-bootstrap.css?v=2.1.1787328456" type="text/css" />
+
+
+
+<script type="text/javascript" src="https://www.bibliopolis.com/manager/include/scripts/session.js?v=1774540996&cors=1" data-cookie-consent="functionality"></script>
+
+
+<script src="/manager/include/scripts/load.js?v=1775491362"></script>
+
+
+		
+</head>
+
+
+<!--[if lte IE 7]>    <body class="home en-us isDesktop ie ie7 ieOld"> <![endif]-->
+<!--[if IE 8]>    <body class="home en-us isDesktop ie ie8"> <![endif]-->
+<!--[if gte IE 9]>    <body class="home en-us isDesktop ie ie9"> <![endif]-->
+<!--[if gt IE 9]><!--> <body class="home en-us isDesktop nonie"> <!--<![endif]-->
+<!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->
+<script type="text/javascript" crossorigin="anonymous" src="https://www.bibliopolis.com/manager/include/scripts/cookie-consent.js?cors=1" charset="UTF-8"></script>
+<!-- End Cookie Consent by TermsFeed https://www.TermsFeed.com -->
+<div id="outer-page-wrapper">
+	<div id="global-message" class="div-p" style="display:none;"></div>	<header id="header-wrapper">
+		<a class="sr-only" id="skip-navigation" href="#main-content">Skip to main content</a>
+		<div id="masthead-container">
+			<div class="container">
+				<div class="row">
+					<div class="masthead col-sm-6">
+						<h1 class="hidden">Bauer Rare Books</h1>
+						<a href="https://www.bauerrarebooks.com/" title="Bauer Rare Books">
+							<img src="/images/logo.png" class="img-responsive" alt="Bauer Rare Books" >
+						</a>
+					</div>
+					<div id="top" class="col-sm-5 col-sm-offset-1 col-md-4 col-md-offset-2">
+						<div class="top-group" id="utils">
+														<span class="util-link" id="utils-account"><a href="https://www.bauerrarebooks.com/myaccount.php">Your Account</a></span>
+							<span>|</span>
+							<span class="util-link" id="utils-cart"><a href="https://www.bauerrarebooks.com/cart.php"><i class="fa fa-shopping-cart"></i> Cart <span class="cartNumItems"></span></a></span>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="navbar-container">
+			<div class="container">
+				<nav id="nav" role="navigation" class="navbar navbar-default navbar-inner">
+					<h1 class="hidden">Main Navigation</h1>
+					<div class="navbar-header">
+						<a href="#navbar" class="btn btn-navbar btn-default navbar-toggle" style="float: left;">
+							<span class="sr-only">Toggle navigation</span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+						</a>
+											</div>
+					<div id="nav-wrapper" class="">
+						<div class="navbar-static-top" role="navigation">
+							<div class="row">
+								<div class="col-md-9">
+									<div id="navbar" class="collapse navbar-collapse">
+									
+		<ul class="nav navbar-nav">
+			<li class="nav-parent nav-menu-home CSS3support active">
+		<a href="https://www.bauerrarebooks.com/" class="nav-parent-a" target="_self" aria-current="page">Home</a>
+		</li><li class="nav-parent nav-menu-search ">
+		<a href="https://www.bauerrarebooks.com/advSearch.php" class="nav-parent-a" target="_self" >Search</a>
+		</li><li class="nav-parent nav-menu-browse ">
+		<a href="https://www.bauerrarebooks.com/browse.php" class="nav-parent-a" target="_self" >Browse</a>
+		</li><li class="nav-parent nav-menu-catalogs ">
+		<a href="https://www.bauerrarebooks.com/catalogs.php" class="nav-parent-a" target="_self" >Catalogs</a>
+		</li><li class="nav-parent nav-menu-new-arrivals ">
+		<a href="https://www.bauerrarebooks.com/new-arrivals.php" class="nav-parent-a" target="_self" >New Arrivals</a>
+		</li><li class="nav-parent nav-menu-events ">
+		<a href="https://www.bauerrarebooks.com/events.php" class="nav-parent-a" target="_self" >Events</a>
+		</li><li class="nav-parent nav-menu-about ">
+		<a href="https://www.bauerrarebooks.com/about.php" class="nav-parent-a" target="_self" >About</a>
+		</li><li class="nav-parent nav-menu-contact ">
+		<a href="https://www.bauerrarebooks.com/contact.php" class="nav-parent-a" target="_self" >Contact</a>
+		</li>
+		</ul>									</div>
+								</div>
+								<div class="col-md-3">
+									<div class="top-group" id="quick-search-wrapper">
+										<form name="quick_search_1" id="quick_search_1" action="/advSearchResults.php" method="get" class="  has-labels " role="search">
+	<input type="hidden" name="action" value="search" />
+	<input type="hidden" name="orderBy" value="relevance" />
+	<input type="hidden" name="category_id" value="0" />
+    	<div class="input-group ">
+    		    		<span class="input-group-addon"><label for="quick_search_1-keywords" aria-hidden="true" class="control-label">Search</label></span>
+				<input class="form-control input-sm" id="quick_search_1-keywords" aria-label="Search" type="text" placeholder="enter author, title, or keyword" name="keywordsField">
+		<span class="input-group-btn"><button class="btn btn-primary input-sm" type="submit"><span class="fa fa-search" aria-hidden="true"></span><span class="sr-only">Submit Search</span></button></span>
+    	</div>
+		    	<div class="help-block text-right"><a href="https://www.bauerrarebooks.com/advSearch.php">Advanced Search</a></div>
+	</form>									</div>
+								</div>
+							</div>
+							
+      						
+						</div>
+					</div>
+				</nav>
+			</div>
+		</div>
+	</header>
+	<div id="body-container">		<div class="container">
+				
+
+		<main id="main-content" role="main" class="">
+
+		<section>
+			<div class="row">
+				<div class="col-sm-6 col-md-7">
+					<div class="home-container home-content">		
+						<article class="html-block"><h1>Welcome to Bauer Rare Books</h1> <p>We are now on-line with our inventory of rare and noteworthy books. Please browse our Categories to see what's available today.  We are still 'under construction' and are adding new content daily. Please 'excuse our dust'. But we're sure you understand how books and dust are found together.  </p> <p><img class="img-responsive" src="/images/custom/BRB_4.1a_.jpg" alt="" /></p></article>
+						<article class="html-block"></article>
+						<article class="html-block"></article>
+					</div>
+				</div>
+				<div class="col-sm-6 col-md-5">
+									</div>
+			</div>
+			
+		</section>
+		
+			</main>
+</div>
+<div>
+	<main>
+		<div class="home-bg-overflow">
+			<div class="container">
+				<section>
+					<div class="widget widget-featured home-container">
+		      				<h2 class="widget-title">Featured Books<a href="https://www.bauerrarebooks.com/featured.php" class="title-link">See All Featured Items <i class="fa fa-chevron-circle-right"></i></a></h2>
+		      				<div class="widget-content">
+		      				<div class="row" id="featured_books_tray1">	<article class="col-sm-4 col-md-4 book" id="featured_books_book_1_1"  itemscope itemtype="https://schema.org/Product https://schema.org/Book">
+		<div class="widget-image-container book-image-container">
+							<a href="/pages/books/3591/kurt-bauch/isenheimer-altar" class="book-image" rel="pictures/medium/3591.jpeg?v=1475971936" id="b3591">
+		<img src="https://bauerrarebooks.cdn.bibliopolis.com/pictures/3591.jpeg?width=320&height=427&fit=bounds&auto=webp&v=1475971936" alt="Isenheimer Altar. Kurt Bauch." class="" itemprop="image" />
+			</a>
+					</div>
+
+		<div class="caption widget-info-container book-info">
+			<header>
+															<h2 itemprop="name" class="widget-name book-title"><a href="/pages/books/3591/kurt-bauch/isenheimer-altar">Isenheimer Altar</a></h2>
+																<div itemprop="author" class="book-author" role="heading" aria-level="1">Bauch, Kurt</div>
+												</header>
+			<div class="widget-inner-group">
+								
+				
+				<p class="excerpt-link"><a href="/pages/books/3591/kurt-bauch/isenheimer-altar"><span>Read more<span class="sr-only">Isenheimer Altar</span></span></a></p>
+							</div>
+		</div>
+	</article>
+	<article class="col-sm-4 col-md-4 book" id="featured_books_book_1_2"  itemscope itemtype="https://schema.org/Product https://schema.org/Book">
+		<div class="widget-image-container book-image-container">
+							<a href="/pages/books/4648/bernard-shaw/ruskins-politics" class="book-image" rel="pictures/medium/4648.jpeg?v=1485058110" id="b4648">
+		<img src="https://bauerrarebooks.cdn.bibliopolis.com/pictures/4648.jpeg?width=320&height=427&fit=bounds&auto=webp&v=1485058110" alt="Ruskin&#039;s Politics. Bernard Shaw." class="" itemprop="image" />
+			</a>
+					</div>
+
+		<div class="caption widget-info-container book-info">
+			<header>
+															<h2 itemprop="name" class="widget-name book-title"><a href="/pages/books/4648/bernard-shaw/ruskins-politics">Ruskin&#039;s Politics</a></h2>
+																<div itemprop="author" class="book-author" role="heading" aria-level="1">Shaw, Bernard</div>
+												</header>
+			<div class="widget-inner-group">
+								
+				
+				<p class="excerpt-link"><a href="/pages/books/4648/bernard-shaw/ruskins-politics"><span>Read more<span class="sr-only">Ruskin&#039;s Politics</span></span></a></p>
+							</div>
+		</div>
+	</article>
+	<article class="col-sm-4 col-md-4 book" id="featured_books_book_1_3"  itemscope itemtype="https://schema.org/Product https://schema.org/Book">
+		<div class="widget-image-container book-image-container">
+							<a href="/pages/books/15697/wes-cranston/schoolboy-into-b-d" class="book-image" rel="pictures/medium/15697.jpg?v=1610734151" id="b15697">
+		<img src="https://bauerrarebooks.cdn.bibliopolis.com/pictures/15697.jpg?width=320&height=427&fit=bounds&auto=webp&v=1610734151" alt="Schoolboy Into B &amp; D. Wes Cranston." class="" itemprop="image" />
+			</a>
+					</div>
+
+		<div class="caption widget-info-container book-info">
+			<header>
+															<h2 itemprop="name" class="widget-name book-title"><a href="/pages/books/15697/wes-cranston/schoolboy-into-b-d">Schoolboy Into B & D</a></h2>
+																<div itemprop="author" class="book-author" role="heading" aria-level="1">Cranston, Wes</div>
+												</header>
+			<div class="widget-inner-group">
+								
+				
+				<p class="excerpt-link"><a href="/pages/books/15697/wes-cranston/schoolboy-into-b-d"><span>Read more<span class="sr-only">Schoolboy Into B &amp; D</span></span></a></p>
+							</div>
+		</div>
+	</article>
+</div>		      				</div>
+					</div>
+				</section>
+				<section>
+					<div class="widget widget-new-arrivals home-container">
+		      				<h2 class="widget-title">New Arrivals<a href="https://www.bauerrarebooks.com/new-arrivals.php" class="title-link">See All New Arrivals <i class="fa fa-chevron-circle-right"></i></a></h2>
+		      				<div class="widget-content">
+		      				<div class="row" id="new_arrivals_tray1">	<article class="col-sm-4 col-md-4 no-image book" id="new_arrivals_book_1_1"  itemscope itemtype="https://schema.org/Product https://schema.org/Book">
+		<div class="widget-image-container book-image-container">
+					</div>
+
+		<div class="caption widget-info-container book-info">
+			<header>
+															<h2 itemprop="name" class="widget-name book-title"><a href="/pages/books/23470/edmund-white/my-lives">My Lives</a></h2>
+																<div itemprop="author" class="book-author" role="heading" aria-level="1">White, Edmund</div>
+												</header>
+			<div class="widget-inner-group">
+								
+				
+				<p class="excerpt-link"><a href="/pages/books/23470/edmund-white/my-lives"><span>Read more<span class="sr-only">My Lives</span></span></a></p>
+							</div>
+		</div>
+	</article>
+	<article class="col-sm-4 col-md-4 no-image book" id="new_arrivals_book_1_2"  itemscope itemtype="https://schema.org/Product https://schema.org/Book">
+		<div class="widget-image-container book-image-container">
+					</div>
+
+		<div class="caption widget-info-container book-info">
+			<header>
+															<h2 itemprop="name" class="widget-name book-title"><a href="/pages/books/23466/library-of-america/american-poetry-the-twentieth-century-volume-one-henry-adams-to-dorothy-parker">American Poetry: The Twentieth Century;... </a></h2>
+																<div itemprop="author" class="book-author" role="heading" aria-level="1">Library of America</div>
+												</header>
+			<div class="widget-inner-group">
+								
+				
+				<p class="excerpt-link"><a href="/pages/books/23466/library-of-america/american-poetry-the-twentieth-century-volume-one-henry-adams-to-dorothy-parker"><span>Read more<span class="sr-only">American Poetry: The Twentieth Century; Volume One: Henry Adams to Dorothy Parker</span></span></a></p>
+							</div>
+		</div>
+	</article>
+	<article class="col-sm-4 col-md-4 no-image book" id="new_arrivals_book_1_3"  itemscope itemtype="https://schema.org/Product https://schema.org/Book">
+		<div class="widget-image-container book-image-container">
+					</div>
+
+		<div class="caption widget-info-container book-info">
+			<header>
+															<h2 itemprop="name" class="widget-name book-title"><a href="/pages/books/23467/library-of-america/american-poetry-the-twentieth-century-volume-two-e-e-cummings-to-may-swenson">American Poetry: The Twentieth Century;... </a></h2>
+																<div itemprop="author" class="book-author" role="heading" aria-level="1">Library of America</div>
+												</header>
+			<div class="widget-inner-group">
+								
+				
+				<p class="excerpt-link"><a href="/pages/books/23467/library-of-america/american-poetry-the-twentieth-century-volume-two-e-e-cummings-to-may-swenson"><span>Read more<span class="sr-only">American Poetry: The Twentieth Century; Volume Two: E. E. Cummings to May Swenson</span></span></a></p>
+							</div>
+		</div>
+	</article>
+</div>		      				</div>
+					</div>
+				</section>
+			</div>
+		</div>
+		
+		</main>
+		</div>
+</div>
+
+<footer id="footer-container">
+	<div class="container">	
+		<div class="footer">
+			<div class="row">
+				<div class="col-sm-6 col-md-3">
+    					<ul class="list-unstyled">
+    						<li><strong>Bauer Rare Books</strong></li>								
+    						    						<li>
+    							6187 Syracuse Way<br />San Diego CA 92122    						</li>
+    						    						    						    						<li><script type="text/javascript">eval(unescape('%64%6f%63%75%6d%65%6e%74%2e%77%72%69%74%65%28%27%3c%61%20%68%72%65%66%3d%22%6d%61%69%6c%74%6f%3a%69%6e%66%6f%40%62%61%75%65%72%72%61%72%65%62%6f%6f%6b%73%2e%63%6f%6d%22%3e%69%6e%66%6f%40%62%61%75%65%72%72%61%72%65%62%6f%6f%6b%73%2e%63%6f%6d%3c%2f%61%3e%27%29%3b'));
+</script></li>
+    					</ul>
+    				</div>
+    				<div class="col-sm-6 col-md-3">
+    					<ul class="list-unstyled links">
+    						<li><a href="https://www.bauerrarebooks.com/advSearch.php">Search Our Inventory</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/browse.php">Browse Categories</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/new-arrivals.php">New Arrivals</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/featured.php">Featured Items</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/WantList.php">Leave a Want</a></li>
+    					</ul>
+    				</div>
+    
+    				<div class="col-sm-6 col-md-3">
+    					<ul class="list-unstyled links">
+    						<li><a href="https://www.bauerrarebooks.com/events.php">Events</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/about.php">About Us</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/contact.php">Contact Us</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/terms.php">Terms of Sale</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/privacy.php">Privacy Policy</a></li>
+
+    					</ul>
+    				</div>
+    				<div class="col-sm-6 col-md-3">
+    					<ul class="list-unstyled links">
+    						<li><a href="https://www.bauerrarebooks.com/cart.php">Shopping Cart</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/myaccount.php">My Account</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/createAccount.php">Create an Account</a></li>
+    						<li><a href="https://www.bauerrarebooks.com/reset-password.php">Forgot Password</a></li>
+						    					</ul>
+    					<div class="share-icons share-icons-lg circle" id="bottom-share">
+    						    					</div>
+    				</div>
+			</div>
+			<p class="footer-copyright">
+				&copy; 2026 Bauer Rare Books.  All rights reserved.  <span><a href="https://www.bauerrarebooks.com/sitemap.php">Site Map</a></span> | <span>
+		<a href="http://www.bibliopolis.com" target="_blank" title="Site by Bibliopolis">
+			Site by Bibliopolis
+		</a></span>
+			</p>
+		</div>
+	</div>
+</footer>
+
+<div class="modal fade" id="lyr-topic" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-mdb-dismiss="modal" data-dismiss="modal">&times;</button>
+				<h2>I'd like to be notified of new arrivals in the following categories.</h2>  <h3>Check all categories that are of interest to you.</h3>			</div>
+			<div class="modal-body text-center">
+				<span aria-hidden="true" tabindex="-1" class="fa fa-2x fa-spinner fa-spin"></span>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade cart-modal book-modal" id="gift_wrap_modal" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<span aria-hidden="true" tabindex="-1" class="fa fa-2x fa-spinner fa-spin"></span>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade cart-modal" id="edit_cart_modal" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<span aria-hidden="true" tabindex="-1" class="fa fa-2x fa-spinner fa-spin"></span>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade cart-modal" id="login_modal" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<span aria-hidden="true" tabindex="-1" class="fa fa-2x fa-spinner fa-spin"></span>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade book-modal" id="add_to_cart_modal" tabindex="-1" role="dialog" aria-hidden="true"></div>
+
+<div class="modal cart-modal fade" id="manage_address_modal" tabindex="-1" role="dialog" aria-hidden="true" aria-label="Manage Address"></div>
+<div class="modal cart-modal fade" id="manage_payment_modal" tabindex="-1" role="dialog" aria-hidden="true" aria-label="Manage Payment"></div>
+
+<div class="modal fade" id="search_tips_modal" tabindex="-1" role="dialog" aria-hidden="true"></div>
+<div class="modal fade" id="coupon_rules_modal" tabindex="-1" role="dialog" aria-hidden="true"></div>
+<div class="modal fade" id="cvv_modal" tabindex="-1" role="dialog" aria-hidden="true"></div>
+<div class="modal fade" id="order_history_modal" tabindex="-1" role="dialog" aria-label="Order Details" aria-hidden="true"></div>
+<div class="modal fade" id="print_modal" tabindex="-1" role="dialog" aria-hidden="true"></div>
+<div class="modal fade" id="currencies" tabindex="-1" role="dialog" aria-hidden="true"></div>
+</div>
+
+
+<script src="/manager/include/scripts/bootstrap-accessibility.min.js?v=2" defer></script>
+
+
+</body>
+</html>
