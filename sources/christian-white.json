@@ -1,0 +1,15 @@
+{
+  "name": "Christian White",
+  "adapter": "html",
+  "crawl_delay_s": 8,
+  "supports_search": false,
+  "gap_note": "Reads only the new-stock list on Christian White's home page; the site publishes no full stock list, so older stock is not covered.",
+  "config": {
+    "search_url": "https://www.christianwhiterarebooks.com/{q}",
+    "sweep_queries": [
+      ""
+    ],
+    "item_link_regex": "/books/(\\d+)",
+    "max_pages": 1
+  }
+}

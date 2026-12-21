@@ -331,12 +331,15 @@ def next_data_text(html: str, key: str, typename: str | None = None) -> str | No
 
 
 # -- sitemap mode (dealer stock published in XML sitemaps) -------------------------
+LOC_RX = r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)\s*(?:\]\]>)?\s*</loc>"
+
+
 def _sitemap_files(self, limit: int | None = None) -> list[str]:
     files = list(self.cfg.get("sitemap_urls") or [])
     if self.cfg.get("sitemap_index"):
         xml = self._get(self.cfg["sitemap_index"], render=False).text
         child = re.compile(self.cfg.get("sitemap_child_regex", r".*"))
-        for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml):
+        for loc in re.findall(LOC_RX, xml):
             loc = loc.replace("&amp;", "&")
             if child.search(loc):
                 files.append(loc)
@@ -350,10 +353,10 @@ def _sitemap_entries(self, limit_files: int | None = None,
     for sm in _sitemap_files(self, limit_files):
         xml = self._get(sm, render=False).text
         for m in re.finditer(r"<url>(.*?)</url>", xml, re.S):
-            loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", m.group(1))
+            loc = re.search(LOC_RX, m.group(1))
             mod = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", m.group(1))
             if loc and rx.search(loc.group(1)):
-                out.append((loc.group(1), mod.group(1) if mod else None))
+                out.append((loc.group(1).replace("&amp;", "&"), mod.group(1) if mod else None))
         if first_nonempty and out:      # dry runs: stop at the first file that lists items
             break
     return out

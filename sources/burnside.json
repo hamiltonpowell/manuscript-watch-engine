@@ -1,0 +1,14 @@
+{
+  "name": "Burnside Rare Books",
+  "adapter": "html",
+  "crawl_delay_s": 10,
+  "supports_search": false,
+  "gap_note": "Reads Burnside's full stock (about 5,700 items, Bibliopolis sitemap). Mostly modern literature; the first pass takes a few days.",
+  "config": {
+    "sitemap_urls": [
+      "https://www.burnsiderarebooks.com/xml/sitemap3.xml"
+    ],
+    "sitemap_url_regex": "/pages/books/\\d+",
+    "lot_id_regex": "/pages/books/(\\d+)"
+  }
+}

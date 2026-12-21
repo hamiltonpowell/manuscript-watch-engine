@@ -1,0 +1,14 @@
+{
+  "name": "Adam Andrusier",
+  "adapter": "html",
+  "crawl_delay_s": 5,
+  "supports_search": false,
+  "gap_note": "Reads Adam Andrusier's full stock (product sitemap) daily.",
+  "config": {
+    "sitemap_urls": [
+      "https://www.andrusierautographs.com/product-sitemap.xml"
+    ],
+    "sitemap_url_regex": "/product/[^/]+/?$",
+    "lot_id_regex": "/product/([^/]+)"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Sophie Dupre",
+  "adapter": "html",
+  "crawl_delay_s": 5,
+  "supports_search": false,
+  "gap_note": "Reads Sophie Dupré's full autograph stock (about 11,900 items, from the site's sitemap). The first full pass takes several days of hourly runs; after that only new items are read.",
+  "config": {
+    "sitemap_urls": [
+      "https://www.sophiedupreautographs.com/sitemap.xml"
+    ],
+    "sitemap_url_regex": "/stock/\\d+$",
+    "lot_id_regex": "/stock/(\\d+)"
+  }
+}
