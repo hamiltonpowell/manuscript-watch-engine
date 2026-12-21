@@ -1,34 +1,26 @@
 [
   {
-    "url": "https://www.bauerrarebooks.com/robots.txt",
+    "url": "https://sanderusmaps.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.bauerrarebooks.com-00.html",
-    "bytes": 1739
+    "file": "sanderusmaps.com-00.html",
+    "bytes": 585
   },
   {
-    "url": "https://www.bauerrarebooks.com/sitemap.xml",
+    "url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts/text-leaf/leaf-from-a-french-book-of-hours-32416",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.bauerrarebooks.com-01.html",
-    "bytes": 317
+    "file": "sanderusmaps.com-01.html",
+    "bytes": 50007
   },
   {
-    "url": "https://www.bauerrarebooks.com/pages/books/32411",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.bauerrarebooks.com/pages/books/32416",
-    "status": "retry",
-    "code": 429,
-    "reason": "HTTP 429 (rate limited)",
-    "file": null,
-    "bytes": 0
+    "url": "https://sanderusmaps.com/our-catalogue/medieval-manuscripts/text-leaf",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "sanderusmaps.com-02.html",
+    "bytes": 75042
   }
 ]
