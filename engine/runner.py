@@ -424,6 +424,8 @@ def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
                 image = None
         m = re.search(r"seller: ([^\]]+)\]", lot["description"] or "")
         seller = (m.group(1).strip() if m else None) or src["name"]
+    elif re.search(r"\[image: (\S+)\]", lot["description"] or ""):   # photo given by hand
+        image = re.search(r"\[image: (\S+)\]", lot["description"]).group(1)
     else:
         try:
             image = make_adapter(src, ctx.fetcher).detail_image(lot["url"])
@@ -690,10 +692,15 @@ def add_url(settings: Settings, db: DB, url: str, given: dict | None = None) -> 
         page.title = page.title or given.get("title")
         page.description = page.description or given.get("description")
         page.price = page.price or given.get("price")
+        if given.get("image") and "[image:" not in (page.description or ""):
+            page.description = (page.description or "") + f"\n[image: {given['image']}]"
+        if given.get("closes_at") and not page.closes_at:
+            from datetime import datetime as _dt
+            page.closes_at = _dt.fromisoformat(given["closes_at"])
     if not (page.title or page.description):
         return f"could not read {url}"
     lot_obj = Lot(external_id="url-" + normalize_url(url)[-60:], url=url, title=page.title,
-                  description=page.description, price=page.price)
+                  description=page.description, price=page.price, closes_at=page.closes_at)
     row = db.upsert_lot(src["id"], None, lot_obj, text_hash(lot_obj.title, lot_obj.description))
     lot = db.lot(row["id"])
     listing = "\n".join(x for x in (lot["title"], lot["description"], f"Seller: {src['name']}") if x)
