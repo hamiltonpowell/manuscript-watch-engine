@@ -9,22 +9,10 @@ var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function
 <meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>(()=>{class RocketLazyLoadScripts{constructor(){this.v="2.0.5",this.userEvents=["keydown","keyup","mousedown","mouseup","mousemove","mouseover","mouseout","touchmove","touchstart","touchend","touchcancel","wheel","click","dblclick","input"],this.attributeEvents=["onblur","onclick","oncontextmenu","ondblclick","onfocus","onmousedown","onmouseenter","onmouseleave","onmousemove","onmouseout","onmouseover","onmouseup","onmousewheel","onscroll","onsubmit"]}async t(){this.i(),this.o(),/iP(ad|hone)/.test(navigator.userAgent)&&this.h(),this.u(),this.l(this),this.m(),this.k(this),this.p(this),this._(),await Promise.all([this.R(),this.L()]),this.lastBreath=Date.now(),this.S(this),this.P(),this.D(),this.O(),this.M(),await this.C(this.delayedScripts.normal),await this.C(this.delayedScripts.defer),await this.C(this.delayedScripts.async),await this.T(),await this.F(),await this.j(),await this.A(),window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this.everythingLoaded=!0,this.lastTouchEnd&&await new Promise(t=>setTimeout(t,500-Date.now()+this.lastTouchEnd)),this.I(),this.H(),this.U(),this.W()}i(){this.CSPIssue=sessionStorage.getItem("rocketCSPIssue"),document.addEventListener("securitypolicyviolation",t=>{this.CSPIssue||"script-src-elem"!==t.violatedDirective||"data"!==t.blockedURI||(this.CSPIssue=!0,sessionStorage.setItem("rocketCSPIssue",!0))},{isRocket:!0})}o(){window.addEventListener("pageshow",t=>{this.persisted=t.persisted,this.realWindowLoadedFired=!0},{isRocket:!0}),window.addEventListener("pagehide",()=>{this.onFirstUserAction=null},{isRocket:!0})}h(){let t;function e(e){t=e}window.addEventListener("touchstart",e,{isRocket:!0}),window.addEventListener("touchend",function i(o){o.changedTouches[0]&&t.changedTouches[0]&&Math.abs(o.changedTouches[0].pageX-t.changedTouches[0].pageX)<10&&Math.abs(o.changedTouches[0].pageY-t.changedTouches[0].pageY)<10&&o.timeStamp-t.timeStamp<200&&(window.removeEventListener("touchstart",e,{isRocket:!0}),window.removeEventListener("touchend",i,{isRocket:!0}),"INPUT"===o.target.tagName&&"text"===o.target.type||(o.target.dispatchEvent(new TouchEvent("touchend",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new MouseEvent("mouseover",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new PointerEvent("click",{target:o.target,bubbles:!0,cancelable:!0,detail:1,clientX:o.changedTouches[0].clientX,clientY:o.changedTouches[0].clientY})),event.preventDefault()))},{isRocket:!0})}q(t){this.userActionTriggered||("mousemove"!==t.type||this.firstMousemoveIgnored?"keyup"===t.type||"mouseover"===t.type||"mouseout"===t.type||(this.userActionTriggered=!0,this.onFirstUserAction&&this.onFirstUserAction()):this.firstMousemoveIgnored=!0),"click"===t.type&&t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),"touchstart"===this.lastEvent&&"touchend"===t.type&&(this.lastTouchEnd=Date.now()),"click"===t.type&&(this.lastTouchEnd=0),this.lastEvent=t.type,t.composedPath&&t.composedPath()[0].getRootNode()instanceof ShadowRoot&&(t.rocketTarget=t.composedPath()[0]),this.savedUserEvents.push(t)}u(){this.savedUserEvents=[],this.userEventHandler=this.q.bind(this),this.userEvents.forEach(t=>window.addEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.addEventListener("visibilitychange",this.userEventHandler,{isRocket:!0})}U(){this.userEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.removeEventListener("visibilitychange",this.userEventHandler,{isRocket:!0}),this.savedUserEvents.forEach(t=>{(t.rocketTarget||t.target).dispatchEvent(new window[t.constructor.name](t.type,t))})}m(){const t="return false",e=Array.from(this.attributeEvents,t=>"data-rocket-"+t),i="["+this.attributeEvents.join("],[")+"]",o="[data-rocket-"+this.attributeEvents.join("],[data-rocket-")+"]",s=(e,i,o)=>{o&&o!==t&&(e.setAttribute("data-rocket-"+i,o),e["rocket"+i]=new Function("event",o),e.setAttribute(i,t))};new MutationObserver(t=>{for(const n of t)"attributes"===n.type&&(n.attributeName.startsWith("data-rocket-")||this.everythingLoaded?n.attributeName.startsWith("data-rocket-")&&this.everythingLoaded&&this.N(n.target,n.attributeName.substring(12)):s(n.target,n.attributeName,n.target.getAttribute(n.attributeName))),"childList"===n.type&&n.addedNodes.forEach(t=>{if(t.nodeType===Node.ELEMENT_NODE)if(this.everythingLoaded)for(const i of[t,...t.querySelectorAll(o)])for(const t of i.getAttributeNames())e.includes(t)&&this.N(i,t.substring(12));else for(const e of[t,...t.querySelectorAll(i)])for(const t of e.getAttributeNames())this.attributeEvents.includes(t)&&s(e,t,e.getAttribute(t))})}).observe(document,{subtree:!0,childList:!0,attributeFilter:[...this.attributeEvents,...e]})}I(){this.attributeEvents.forEach(t=>{document.querySelectorAll("[data-rocket-"+t+"]").forEach(e=>{this.N(e,t)})})}N(t,e){const i=t.getAttribute("data-rocket-"+e);i&&(t.setAttribute(e,i),t.removeAttribute("data-rocket-"+e))}k(t){Object.defineProperty(HTMLElement.prototype,"onclick",{get(){return this.rocketonclick||null},set(e){this.rocketonclick=e,this.setAttribute(t.everythingLoaded?"onclick":"data-rocket-onclick","this.rocketonclick(event)")}})}S(t){function e(e,i){let o=e[i];e[i]=null,Object.defineProperty(e,i,{get:()=>o,set(s){t.everythingLoaded?o=s:e["rocket"+i]=o=s}})}e(document,"onreadystatechange"),e(window,"onload"),e(window,"onpageshow");try{Object.defineProperty(document,"readyState",{get:()=>t.rocketReadyState,set(e){t.rocketReadyState=e},configurable:!0}),document.readyState="loading"}catch(t){console.log("WPRocket DJE readyState conflict, bypassing")}}l(t){this.originalAddEventListener=EventTarget.prototype.addEventListener,this.originalRemoveEventListener=EventTarget.prototype.removeEventListener,this.savedEventListeners=[],EventTarget.prototype.addEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalAddEventListener.call(this,e,i,o):(t.savedEventListeners.push({target:this,remove:!1,type:e,func:i,options:o}),"mouseenter"!==e&&"mouseleave"!==e||t.originalAddEventListener.call(this,e,t.savedUserEvents.push,o))},EventTarget.prototype.removeEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalRemoveEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!0,type:e,func:i,options:o})}}J(t,e){this.savedEventListeners=this.savedEventListeners.filter(i=>{let o=i.type,s=i.target||window;return e!==o||t!==s||(this.B(o,s)&&(i.type="rocket-"+o),this.$(i),!1)})}H(){EventTarget.prototype.addEventListener=this.originalAddEventListener,EventTarget.prototype.removeEventListener=this.originalRemoveEventListener,this.savedEventListeners.forEach(t=>this.$(t))}$(t){t.remove?this.originalRemoveEventListener.call(t.target,t.type,t.func,t.options):this.originalAddEventListener.call(t.target,t.type,t.func,t.options)}p(t){let e;function i(e){return t.everythingLoaded?e:e.split(" ").map(t=>"load"===t||t.startsWith("load.")?"rocket-jquery-load":t).join(" ")}function o(o){function s(e){const s=o.fn[e];o.fn[e]=o.fn.init.prototype[e]=function(){return this[0]===window&&t.userActionTriggered&&("string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=i(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(t=>{const e=arguments[0][t];delete arguments[0][t],arguments[0][i(t)]=e})),s.apply(this,arguments),this}}if(o&&o.fn&&!t.allJQueries.includes(o)){const e={DOMContentLoaded:[],"rocket-DOMContentLoaded":[]};for(const t in e)document.addEventListener(t,()=>{e[t].forEach(t=>t())},{isRocket:!0});o.fn.ready=o.fn.init.prototype.ready=function(i){function s(){parseInt(o.fn.jquery)>2?setTimeout(()=>i.bind(document)(o)):i.bind(document)(o)}return"function"==typeof i&&(t.realDomReadyFired?!t.userActionTriggered||t.fauxDomReadyFired?s():e["rocket-DOMContentLoaded"].push(s):e.DOMContentLoaded.push(s)),this},s("on"),s("one"),s("off"),t.allJQueries.push(o)}e=o}t.allJQueries=[],o(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){o(t)}})}P(){const t=new Map;document.write=document.writeln=function(e){const i=document.currentScript,o=document.createRange(),s=i.parentElement;let n=t.get(i);void 0===n&&(n=i.nextSibling,t.set(i,n));const c=document.createDocumentFragment();o.setStart(c,0),c.appendChild(o.createContextualFragment(e)),s.insertBefore(c,n)}}async R(){return new Promise(t=>{this.userActionTriggered?t():this.onFirstUserAction=t})}async L(){return new Promise(t=>{document.addEventListener("DOMContentLoaded",()=>{this.realDomReadyFired=!0,t()},{isRocket:!0})})}async j(){return this.realWindowLoadedFired?Promise.resolve():new Promise(t=>{window.addEventListener("load",t,{isRocket:!0})})}M(){this.pendingScripts=[];this.scriptsMutationObserver=new MutationObserver(t=>{for(const e of t)e.addedNodes.forEach(t=>{"SCRIPT"!==t.tagName||!t.src||t.noModule||t.isWPRocket||this.pendingScripts.push({script:t,promise:new Promise(e=>{const i=()=>{const i=this.pendingScripts.findIndex(e=>e.script===t);i>=0&&this.pendingScripts.splice(i,1),e()};t.addEventListener("load",i,{isRocket:!0}),t.addEventListener("error",i,{isRocket:!0}),setTimeout(i,1e3)})})})}),this.scriptsMutationObserver.observe(document,{childList:!0,subtree:!0})}async F(){await this.X(),this.pendingScripts.length?(await this.pendingScripts[0].promise,await this.F()):this.scriptsMutationObserver.disconnect()}D(){this.delayedScripts={normal:[],async:[],defer:[]},document.querySelectorAll("script[type$=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _(){await this.L();let t=[];document.querySelectorAll("script[type$=rocketlazyloadscript][data-rocket-src]").forEach(e=>{let i=e.getAttribute("data-rocket-src");if(i&&!i.startsWith("data:")){i.startsWith("//")&&(i=location.protocol+i);try{const o=new URL(i).origin;o!==location.origin&&t.push({src:o,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}catch(t){}}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this.Y(t,"preconnect")}async G(t){if(await this.K(),!0!==t.noModule||!("noModule"in HTMLScriptElement.prototype))return new Promise(e=>{let i;function o(){(i||t).setAttribute("data-rocket-status","executed"),e()}try{if(navigator.userAgent.includes("Firefox/")||""===navigator.vendor||this.CSPIssue)i=document.createElement("script"),[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),i.setAttribute(e,t.nodeValue))}),t.text&&(i.text=t.text),t.nonce&&(i.nonce=t.nonce),i.hasAttribute("src")?(i.addEventListener("load",o,{isRocket:!0}),i.addEventListener("error",()=>{i.setAttribute("data-rocket-status","failed-network"),e()},{isRocket:!0}),setTimeout(()=>{i.isConnected||e()},1)):(i.text=t.text,o()),i.isWPRocket=!0,t.parentNode.replaceChild(i,t);else{const i=t.getAttribute("data-rocket-type"),s=t.getAttribute("data-rocket-src");i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",o,{isRocket:!0}),t.addEventListener("error",i=>{this.CSPIssue&&i.target.src.startsWith("data:")?(console.log("WPRocket: CSP fallback activated"),t.removeAttribute("src"),this.G(t).then(e)):(t.setAttribute("data-rocket-status","failed-network"),e())},{isRocket:!0}),s?(t.fetchPriority="high",t.removeAttribute("data-rocket-src"),t.src=s):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}}catch(i){t.setAttribute("data-rocket-status","failed-transform"),e()}});t.setAttribute("data-rocket-status","skipped")}async C(t){const e=t.shift();return e?(e.isConnected&&await this.G(e),this.C(t)):Promise.resolve()}O(){this.Y([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}Y(t,e){this.trash=this.trash||[];let i=!0;var o=document.createDocumentFragment();t.forEach(t=>{const s=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(s&&!s.startsWith("data:")){const n=document.createElement("link");n.href=s,n.rel=e,"preconnect"!==e&&(n.as="script",n.fetchPriority=i?"high":"low"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),t.nonce&&(n.nonce=t.nonce),o.appendChild(n),this.trash.push(n),i=!1}}),document.head.appendChild(o)}W(){this.trash.forEach(t=>t.remove())}async T(){try{document.readyState="interactive"}catch(t){}this.fauxDomReadyFired=!0;try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(document,"DOMContentLoaded"),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this.K(),this.J(window,"DOMContentLoaded"),window.dispatchEvent(new Event("rocket-DOMContentLoaded"))}catch(t){console.error(t)}}async A(){try{document.readyState="complete"}catch(t){}try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(window,"load"),window.dispatchEvent(new Event("rocket-load")),await this.K(),window.rocketonload&&window.rocketonload(),await this.K(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this.K(),this.J(window,"pageshow");const t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this.K(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}catch(t){console.error(t)}}async K(){Date.now()-this.lastBreath>45&&(await this.X(),this.lastBreath=Date.now())}async X(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}B(t,e=window){return e===document&&"readystatechange"===t||(e===document&&"DOMContentLoaded"===t||(e===window&&"DOMContentLoaded"===t||(e===window&&"load"===t||e===window&&"pageshow"===t)))}static run(){(new RocketLazyLoadScripts).t()}}RocketLazyLoadScripts.run()})();
 </script>
 	
-	<title>Contact Us </title>
-<link data-rocket-prefetch href="https://scripts.clarity.ms" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://connect.facebook.net" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://www.clarity.ms" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://bat.bing.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://static.hotjar.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://www.google-analytics.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://www.gstatic.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://www.googletagmanager.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://cdn.userway.org" rel="dns-prefetch">
+	<title>Historical Autograph and Document Dealer | The Raab Collection </title>
 <link data-rocket-prefetch href="https://cdn.raabcollection.com" rel="dns-prefetch">
 <link data-rocket-prefetch href="https://cdnjs.cloudflare.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://cdn-cookieyes.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://script.hotjar.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://www.google.com" rel="dns-prefetch">
-<link data-rocket-prefetch href="https://raab-ai-ce558c6cb676.herokuapp.com" rel="dns-prefetch"><link rel="preload" data-rocket-preload as="image" href="https://www.raabcollection.com/wp-content/themes/raab/assets/img/mega-menu/logo-2026.svg" fetchpriority="high">
+<link data-rocket-prefetch href="https://raab-ai-ce558c6cb676.herokuapp.com" rel="dns-prefetch"><link rel="preload" data-rocket-preload as="image" href="https://cdn.raabcollection.com/wp-content/uploads/20261210184015/new-homepage-78.jpg" fetchpriority="high">
 
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimal-ui">
 	<meta name="theme-color" content="#212121">
@@ -52,19 +40,17 @@ var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function
 <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
 
 	<!-- This site is optimized with the Yoast SEO plugin v28.3 - https://yoast.com/product/yoast-seo-wordpress/ -->
-	<meta name="description" content="Contact us to buy, sell, arrange an appraisal, order a catalog, or inquire about our other services. Annual subscriptions are $300." />
-	<link rel="canonical" href="https://www.raabcollection.com/contact-us" />
+	<link rel="canonical" href="https://www.raabcollection.com/" />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:type" content="article" />
-	<meta property="og:title" content="Contact Us" />
-	<meta property="og:description" content="Contact us to buy, sell, arrange an appraisal, order a catalog, or inquire about our other services. Annual subscriptions are $300." />
-	<meta property="og:url" content="https://www.raabcollection.com/contact-us" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Historical Autograph and Document Dealer | The Raab Collection" />
+	<meta property="og:url" content="https://www.raabcollection.com/" />
 	<meta property="og:site_name" content="The Raab Collection" />
 	<meta property="article:publisher" content="https://www.facebook.com/RaabCollection/" />
-	<meta property="article:modified_time" content="2025-06-09T16:19:44+00:00" />
+	<meta property="article:modified_time" content="2026-12-10T23:44:46+00:00" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:site" content="@raabcollection" />
-	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.raabcollection.com\/contact-us","url":"https:\/\/www.raabcollection.com\/contact-us","name":"Contact Us","isPartOf":{"@id":"https:\/\/www.raabcollection.com\/#website"},"datePublished":"2016-05-03T12:02:08+00:00","dateModified":"2025-06-09T16:19:44+00:00","description":"Contact us to buy, sell, arrange an appraisal, order a catalog, or inquire about our other services. Annual subscriptions are $300.","breadcrumb":{"@id":"https:\/\/www.raabcollection.com\/contact-us#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.raabcollection.com\/contact-us"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.raabcollection.com\/contact-us#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.raabcollection.com\/"},{"@type":"ListItem","position":2,"name":"Contact Us"}]},{"@type":"WebSite","@id":"https:\/\/www.raabcollection.com\/#website","url":"https:\/\/www.raabcollection.com\/","name":"The Raab Collection","description":"","publisher":{"@id":"https:\/\/www.raabcollection.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.raabcollection.com\/search\/site\/{search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.raabcollection.com\/#organization","name":"The Raab Collection","url":"https:\/\/www.raabcollection.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.raabcollection.com\/#\/schema\/logo\/image\/","url":"https:\/\/raab-collection-uploads.storage.googleapis.com\/wp-content\/uploads\/20231204221001\/notification-footer-logo2x.png","contentUrl":"https:\/\/raab-collection-uploads.storage.googleapis.com\/wp-content\/uploads\/20231204221001\/notification-footer-logo2x.png","width":218,"height":204,"caption":"The Raab Collection"},"image":{"@id":"https:\/\/www.raabcollection.com\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/RaabCollection\/","https:\/\/x.com\/raabcollection","https:\/\/www.instagram.com\/raabcollection\/","https:\/\/www.youtube.com\/@Raabcollection"]}]}</script>
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.raabcollection.com\/","url":"https:\/\/www.raabcollection.com\/","name":"Historical Autograph and Document Dealer | The Raab Collection","isPartOf":{"@id":"https:\/\/www.raabcollection.com\/#website"},"about":{"@id":"https:\/\/www.raabcollection.com\/#organization"},"datePublished":"2024-01-26T18:41:06+00:00","dateModified":"2026-12-10T23:44:46+00:00","breadcrumb":{"@id":"https:\/\/www.raabcollection.com\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.raabcollection.com\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.raabcollection.com\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"}]},{"@type":"WebSite","@id":"https:\/\/www.raabcollection.com\/#website","url":"https:\/\/www.raabcollection.com\/","name":"The Raab Collection","description":"","publisher":{"@id":"https:\/\/www.raabcollection.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.raabcollection.com\/search\/site\/{search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.raabcollection.com\/#organization","name":"The Raab Collection","url":"https:\/\/www.raabcollection.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.raabcollection.com\/#\/schema\/logo\/image\/","url":"https:\/\/raab-collection-uploads.storage.googleapis.com\/wp-content\/uploads\/20231204221001\/notification-footer-logo2x.png","contentUrl":"https:\/\/raab-collection-uploads.storage.googleapis.com\/wp-content\/uploads\/20231204221001\/notification-footer-logo2x.png","width":218,"height":204,"caption":"The Raab Collection"},"image":{"@id":"https:\/\/www.raabcollection.com\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/RaabCollection\/","https:\/\/x.com\/raabcollection","https:\/\/www.instagram.com\/raabcollection\/","https:\/\/www.youtube.com\/@Raabcollection"]}]}</script>
 	<!-- / Yoast SEO plugin. -->
 
 
@@ -160,7 +146,7 @@ var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file
 </script>
 <script type="text/rocketlazyloadscript" data-rocket-type="text/javascript" defer='defer' data-rocket-src="https://www.raabcollection.com/wp-content/plugins/gravityforms/js/gravityforms.min.js" id="gform_gravityforms-js"></script>
 <script type="text/rocketlazyloadscript" data-rocket-type="text/javascript" defer='defer' data-rocket-src="https://www.raabcollection.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js" id="gform_gravityforms_utils-js"></script>
-<!-- site-navigation-element Schema optimized by Schema Pro --><script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Buy","url":"https:\/\/www.raabcollection.com\/buy"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Sell","url":"https:\/\/www.raabcollection.com\/selling"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Learn","url":"https:\/\/www.raabcollection.com\/learning"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Stories","url":"https:\/\/www.raabcollection.com\/about\/stories"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Press","url":"https:\/\/www.raabcollection.com\/about\/in-the-news"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"About Us","url":"https:\/\/www.raabcollection.com\/about-old"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Contact","url":"https:\/\/www.raabcollection.com\/contact-us"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"The Hunt for History","url":"https:\/\/www.raabcollection.com\/the-hunt-for-history"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Sign Up","url":"#"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Search","url":"https:\/\/www.raabcollection.com\/search\/site"}]}</script><!-- / site-navigation-element Schema optimized by Schema Pro --><!-- contact-page Schema optimized by Schema Pro --><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"ContactPage","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/www.raabcollection.com\/contact-us"},"headline":"Contact Us","description":"","publisher":{"@type":"organization","name":"The Raab Collection","url":"https:\/\/www.raabcollection.com","logo":{"@type":"ImageObject","url":"https:\/\/cdn.raabcollection.com\/wp-content\/uploads\/20231204103923\/8371623_300x300-60x60.jpeg","width":60,"height":60}}}</script><!-- / contact-page Schema optimized by Schema Pro -->	<noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
+<!-- organization Schema optimized by Schema Pro --><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Organization","name":"The Raab Collection","url":"https:\/\/www.raabcollection.com","logo":{"@type":"ImageObject","url":"https:\/\/cdn.raabcollection.com\/wp-content\/uploads\/20231204103923\/8371623_300x300.jpeg","width":300,"height":300},"sameAs":["https:\/\/www.facebook.com\/RaabCollection","https:\/\/www.instagram.com\/raabcollection\/","https:\/\/www.youtube.com\/@Raabcollection","https:\/\/twitter.com\/raabcollection"]}</script><!-- / organization Schema optimized by Schema Pro --><!-- site-navigation-element Schema optimized by Schema Pro --><script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Buy","url":"https:\/\/www.raabcollection.com\/buy"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Sell","url":"https:\/\/www.raabcollection.com\/selling"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Learn","url":"https:\/\/www.raabcollection.com\/learning"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Stories","url":"https:\/\/www.raabcollection.com\/about\/stories"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Press","url":"https:\/\/www.raabcollection.com\/about\/in-the-news"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"About Us","url":"https:\/\/www.raabcollection.com\/about-old"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Contact","url":"https:\/\/www.raabcollection.com\/contact-us"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"The Hunt for History","url":"https:\/\/www.raabcollection.com\/the-hunt-for-history"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Sign Up","url":"#"},{"@context":"https:\/\/schema.org","@type":"SiteNavigationElement","id":"site-navigation","name":"Search","url":"https:\/\/www.raabcollection.com\/search\/site"}]}</script><!-- / site-navigation-element Schema optimized by Schema Pro --><link rel="preload" href="https://cdn.raabcollection.com/wp-content/uploads/20261210184015/new-homepage-78.jpg" as="image"><link rel="preload" href="https://cdn.raabcollection.com/wp-content/uploads/20261210184418/new-homepage-80.jpg" as="image"><link rel="preload" href="https://cdn.raabcollection.com/wp-content/uploads/20261113144431/new-homepage-76.jpg" as="image"><link rel="preload" href="https://cdn.raabcollection.com/wp-content/uploads/20261123142521/new-homepage-77.jpg" as="image">	<noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
 				<style id="wpsp-style-frontend"></style>
 			<link rel="icon" href="https://cdn.raabcollection.com/wp-content/uploads/20231204192110/cropped-raabFavicon-32x32.png" sizes="32x32" />
 <link rel="icon" href="https://cdn.raabcollection.com/wp-content/uploads/20231204192110/cropped-raabFavicon-192x192.png" sizes="192x192" />
@@ -207,9 +193,9 @@ var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file
 		}
 	</style>
 
-<meta name="generator" content="WP Rocket 3.24.3" data-wpr-features="wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_preconnect_external_domains wpr_oci wpr_minify_css wpr_desktop wpr_insights" /></head>
+<style id="rocket-lazyrender-inline-css">[data-wpr-lazyrender] {content-visibility: auto;}</style><meta name="generator" content="WP Rocket 3.24.3" data-wpr-features="wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_preconnect_external_domains wpr_automatic_lazy_rendering wpr_oci wpr_minify_css wpr_desktop wpr_insights" /></head>
 
-<body id="page-contact-us" class="wp-singular page-template-default page page-id-27 wp-theme-raab theme-raab woocommerce-no-js wp-schema-pro-2.12.0">
+<body id="page-home" class="home wp-singular page-template page-template-tpl-builder page-template-tpl-builder-php page page-id-29862 wp-theme-raab theme-raab woocommerce-no-js wp-schema-pro-2.12.0">
 <a class="a11y-skip-link" href="#main">Skip to content</a>
 	<!-- Google Tag Manager -->
 	<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-NGDFS8&gtm_auth=ybZf6DbzBXYXLyq1REWSYg&gtm_preview=env-2&gtm_cookies_win=x" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -4420,86 +4406,836 @@ var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file
 
     
 	<div  id="smooth-wrap" class="m-scene is-default">
-<main  id="main" class="m-page scene_element scene_element--fadein" data-page="page-contact-us" role="main">
+<main  id="main" class="bootstrap-scoped overflow-visible">
+        <h1 class="visually-hidden a11y-visually-hidden">The Raab Collection</h1>
+    
+    <div  class="container-fluid px-0 tif-block tif-banner-large z-0">
+    <div class="row g-0">
+        <div class="inner col-12" id="banner_large_6b2960b574535">
+            <div class="row g-0">
+                <div class="slider-wrapper col-12">
+                    <div class="swiper">
+                        <div class="swiper-wrapper">
 
-  <section  id="aspot" class="page-header bg--dark has--border has--padding t-c">
-    <div  class="inner">
-      <div class="container">
-        <div class="row">
+                                                        <div class="swiper-slide">
+                                <div class="bg-wrapper h-100 d-flex align-items-end">
+                                                                        <img fetchpriority="high" src="https://cdn.raabcollection.com/wp-content/uploads/20261210184015/new-homepage-78.jpg" alt="" class=" img-fluid w-100 h-100 object-fit-cover">
+                                    
+                                    
+                                    
+                                    <div class="content-wrapper tif-pt-100 tif-pt-md-0 w-100 rellax" data-rellax-speed="4.5">
+                                        <div class="row g-0">
+                                                                                        <div class="title-wrapper col-12">
+                                                <h2 class="tif-h1 mb-0 tif-white-color">Amelia Earhart on Prejudice Against Women</h2>
+                                            </div>
+                                            
+                                                                                        <hr class="w-100">
 
-          <div class="col-md-8 col-md-offset-2 col-title">
-                        <h1 class="page-title">Contact Us</h1>
-                                    <hr class="diamonds">
-            <p>Contact us to buy, sell, order a catalog, or inquire about our other services. Annual subscriptions are $300.</p>
-                        <a href="#" data-scroll="next"><i class="_dgicon-arrowlong-down"></i></a>
-          </div>
+                                            <div class="control-wrapper col-12">
+                                                <div class="row">
+                                                                                                        <div class="button-wrapper order-2 order-lg-1 col-12 col-lg-auto">
+                                                        <a href="https://www.raabcollection.com/american-history-autographs/earhart-discrimination-against-women" target="" class="tif-btn tif-btn-delta">Unpublished, never before offered for sale</a>
+                                                    </div>
+                                                    
+                                                    <div class="subtitle-wrapper order-1 order-lg-2 col-12 col-lg">
+                                                                                                                <h4 class="tif-h4 tif-white-color mb-0" role="none">Her statement on the obstacles for and discrimination against women: “They must do things better than men in order to receive the same compensation”</h4>
+                                                        
+                                                                                                                <a href="https://www.raabcollection.com/american-history-autographs/earhart-discrimination-against-women" target="" class="d-inline-block tif-btn tif-btn-alpha inverted">Learn More</a>
+                                                                                                            </div>
 
-        </div>
-      </div>
-    </div>
-  </section>
+                                                    <div class="spacer d-none d-lg-block order-3 col-3 col-xl-2"></div>
+                                                </div>
+                                            </div>
+                                                                                        
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="swiper-slide">
+                                <div class="bg-wrapper h-100 d-flex align-items-end">
+                                                                        <img src="https://cdn.raabcollection.com/wp-content/uploads/20261210184418/new-homepage-80.jpg" alt="" class=" img-fluid w-100 h-100 object-fit-cover">
+                                    
+                                    
+                                    
+                                    <div class="content-wrapper tif-pt-100 tif-pt-md-0 w-100 rellax" data-rellax-speed="4.5">
+                                        <div class="row g-0">
+                                                                                        <div class="title-wrapper col-12">
+                                                <h2 class="tif-h1 mb-0 tif-white-color">From the Library of French Nobility</h2>
+                                            </div>
+                                            
+                                                                                        <hr class="w-100">
 
-  <section  class="page-content bg--light">
-    <div class="container">
-      <div class="row">
+                                            <div class="control-wrapper col-12">
+                                                <div class="row">
+                                                                                                        <div class="button-wrapper order-2 order-lg-1 col-12 col-lg-auto">
+                                                        <a href="https://www.raabcollection.com/medieval-manuscripts/meliacin-girart-deamiens" target="" class="tif-btn tif-btn-delta">A remarkable survival </a>
+                                                    </div>
+                                                    
+                                                    <div class="subtitle-wrapper order-1 order-lg-2 col-12 col-lg">
+                                                                                                                <h4 class="tif-h4 tif-white-color mb-0" role="none">A surviving piece of a great 13th-century tale of a flying horse ride over medieval castles and vineyards: “Meliacin"</h4>
+                                                        
+                                                                                                                <a href="https://www.raabcollection.com/medieval-manuscripts/meliacin-girart-deamiens" target="" class="d-inline-block tif-btn tif-btn-alpha inverted">Learn More</a>
+                                                                                                            </div>
 
-        <div class="col-sm-8 clear">
-      		
-                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_2' ><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_2' id='gform_2'  action='/contact-us' data-formid='2' novalidate>
-                        <div class='gform-body gform_body'><ul id='gform_fields_2' class='gform_fields top_label form_sublabel_below description_below validation_below'><li id="field_2_23" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_2_23'><span class='gform-field-label__text'>X/Twitter</span></label><div class='ginput_container'><input name='input_23' id='input_2_23' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_2_23'>This field is for validation purposes and should be left unchanged.</div></li><li id="field_2_1" class="gfield gfield--type-text gfield--input-type-text gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_2_1'><span class='gform-field-label__text'>Name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_1' id='input_2_1' type='text' value='' class='medium'     aria-required="true" aria-invalid="false"  autocomplete="name" /></div></li><li id="field_2_2" class="gfield gfield--type-phone gfield--input-type-phone gfield--phone-format-standard gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_2_2'><span class='gform-field-label__text'>Phone</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_phone'><input name='input_2' id='input_2_2' type='tel' value='' class='medium'  placeholder='(999) 999-9999' aria-required="true" aria-invalid="false"  autocomplete="tel" data-mask="(999) 999-9999" /></div></li><li id="field_2_3" class="gfield gfield--type-email gfield--input-type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_2_3'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
-                            <input name='input_3' id='input_2_3' type='email' value='' class='medium'    aria-required="true" aria-invalid="false"  autocomplete="email"/>
-                        </div></li><li id="field_2_4" class="gfield gfield--type-textarea gfield--input-type-textarea gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_2_4'><span class='gform-field-label__text'>How can we help you?</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_textarea' data-text-counter-max='1000' data-text-counter-template='{current} of {max} max characters'><textarea name='input_4' id='input_2_4' class='textarea medium'   maxlength='1000'  aria-required="true" aria-invalid="false"   rows='10' cols='50'></textarea></div></li><li id="field_2_10" class="gfield gfield--type-html gfield--input-type-html gfield_html gfield_html_formatted gfield_no_follows_desc field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label>How we use your information</label>
-<div class="ginput_container gfield_description">
-  <p>The information you supply helps us give you the best service we can.
-  <br>Find out more on our <a href="/privacy-policy" target="_blank">Privacy Policy</a> page.</p>   
-</div></li><li id="field_2_11" class="gfield gfield--type-hidden gfield--input-type-hidden gform_hidden field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_11' id='input_2_11' type='hidden' class='gform_hidden'  aria-invalid="false" value='' /></div></li><li id="field_2_12" class="gfield gfield--type-hidden gfield--input-type-hidden gform_hidden field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_12' id='input_2_12' type='hidden' class='gform_hidden'  aria-invalid="false" value='' /></div></li><li id="field_2_17" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_17' id='input_2_17' type='hidden' class='gform_hidden'  aria-invalid="false" value='' /></div></li><li id="field_2_18" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_18' id='input_2_18' type='hidden' class='gform_hidden'  aria-invalid="false" value='' /></div></li><li id="field_2_22" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_22' id='input_2_22' type='hidden' class='gform_hidden'  aria-invalid="false" value='' /></div></li><li id="field_2_21" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_21' id='input_2_21' type='hidden' class='gform_hidden'  aria-invalid="false" value='' /></div></li><li id="field_2_19" class="gfield gfield--type-hidden gfield--input-type-hidden gfield--width-full gform_hidden field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><div class='ginput_container ginput_container_text'><input name='input_19' id='input_2_19' type='hidden' class='gform_hidden'  aria-invalid="false" value='' /></div></li><li id="field_2_13" class="gfield gfield--type-captcha gfield--input-type-captcha gfield--captcha-invisible gfield--width-full field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"  ><div id='input_2_13' class='ginput_container ginput_recaptcha' data-sitekey='6LcuVl4oAAAAADnUraK2jXzXiq_lRt-NnC2lQyHK'  data-theme='light' data-tabindex='-1' data-size='invisible' data-badge='bottomright'></div></li></ul></div>
-        <div class='gform-footer gform_footer top_label'> <button type="submit" id="gform_submit_button_2" class="btn--submit icon-change nosmooth"><span>Submit</span> <i class="_dgicon-arrow-right"></i></button> <input type='hidden' name='gform_ajax' value='form_id=2&amp;title=&amp;description=&amp;tabindex=0&amp;theme=legacy&amp;styles=[]&amp;hash=186a34a18ec55d3f9a818a644c9aca38' />
-            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_2' value='iframe' />
-            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_2' id='gform_theme_2' value='legacy' />
-            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_2' id='gform_style_settings_2' value='[]' />
-            <input type='hidden' class='gform_hidden' name='is_submit_2' value='1' />
-            <input type='hidden' class='gform_hidden' name='gform_submit' value='2' />
-            
-            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='MLKtEtaV5ZPHtJA2XIdHwlATa3rG32vfPMwa+4+0cJ4Kn+55JXULevM0Nt14pow/XzShh8LgV7Pb5iZ5L1dm0TZ+LPOc5f+evMUW1e5Lo5DR9AI=' />
-            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
-            <input type='hidden' class='gform_hidden' name='state_2' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjMzZGJhZmM5OGQ2ZmQzNWRjODIxMWM4MDU2NDg1ZGQ1XCIsXCJhNzAzYWRiMmQwNTFhODUyY2JlOTBhNDU1MWRiMWJiY1wiLFwiZGM3ZDFhNzJlMjcyNzhmZGI1NDBlMWMwZTcwY2ZhYzhcIl0sXCJnZm9ybV90aGVtZVwiOlwiYzZkODQ5MjJlYjNmNTUzOTdkNGNlZTQ1NTdmOTVkMTNcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJiNjFjNmM0YjgxZWUzNmNmMTBlZDA1MGI3NTM5NWQxMFwiLFwiZm9ybV9pZFwiOlwiNTU1MTQyZTA3NDBiMTJiMWQ3OTBmNWZhMzBjYjNlYmRcIixcInVybFwiOlwiYmY5MDYxMDIwYzU0NmM2YzliNDJjYzFmOTQ0N2NhNDFcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiNTQ3ZDFiMDc4MDNmNDI3MTg1MDY2NjI2NWUwNzEwNjdcIn0iLCJkZGM1Y2EwMTgyZjc5ODUzZmE2MDIyMWNjMzRhM2Q3ZCIsMTc5Nzg3NDYzOV0=' />
-            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_2' id='gform_target_page_number_2' value='0' />
-            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_2' id='gform_source_page_number_2' value='1' />
-            <input type='hidden' name='gform_field_values' value='' />
-            
-        </div>
-                        </form>
+                                                    <div class="spacer d-none d-lg-block order-3 col-3 col-xl-2"></div>
+                                                </div>
+                                            </div>
+                                                                                        
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="swiper-slide">
+                                <div class="bg-wrapper h-100 d-flex align-items-end">
+                                                                        <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class=" img-fluid w-100 h-100 object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261113144431/new-homepage-76.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261113144431/new-homepage-76.jpg" alt="" class=" img-fluid w-100 h-100 object-fit-cover"></noscript>
+                                    
+                                    
+                                    
+                                    <div class="content-wrapper tif-pt-100 tif-pt-md-0 w-100 rellax" data-rellax-speed="4.5">
+                                        <div class="row g-0">
+                                                                                        <div class="title-wrapper col-12">
+                                                <h2 class="tif-h1 mb-0 tif-white-color">The Lincoln-Douglas Debates</h2>
+                                            </div>
+                                            
+                                                                                        <hr class="w-100">
+
+                                            <div class="control-wrapper col-12">
+                                                <div class="row">
+                                                                                                        <div class="button-wrapper order-2 order-lg-1 col-12 col-lg-auto">
+                                                        <a href="https://www.raabcollection.com/presidential-autographs/lincoln-douglas-debates-slave-states" target="" class="tif-btn tif-btn-delta">Letters of Lincoln relating to the Lincoln-Douglas debates are very rare</a>
+                                                    </div>
+                                                    
+                                                    <div class="subtitle-wrapper order-1 order-lg-2 col-12 col-lg">
+                                                                                                                <h4 class="tif-h4 tif-white-color mb-0" role="none">Abraham Lincoln plots his debate strategy on the admission of more slave states to the Union and rebuts Douglas’s line of attack</h4>
+                                                        
+                                                                                                                <a href="https://www.raabcollection.com/presidential-autographs/lincoln-douglas-debates-slave-states" target="" class="d-inline-block tif-btn tif-btn-alpha inverted">Learn More</a>
+                                                                                                            </div>
+
+                                                    <div class="spacer d-none d-lg-block order-3 col-3 col-xl-2"></div>
+                                                </div>
+                                            </div>
+                                                                                        
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="swiper-slide">
+                                <div class="bg-wrapper h-100 d-flex align-items-end">
+                                                                        <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class=" img-fluid w-100 h-100 object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261123142521/new-homepage-77.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261123142521/new-homepage-77.jpg" alt="" class=" img-fluid w-100 h-100 object-fit-cover"></noscript>
+                                    
+                                    
+                                    
+                                    <div class="content-wrapper tif-pt-100 tif-pt-md-0 w-100 rellax" data-rellax-speed="4.5">
+                                        <div class="row g-0">
+                                                                                        <div class="title-wrapper col-12">
+                                                <h2 class="tif-h1 mb-0 tif-white-color">Raab’s Holiday Gift Guide</h2>
+                                            </div>
+                                            
+                                                                                        <hr class="w-100">
+
+                                            <div class="control-wrapper col-12">
+                                                <div class="row">
+                                                                                                        <div class="button-wrapper order-2 order-lg-1 col-12 col-lg-auto">
+                                                        <a href="https://www.raabcollection.com/blog/the-gift-of-history-raabs-holiday-gift-guide" target="" class="tif-btn tif-btn-delta">Give the gift of history</a>
+                                                    </div>
+                                                    
+                                                    <div class="subtitle-wrapper order-1 order-lg-2 col-12 col-lg">
+                                                                                                                <h4 class="tif-h4 tif-white-color mb-0" role="none">Extraordinary historical documents and autographs to inspire the collector in your life</h4>
+                                                        
+                                                                                                                <a href="https://www.raabcollection.com/blog/the-gift-of-history-raabs-holiday-gift-guide" target="" class="d-inline-block tif-btn tif-btn-alpha inverted">Learn More</a>
+                                                                                                            </div>
+
+                                                    <div class="spacer d-none d-lg-block order-3 col-3 col-xl-2"></div>
+                                                </div>
+                                            </div>
+                                                                                        
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
                         </div>
-		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_2' id='gform_ajax_frame_2' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
-		                <script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
-/* <![CDATA[ */
- gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_2').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_2');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_2').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_2').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_2').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_2').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */  }, 50 );var current_page = jQuery('#gform_source_page_number_2').val();jQuery(document).trigger('gform_page_loaded', [2, current_page]);window['gf_submitting_2'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_2').replaceWith(confirmation_content);jQuery(document).trigger('gform_confirmation_loaded', [2]);window['gf_submitting_2'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_2').text());}else{jQuery('#gform_2').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "2", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_2" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_2";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_2" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 2, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} ); 
-/* ]]> */
-});</script>
+
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <div class="col-lg-3 col-lg-offset-1 col-sm-4">
-          <div class="contact-info">
-                          <h2 class="contact-info-label">Email</h2>
-              <p><a href="/cdn-cgi/l/email-protection#2455514157504d4b4a576456454546474b48484147504d4b4a0a474b49"><span class="__cf_email__" data-cfemail="a2d3d7c7d1d6cbcdccd1e2d0c3c3c0c1cdcecec7c1d6cbcdcc8cc1cdcf">[email&#160;protected]</span></a></p>
-                        <h2 class="contact-info-label">WhatsApp</h2>
-            <p><a href="tel:18009778333">1-800-977-8333</a></p>
-                          <h2 class="contact-info-label">Mailing Address</h2>
-              <address>The Raab Collection <br>P.O. Box 471 <br />
-Ardmore, PA 19003 <br><a href="tel:8009778333" class="tel-link">(800) 977-8333</a></address>
-                        <h2 class="contact-info-label">Physical Address</h2>
-            <p>By appointment only.</p>
-
-
-          </div>
-        </div>
-
-      </div>
     </div>
-  </section>
-  
-  <div  class="contact-us-newsletter-wrap">
-  	<section id="cta-newsletter" class="bg--dark t-c">
+</div>
+<div  class="container-fluid tif-block tif-section-title tif-px-15 tif-px-sm-35 tif-px-lg-70 position-relative z-1  light tif-bg-gamma-color">
+    <div class="row">
+        <div class="inner tif-py-50 tif-py-sm-65 tif-py-lg-85 col-12" id="section_title_6b2960b574ded">
+            <h2 class="tif-h2 mb-0 tif-echo-color">A Passion for History; <br />
+An Eye for the Exceptional</h2>
+        </div>
+    </div>
+</div>
+<div  class="container-fluid tif-block tif-featured-blocks position-relative overflow-hidden z-1 tif-bg-gamma-color tif-pl-15 tif-pr-0 tif-px-sm-35 tif-px-lg-70">
+    <div class="row g-0">
+        <div class="inner tif-pt-40 tif-pb-100 col-12" id="featured_blocks_6b2960b574f6b">
+            <div class="row">
+                <div class="mobile-wrapper d-lg-none col-12">
+                    <div class="row">
+                        <div class="title-wrapper tif-mb-40 col-12">
+                            <p class="label tif-mb-0 tif-font-md tif-alpha-font">Featured</p>
+                        </div>
+
+                        <div class="slider-wrapper col-12">
+                            <div class="swiper overflow-visible">
+                                <div class="swiper-wrapper">
+
+                                                                        <div class="swiper-slide">
+                                        <a href="/presidents-autographs/george-washington-autograph" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="george washington signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110139/GW-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110139/GW-FTIMG.jpg" alt="george washington signature" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">George Washington</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/presidents-autographs/abraham-lincoln-autograph" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="abraham lincoln signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110236/LINCOLN-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110236/LINCOLN-FTIMG.jpg" alt="abraham lincoln signature" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Abraham Lincoln</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/foreign-figures-autographs/winston-churchill-autograph" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="winston churchill signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110247/CHURCHILL-FTIMG-1.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110247/CHURCHILL-FTIMG-1.jpg" alt="winston churchill signature" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Winston Churchill</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/foreign-figures-autographs/albert-einstein-autograph" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="albert einstein autograph" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110536/EINSTEIN-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110536/EINSTEIN-FTIMG.jpg" alt="albert einstein autograph" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Albert Einstein</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/medieval-manuscripts" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="medieval texts" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110559/MEDIEVAL-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110559/MEDIEVAL-FTIMG.jpg" alt="medieval texts" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Medieval & Renaissance</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/foreign-figures-autographs/napoleon-bonaparte-autograph" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="napoleon bonaparte signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110525/NAPOLEON-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110525/NAPOLEON-FTIMG.jpg" alt="napoleon bonaparte signature" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Napoleon Bonaparte</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/presidents-autographs/thomas-jefferson-autograph" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="thomas jefferson signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110547/JEFFERSON-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110547/JEFFERSON-FTIMG.jpg" alt="thomas jefferson signature" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Thomas Jefferson</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/themes/ex-libris" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110615/EXLIBRIS-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110615/EXLIBRIS-FTIMG.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Ex Libris</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="/arts-sciences-autographs/thomas-edison-autograph" target="" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="thomas edison autograph" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110628/EDISON-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110628/EDISON-FTIMG.jpg" alt="thomas edison autograph" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <span class="title tif-font-md tif-alpha-font">Thomas Edison</span>
+                                        </a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                                                <div class="button-wrapper tif-mt-45 col-12">
+                            <div class="bg-wrapper position-relative tif-pt-25">
+                                <a href="https://www.raabcollection.com/buy" target="" class="tif-btn tif-btn-delta dark">Explore the World of Raab</a>
+                            </div>
+                        </div>
+                                            </div>
+                </div>
+
+                <div class="sidebar-wrapper d-none d-lg-block col-12 col-lg-3">
+                    <div class="row align-items-end flex-column h-100">
+                        <div class="label-wrapper col-12">
+                            <p class="label tif-mb-0 tif-font-md tif-alpha-font">Featured</p>
+                        </div>
+
+                        <!--                         <div class="button-wrapper mt-auto tif-mb-130 col-12">
+                            <a href="https://www.raabcollection.com/buy" target="" class="tif-btn tif-btn-delta dark">Explore the World of Raab</a>
+                        </div>
+                         -->
+                    </div>
+                </div>
+
+                <div class="featured-blocks-wrapper d-none d-lg-block col-9">
+                    <div class="row">
+                        <div class="blocks-wrapper col-12">
+                            <div class="row row-cols-3">
+
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="/presidents-autographs/george-washington-autograph" target="" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="george washington signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110139/GW-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110139/GW-FTIMG.jpg" alt="george washington signature" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <span class="title tif-font-md tif-alpha-font">George Washington</span>
+                                    </a>
+                                </div>
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="/presidents-autographs/abraham-lincoln-autograph" target="" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="abraham lincoln signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110236/LINCOLN-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110236/LINCOLN-FTIMG.jpg" alt="abraham lincoln signature" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <span class="title tif-font-md tif-alpha-font">Abraham Lincoln</span>
+                                    </a>
+                                </div>
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="/foreign-figures-autographs/winston-churchill-autograph" target="" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="winston churchill signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110247/CHURCHILL-FTIMG-1.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110247/CHURCHILL-FTIMG-1.jpg" alt="winston churchill signature" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <span class="title tif-font-md tif-alpha-font">Winston Churchill</span>
+                                    </a>
+                                </div>
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="/foreign-figures-autographs/albert-einstein-autograph" target="" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="albert einstein autograph" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110536/EINSTEIN-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110536/EINSTEIN-FTIMG.jpg" alt="albert einstein autograph" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <span class="title tif-font-md tif-alpha-font">Albert Einstein</span>
+                                    </a>
+                                </div>
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="/medieval-manuscripts" target="" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="medieval texts" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110559/MEDIEVAL-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110559/MEDIEVAL-FTIMG.jpg" alt="medieval texts" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <span class="title tif-font-md tif-alpha-font">Medieval & Renaissance</span>
+                                    </a>
+                                </div>
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="/foreign-figures-autographs/napoleon-bonaparte-autograph" target="" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="napoleon bonaparte signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110525/NAPOLEON-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110525/NAPOLEON-FTIMG.jpg" alt="napoleon bonaparte signature" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <span class="title tif-font-md tif-alpha-font">Napoleon Bonaparte</span>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                                                <div class="blocks-load-more-wrapper col-12">
+                            <div class="collapse" id="extra_blocks_6b2960b574f6b">
+                                <div class="bg-wrapper">
+                                    <div class="row row-cols-3">
+
+                                                                                <div class="block-item tif-mb-50 col">
+                                            <a href="/presidents-autographs/thomas-jefferson-autograph" target="" class="d-block text-decoration-none">
+                                                <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="thomas jefferson signature" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110547/JEFFERSON-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110547/JEFFERSON-FTIMG.jpg" alt="thomas jefferson signature" class="img-fluid object-fit-cover"></noscript>
+                                                </span>
+
+                                                <span class="title tif-font-md tif-alpha-font">Thomas Jefferson</span>
+                                            </a>
+                                        </div>
+                                                                                <div class="block-item tif-mb-50 col">
+                                            <a href="/themes/ex-libris" target="" class="d-block text-decoration-none">
+                                                <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110615/EXLIBRIS-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110615/EXLIBRIS-FTIMG.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                                </span>
+
+                                                <span class="title tif-font-md tif-alpha-font">Ex Libris</span>
+                                            </a>
+                                        </div>
+                                                                                <div class="block-item tif-mb-50 col">
+                                            <a href="/arts-sciences-autographs/thomas-edison-autograph" target="" class="d-block text-decoration-none">
+                                                <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="thomas edison autograph" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130110628/EDISON-FTIMG.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130110628/EDISON-FTIMG.jpg" alt="thomas edison autograph" class="img-fluid object-fit-cover"></noscript>
+                                                </span>
+
+                                                <span class="title tif-font-md tif-alpha-font">Thomas Edison</span>
+                                            </a>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                            </div>
+
+                    <div class="row align-items-center justify-content-end tif-mt-25">
+                                                <div class="button-wrapper col">
+                            <button class="tif-btn tif-btn-echo w-100 tif-alpha-font" type="button" data-bs-toggle="collapse" data-bs-target="#extra_blocks_6b2960b574f6b" aria-expanded="false" aria-controls="extra_blocks_6b2960b574f6b"></button>
+                        </div>
+                        
+                                                <div class="optional-button-wrapper col-auto">
+                            <a href="https://www.raabcollection.com/buy" target="" class="tif-btn tif-btn-delta long dark">Explore the World of Raab</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div  class="container-fluid tif-block tif-half-panels position-relative z-1 tif-px-0 tif-bg-alpha-color">
+    <div class="row g-0">
+        <div class="inner d-block col-12" id="half_panels_6b2960b57dd5d">
+            <div class="row g-0">
+                <div class="desktop-wrapper d-none d-lg-block col-12">
+                    <a href="https://www.raabcollection.com/buy" target="" class="bg d-block position-relative w-75 h-100">
+
+                        
+                                                <video src="https://cdn.raabcollection.com/wp-content/uploads/20240130111440/BUY-DESKTOP-SIZE-NEW.mp4" autoplay loop muted playsinline class="w-100 h-100 object-fit-cover" poster=""></video>
+                        
+                        <span class="heading">Purchase from the broad collection of important historical documents <br/>at Raab, spanning a millennium</span>
+                        <span class="title">Buying</span>
+                    </a>
+
+                    <a href="/selling" target="" class="overlay d-block position-absolute top-0 h-100">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="w-100 h-100 object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130111628/SELL-DESKTOP-1.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130111628/SELL-DESKTOP-1.jpg" alt="" class="w-100 h-100 object-fit-cover"></noscript>
+                        
+                        
+                        <span class="heading">Descendants, families, heirs and private collectors have trusted Raab for decades <br/>to handle their historical treasures</span>
+                        <span class="title">Selling</span>
+                    </a>
+                </div>
+
+                <div class="mobile-wrapper d-lg-none col-12">
+                    <a href="https://www.raabcollection.com/buy" target="" class="bg d-block position-absolute top-0 start-0">
+                        
+                                                <video src="https://cdn.raabcollection.com/wp-content/uploads/20240130111440/BUY-DESKTOP-SIZE-NEW.mp4" autoplay loop muted playsinline class="w-100 h-100 object-fit-cover" poster=""></video>
+                                                
+                        <span class="heading">Purchase from the broad collection of important historical documents <br/>at Raab, spanning a millennium</span>
+                        <span class="title">Buying</span>
+                    </a>
+
+                    <a href="/selling" target="" class="overlay d-block sticky-top">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="w-100 h-100 object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130111628/SELL-DESKTOP-1.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130111628/SELL-DESKTOP-1.jpg" alt="" class="w-100 h-100 object-fit-cover"></noscript>
+                        
+                        
+                        <span class="heading">Descendants, families, heirs and private collectors have trusted Raab for decades <br/>to handle their historical treasures</span>
+                        <span class="title">Selling</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div  class="container-fluid tif-block tif-section-in-the-press tif-bg-gamma-color position-relative z-1 tif-px-md-35 tif-px-lg-75">
+        <div class="row">
+            <div class="inner tif-py-45 tif-py-sm-60 tif-py-lg-80 col-12" id="in_the_press_6b2960b57fda0">
+                <div class="content-wrapper position-relative tif-pt-40 tif-px-65 tif-pb-50 overflow-hidden">
+                    <p class="in-the-press-tag position-absolute tif-m-0 tif-alpha-font tif-font-md">In the Press</p>
+                    <div class="row justify-content-between align-items-end flex-sm-nowrap tif-mt-md-90 tif-mt-45 tif-mb-md-80 tif-mb-40 tif-ml-lg-120 tif-ml-md-60">
+                        <div class="col-md-8">
+                                                            <blockquote class="tif-echo-font fw-bold tif-mb-0 border-0 tif-p-0">&ldquo;Over nearly four decades, The Raab Collection has grown into a global authority in important historical documents and autographs, advising beyond commerce into scholarship and discovery, placing newly surfaced materials with major institutions and private stewards alike.&rdquo;</blockquote>
+                            
+                                                            <p class="quote-author tif-bravo-font text-uppercase fw-medium tif-mt-25 tif-mb-0">- Worth Magazine</p>
+                                                    </div>
+                    </div>
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="seal-signature position-absolute top-0 end-0 h-100 d-md-block d-none" alt="Seal with signature" data-lazy-src="https://www.raabcollection.com/wp-content/themes/raab/assets/img/seal-signature.svg" /><noscript><img src="https://www.raabcollection.com/wp-content/themes/raab/assets/img/seal-signature.svg" class="seal-signature position-absolute top-0 end-0 h-100 d-md-block d-none" alt="Seal with signature" /></noscript>
+                                    </div>
+            </div>
+        </div>
+    </div>
+<div  class="container-fluid tif-block tif-search tif-bg-gamma-color position-relative z-2">
+    <div class="row justify-content-center">
+        <div class="inner-wrapper tif-py-65 tif-py-lg-100 col-auto w-100 tif-mx-auto" id="site_search_6b2960b57ffb1">
+            <div class="row g-0">
+
+                                <div class="title-wrapper text-center tif-mb-30 col-12">
+                    <h2 class="tif-h2 tif-echo-color tif-mb-0">Search & Curate</h2>
+                </div>
+                
+                <div class="form-wrapper position-relative tif-mb-30 col-12">
+                    <form role="search" class="search-form">
+                        <input type="search" class="search-field" id="search_block" placeholder="Search the Raab Collection" aria-label="Search the Raab Collection" value="" name="s" />
+                        <button type="submit" aria-label="Search"></button>
+                    </form>
+
+                    <div class="ajax-search-results position-absolute tif-px-0 start-0 end-0">
+                        <div class="wrap">
+                            <div  class="inner"></div>
+                            <div class="see-all">
+                                <a href="#" class="hard-search">see all results for <span class="search-val"></span><i class="_dgicon-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                                <div class="quick-links-wrapper col-12">
+                    <div class="row">
+                        <div class="title-wrapper tif-mb-10 col-12">
+                            <p class="tif-alpha-font tif-font-md tif-mb-0">Quick Links:</p>
+                        </div>
+
+                        <div class="pill-wrapper col-12">
+                            <ul class="list-unstyled tif-p-0 tif-m-0">
+                                                                <li class="d-inline-block">
+                                    <a href="/presidential-autographs" target="" class="tif-alpha-font tif-font-sm text-decoration-none tif-py-5 tif-px-15 tif-px-md-25 tif-px-xl-40">Presidents</a>
+                                </li>
+                                                                <li class="d-inline-block">
+                                    <a href="/literary-autographs" target="" class="tif-alpha-font tif-font-sm text-decoration-none tif-py-5 tif-px-15 tif-px-md-25 tif-px-xl-40">Arts & Sciences</a>
+                                </li>
+                                                                <li class="d-inline-block">
+                                    <a href="/foreign-history" target="" class="tif-alpha-font tif-font-sm text-decoration-none tif-py-5 tif-px-15 tif-px-md-25 tif-px-xl-40">World History</a>
+                                </li>
+                                                                <li class="d-inline-block">
+                                    <a href="/themes/framed" target="" class="tif-alpha-font tif-font-sm text-decoration-none tif-py-5 tif-px-15 tif-px-md-25 tif-px-xl-40">Framed</a>
+                                </li>
+                                                                <li class="d-inline-block">
+                                    <a href="/themes/ex-libris" target="" class="tif-alpha-font tif-font-sm text-decoration-none tif-py-5 tif-px-15 tif-px-md-25 tif-px-xl-40">Books</a>
+                                </li>
+                                                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<div  class="container-fluid tif-block tif-book-testimonial tif-bg-gamma-color position-relative z-1 tif-px-md-35 tif-px-lg-75">
+    <div class="row h-100">
+        <div class="inner tif-py-65 tif-pt-md-85 tif-pb-md-70 col-12" id="book_testimonial_6b2960b580155">
+            <div class="row align-items-start h-100">
+                <div class="title-wrapper col-12">
+                    <h2 class="tif-h2 tif-white-color tif-mb-30">The Hunt<br/> For History</h2>
+                    <h3 class="tif-h3 tif-echo-color text-uppercase tif-m-0" role="none">BY NATHAN RAAB</h3>
+                </div>
+
+                <div class="testimonial-wrapper mt-auto col-12">
+                    <div class="row">
+                        <div class="content-wrapper tif-mb-25 tif-mb-md-0 col-12 col-lg">
+                            <h4 class="tif-h4-alt tif-white-color fw-bold fst-italic tif-mb-25" role="none">“A thrilling work of detection through the eyes of an expert, with false leads, forgeries and scoundrels—a fast and fascinating read.”</h4>
+                            <p class="tif-alpha-font tif-font-md tif-white-color fw-medium tif-mb-0">Jonathan Harr</p>
+                            <p class="tif-alpha-font tif-font-sm tif-white-color fst-italic tif-mb-0">New York Times bestselling author of A Civil Action and The Lost Painting</p>
+                        </div>
+
+                        <div class="button-wrapper offset-lg-1 offset-xl-2 col-12 col-lg-auto">
+                            <a href="/the-hunt-for-history" target="" class="d-inline-block tif-btn tif-btn-alpha inverted">About the Book</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="d-none d-md-block position-absolute top-0 start-0 bottom-0 end-0 z-n1 w-100 h-100 object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130112109/bookcover-1600x800-1.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130112109/bookcover-1600x800-1.jpg" alt="" class="d-none d-md-block position-absolute top-0 start-0 bottom-0 end-0 z-n1 w-100 h-100 object-fit-cover"></noscript>
+    
+        <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="d-lg-none position-absolute top-0 start-0 bottom-0 end-0 z-n1 w-100 h-100 object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130112135/bookcover-1600x800_mobile.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130112135/bookcover-1600x800_mobile.jpg" alt="" class="d-lg-none position-absolute top-0 start-0 bottom-0 end-0 z-n1 w-100 h-100 object-fit-cover"></noscript>
+    
+    
+</div>
+<div  class="container-fluid tif-block tif-section-title tif-px-15 tif-px-sm-35 tif-px-lg-70 position-relative z-1  dark tif-bg-alpha-color">
+    <div class="row">
+        <div class="inner tif-py-50 tif-py-sm-65 tif-py-lg-85 col-12" id="section_title_6b2960b58181d">
+            <h2 class="tif-h2 mb-0 tif-echo-color">Knowledge is a prerequisite for <br />
+collecting. Raab is your guide.</h2>
+        </div>
+    </div>
+</div>
+<div data-bg="https://cdn.raabcollection.com/wp-content/uploads/20240130112507/Raab_AutographBgd5.png" data-wpr-lazyrender="1" class="section-start d-block position-relative tif-bg-alpha-color rocket-lazyload" style="">
+    <!-- <div class="guide-wrapper position-absolute top-0 start-0 end-0 w-100 h-100">
+        <div class="bg-wrapper vh-100 z-0 sticky-top">
+            <div data-bg="https://cdn.raabcollection.com/wp-content/uploads/20240130112507/Raab_AutographBgd5.png" class="image rellax rocket-lazyload" data-rellax-speed="1" data-rellax-percentage="0.5" style=""></div>
+        </div>
+    </div> --><div class="container-fluid tif-block tif-navigation-blocks position-relative z-2 tif-px-md-35 tif-px-lg-75">
+    <div class="row">
+        <div class="inner tif-py-25 tif-pt-md-25 tif-pb-md-50 col-12" id="navigation_blocks_6b2960b582365">
+            <div class="row">
+                                <div class="title-wrapper tif-mb-55 col-12">
+                    <p class="label tif-alpha-font tif-font-md tif-white-color tif-mb-0">Learn about Raab</p>
+                </div>
+                
+                                <div class="block-wrapper col-12">
+                    <div class="row row-cols-1 row-cols-lg-3">
+
+                                                <div class="block-item tif-mb-25 col">
+                            <a href="/about/our-guarantee" class="d-block position-relative">
+                                <div class="ratio ratio-1x1">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130112719/Guaranty.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130112719/Guaranty.jpg" alt="" class="object-fit-cover"></noscript>
+                                </div>
+
+                                <p class="d-inline-block position-absolute tif-alpha-font tif-font-md text-end tif-white-color tif-mb-0">Guarantee</p>
+                            </a>
+                        </div>
+                                                <div class="block-item tif-mb-25 col">
+                            <a href="/our-history" class="d-block position-relative">
+                                <div class="ratio ratio-1x1">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130112729/Raab-History-Suggestion.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130112729/Raab-History-Suggestion.jpg" alt="" class="object-fit-cover"></noscript>
+                                </div>
+
+                                <p class="d-inline-block position-absolute tif-alpha-font tif-font-md text-end tif-white-color tif-mb-0">Raab History</p>
+                            </a>
+                        </div>
+                                                <div class="block-item tif-mb-25 col">
+                            <a href="/about" class="d-block position-relative">
+                                <div class="ratio ratio-1x1">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130112738/About.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130112738/About.jpg" alt="" class="object-fit-cover"></noscript>
+                                </div>
+
+                                <p class="d-inline-block position-absolute tif-alpha-font tif-font-md text-end tif-white-color tif-mb-0">About</p>
+                            </a>
+                        </div>
+                        
+                    </div>
+                </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid tif-block tif-wysiwyg position-relative z-2">
+    <div class="row">
+        <div class="inner tif-py-75 mx-auto col-auto tif-white-color" id="wysiwyg_6b2960b584505">
+            <h3><span style="color: #ffffff;">THE RAAB DISTINCTION</span></h3>
+<h4><span style="color: #bd9756;">Collect, Be Inspired</span></h4>
+<p><span style="color: #ffffff;">An internationally recognized name in important historical autographs and documents. We have earned this recognition because of our focus on quality, authenticity, importance, and beauty. Simply put: we search the world, finding important historical documents and bringing them to our historically passionate clientele. This requires an in-depth knowledge of history and decades of experience, as well as relationships with institutions, media, historically important families, and collectors, all built over time.</span></p>
+
+                        <a href="/about" target="" class="d-inline-block tif-btn tif-btn-alpha inverted tif-mt-20">Learn More</a>
+                    </div>
+    </div>
+</div>
+<div class="container-fluid tif-block tif-staggered-images position-relative z-2 tif-px-md-35 tif-px-lg-75">
+    <div class="row">
+        <div class="inner tif-pt-50 tif-pt-lg-75 col-12" id="staggered_images_6b2960b5845d8">
+            <div class="row">
+                <div class="block-wrapper col-12">
+                    <div class="row custom">
+
+                                                <div class="block-item col-12 col-lg-6">
+                            <a href="/learning#building" target="" class="d-block">
+                                <div class="ratio ratio-16x9 overflow-hidden">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130113033/Raab_BuildingaCollection.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130113033/Raab_BuildingaCollection.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                </div>
+                                <span class="d-block tif-alpha-font tif-font-md tif-white-color tif-mt-20">Building a Collection</span>
+                            </a>
+                        </div>
+                                                <div class="block-item col-12 col-lg-6">
+                            <a href="/learning#authenticating" target="" class="d-block">
+                                <div class="ratio ratio-16x9 overflow-hidden">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130113043/Raab_AuthenticatingDocuments.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130113043/Raab_AuthenticatingDocuments.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                </div>
+                                <span class="d-block tif-alpha-font tif-font-md tif-white-color tif-mt-20">Authenticating Documents</span>
+                            </a>
+                        </div>
+                                                <div class="block-item col-12 col-lg-6">
+                            <a href="/learning#history" target="" class="d-block">
+                                <div class="ratio ratio-16x9 overflow-hidden">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130113051/Raab_HistoryofCollecting.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130113051/Raab_HistoryofCollecting.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                </div>
+                                <span class="d-block tif-alpha-font tif-font-md tif-white-color tif-mt-20">The History of Collecting</span>
+                            </a>
+                        </div>
+                                                <div class="block-item col-12 col-lg-6">
+                            <a href="/learning#case-studies" target="" class="d-block">
+                                <div class="ratio ratio-16x9 overflow-hidden">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130113100/Raab_CaseStudies.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130113100/Raab_CaseStudies.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                </div>
+                                <span class="d-block tif-alpha-font tif-font-md tif-white-color tif-mt-20">Case Studies</span>
+                            </a>
+                        </div>
+                                                <div class="block-item col-12 col-lg-6">
+                            <a href="/learning#value" target="" class="d-block">
+                                <div class="ratio ratio-16x9 overflow-hidden">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130113108/Raab_ValueofAutographs.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130113108/Raab_ValueofAutographs.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                </div>
+                                <span class="d-block tif-alpha-font tif-font-md tif-white-color tif-mt-20">The Value of Autographs</span>
+                            </a>
+                        </div>
+                                                <div class="block-item col-12 col-lg-6">
+                            <a href="/learning#forgery" target="" class="d-block">
+                                <div class="ratio ratio-16x9 overflow-hidden">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20240130113117/Raab_Forgery.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20240130113117/Raab_Forgery.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                </div>
+                                <span class="d-block tif-alpha-font tif-font-md tif-white-color tif-mt-20">Forgery</span>
+                            </a>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="container-fluid tif-block tif-section-in-the-press tif-bg-gamma-color position-relative z-1 tif-px-md-35 tif-px-lg-75">
+        <div class="row">
+            <div class="inner tif-py-45 tif-py-sm-60 tif-py-lg-80 col-12" id="in_the_press_6b2960b59778a">
+                <div class="content-wrapper position-relative tif-pt-40 tif-px-65 tif-pb-50 overflow-hidden">
+                    <p class="in-the-press-tag position-absolute tif-m-0 tif-alpha-font tif-font-md">From Sellers</p>
+                    <div class="row justify-content-between align-items-end flex-sm-nowrap tif-mt-md-90 tif-mt-45 tif-mb-md-80 tif-mb-40 tif-ml-lg-120 tif-ml-md-60">
+                        <div class="col-md-8">
+                                                            <blockquote class="tif-echo-font fw-bold tif-mb-0 border-0 tif-p-0">&ldquo;We chose to work with the Raab team because of their professionalism, transparency, and genuine respect for both the historical significance and the precious family memories connected to our inherited materials.… They gave us complete confidence that our cherished family letters and photographs were being handled with the care and expertise they deserve.&rdquo;</blockquote>
+                            
+                                                            <p class="quote-author tif-bravo-font text-uppercase fw-medium tif-mt-25 tif-mb-0">- Children of one of Einstein’s scientific correspondents on selling Einstein's original defense of his role in the Atomic Bomb</p>
+                                                    </div>
+                    </div>
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="full-ribbon-signature full-height position-absolute top-0 h-100 z-2 d-md-block d-none" alt="Raab ribbon" data-lazy-src="https://www.raabcollection.com/wp-content/themes/raab/assets/img/in-the-press-ribbon.webp" /><noscript><img src="https://www.raabcollection.com/wp-content/themes/raab/assets/img/in-the-press-ribbon.webp" class="full-ribbon-signature full-height position-absolute top-0 h-100 z-2 d-md-block d-none" alt="Raab ribbon" /></noscript>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</div><div  class="container-fluid tif-block tif-section-title tif-px-15 tif-px-sm-35 tif-px-lg-70 position-relative z-1  light tif-bg-gamma-color">
+    <div class="row">
+        <div class="inner tif-py-50 tif-py-sm-65 tif-py-lg-85 col-12" id="section_title_6b2960b597a16">
+            <h2 class="tif-h2 mb-0 tif-echo-color">News, stories, and videos from the Raab Collection</h2>
+        </div>
+    </div>
+</div>
+
+<div data-wpr-lazyrender="1" class="container-fluid tif-block tif-featured-blocks position-relative overflow-hidden z-1 tif-bg-gamma-color tif-pl-15 tif-pr-0 tif-px-sm-35 tif-px-lg-70">
+    <div class="row g-0">
+        <div class="inner tif-pt-40 tif-pb-100 col-12" id="featured_posts_6b2960b597aa8">
+            <div class="row">
+                <div class="mobile-wrapper d-lg-none col-12">
+                    <div class="row">
+                        <div class="title-wrapper tif-mb-40 col-12">
+                            <p class="label tif-mb-0 tif-font-md tif-alpha-font">News & Stories</p>
+                        </div>
+
+                        <div class="slider-wrapper col-12">
+                            <div class="swiper overflow-visible">
+                                <div class="swiper-wrapper">
+
+                                                                        <div class="swiper-slide">
+                                        <a href="https://www.raabcollection.com/blog/acknowledging-jewish-revolutionary-war-hero-haym-salomon" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261214082319/Madison-1783-Salomon-8-2-1024x576.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261214082319/Madison-1783-Salomon-8-2-1024x576.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <!-- <span class="tag-name d-block tif-alpha-font tif-font-md text-capitalize tif-mb-20"></span> -->
+                                            <span class="title tif-font-md tif-alpha-font">Acknowledging Jewish Revolutionary War Hero Haym Salomon</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="https://www.raabcollection.com/blog/an-amelia-earhart-discovery-for-sale-for-the-first-time-earharts-original-signed-statement-on-discrimination-against-women" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261210080544/Earhart-July-23-1932-5-4-1024x576.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261210080544/Earhart-July-23-1932-5-4-1024x576.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <!-- <span class="tag-name d-block tif-alpha-font tif-font-md text-capitalize tif-mb-20"></span> -->
+                                            <span class="title tif-font-md tif-alpha-font">An Amelia Earhart Discovery, For Sale For the First Time: Earhart’s Original Signed Statement on Discrimination Against Women</span>
+                                        </a>
+                                    </div>
+                                                                        <div class="swiper-slide">
+                                        <a href="https://www.raabcollection.com/blog/amelia-earharts-letter-to-a-fellow-pilot-on-prejudice-against-women" class="d-block text-decoration-none">
+                                            <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                                <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261209161011/Earhart-July-23-1932-3-1024x578.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261209161011/Earhart-July-23-1932-3-1024x578.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                            </span>
+
+                                            <!-- <span class="tag-name d-block tif-alpha-font tif-font-md text-capitalize tif-mb-20"></span> -->
+                                            <span class="title tif-font-md tif-alpha-font">Amelia Earhart’s Letter to a Fellow Pilot on Prejudice Against Women</span>
+                                        </a>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                                                <div class="button-wrapper tif-mt-45 col-12">
+                            <div class="bg-wrapper position-relative tif-pt-25">
+                                <a href="/about/stories" target="" class="tif-btn tif-btn-delta dark">All News & Stories</a>
+                            </div>
+                        </div>
+                                            </div>
+                </div>
+
+                <div class="sidebar-wrapper d-none d-lg-block col-12 col-lg-3">
+                    <div class="row align-items-end flex-column h-100">
+                        <div class="label-wrapper col-12">
+                            <p class="label tif-mb-0 tif-font-md tif-alpha-font">News & Stories</p>
+                        </div>
+
+                        <!--                         <div class="button-wrapper mt-auto tif-mb-130 col-12">
+                            <a href="/about/stories" target="" class="tif-btn tif-btn-delta dark">All News & Stories</a>
+                        </div>
+                         -->
+                    </div>
+                </div>
+
+                <div class="featured-blocks-wrapper d-none d-lg-block col-9">
+                    <div class="row">
+                        <div class="blocks-wrapper col-12">
+                            <div class="row row-cols-3">
+
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="https://www.raabcollection.com/blog/acknowledging-jewish-revolutionary-war-hero-haym-salomon" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261214082319/Madison-1783-Salomon-8-2-1024x576.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261214082319/Madison-1783-Salomon-8-2-1024x576.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <!-- <span class="tag-name d-block tif-alpha-font tif-font-md text-capitalize tif-mb-20"></span> -->
+                                        <span class="title tif-font-md tif-alpha-font">Acknowledging Jewish Revolutionary War Hero Haym Salomon</span>
+                                    </a>
+                                </div>
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="https://www.raabcollection.com/blog/an-amelia-earhart-discovery-for-sale-for-the-first-time-earharts-original-signed-statement-on-discrimination-against-women" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261210080544/Earhart-July-23-1932-5-4-1024x576.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261210080544/Earhart-July-23-1932-5-4-1024x576.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <!-- <span class="tag-name d-block tif-alpha-font tif-font-md text-capitalize tif-mb-20"></span> -->
+                                        <span class="title tif-font-md tif-alpha-font">An Amelia Earhart Discovery, For Sale For the First Time: Earhart’s Original Signed Statement on Discrimination Against Women</span>
+                                    </a>
+                                </div>
+                                                                <div class="block-item tif-mb-50 col">
+                                    <a href="https://www.raabcollection.com/blog/amelia-earharts-letter-to-a-fellow-pilot-on-prejudice-against-women" class="d-block text-decoration-none">
+                                        <span class="d-block tif-mb-20 ratio ratio-custom overflow-hidden">
+                                            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="" class="img-fluid object-fit-cover" data-lazy-src="https://cdn.raabcollection.com/wp-content/uploads/20261209161011/Earhart-July-23-1932-3-1024x578.jpg"><noscript><img src="https://cdn.raabcollection.com/wp-content/uploads/20261209161011/Earhart-July-23-1932-3-1024x578.jpg" alt="" class="img-fluid object-fit-cover"></noscript>
+                                        </span>
+
+                                        <!-- <span class="tag-name d-block tif-alpha-font tif-font-md text-capitalize tif-mb-20"></span> -->
+                                        <span class="title tif-font-md tif-alpha-font">Amelia Earhart’s Letter to a Fellow Pilot on Prejudice Against Women</span>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center justify-content-end tif-mt-25">
+                                                <div class="optional-button-wrapper col-auto">
+                            <a href="/about/stories" target="" class="tif-btn tif-btn-delta long dark">All News & Stories</a>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<section data-wpr-lazyrender="1" id="cta-newsletter" class="bg--dark t-c">
   <div class="container">
     <div class="row">
 
@@ -4512,7 +5248,7 @@ Ardmore, PA 19003 <br><a href="tel:8009778333" class="tel-link">(800) 977-8333</
 
       <div class="col-sm-6 col-sm-offset-3">
         
-                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_1' ><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_1' id='gform_1'  action='/contact-us' data-formid='1' novalidate>
+                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_1' ><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_1' id='gform_1'  action='/' data-formid='1' novalidate>
                         <div class='gform-body gform_body'><ul id='gform_fields_1' class='gform_fields top_label form_sublabel_below description_below validation_below'><li id="field_1_1" class="gfield gfield--type-text gfield--input-type-text col-sm-6 hide field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_1_1'><span class='gform-field-label__text'>Name</span></label><div class='ginput_container ginput_container_text'><input name='input_1' id='input_1_1' type='text' value='' class='medium'    placeholder='Your Name'  aria-invalid="false"  autocomplete="name" /></div></li><li id="field_1_2" class="gfield gfield--type-email gfield--input-type-email col-sm-12 show gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_1_2'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
                             <input name='input_2' id='input_1_2' type='email' value='' class='medium'   placeholder='Your Email Address' aria-required="true" aria-invalid="false"  autocomplete="email"/>
                         </div></li><li id="field_1_8" class="gfield gfield--type-checkbox gfield--type-choice gfield--input-type-checkbox gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible gfield--choice-align-vertical"  ><label class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>Privacy Policy</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_checkbox'><ul class='gfield_checkbox' id='input_1_8'><li class='gchoice gchoice_1_8_1'>
@@ -4526,9 +5262,9 @@ Ardmore, PA 19003 <br><a href="tel:8009778333" class="tel-link">(800) 977-8333</
             <input type='hidden' class='gform_hidden' name='is_submit_1' value='1' />
             <input type='hidden' class='gform_hidden' name='gform_submit' value='1' />
             
-            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='eagVdOOPfK0Msl7Qx1aYyffQf4b5D7TTX+pgRgJk396F2YrGtel3ktB2OPE13YsMZpf1JekjUPMJFLNwFnL8Jkdmyb5RsQgRyE6iatSWnJvIqyk=' />
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='6caY+MfYdg29Xnjh4L/vn+q+KnDWqcmDcxP6TR3OWdRPV5CIdrMXtrwuRdHyHsZneJCXcMWhC6q8jCEhv0UOBV02l799gpX0RKvhJV8SUCodIyU=' />
             <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
-            <input type='hidden' class='gform_hidden' name='state_1' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjMzZGJhZmM5OGQ2ZmQzNWRjODIxMWM4MDU2NDg1ZGQ1XCIsXCJhNzAzYWRiMmQwNTFhODUyY2JlOTBhNDU1MWRiMWJiY1wiLFwiZGM3ZDFhNzJlMjcyNzhmZGI1NDBlMWMwZTcwY2ZhYzhcIl0sXCJnZm9ybV90aGVtZVwiOlwiYzZkODQ5MjJlYjNmNTUzOTdkNGNlZTQ1NTdmOTVkMTNcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJiNjFjNmM0YjgxZWUzNmNmMTBlZDA1MGI3NTM5NWQxMFwiLFwiZm9ybV9pZFwiOlwiZThiOWYwMzliYTNmNTVjZDQwOWNiOTNkMTM2NzExNThcIixcInVybFwiOlwiYmY5MDYxMDIwYzU0NmM2YzliNDJjYzFmOTQ0N2NhNDFcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiNTQ3ZDFiMDc4MDNmNDI3MTg1MDY2NjI2NWUwNzEwNjdcIn0iLCJiZWRhOTc0MTVjMzk2MjRlNjZhOTY4YzBkM2EyYWVlYyIsMTc5Nzg3NDYzOV0=' />
+            <input type='hidden' class='gform_hidden' name='state_1' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjMzZGJhZmM5OGQ2ZmQzNWRjODIxMWM4MDU2NDg1ZGQ1XCIsXCJhNzAzYWRiMmQwNTFhODUyY2JlOTBhNDU1MWRiMWJiY1wiLFwiZGM3ZDFhNzJlMjcyNzhmZGI1NDBlMWMwZTcwY2ZhYzhcIl0sXCJnZm9ybV90aGVtZVwiOlwiYzZkODQ5MjJlYjNmNTUzOTdkNGNlZTQ1NTdmOTVkMTNcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJiNjFjNmM0YjgxZWUzNmNmMTBlZDA1MGI3NTM5NWQxMFwiLFwiZm9ybV9pZFwiOlwiZThiOWYwMzliYTNmNTVjZDQwOWNiOTNkMTM2NzExNThcIixcInVybFwiOlwiNTNkMTc4ODY3NzM5YmMyNzVhZDFlY2FhNzhjZjc0NmNcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiZDdiZGEzMTIyYzQzNzljYjVhZmNmZTliMjRmMTZkNGFcIn0iLCJjZGVhOTA0YWE0ZmVlZGVjZmY2MmE5ZThlNWRlMTFmNSIsMTc5Nzg3Mzg0NV0=' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_1' id='gform_target_page_number_1' value='0' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_1' id='gform_source_page_number_1' value='1' />
             <input type='hidden' name='gform_field_values' value='' />
@@ -4537,7 +5273,7 @@ Ardmore, PA 19003 <br><a href="tel:8009778333" class="tel-link">(800) 977-8333</
                         </form>
                         </div>
 		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_1' id='gform_ajax_frame_1' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
-		                <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
+		                <script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
 /* <![CDATA[ */
  gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_1').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_1');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_1').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_1').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_1').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_1').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */  }, 50 );var current_page = jQuery('#gform_source_page_number_1').val();jQuery(document).trigger('gform_page_loaded', [1, current_page]);window['gf_submitting_1'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_1').replaceWith(confirmation_content);jQuery(document).trigger('gform_confirmation_loaded', [1]);window['gf_submitting_1'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_1').text());}else{jQuery('#gform_1').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "1", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_1" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_1";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_1" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 1, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} ); 
 /* ]]> */
@@ -4546,11 +5282,10 @@ Ardmore, PA 19003 <br><a href="tel:8009778333" class="tel-link">(800) 977-8333</
 
     </div>
   </div>
-</section>  </div>
-
+</section>
 </main>
 
-<footer  class="site-footer" role="contentinfo">
+<footer data-wpr-lazyrender="1" class="site-footer" role="contentinfo">
 
   <div  class="footer-main">
     <div class="container">
@@ -4568,7 +5303,7 @@ Ardmore, PA 19003 <br><a href="tel:8009778333" class="tel-link">(800) 977-8333</
 <li id="menu-item-31339" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31339"><a href="https://www.raabcollection.com/about"><span>About Raab</span></a></li>
 <li id="menu-item-30379" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30379"><a href="https://www.raabcollection.com/about/stories"><span>News &#038; Stories</span></a></li>
 <li id="menu-item-30380" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30380"><a href="https://www.raabcollection.com/the-hunt-for-history"><span>The Book</span></a></li>
-<li id="menu-item-77" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-27 current_page_item menu-item-77 active"><a href="https://www.raabcollection.com/contact-us"><span>Contact</span></a></li>
+<li id="menu-item-77" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-77"><a href="https://www.raabcollection.com/contact-us"><span>Contact</span></a></li>
 </ul>        </div>
 
         <div class="col-sm-3 t-c-sm">
@@ -4577,7 +5312,7 @@ Ardmore, PA 19003 <br><a href="tel:8009778333" class="tel-link">(800) 977-8333</
                           <address>P.O. Box 471 <br />
 Ardmore, PA 19003</address>
                                       <a href="tel:8009778333" class="">(800) 977-8333</a> <br>
-                                      <a href="/cdn-cgi/l/email-protection#8cfdf9e9fff8e5e3e2ffccfeededeeefe3e0e0e9eff8e5e3e2a2efe3e1"><span class="__cf_email__" data-cfemail="6312160610170a0c0d102311020201000c0f0f0600170a0c0d4d000c0e">[email&#160;protected]</span></a> <br>
+                                      <a href="/cdn-cgi/l/email-protection#5322263620273a3c3d201321323231303c3f3f3630273a3c3d7d303c3e"><span class="__cf_email__" data-cfemail="ef9e9a8a9c9b8680819caf9d8e8e8d8c8083838a8c9b868081c18c8082">[email&#160;protected]</span></a> <br>
                         <ul class="social-links">
         <li><a href="https://www.facebook.com/RaabCollection#" class="facebook" target="_blank">Facebook</a></li>
         <li><a href="https://www.youtube.com/@Raabcollection" class="youtube" target="_blank">YouTube</a></li>
@@ -4608,7 +5343,7 @@ Ardmore, PA 19003</address>
 
 </footer>
 
-<div  id="bodyclass" class="wp-singular page-template-default page page-id-27 wp-theme-raab theme-raab woocommerce-no-js wp-schema-pro-2.12.0"></div>
+<div  id="bodyclass" class="home wp-singular page-template page-template-tpl-builder page-template-tpl-builder-php page page-id-29862 wp-theme-raab theme-raab woocommerce-no-js wp-schema-pro-2.12.0"></div>
 
 
 <section  id="site-search" class="ajax-loaded takeover bg--dark t-c">
@@ -4648,7 +5383,7 @@ Ardmore, PA 19003</address>
     <p>Stay informed about new historical documents, historical discoveries, and information for the educated collector.</p>
 <p>Collect. Be Inspired.</p>
     
-                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_6' ><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_6' id='gform_6'  action='/contact-us' data-formid='6' novalidate>
+                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_6' ><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_6' id='gform_6'  action='/' data-formid='6' novalidate>
                         <div class='gform-body gform_body'><ul id='gform_fields_6' class='gform_fields top_label form_sublabel_below description_below validation_below'><li id="field_6_1" class="gfield gfield--type-text gfield--input-type-text col-sm-6 hide field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_6_1'><span class='gform-field-label__text'>Name</span></label><div class='ginput_container ginput_container_text'><input name='input_1' id='input_6_1' type='text' value='' class='medium'    placeholder='Your Name'  aria-invalid="false"  autocomplete="name" /></div></li><li id="field_6_2" class="gfield gfield--type-email gfield--input-type-email col-sm-12 show gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_6_2'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
                             <input name='input_2' id='input_6_2' type='email' value='' class='medium'   placeholder='Your Email Address' aria-required="true" aria-invalid="false"  autocomplete="email"/>
                         </div></li><li id="field_6_8" class="gfield gfield--type-checkbox gfield--type-choice gfield--input-type-checkbox gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible gfield--choice-align-vertical"  ><label class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>Privacy Policy</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_checkbox'><ul class='gfield_checkbox' id='input_6_8'><li class='gchoice gchoice_6_8_1'>
@@ -4662,9 +5397,9 @@ Ardmore, PA 19003</address>
             <input type='hidden' class='gform_hidden' name='is_submit_6' value='1' />
             <input type='hidden' class='gform_hidden' name='gform_submit' value='6' />
             
-            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='z1mZ62F6cuk7Kx7Dm95GzydisvJnzL+uQpziNw2v2lTzfXHjJf4z/vanj8XO34NVhFSDBGYFL9fLRM64FMZzLW6Mz0W8d9YqZPFdg2/fMYv2/38=' />
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='CGpkiVzvu5KqQjKG9FbEuX53vohu3sfj9+q2qOFvI2Fw2jFQpVEXmaH72OtXDlaH5sg3fTiGZnSBQHdiDc/s9TbBIrIA0GTQ4eM9ZFSspjX/Eb8=' />
             <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
-            <input type='hidden' class='gform_hidden' name='state_6' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjMzZGJhZmM5OGQ2ZmQzNWRjODIxMWM4MDU2NDg1ZGQ1XCIsXCJhNzAzYWRiMmQwNTFhODUyY2JlOTBhNDU1MWRiMWJiY1wiLFwiZGM3ZDFhNzJlMjcyNzhmZGI1NDBlMWMwZTcwY2ZhYzhcIl0sXCJnZm9ybV90aGVtZVwiOlwiYzZkODQ5MjJlYjNmNTUzOTdkNGNlZTQ1NTdmOTVkMTNcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJiNjFjNmM0YjgxZWUzNmNmMTBlZDA1MGI3NTM5NWQxMFwiLFwiZm9ybV9pZFwiOlwiYzYyNTdkZTUxNTZjZGY3ZjI1NDNmMjA0NDMzODA0YWVcIixcInVybFwiOlwiYmY5MDYxMDIwYzU0NmM2YzliNDJjYzFmOTQ0N2NhNDFcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiNTQ3ZDFiMDc4MDNmNDI3MTg1MDY2NjI2NWUwNzEwNjdcIn0iLCI2OWIwMGY0MTUwOTc1MjEwNjdlMjczYjE1M2E5OThlYiIsMTc5Nzg3NDYzOV0=' />
+            <input type='hidden' class='gform_hidden' name='state_6' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjMzZGJhZmM5OGQ2ZmQzNWRjODIxMWM4MDU2NDg1ZGQ1XCIsXCJhNzAzYWRiMmQwNTFhODUyY2JlOTBhNDU1MWRiMWJiY1wiLFwiZGM3ZDFhNzJlMjcyNzhmZGI1NDBlMWMwZTcwY2ZhYzhcIl0sXCJnZm9ybV90aGVtZVwiOlwiYzZkODQ5MjJlYjNmNTUzOTdkNGNlZTQ1NTdmOTVkMTNcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJiNjFjNmM0YjgxZWUzNmNmMTBlZDA1MGI3NTM5NWQxMFwiLFwiZm9ybV9pZFwiOlwiYzYyNTdkZTUxNTZjZGY3ZjI1NDNmMjA0NDMzODA0YWVcIixcInVybFwiOlwiNTNkMTc4ODY3NzM5YmMyNzVhZDFlY2FhNzhjZjc0NmNcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiZDdiZGEzMTIyYzQzNzljYjVhZmNmZTliMjRmMTZkNGFcIn0iLCJmNzQ4NWFiNTQ3Zjg4NDE1ODA3M2YzZDJiNWI5OGI1ZCIsMTc5Nzg3Mzg0NV0=' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_6' id='gform_target_page_number_6' value='0' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_6' id='gform_source_page_number_6' value='1' />
             <input type='hidden' name='gform_field_values' value='' />
@@ -4697,7 +5432,7 @@ Ardmore, PA 19003</address>
                 <div class='gf_browser_unknown gform_wrapper gravity-theme gform-theme--no-framework' data-form-theme='gravity-theme' data-form-index='0' id='gform_wrapper_14' >
                         <div class='gform_heading'>
 							<p class='gform_required_legend'>&quot;<span class="gfield_required gfield_required_asterisk">*</span>&quot; indicates required fields</p>
-                        </div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_14' id='gform_14'  action='/contact-us' data-formid='14' novalidate>
+                        </div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_14' id='gform_14'  action='/' data-formid='14' novalidate>
                         <div class='gform-body gform_body'><div id='gform_fields_14' class='gform_fields top_label form_sublabel_below description_below validation_below'><div id="field_14_3" class="gfield gfield--type-text gfield--input-type-text gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_14_3'><span class='gform-field-label__text'>First name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_3' id='input_14_3' type='text' value='' class='large'     aria-required="true" aria-invalid="false"  autocomplete="given-name" /></div></div><div id="field_14_5" class="gfield gfield--type-text gfield--input-type-text gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_14_5'><span class='gform-field-label__text'>Last name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_5' id='input_14_5' type='text' value='' class='large'     aria-required="true" aria-invalid="false"  autocomplete="family-name" /></div></div><div id="field_14_6" class="gfield gfield--type-phone gfield--input-type-phone gfield--phone-format-international gfield--width-half field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_14_6'><span class='gform-field-label__text'>Phone</span></label><div class='ginput_container ginput_container_phone'><input name='input_6' id='input_14_6' type='tel' value='' class='large'    aria-invalid="false"  autocomplete="tel"  /></div></div><div id="field_14_7" class="gfield gfield--type-email gfield--input-type-email gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_14_7'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
                             <input name='input_7' id='input_14_7' type='email' value='' class='large'    aria-required="true" aria-invalid="false"  autocomplete="email"/>
                         </div></div><div id="field_14_8" class="gfield gfield--type-textarea gfield--input-type-textarea gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_14_8'><span class='gform-field-label__text'>How can we help you?</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_textarea'><textarea name='input_8' id='input_14_8' class='textarea large'    placeholder='Type your message...' aria-required="true" aria-invalid="false"   rows='10' cols='50'></textarea></div></div><div id="field_14_9" class="gfield gfield--type-html gfield--input-type-html gfield--width-full gfield_html gfield_html_formatted gfield_no_follows_desc field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><p>The information you supply helps us give you the best service we can.</p>
@@ -4709,9 +5444,9 @@ Ardmore, PA 19003</address>
             <input type='hidden' class='gform_hidden' name='is_submit_14' value='1' />
             <input type='hidden' class='gform_hidden' name='gform_submit' value='14' />
             
-            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='4ZIXB0SuQnHPLnxRj8Sq99bTVLP6X+vcmB26H9VlaIUU1nEKTthkDqu86KAC/RR25WBzYAlMWurdmu32G4Ps63b8KgUZntvsbxVcKxvi6kC2Yg8=' />
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='jorKl9zU4+BZjXKflGYCDhBoB5doSkWFHcoo517lERsLg1S4pvsQhm1ccjRSt99SLcHAwA7mpEtx1CH33PFLnMDGV8UVSiJb/VbBYIOlYvvskLY=' />
             <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
-            <input type='hidden' class='gform_hidden' name='state_14' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjMzZGJhZmM5OGQ2ZmQzNWRjODIxMWM4MDU2NDg1ZGQ1XCIsXCJhNzAzYWRiMmQwNTFhODUyY2JlOTBhNDU1MWRiMWJiY1wiLFwiZGM3ZDFhNzJlMjcyNzhmZGI1NDBlMWMwZTcwY2ZhYzhcIl0sXCJnZm9ybV90aGVtZVwiOlwiN2ZmYWY5MmJmYjVhODNjZDhlYWRmOGMyYjJjMTg0MGVcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJiNTYwYTA4ZTMwZmI1NjFkMTk4M2E1YzcxMzhmZmI1MFwiLFwiZm9ybV9pZFwiOlwiOGQ3MDhiODM2OTEyNTJiNDZlZjUxODhhMDFmZWRlNGFcIixcInVybFwiOlwiYmY5MDYxMDIwYzU0NmM2YzliNDJjYzFmOTQ0N2NhNDFcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiNTQ3ZDFiMDc4MDNmNDI3MTg1MDY2NjI2NWUwNzEwNjdcIn0iLCI0ZDI1Zjg4ZmQ0YWFkMWY4ZjMyODI4MTFjNjYwMDRjYyIsMTc5Nzg3NDYzOV0=' />
+            <input type='hidden' class='gform_hidden' name='state_14' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjMzZGJhZmM5OGQ2ZmQzNWRjODIxMWM4MDU2NDg1ZGQ1XCIsXCJhNzAzYWRiMmQwNTFhODUyY2JlOTBhNDU1MWRiMWJiY1wiLFwiZGM3ZDFhNzJlMjcyNzhmZGI1NDBlMWMwZTcwY2ZhYzhcIl0sXCJnZm9ybV90aGVtZVwiOlwiN2ZmYWY5MmJmYjVhODNjZDhlYWRmOGMyYjJjMTg0MGVcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCJiNTYwYTA4ZTMwZmI1NjFkMTk4M2E1YzcxMzhmZmI1MFwiLFwiZm9ybV9pZFwiOlwiOGQ3MDhiODM2OTEyNTJiNDZlZjUxODhhMDFmZWRlNGFcIixcInVybFwiOlwiNTNkMTc4ODY3NzM5YmMyNzVhZDFlY2FhNzhjZjc0NmNcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiZDdiZGEzMTIyYzQzNzljYjVhZmNmZTliMjRmMTZkNGFcIn0iLCI0YTdkZWMxMDM4NGY4YzI2YWVlM2FjMGY0ZjIyOGFlMyIsMTc5Nzg3Mzg0NV0=' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_14' id='gform_target_page_number_14' value='0' />
             <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_14' id='gform_source_page_number_14' value='1' />
             <input type='hidden' name='gform_field_values' value='document_title=&amp;document_url=&amp;document_price=' />
@@ -4727,7 +5462,7 @@ Ardmore, PA 19003</address>
 });</script>
                             </div>
             <div class="inquiry-modal-contact">
-                <div><h3>Email</h3><a href="/cdn-cgi/l/email-protection#fc8d89998f889593928fbc8e9d9d9e9f939090999f88959392d29f9391"><span class="__cf_email__" data-cfemail="4f3e3a2a3c3b2620213c0f3d2e2e2d2c2023232a2c3b262021612c2022">[email&#160;protected]</span></a></div>                <div><h3>Phone</h3><a href="tel:8009778333">(800) 977-8333</a></div>            </div>
+                <div><h3>Email</h3><a href="/cdn-cgi/l/email-protection#6f1e1a0a1c1b0600011c2f1d0e0e0d0c0003030a0c1b060001410c0002"><span class="__cf_email__" data-cfemail="2c5d59495f584543425f6c5e4d4d4e4f434040494f58454342024f4341">[email&#160;protected]</span></a></div>                <div><h3>Phone</h3><a href="tel:8009778333">(800) 977-8333</a></div>            </div>
         </div>
     </div>
     </div>
@@ -4735,7 +5470,7 @@ Ardmore, PA 19003</address>
     </div>
 </div>
 </div>
-<div  id="raab-ai-root"></div>	<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">
+<div data-wpr-lazyrender="1" id="raab-ai-root"></div>	<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">
 	var relevanssi_rt_regex = /(&|\?)_(rt|rt_nonce)=(\w+)/g
 	var newUrl = window.location.search.replace(relevanssi_rt_regex, '')
 	history.replaceState(null, null, window.location.pathname + newUrl + window.location.hash)
@@ -4882,16 +5617,6 @@ jQuery(function($) {
 });</script>
 <script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
 /* <![CDATA[ */
- gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 2) {} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } ); 
-/* ]]> */
-});</script>
-<script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
-/* <![CDATA[ */
- gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "2", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_2" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_2";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_2" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 2, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } ); 
-/* ]]> */
-});</script>
-<script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">window.addEventListener('DOMContentLoaded', function() {
-/* <![CDATA[ */
  gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 1) {if(typeof Placeholders != 'undefined'){
                         Placeholders.enable();
                     }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } ); 
@@ -4933,7 +5658,7 @@ images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.adde
 if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://www.raabcollection.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>
 <script type="text/rocketlazyloadscript" data-rocket-type="text/javascript">var BASE = "https://www.raabcollection.com";</script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d9b24a89944778',t:'MTc5Nzg4NTU2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d9b24a89944778',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d9baad8896990b',t:'MTc5Nzg4NTkxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d9baad8896990b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
 
 <!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->
