@@ -1,66 +1,18 @@
 [
   {
-    "url": "https://www.sophiedupreautographs.com/stock/1025",
+    "url": "https://www.burnsiderarebooks.com/xml/sitemap2.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sophiedupreautographs.com-00.html",
-    "bytes": 12042
+    "file": "www.burnsiderarebooks.com-00.html",
+    "bytes": 22306
   },
   {
-    "url": "https://www.historicalautographs.co.uk/autographs/hastings-warren-23499/",
+    "url": "https://katzfinemanuscripts.com/sitemap_products_1.xml?from=7578274726122&to=7578311360746",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.historicalautographs.co.uk-01.html",
-    "bytes": 55144
-  },
-  {
-    "url": "https://www.andrusierautographs.com/product-sitemap.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.andrusierautographs.com-02.html",
-    "bytes": 115571
-  },
-  {
-    "url": "https://www.christianwhiterarebooks.com/sitemap.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.christianwhiterarebooks.com-03.html",
-    "bytes": 1587
-  },
-  {
-    "url": "https://www.christianwhiterarebooks.com/books",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.quaritch.com/category-sitemap.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.quaritch.com-05.html",
-    "bytes": 2286
-  },
-  {
-    "url": "https://www.burnsiderarebooks.com/xml/sitemap1.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.burnsiderarebooks.com-06.html",
-    "bytes": 6552
-  },
-  {
-    "url": "https://www.quaritch.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.quaritch.com-07.html",
-    "bytes": 74196
+    "file": "katzfinemanuscripts.com-01.html",
+    "bytes": 565658
   }
 ]
