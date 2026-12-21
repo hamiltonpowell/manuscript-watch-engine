@@ -1,18 +1,34 @@
 [
   {
-    "url": "https://www.sophiararebooks.com/robots.txt",
+    "url": "https://www.bauerrarebooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sophiararebooks.com-00.html",
+    "file": "www.bauerrarebooks.com-00.html",
     "bytes": 1739
   },
   {
-    "url": "https://www.sophiararebooks.com/sitemap.xml",
+    "url": "https://www.bauerrarebooks.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sophiararebooks.com-01.html",
-    "bytes": 320
+    "file": "www.bauerrarebooks.com-01.html",
+    "bytes": 317
+  },
+  {
+    "url": "https://www.bauerrarebooks.com/pages/books/32411",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.bauerrarebooks.com/pages/books/32416",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
+    "file": null,
+    "bytes": 0
   }
 ]
