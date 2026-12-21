@@ -1,138 +1,90 @@
 [
   {
-    "url": "https://www.sophiedupreautographs.com/robots.txt",
+    "url": "https://www.sophiedupreautographs.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.sophiedupreautographs.com-00.html",
-    "bytes": 176
+    "bytes": 2170074
   },
   {
-    "url": "https://www.historicalautographs.co.uk/robots.txt",
+    "url": "https://www.historicalautographs.co.uk/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.historicalautographs.co.uk-01.html",
-    "bytes": 128
+    "bytes": 184644
   },
   {
-    "url": "https://www.andrusierautographs.com/robots.txt",
+    "url": "https://www.andrusierautographs.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.andrusierautographs.com-02.html",
-    "bytes": 303
+    "bytes": 1207
   },
   {
-    "url": "https://www.christianwhiterarebooks.com/robots.txt",
+    "url": "https://www.christianwhiterarebooks.com/",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.christianwhiterarebooks.com-03.html",
-    "bytes": 1
+    "bytes": 23550
   },
   {
-    "url": "https://www.lakinandmarley.com/robots.txt",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
+    "url": "https://www.mallams.co.uk/sitemap.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.mallams.co.uk-04.html",
+    "bytes": 297
+  },
+  {
+    "url": "https://www.mullockjones.co.uk/sitemap.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.mullockjones.co.uk-05.html",
+    "bytes": 2946
+  },
+  {
+    "url": "https://spink.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
     "file": null,
     "bytes": 0
   },
   {
-    "url": "https://www.lyonandturnbull.com/robots.txt",
-    "status": "retry",
-    "code": 429,
-    "reason": "HTTP 429 (rate limited)",
+    "url": "https://www.lesenluminures.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
     "file": null,
     "bytes": 0
   },
   {
-    "url": "https://www.mallams.co.uk/robots.txt",
+    "url": "https://www.quaritch.com/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.mallams.co.uk-06.html",
-    "bytes": 455
+    "file": "www.quaritch.com-08.html",
+    "bytes": 1278
   },
   {
-    "url": "https://www.mullocksauctions.co.uk/robots.txt",
+    "url": "https://www.burnsiderarebooks.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.mullocksauctions.co.uk-07.html",
-    "bytes": 76
+    "file": "www.burnsiderarebooks.com-09.html",
+    "bytes": 326
   },
   {
-    "url": "https://spink.com/robots.txt",
+    "url": "https://katzfinemanuscripts.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "spink.com-08.html",
-    "bytes": 23
-  },
-  {
-    "url": "https://www.lesenluminures.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.lesenluminures.com-09.html",
-    "bytes": 31625
-  },
-  {
-    "url": "https://www.quaritch.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.quaritch.com-10.html",
-    "bytes": 262
-  },
-  {
-    "url": "https://www.burnsiderarebooks.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.burnsiderarebooks.com-11.html",
-    "bytes": 1739
-  },
-  {
-    "url": "https://www.bloomsburyauctions.com/robots.txt",
-    "status": "blocked",
-    "code": null,
-    "reason": "disallowed by robots.txt",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.universityarchives.com/robots.txt",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.alexautographs.com/robots.txt",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.sethkaller.com/robots.txt",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.katzfinemanuscripts.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.katzfinemanuscripts.com-16.html",
-    "bytes": 3749
+    "file": "katzfinemanuscripts.com-10.html",
+    "bytes": 1280
   }
 ]
