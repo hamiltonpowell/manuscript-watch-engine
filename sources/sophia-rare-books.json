@@ -9,6 +9,6 @@
     "sitemap_child_regex": "/xml/sitemap\\d+\\.xml",
     "sitemap_url_regex": "/pages/books/\\d+",
     "lot_id_regex": "/pages/books/(\\d+)",
-    "priority": 20
+    "priority": 40
   }
 }

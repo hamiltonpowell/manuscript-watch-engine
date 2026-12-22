@@ -9,6 +9,6 @@
     "sitemap_child_regex": "product-sitemap\\d*\\.xml",
     "sitemap_url_regex": "/product/[^/]+/?$",
     "lot_id_regex": "/product/([^/]+)",
-    "priority": 20
+    "priority": 40
   }
 }

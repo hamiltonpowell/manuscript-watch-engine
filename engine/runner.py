@@ -600,12 +600,13 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
               from ranked r where t.id = r.id and r.rn > 1""")
     db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now()
              where kind = 'classify' and state = 'dead' and last_error like 'AI rate limit%%'""")
-    # Sources marked "priority" in their config (Hamilton's theology specialists) are read first.
-    db.q("""update engine.tasks t set priority = (s.adapter_config->>'priority')::int
+    # Sources marked "priority" in their config (Hamilton's theology specialists) are read before other
+    # sources. AI screening (priority 30) must always stay ahead of them, so never go below 31.
+    db.q("""update engine.tasks t set priority = greatest(31, (s.adapter_config->>'priority')::int)
               from engine.sources s
              where t.source_id = s.id and t.state = 'queued' and t.kind in ('sweep', 'discover_sales')
                and s.adapter_config ? 'priority'
-               and t.priority <> (s.adapter_config->>'priority')::int""")
+               and t.priority <> greatest(31, (s.adapter_config->>'priority')::int)""")
     classifier = (Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
                              settings.llm_min_interval_s) if settings.llm_api_key else None)
     ctx = Context(db, settings, fetcher or Fetcher(settings.user_agent), classifier, deadline, rid)
