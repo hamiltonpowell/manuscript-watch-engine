@@ -8,6 +8,7 @@
     "sitemap_index": "https://katzfinemanuscripts.com/sitemap.xml",
     "sitemap_child_regex": "sitemap_products",
     "sitemap_url_regex": "/products/[^/?#]+$",
-    "lot_id_regex": "/products/([^/?#]+)"
+    "lot_id_regex": "/products/([^/?#]+)",
+    "priority": 90
   }
 }
