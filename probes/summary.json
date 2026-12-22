@@ -1,306 +1,34 @@
 [
   {
-    "url": "https://www.lesenluminures.com/",
+    "url": "https://www.humberbooks.co.uk/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.lesenluminures.com-00.html",
-    "bytes": 43745
+    "file": "www.humberbooks.co.uk-00.html",
+    "bytes": 179
   },
   {
-    "url": "https://www.lesenluminures.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.peterharrington.co.uk/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.peterharrington.co.uk/contact",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.maggs.com/",
+    "url": "https://www.humberbooks.co.uk/rare-books-for-sale/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.maggs.com-04.html",
-    "bytes": 135969
+    "file": "www.humberbooks.co.uk-01.html",
+    "bytes": 143800
   },
   {
-    "url": "https://www.maggs.com/contact",
+    "url": "https://www.humberbooks.co.uk/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.maggs.com-05.html",
-    "bytes": 113350
+    "file": "www.humberbooks.co.uk-02.html",
+    "bytes": 552
   },
   {
-    "url": "https://www.shapero.com/",
+    "url": "https://www.humberbooks.co.uk/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.shapero.com-06.html",
-    "bytes": 691706
-  },
-  {
-    "url": "https://www.shapero.com/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.shapero.com-07.html",
-    "bytes": 539540
-  },
-  {
-    "url": "https://www.baumanrarebooks.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.baumanrarebooks.com-08.html",
-    "bytes": 96334
-  },
-  {
-    "url": "https://www.baumanrarebooks.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.raabcollection.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.raabcollection.com-10.html",
-    "bytes": 553368
-  },
-  {
-    "url": "https://www.raabcollection.com/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.raabcollection.com-11.html",
-    "bytes": 497504
-  },
-  {
-    "url": "https://www.argosybooks.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.argosybooks.com-12.html",
-    "bytes": 174757
-  },
-  {
-    "url": "https://www.argosybooks.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.jonathanahill.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.jonathanahill.com-14.html",
-    "bytes": 77970
-  },
-  {
-    "url": "https://www.jonathanahill.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.inlibris.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.inlibris.com-16.html",
-    "bytes": 153756
-  },
-  {
-    "url": "https://www.inlibris.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.kotte-autographs.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.kotte-autographs.com-18.html",
-    "bytes": 18538
-  },
-  {
-    "url": "https://www.kotte-autographs.com/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.kotte-autographs.com-19.html",
-    "bytes": 18486
-  },
-  {
-    "url": "https://www.lionheartautographs.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.lionheartautographs.com-20.html",
-    "bytes": 154169
-  },
-  {
-    "url": "https://www.lionheartautographs.com/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.lionheartautographs.com-21.html",
-    "bytes": 134967
-  },
-  {
-    "url": "https://specsfinebooks.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "specsfinebooks.com-22.html",
-    "bytes": 698212
-  },
-  {
-    "url": "https://specsfinebooks.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.charlesagvent.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.charlesagvent.com-24.html",
-    "bytes": 133704
-  },
-  {
-    "url": "https://www.charlesagvent.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.raptisrarebooks.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.raptisrarebooks.com-26.html",
-    "bytes": 302755
-  },
-  {
-    "url": "https://www.raptisrarebooks.com/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.raptisrarebooks.com-27.html",
-    "bytes": 339617
-  },
-  {
-    "url": "https://www.richardfordmanuscripts.co.uk/",
-    "status": "retry",
-    "code": null,
-    "reason": "network error: ConnectError",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.richardfordmanuscripts.co.uk/contact",
-    "status": "retry",
-    "code": null,
-    "reason": "network error: ConnectError",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "https://www.humberbooks.co.uk/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.humberbooks.co.uk-30.html",
-    "bytes": 160397
-  },
-  {
-    "url": "https://www.humberbooks.co.uk/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.humberbooks.co.uk-31.html",
-    "bytes": 180323
-  },
-  {
-    "url": "https://www.schilbantiquarian.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.schilbantiquarian.com-32.html",
-    "bytes": 86159
-  },
-  {
-    "url": "https://www.schilbantiquarian.com/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.schilbantiquarian.com-33.html",
-    "bytes": 56406
-  },
-  {
-    "url": "https://www.greatsite.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.greatsite.com-34.html",
-    "bytes": 209552
-  },
-  {
-    "url": "https://www.greatsite.com/contact",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.greatsite.com-35.html",
-    "bytes": 124542
-  },
-  {
-    "url": "http://www.lakinandmarley.com/",
-    "status": "blocked",
-    "code": 403,
-    "reason": "HTTP 403 (refused)",
-    "file": null,
-    "bytes": 0
-  },
-  {
-    "url": "http://www.lakinandmarley.com/contact",
-    "status": "error",
-    "code": 404,
-    "reason": "HTTP 404 (not found)",
-    "file": null,
-    "bytes": 0
+    "file": "www.humberbooks.co.uk-03.html",
+    "bytes": 552
   }
 ]
