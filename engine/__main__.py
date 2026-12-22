@@ -493,7 +493,6 @@ def main(argv: list[str]) -> int:
         # Skips anyone who already received it. Logs counts only (the logs are public).
         import imaplib, smtplib, time
         from email.message import EmailMessage
-        from pathlib import Path
         subject = "Want list: handwritten manuscripts by Protestant ministers and theologians"
         root = Path(__file__).resolve().parent.parent / "wantlist"
         people = json.loads((root / "recipients.json").read_text())
