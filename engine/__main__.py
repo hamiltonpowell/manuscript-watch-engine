@@ -524,6 +524,20 @@ def main(argv: list[str]) -> int:
         print("WANTLIST sent", sent, "already sent", skipped, "failed", failed, "of", len(people))
         return 0
 
+    if cmd == "recent-verdicts":
+        # Why recent AI screenings came out as they did (public listing titles only).
+        for r in db.q("""select verdict, coalesce(verdict_detail->>'reason_code', '?') as why, count(*) n
+                         from engine.lots where classified_at > now() - interval '30 hours'
+                         group by 1,2 order by 3 desc limit 25"""):
+            print("WHY", dict(r))
+        for r in db.q("""select s.name src, left(l.title,90) t, l.verdict_detail->>'reformed_writers_discuss' rw,
+                                l.verdict_detail->>'handwriting' hw, l.verdict_detail->>'protestant_christian_author' pc
+                         from engine.lots l join engine.sources s on s.id=l.source_id
+                         where l.classified_at > now() - interval '30 hours'
+                           and coalesce(l.verdict_detail->>'reason_code', '') like 'Reformed writers%%' limit 40"""):
+            print("CUT", dict(r))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
