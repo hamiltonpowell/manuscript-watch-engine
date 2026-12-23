@@ -696,6 +696,14 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
         ctx.stats["minutes"] = round((time.monotonic() - start) / 60, 1)
         if ctx.stats["failed"] or left or ctx.stats.get("verify_failed"):
             status = "partial"
+        if main:
+            try:
+                from . import health
+                ctx.stats["health"] = health.checks(db, ctx.stats)
+            except Exception as e:  # noqa: BLE001 — a broken check is itself a problem to show
+                ctx.stats["health"] = [{"level": "error", "msg": f"health checks failed: {type(e).__name__}: {e}"[:200]}]
+        else:
+            ctx.stats["worker"] = settings.worker_index
         db.run_finish(rid, legacy, status, ctx.stats)
     return ctx.stats
 

@@ -233,3 +233,12 @@ def test_name_search_rotation_runs(dbs):
                              where t.kind = 'name_search' and t.state = 'queued' and a.tier > 1
                                and (a.id % 7) <> (extract(isodow from engine.cycle_date())::int % 7)""").fetchone()["n"]
     assert left == 0
+
+
+def test_health_checks_report_problems(dbs):
+    admin, db, srcdir = dbs
+    admin.execute("""insert into engine.sources (name, kind, base_url, enabled, gap_note)
+                     values ('Broken Dealer', 'dealer', 'https://x.test', false, 'adapter not verified: blocked: HTTP 403')""")
+    from engine import health
+    msgs = [h["msg"] for h in health.checks(db, {"failed": 0})]
+    assert any("Broken Dealer is switched off" in m for m in msgs), msgs
