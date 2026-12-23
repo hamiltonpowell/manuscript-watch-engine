@@ -588,6 +588,16 @@ def main(argv: list[str]) -> int:
         f.close()
         return 0
 
+    if cmd == "revive-ai-billing":
+        # Screening tasks given up on because the AI account answered 402 (needs payment): put them
+        # back in the queue. Touches only the task queue, never items, stars or the site.
+        n = db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now(),
+                           lease_until = null, leased_by = null, updated_at = now()
+                     where kind = 'classify' and state = 'dead' and last_error like '%%402 Payment Required%%'
+                 returning id""")
+        print("REVIVED", len(n))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.

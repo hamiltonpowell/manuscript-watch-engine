@@ -11,7 +11,7 @@ import traceback
 from . import alerts
 from . import price as pricing
 from .adapters import AdapterError, Blocked, HtmlAdapter, Lot, Retry, make_adapter
-from .classify import Classifier, QuotaExhausted, RateLimited
+from .classify import AiBillingProblem, Classifier, QuotaExhausted, RateLimited
 from .db import DB
 from .dedupe import find_match, manuscript_id, text_hash
 from .fetch import Fetcher
@@ -359,6 +359,10 @@ def h_classify(ctx, task):
         raise AiPaused()
     try:
         raw = ctx.classifier.ask(listing)
+    except AiBillingProblem:
+        ctx.ai_exhausted = True     # out of credit: every item waits until the account is paid
+        ctx.stats["ai_billing"] = 1
+        raise AiPaused()
     except QuotaExhausted:
         ctx.ai_exhausted = True     # stop asking this run; the item waits, it is not dropped
         raise AiPaused()

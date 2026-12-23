@@ -284,7 +284,16 @@ class HtmlAdapter:
             page.next_url = f"{url}#snapshot-{number + 1}" if idx + 1 < len(self._seq) else None
             return page
         url = checkpoint.get("next_url") or self.page_url(mode, number, sale, query)
-        return self.parse_page(self._get(url).text, url, number)
+        try:
+            r = self._get(url)
+        except AdapterError as e:
+            # Some sites (e.g. Antiqbook) answer "404 not found" for a numbered page past the last
+            # page of results. That is the end of the list, not a failure; page 1 missing still is.
+            if (not checkpoint.get("next_url") and number > int(self.cfg.get("first_page", 1))
+                    and "HTTP 404" in str(e)):
+                return Page(number=number, url=url)
+            raise
+        return self.parse_page(r.text, url, number)
 
     def has_page_param(self, mode: str) -> bool:
         tpl = {"sale": self.cfg.get("lot_list_url", "{sale_url}"), "sweep": self.cfg.get("sweep_url"),

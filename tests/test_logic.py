@@ -182,3 +182,46 @@ def test_hidden_sold_out_label_ignored_when_in_stock():
             '<span class="hidden">Sold out</span><button>Add to cart</button></main>')
     lot = HtmlAdapter({"adapter_config": {}}, None).detail_lot_from_html(html, "https://x/products/a")
     assert lot.availability == "open" and "Sold out" not in (lot.description or "")
+
+
+def test_ai_402_pauses_screening_instead_of_failing():
+    import httpx
+    import pytest
+    from engine.classify import AiBillingProblem, Classifier, QuotaExhausted
+    calls = []
+
+    def handler(req):
+        calls.append(req)
+        return httpx.Response(402, json={"error": {"message": "payment required"}})
+    c = Classifier("https://ai.example/", "k", "gemini-flash-latest", min_interval_s=0,
+                   client=httpx.Client(transport=httpx.MockTransport(handler)))
+    with pytest.raises(AiBillingProblem) as e:
+        c.ask("Autograph letter signed by Charles Spurgeon")
+    assert isinstance(e.value, QuotaExhausted)       # handled like a used-up allowance: item waits
+    assert len(calls) == 2                           # main model, then the fallback
+
+
+def test_health_reports_ai_billing():
+    from engine.health import checks
+
+    class NoDb:
+        def q(self, *a, **k): return []
+        def one(self, *a, **k): return None
+    msgs = checks(NoDb(), {"ai_billing": 1, "ai_paused": 5})
+    assert any(m["level"] == "error" and "needs payment" in m["msg"] for m in msgs)
+
+
+def test_404_past_last_search_page_ends_the_list():
+    import pytest
+    from engine.adapters import AdapterError
+    from engine.fetch import FetchResult
+
+    class F:
+        def get(self, url, delay_s=5.0):
+            return FetchResult("error", url, 404, reason="HTTP 404 (not found)")
+    a = HtmlAdapter({"adapter_config": {"search_url": "https://h.com/s?q={q}&page={page}",
+                                        "item_link_regex": r"/book/(\d+)"}}, F())
+    p = a.fetch_page("search", {"page": 3}, query="Cotton Mather")
+    assert p.lots == [] and p.number == 3
+    with pytest.raises(AdapterError):
+        a.fetch_page("search", {"page": 1}, query="Cotton Mather")

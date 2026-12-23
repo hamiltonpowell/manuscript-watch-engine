@@ -206,6 +206,8 @@ class Classifier:
                              headers={"Authorization": f"Bearer {self.key}"})
         if r.status_code == 429 and ("quota" in r.text.lower() or "exhausted" in r.text.lower()):
             raise QuotaExhausted(f"{model}: daily AI quota used up")
+        if r.status_code == 402:
+            raise AiBillingProblem(f"{model}: HTTP 402 (AI account needs payment or credit)")
         if r.status_code == 429 or r.status_code >= 500:
             raise RateLimited(f"HTTP {r.status_code}: {r.text[:200]}")
         r.raise_for_status()
@@ -225,3 +227,8 @@ class RateLimited(Exception):
 
 class QuotaExhausted(RateLimited):
     """Free daily allowance used up: wait for tomorrow, never give up on the item."""
+
+
+class AiBillingProblem(QuotaExhausted):
+    """HTTP 402: the AI account is out of credit or its billing needs attention. Items wait (never
+    dropped) until Hamilton tops it up; handled exactly like an exhausted allowance."""

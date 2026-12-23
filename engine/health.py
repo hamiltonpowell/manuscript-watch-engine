@@ -36,7 +36,10 @@ def checks(db, stats: dict) -> list[dict]:
     alerts = stats.get("alerts") or {}
     if isinstance(alerts, dict) and alerts.get("error"):
         add("error", f"Alerts inbox could not be read: {alerts['error'][:120]}")
-    if stats.get("ai_paused"):
+    if stats.get("ai_billing"):
+        add("error", "AI screening is stopped: the Google AI (Gemini) account needs payment or more credit; "
+                     "new items are waiting, not lost, and screening resumes once it is topped up")
+    elif stats.get("ai_paused"):
         add("warn", "The AI screening allowance ran out during this run; screening resumes later")
     if stats.get("failed", 0) > 20:
         add("warn", f"{stats['failed']} tasks failed during this run")
