@@ -576,7 +576,7 @@ def main(argv: list[str]) -> int:
                            from engine.lots l join engine.sources s on s.id = l.source_id
                           where l.verdict = 'no' and l.classified_at > now() - interval '14 days'
                             and l.screen_hits->'authors' <> '{}'::jsonb
-                            and l.title ~* '(autograph|\mals\M|\mals\.|letter signed|manuscript|holograph|in his hand|handwritten|sermon notes)'
+                            and l.title ~* '(autograph|\\mals\\M|\\mals\\.|letter signed|manuscript|holograph|in his hand|handwritten|sermon notes)'
                           order by l.classified_at desc limit 60"""):
             print("FN", dict(r))
         return 0
