@@ -581,6 +581,13 @@ def main(argv: list[str]) -> int:
             print("FN", dict(r))
         return 0
 
+    if cmd == "recheck-sources":
+        f = Fetcher(s.user_agent)
+        for r in sources.sync(db, f, recheck_failed=True):
+            print("CHECK", json.dumps({k: r.get(k) for k in ("source", "enabled", "result")}, default=str))
+        f.close()
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.

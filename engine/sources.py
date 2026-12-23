@@ -92,7 +92,7 @@ def add_new_sources(db: DB, folder: str | Path = "sources") -> int:
     return n
 
 
-def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources", budget_s: float = 600) -> list[dict]:
+def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources", budget_s: float = 600, recheck_failed: bool = False) -> list[dict]:
     report = [{"added_sources": n} for n in [add_new_sources(db, folder)] if n]
     import time as _t
     start = _t.monotonic()
@@ -115,7 +115,7 @@ def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources", budget_s: flo
         # Unchanged settings are not re-checked, except sources that failed their check: those are
         # retried every 6 hours, since many failures are temporary (a site refusing for a while).
         retry_failed = (not src["enabled"] and (src.get("gap_note") or "").startswith("adapter not verified")
-                        and _t.gmtime().tm_hour % 6 == 0)
+                        and (recheck_failed or _t.gmtime().tm_hour % 6 == 0))
         if src["config_hash"] == h and not retry_failed:
             continue
         candidate = {**src, "adapter": spec.get("adapter", "html"), "adapter_config": spec.get("config", {}),
