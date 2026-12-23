@@ -10,7 +10,9 @@ def checks(db, stats: dict) -> list[dict]:
         out.append({"level": level, "msg": msg})
 
     for r in db.q("""select name, gap_note from engine.sources
-                      where not enabled and gap_note like 'adapter not verified%%' order by name"""):
+                      where not enabled and gap_note like 'adapter not verified%%'
+                        and gap_note not like '%%disallowed by robots.txt%%'   -- off by the site's own rules, on purpose
+                      order by name"""):
         add("warn", f"{r['name']} is switched off: {r['gap_note'][len('adapter not verified: '):][:140]}")
     for r in db.q("""select s.name from engine.sources s
                       where s.enabled and s.adapter <> 'email'
