@@ -583,43 +583,70 @@ def promote_confirmed_leads(db: DB) -> int:
 
 
 # --------------------------------------------------------------------------
+def rotate_name_searches(db: DB) -> None:
+    """Priority (tier 1) authors are searched by name every day. Everyone else is searched once a
+    week, spread across the days by author. Skipped searches are closed with the reason recorded,
+    never reported as done; searches left over from earlier days are closed as superseded."""
+    # Today's share of the weekly searches (the database's own plan only covers some days).
+    db.q("""select engine.enqueue(format('name:%s:%s:%s', s.id, a.id, engine.cycle_date()), 'name_search',
+                                  s.id, null, a.id, '{}'::jsonb, 80 + a.tier * 10)
+              from engine.sources s cross join engine.authors a
+             where s.enabled and s.supports_search and a.active and a.tier > 1
+               and (a.id % 7) = (extract(isodow from engine.cycle_date())::int % 7)""")
+    db.q("""update engine.tasks t set state = 'done', outcome = 'partial',
+                   result = jsonb_build_object('skipped', 'weekly rotation: searched on its own weekday'),
+                   updated_at = now()
+              from engine.authors a
+             where t.author_id = a.id and t.kind = 'name_search' and t.state = 'queued'
+               and a.tier > 1 and (a.id % 7) <> (extract(isodow from engine.cycle_date())::int % 7)""")
+    db.q("""update engine.tasks set state = 'done', outcome = 'partial',
+                   result = jsonb_build_object('superseded', 'a newer day''s search replaces this one'),
+                   updated_at = now()
+             where kind = 'name_search' and state = 'queued' and cycle_date < engine.cycle_date()""")
+
+
 def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
     start = time.monotonic()
     deadline = start + settings.time_budget_min * 60
     rid, legacy = db.run_start(settings.worker_name)
-    plan = db.enqueue_cycle()
-    promote_confirmed_leads(db)
-    # One open sweep/discovery per source: keep the one with progress (or the oldest), close repeats.
-    db.q("""with ranked as (
-              select id, row_number() over (partition by source_id, kind
-                       order by (checkpoint is not null and checkpoint::text <> '{}') desc, id) rn
-                from engine.tasks where state = 'queued' and kind in ('sweep', 'discover_sales'))
-            update engine.tasks t set state = 'done', outcome = 'partial',
-                   result = '{"superseded": "an earlier pass for this source is still running"}'::jsonb,
-                   updated_at = now()
-              from ranked r where t.id = r.id and r.rn > 1""")
-    db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now()
-             where kind = 'classify' and state = 'dead' and last_error like 'AI rate limit%%'""")
-    # Sources marked "priority" in their config (Hamilton's theology specialists) are read before other
-    # sources. AI screening (priority 30) must always stay ahead of them, so never go below 31.
-    db.q("""update engine.tasks t set priority = greatest(31, (s.adapter_config->>'priority')::int)
-              from engine.sources s
-             where t.source_id = s.id and t.state = 'queued' and t.kind in ('sweep', 'discover_sales')
-               and s.adapter_config ? 'priority'
-               and t.priority <> greatest(31, (s.adapter_config->>'priority')::int)""")
+    main = settings.worker_index == 0      # worker 0 plans, tidies the queue, reads the inbox and screens
+    plan = {}
+    if main:
+        plan = db.enqueue_cycle()
+        rotate_name_searches(db)
+        promote_confirmed_leads(db)
+        # One open sweep/discovery per source: keep the one with progress (or the oldest), close repeats.
+        db.q("""with ranked as (
+                  select id, row_number() over (partition by source_id, kind
+                           order by (checkpoint is not null and checkpoint::text <> '{}') desc, id) rn
+                    from engine.tasks where state = 'queued' and kind in ('sweep', 'discover_sales'))
+                update engine.tasks t set state = 'done', outcome = 'partial',
+                       result = '{"superseded": "an earlier pass for this source is still running"}'::jsonb,
+                       updated_at = now()
+                  from ranked r where t.id = r.id and r.rn > 1""")
+        db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now()
+                 where kind = 'classify' and state = 'dead' and last_error like 'AI rate limit%%'""")
+        # Sources marked "priority" in their config (Hamilton's theology specialists) are read before other
+        # sources. AI screening (priority 30) must always stay ahead of them, so never go below 31.
+        db.q("""update engine.tasks t set priority = greatest(31, (s.adapter_config->>'priority')::int)
+                  from engine.sources s
+                 where t.source_id = s.id and t.state = 'queued' and t.kind in ('sweep', 'discover_sales')
+                   and s.adapter_config ? 'priority'
+                   and t.priority <> greatest(31, (s.adapter_config->>'priority')::int)""")
     classifier = (Classifier(settings.llm_base_url, settings.llm_api_key, settings.llm_model,
                              settings.llm_min_interval_s) if settings.llm_api_key else None)
     ctx = Context(db, settings, fetcher or Fetcher(settings.user_agent), classifier, deadline, rid)
     ctx.stats["plan"] = plan
-    try:                                    # the inbox must never stop a run
-        ctx.stats["alerts"] = read_alerts(ctx)
-    except Exception as e:  # noqa: BLE001
-        log.exception("alerts inbox step failed")
-        ctx.stats["alerts"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+    if main:
+        try:                                    # the inbox must never stop a run
+            ctx.stats["alerts"] = read_alerts(ctx)
+        except Exception as e:  # noqa: BLE001
+            log.exception("alerts inbox step failed")
+            ctx.stats["alerts"] = {"error": f"{type(e).__name__}: {e}"[:300]}
     status = "ok"
     try:
         while time.monotonic() < deadline - 180:
-            task = db.lease(settings.worker_name)
+            task = db.lease(settings.worker_name, classify=main)
             if not task:
                 break
             ctx.stats["tasks"] += 1

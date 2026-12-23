@@ -85,8 +85,32 @@ class DB:
         self.q("select engine.enqueue(%s,%s,%s,%s,%s,%s,%s)",
                (key, kind, source_id, sale_id, author_id, Jsonb(payload or {}), priority))
 
-    def lease(self, worker: str) -> dict | None:
-        return self.one("select * from engine.lease_task(%s)", (worker,))
+    def lease(self, worker: str, classify: bool = True) -> dict | None:
+        """Take the next task. Several workers run at once, so a site already being read by
+        another worker is skipped: each site still gets one polite reader at a time.
+        Only the main worker (classify=True) does AI screening, to stay inside the AI rate limit."""
+        with self.conn.transaction():
+            self.q("select pg_advisory_xact_lock(424242)")
+            self.q("""update engine.tasks
+                         set state = case when attempts >= max_attempts then 'dead' else 'queued' end,
+                             last_error = coalesce(last_error, '') || ' [lease expired]',
+                             lease_until = null, leased_by = null, updated_at = now()
+                       where state = 'leased' and lease_until < now()""")
+            return self.one("""
+                update engine.tasks t
+                   set state = 'leased', attempts = t.attempts + 1, leased_by = %(w)s,
+                       lease_until = now() + interval '15 minutes', updated_at = now()
+                 where t.id = (
+                   select q.id from engine.tasks q
+                    where q.state = 'queued' and q.not_before <= now()
+                      and (%(c)s or q.kind <> 'classify')
+                      and (q.kind = 'classify' or q.source_id is null or not exists (
+                            select 1 from engine.tasks l
+                             where l.state = 'leased' and l.kind <> 'classify'
+                               and l.source_id = q.source_id and l.leased_by <> %(w)s))
+                    order by q.priority, q.not_before, q.id
+                    for update skip locked limit 1)
+                returning t.*""", {"w": worker, "c": classify})
 
     def checkpoint(self, task_id: int, cp: dict):
         self.q("select engine.checkpoint_task(%s, %s)", (task_id, Jsonb(cp)))

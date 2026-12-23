@@ -31,7 +31,8 @@ class Settings:
     contact: str = field(default_factory=lambda: _env(
         "MW_CONTACT", "https://manuscript-watch-site.vercel.app/"))
     time_budget_min: float = field(default_factory=lambda: float(_env("MW_TIME_BUDGET_MIN", "45")))
-    worker_name: str = field(default_factory=lambda: _env("GITHUB_RUN_ID", "local"))
+    worker_name: str = field(default_factory=lambda: _env("GITHUB_RUN_ID", "local") + "-w" + _env("MW_WORKER_INDEX", "0"))
+    worker_index: int = field(default_factory=lambda: int(_env("MW_WORKER_INDEX", "0") or 0))
 
     @property
     def user_agent(self) -> str:

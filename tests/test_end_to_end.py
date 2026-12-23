@@ -206,3 +206,30 @@ def test_slice_check_raises_sliceup():
         assert False, "expected SliceUp"
     except SliceUp:
         pass
+
+
+def test_parallel_workers_share_sites_politely(dbs):
+    """Two workers never read the same site at once; only the main worker screens."""
+    admin, db, srcdir = dbs
+    s1 = admin.execute("insert into engine.sources (name, kind, base_url) values ('A', 'dealer', 'https://a.test') returning id").fetchone()["id"]
+    s2 = admin.execute("insert into engine.sources (name, kind, base_url) values ('B', 'dealer', 'https://b.test') returning id").fetchone()["id"]
+    for key, kind, src, pr in [("sw:a", "sweep", s1, 60), ("sw:a2", "sweep", s1, 61), ("sw:b", "sweep", s2, 62),
+                               ("cl:1", "classify", s1, 30)]:
+        db.enqueue(key, kind, src, priority=pr)
+    helper = db.lease("run-w1", classify=False)
+    assert helper["key"] == "sw:a"                          # helpers skip AI screening
+    main = db.lease("run-w0", classify=True)
+    assert main["key"] == "cl:1"                            # main worker screens first
+    main2 = db.lease("run-w0", classify=True)
+    assert main2["key"] == "sw:b"                           # site A is busy with the helper
+    assert db.lease("run-w2", classify=False) is None       # nothing left that isn't busy
+
+
+def test_name_search_rotation_runs(dbs):
+    admin, db, srcdir = dbs
+    db.enqueue_cycle()
+    runner.rotate_name_searches(db)
+    left = admin.execute("""select count(*) n from engine.tasks t join engine.authors a on a.id = t.author_id
+                             where t.kind = 'name_search' and t.state = 'queued' and a.tier > 1
+                               and (a.id % 7) <> (extract(isodow from engine.cycle_date())::int % 7)""").fetchone()["n"]
+    assert left == 0
