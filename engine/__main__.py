@@ -562,6 +562,14 @@ def main(argv: list[str]) -> int:
             print("ERR", dict(r))
         return 0
 
+    if cmd.startswith("source-tasks:"):
+        ids = [int(x) for x in cmd.split(":", 1)[1].split(",")]
+        for r in db.q("""select source_id, kind, state, outcome, updated_at, left(coalesce(last_error, result::text), 160) info
+                           from engine.tasks where source_id = any(%s) and kind in ('sweep','discover_sales','enumerate_sale')
+                          order by updated_at desc limit 30""", (ids,)):
+            print("ST", dict(r))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.

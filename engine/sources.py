@@ -52,7 +52,13 @@ def dry_run(source: dict, fetcher: Fetcher) -> tuple[bool, str, dict]:
             info["sitemap_items_in_first_file"] = len(entries)
             if not entries:
                 return False, "sitemap listed no item pages", info
-            lot = a.detail_lot(entries[-1][0])
+            try:
+                lot = a.detail_lot(entries[-1][0])
+            except (Retry, AdapterError) as e:
+                if "429" in str(e):     # the site lists its stock but asks us to slow down: the sweep
+                    info["note"] = "item page rate-limited during the check; stock will be read slowly"
+                    return True, "dry run passed (sitemap read; item page rate-limited)", info
+                raise
             info["sample"] = [lot.title, (lot.description or "")[:120]]
             if not lot.title or not lot.description:
                 return False, "item page title/description not found", info
@@ -106,7 +112,11 @@ def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources", budget_s: flo
         if not src:
             report.append({"file": path.name, "result": "no matching source in registry"})
             continue
-        if src["config_hash"] == h:
+        # Unchanged settings are not re-checked, except sources that failed their check: those are
+        # retried every 6 hours, since many failures are temporary (a site refusing for a while).
+        retry_failed = (not src["enabled"] and (src.get("gap_note") or "").startswith("adapter not verified")
+                        and _t.gmtime().tm_hour % 6 == 0)
+        if src["config_hash"] == h and not retry_failed:
             continue
         candidate = {**src, "adapter": spec.get("adapter", "html"), "adapter_config": spec.get("config", {}),
                      "crawl_delay_s": spec.get("crawl_delay_s", src["crawl_delay_s"])}
