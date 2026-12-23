@@ -537,6 +537,31 @@ def main(argv: list[str]) -> int:
             print("CUT", dict(r))
         return 0
 
+    if cmd == "audit":
+        # Per source, last 7 days: what was read, pre-screened, screened by AI, and published.
+        for r in db.q("""select s.name, s.enabled,
+                   count(l.*) filter (where l.first_seen > now() - interval '7 days') new_lots,
+                   count(l.*) filter (where l.last_seen > now() - interval '7 days') seen,
+                   count(l.*) filter (where l.stage in ('candidate','classified') and l.last_seen > now() - interval '7 days') cand,
+                   count(l.*) filter (where l.verdict = 'yes' and l.last_seen > now() - interval '7 days') yes,
+                   count(l.*) filter (where l.verdict = 'maybe' and l.last_seen > now() - interval '7 days') maybe,
+                   count(l.*) filter (where l.manuscript_id is not null and l.last_seen > now() - interval '7 days') pub,
+                   count(l.*) total
+              from engine.sources s left join engine.lots l on l.source_id = s.id
+             group by s.name, s.enabled order by seen desc"""):
+            print("SRC", dict(r))
+        for r in db.q("""select kind, outcome, count(*) n,
+                   sum(coalesce((result->>'checked')::int, (result->>'lots')::int, 0)) lots
+              from engine.tasks where updated_at > now() - interval '48 hours' and state in ('done','dead')
+             group by 1,2 order by 1,2"""):
+            print("TASK", dict(r))
+        for r in db.q("""select kind, left(coalesce(last_error, result::text), 140) err, count(*) n
+              from engine.tasks where updated_at > now() - interval '48 hours'
+               and (state = 'dead' or outcome in ('blocked','failed'))
+             group by 1,2 order by 3 desc limit 15"""):
+            print("ERR", dict(r))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
