@@ -1,34 +1,34 @@
 [
   {
-    "url": "https://www.humberbooks.co.uk/robots.txt",
+    "url": "https://www.sophiedupreautographs.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.humberbooks.co.uk-00.html",
-    "bytes": 179
+    "file": "www.sophiedupreautographs.com-00.html",
+    "bytes": 176
   },
   {
-    "url": "https://www.humberbooks.co.uk/rare-books-for-sale/",
+    "url": "https://www.christianwhiterarebooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.humberbooks.co.uk-01.html",
-    "bytes": 143800
+    "file": "www.christianwhiterarebooks.com-01.html",
+    "bytes": 1
   },
   {
-    "url": "https://www.humberbooks.co.uk/sitemap.xml",
+    "url": "https://www.andrusierautographs.com/product-sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.humberbooks.co.uk-02.html",
-    "bytes": 552
+    "file": "www.andrusierautographs.com-02.html",
+    "bytes": 115134
   },
   {
-    "url": "https://www.humberbooks.co.uk/sitemap_index.xml",
+    "url": "https://www.sophiedupreautographs.com/recent",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.humberbooks.co.uk-03.html",
-    "bytes": 552
+    "file": "www.sophiedupreautographs.com-03.html",
+    "bytes": 21121
   }
 ]
