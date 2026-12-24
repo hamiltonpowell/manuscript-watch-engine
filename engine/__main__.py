@@ -610,6 +610,13 @@ def main(argv: list[str]) -> int:
                 print("AIPING", m, "ok", out.get("reformed_writers_discuss"), round(time.monotonic() - t, 1), "s")
             except Exception as e:  # noqa: BLE001
                 print("AIPING", m, "failed", type(e).__name__, str(e)[:160], round(time.monotonic() - t, 1), "s")
+        import httpx as _h, re as _re
+        for m in ["gemini-flash-latest", "gemini-flash-lite-latest"]:
+            r = _h.post(s.llm_base_url.rstrip("/") + "/chat/completions", timeout=45,
+                        headers={"Authorization": f"Bearer {s.llm_api_key}"},
+                        json={"model": m, "messages": [{"role": "user", "content": "Say OK"}]})
+            txt = _re.sub(r"AIza[0-9A-Za-z_-]+", "[key]", r.text)
+            print("AIRAW", m, r.status_code, " ".join(_re.findall(r'"(?:quotaMetric|quotaId|quotaValue|retryDelay|message)":\s*"[^"]{0,140}"', txt))[:600])
         return 0
 
     if cmd == "mark-dupes":
