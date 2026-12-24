@@ -619,6 +619,11 @@ def main(argv: list[str]) -> int:
             print("AIRAW", m, r.status_code, " ".join(_re.findall(r'"(?:quotaMetric|quotaId|quotaValue|retryDelay|message)":\s*"[^"]{0,140}"', txt))[:600])
         return 0
 
+    if cmd == "unpause-screening":
+        n = db.q("update engine.tasks set not_before = now() where kind = 'classify' and state = 'queued' and not_before > now() returning id")
+        print("UNPAUSED", len(n))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
