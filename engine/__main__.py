@@ -599,14 +599,17 @@ def main(argv: list[str]) -> int:
         return 0
 
     if cmd == "ai-ping":
-        # Is the AI screening key working? Prints only the outcome, never the key.
-        from .classify import Classifier
-        clf = Classifier(s.llm_base_url, s.llm_api_key, s.llm_model, s.llm_min_interval_s)
-        try:
-            out = clf.notability("Charles Haddon Spurgeon (1834-1892), English Baptist preacher")
-            print("AIPING ok", out.get("reformed_writers_discuss"))
-        except Exception as e:  # noqa: BLE001
-            print("AIPING failed", type(e).__name__, str(e)[:200])
+        # Is the AI screening key working? Prints only outcomes and timings, never the key.
+        import time
+        from .classify import Classifier, NOTABILITY
+        clf = Classifier(s.llm_base_url, s.llm_api_key, s.llm_model, 0)
+        for m in [s.llm_model or "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]:
+            t = time.monotonic()
+            try:
+                out = clf._ask("Charles Haddon Spurgeon (1834-1892), English Baptist preacher", m, system=NOTABILITY, prefix="PERSON:\n")
+                print("AIPING", m, "ok", out.get("reformed_writers_discuss"), round(time.monotonic() - t, 1), "s")
+            except Exception as e:  # noqa: BLE001
+                print("AIPING", m, "failed", type(e).__name__, str(e)[:160], round(time.monotonic() - t, 1), "s")
         return 0
 
     if cmd == "mark-dupes":
