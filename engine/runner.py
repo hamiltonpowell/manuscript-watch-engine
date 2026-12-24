@@ -31,7 +31,14 @@ class TimeUp(Exception):
 
 
 class AiPaused(Exception):
-    """AI allowance used up for today: hand the item back untouched for a later run."""
+    """AI allowance used up: hand the item back untouched, to be tried again after `minutes`."""
+
+    def __init__(self, minutes: int = 120):
+        super().__init__(f"AI paused for {minutes} minutes")
+        self.minutes = minutes
+
+
+AI_QUOTA_PAUSE_S = 20 * 60      # a "daily limit" answer: pause screening briefly, then try one item again
 
 
 class Context:
@@ -47,7 +54,8 @@ class Context:
         self.index = AuthorIndex.build([(r["id"], r["name"], r["aliases"]) for r in a])
         self._inventory = None
         self.config = db.config()
-        self.ai_exhausted = False
+        self.ai_exhausted = False       # billing problem: no more AI for this run
+        self.ai_paused_until = 0.0      # quota answer: no AI until this time.monotonic()
         self.task_deadline = None       # per-task time slice, so one big source can't hog every run
 
     def check_time(self, reserve_s: float = 120):
@@ -340,6 +348,10 @@ def h_name_search(ctx, task):
 def h_classify(ctx, task):
     if not ctx.classifier:
         raise Retry("no AI key configured", 3600)
+    if ctx.ai_exhausted:
+        raise AiPaused()
+    if time.monotonic() < ctx.ai_paused_until:
+        raise AiPaused(30)
     lot = ctx.db.lot(task["payload"]["lot_id"])
     if lot["stage"] == "classified" and lot["verdict"]:
         return "complete", {"verdict": lot["verdict"], "note": "already classified"}
@@ -355,17 +367,19 @@ def h_classify(ctx, task):
             log.info("detail page unavailable for lot %s: %s", lot["id"], e)
     listing = "\n".join(x for x in (lot["title"], desc, f"Price: {lot['price']}" if lot["price"] else None,
                                     f"Seller: {src['name']}") if x)
-    if ctx.ai_exhausted:
-        raise AiPaused()
     try:
         raw = ctx.classifier.ask(listing)
     except AiBillingProblem:
         ctx.ai_exhausted = True     # out of credit: every item waits until the account is paid
         ctx.stats["ai_billing"] = 1
         raise AiPaused()
-    except QuotaExhausted:
-        ctx.ai_exhausted = True     # stop asking this run; the item waits, it is not dropped
-        raise AiPaused()
+    except QuotaExhausted as e:
+        # Pause, don't stop for the whole run: Google sometimes answers "limit reached" for a moment and
+        # then serves again. If the day's allowance really is gone, this costs one request every 20 minutes.
+        ctx.ai_paused_until = time.monotonic() + AI_QUOTA_PAUSE_S
+        ctx.stats["ai_quota_hits"] = ctx.stats.get("ai_quota_hits", 0) + 1
+        log.warning("AI screening paused for 20 minutes: %s", e)
+        raise AiPaused(30)
     except RateLimited as e:
         raise Retry(f"AI rate limit: {e}", 300)
     # The writer must be on the list by CODE's check of the name the AI read, not merely
@@ -672,9 +686,10 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                 db.release(task["id"])
                 ctx.stats["released"] += 1
                 break
-            except AiPaused:
+            except AiPaused as e:
                 db.release(task["id"])
-                db.q("update engine.tasks set not_before = now() + interval '2 hours' where id = %s", (task["id"],))
+                db.q("update engine.tasks set not_before = now() + make_interval(mins => %s) where id = %s",
+                     (e.minutes, task["id"]))
                 ctx.stats["ai_paused"] = ctx.stats.get("ai_paused", 0) + 1
             except Blocked as e:
                 db.complete(task["id"], "blocked", {"reason": str(e)})

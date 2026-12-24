@@ -223,7 +223,7 @@ class Classifier:
             time.sleep(_retry_delay(r.text))
             return self._ask(listing, model, system, prefix, _retried=True)
         if r.status_code == 429 and _is_daily(r.text):
-            raise QuotaExhausted(f"{model}: daily AI quota used up")
+            raise QuotaExhausted(f"{model}: daily AI quota used up ({_quota_ids(r.text)})")
         if r.status_code == 402:
             raise AiBillingProblem(f"{model}: HTTP 402 (AI account needs payment or credit)")
         if r.status_code == 429 or r.status_code >= 500:
@@ -242,6 +242,13 @@ class Classifier:
 def _is_daily(body: str) -> bool:
     """Google names the limit that was hit; only a per-day limit means 'wait until tomorrow'."""
     return bool(re.search(r"per ?day|PerDay|daily", body, re.I))
+
+
+def _quota_ids(body: str) -> str:
+    """Which Google limit was hit (e.g. GenerateRequestsPerDayPerProjectPerModel-FreeTier): names only,
+    never the key or anything personal, so it is safe in the public run log."""
+    ids = sorted(set(re.findall(r'"quotaId":\s*"([A-Za-z0-9_-]{1,80})"', body)))
+    return ", ".join(ids) or "limit not named"
 
 
 def _retry_delay(body: str) -> float:

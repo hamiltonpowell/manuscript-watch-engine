@@ -225,3 +225,49 @@ def test_404_past_last_search_page_ends_the_list():
     assert p.lots == [] and p.number == 3
     with pytest.raises(AdapterError):
         a.fetch_page("search", {"page": 1}, query="Cotton Mather")
+
+
+def test_daily_quota_answer_names_the_limit_without_the_key():
+    import httpx
+    import pytest
+    from engine.classify import Classifier, QuotaExhausted
+    body = {"error": {"message": "Quota exceeded AIzaSECRET", "details": [{"violations": [
+        {"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}
+    c = Classifier("https://ai.example/", "k", "gemini-flash-latest", min_interval_s=0,
+                   client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(429, json=body))))
+    with pytest.raises(QuotaExhausted) as e:
+        c.ask("Autograph letter signed by Charles Spurgeon")
+    assert "PerDay" in str(e.value) and "AIza" not in str(e.value)
+
+
+def test_quota_answer_pauses_screening_briefly_not_for_the_whole_run():
+    import time
+    import pytest
+    from engine import runner
+    from engine.classify import QuotaExhausted
+
+    class Clf:
+        calls = 0
+        def ask(self, listing):
+            Clf.calls += 1
+            raise QuotaExhausted("gemini: daily AI quota used up (X)")
+
+    class Db:
+        def lot(self, i): return {"id": i, "stage": "candidate", "verdict": None, "source_id": 1,
+                                  "description": "x" * 500, "url": None, "title": "ALS Spurgeon", "price": None}
+        def source(self, i): return {"name": "S", "adapter_config": {}}
+
+    ctx = type("C", (), {})()
+    ctx.classifier, ctx.db, ctx.stats = Clf(), Db(), {}
+    ctx.ai_exhausted, ctx.ai_paused_until = False, 0.0
+    task = {"payload": {"lot_id": 1}, "key": "k"}
+    with pytest.raises(runner.AiPaused) as e:
+        runner.h_classify(ctx, task)
+    assert e.value.minutes == 30 and not ctx.ai_exhausted
+    with pytest.raises(runner.AiPaused):
+        runner.h_classify(ctx, task)              # still paused: no second AI request
+    assert Clf.calls == 1
+    ctx.ai_paused_until = time.monotonic() - 1     # pause over: the AI is asked again
+    with pytest.raises(runner.AiPaused):
+        runner.h_classify(ctx, task)
+    assert Clf.calls == 2
