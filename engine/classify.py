@@ -204,7 +204,8 @@ class Classifier:
                 last = e
         raise last
 
-    def _ask(self, listing: str, model: str, system: str = SYSTEM, prefix: str = "LISTING:\n") -> dict:
+    def _ask(self, listing: str, model: str, system: str = SYSTEM, prefix: str = "LISTING:\n",
+             _retried: bool = False) -> dict:
         if not self.key:
             raise RuntimeError("MW_LLM_API_KEY is not set")
         wait = self._last + self.min_interval - time.monotonic()
@@ -217,7 +218,11 @@ class Classifier:
                              {"role": "user", "content": prefix + listing[:12000]}]}
         r = self.client.post(self.base + "chat/completions", json=body,
                              headers={"Authorization": f"Bearer {self.key}"})
-        if r.status_code == 429 and ("quota" in r.text.lower() or "exhausted" in r.text.lower()):
+        if r.status_code == 429 and not _retried and not _is_daily(r.text):
+            # A per-minute limit (the free plan allows only a few requests a minute): wait as asked, retry once.
+            time.sleep(_retry_delay(r.text))
+            return self._ask(listing, model, system, prefix, _retried=True)
+        if r.status_code == 429 and _is_daily(r.text):
             raise QuotaExhausted(f"{model}: daily AI quota used up")
         if r.status_code == 402:
             raise AiBillingProblem(f"{model}: HTTP 402 (AI account needs payment or credit)")
@@ -232,6 +237,16 @@ class Classifier:
         d.detail["model"] = self.model
         d.detail["prompt_version"] = PROMPT_VERSION
         return d
+
+
+def _is_daily(body: str) -> bool:
+    """Google names the limit that was hit; only a per-day limit means 'wait until tomorrow'."""
+    return bool(re.search(r"per ?day|PerDay|daily", body, re.I))
+
+
+def _retry_delay(body: str) -> float:
+    m = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', body)
+    return min(max(float(m.group(1)) if m else 20.0, 2.0), 60.0)
 
 
 class RateLimited(Exception):
