@@ -598,6 +598,17 @@ def main(argv: list[str]) -> int:
         print("REVIVED", len(n))
         return 0
 
+    if cmd == "ai-ping":
+        # Is the AI screening key working? Prints only the outcome, never the key.
+        from .classify import Classifier
+        clf = Classifier(s.llm_base_url, s.llm_api_key, s.llm_model, s.llm_min_interval_s)
+        try:
+            out = clf.notability("Charles Haddon Spurgeon (1834-1892), English Baptist preacher")
+            print("AIPING ok", out.get("reformed_writers_discuss"))
+        except Exception as e:  # noqa: BLE001
+            print("AIPING failed", type(e).__name__, str(e)[:200])
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
