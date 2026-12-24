@@ -168,26 +168,39 @@ class Classifier:
         self.client = client or httpx.Client(timeout=45)
 
     FALLBACKS = ["gemini-flash-lite-latest"]
+    _down_until: dict = {}          # model -> time.monotonic() until which it is skipped (busy/overloaded)
+
+    def _models(self) -> list[str]:
+        ms = [self.model] + [f for f in self.FALLBACKS if f != self.model and "gemini" in self.model]
+        now = time.monotonic()
+        up = [m for m in ms if self._down_until.get(m, 0) <= now]
+        return up or ms
+
+    def _mark_down(self, m: str, e: Exception) -> None:
+        if not isinstance(e, QuotaExhausted):          # busy or slow: skip it for 15 minutes
+            self._down_until[m] = time.monotonic() + 15 * 60
 
     def ask(self, listing: str) -> dict:
         """Try the main model; if its free daily quota is used up, try the fallback models."""
         last = None
-        for m in [self.model] + [f for f in self.FALLBACKS if f != self.model and "gemini" in self.model]:
+        for m in self._models():
             try:
                 out = self._ask(listing, m)
                 out["_model"] = m
                 return out
             except (RateLimited, httpx.TimeoutException) as e:   # quota used up, overloaded (503) or too slow
+                self._mark_down(m, e)
                 last = e
         raise last
 
     def notability(self, who: str) -> dict:
         """The Reformed-interest question alone, for items already on the site."""
         last = None
-        for m in [self.model] + [f for f in self.FALLBACKS if f != self.model and "gemini" in self.model]:
+        for m in self._models():
             try:
                 return self._ask(who, m, system=NOTABILITY, prefix="PERSON:\n")
             except (RateLimited, httpx.TimeoutException) as e:
+                self._mark_down(m, e)
                 last = e
         raise last
 
