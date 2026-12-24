@@ -165,7 +165,7 @@ class Classifier:
         self.model = model
         self.min_interval = min_interval_s
         self._last = 0.0
-        self.client = client or httpx.Client(timeout=90)
+        self.client = client or httpx.Client(timeout=45)
 
     FALLBACKS = ["gemini-flash-lite-latest"]
 
@@ -177,7 +177,7 @@ class Classifier:
                 out = self._ask(listing, m)
                 out["_model"] = m
                 return out
-            except QuotaExhausted as e:
+            except (RateLimited, httpx.TimeoutException) as e:   # quota used up, overloaded (503) or too slow
                 last = e
         raise last
 
@@ -187,7 +187,7 @@ class Classifier:
         for m in [self.model] + [f for f in self.FALLBACKS if f != self.model and "gemini" in self.model]:
             try:
                 return self._ask(who, m, system=NOTABILITY, prefix="PERSON:\n")
-            except QuotaExhausted as e:
+            except (RateLimited, httpx.TimeoutException) as e:
                 last = e
         raise last
 
