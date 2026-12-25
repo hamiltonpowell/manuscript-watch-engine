@@ -22,7 +22,7 @@ class Settings:
     llm_base_url: str = field(default_factory=lambda: _env(
         "MW_LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"))
     llm_api_key: str | None = field(default_factory=lambda: _env("MW_LLM_API_KEY"))
-    llm_model: str = field(default_factory=lambda: _env("MW_LLM_MODEL", "gemini-flash-latest"))
+    llm_model: str = field(default_factory=lambda: _env("MW_LLM_MODEL", "gemini-flash-lite-latest"))
     llm_min_interval_s: float = field(default_factory=lambda: float(_env("MW_LLM_MIN_INTERVAL_S", "7")))
 
     alerts_email: str | None = field(default_factory=lambda: _env("MW_ALERTS_EMAIL"))
