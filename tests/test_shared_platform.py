@@ -159,6 +159,6 @@ def test_health_names_unread_and_stopped_dealers(dbs):  # noqa: F811
             admin.execute("insert into engine.lots (source_id, external_id) values (%s, %s)", (sid, str(i)))
     msgs = [m["msg"] for m in health.checks(db, {})]
     assert "Mostly unread so far: Shop A (5 of 500)" in msgs
-    assert any(m.startswith("Shop A: ") and "slow down" in m for m in msgs)
+    assert not any(m.startswith("Shop A: ") for m in msgs)          # listed once, as unread
     assert any(m.startswith("Other: ") and "robots" in m for m in msgs)
     assert not any(m.startswith("Shop B") for m in msgs)

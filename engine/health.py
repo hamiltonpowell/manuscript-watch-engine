@@ -22,11 +22,12 @@ WHY = (("robots.txt", "the site's rules for robots stopped it"), ("CAPTCHA", "th
 
 
 def stopped(db) -> list[dict]:
-    """Switched-on sources whose latest finished read did not get through (blocked, or given up on)."""
+    """Switched-on sources whose latest finished read did not get through (blocked, or given up on).
+    Dealers on a shared platform are left out: being told to slow down is their normal state, and unread() lists them."""
     return db.q("""select name, why from (
                      select distinct on (s.id) s.name, t.state, coalesce(t.result->>'reason', t.last_error, '') as why
                        from engine.sources s join engine.tasks t on t.source_id = s.id
-                      where s.enabled and t.kind in ('sweep', 'discover_sales')
+                      where s.enabled and not s.adapter_config ? 'platform' and t.kind in ('sweep', 'discover_sales')
                         and t.updated_at > now() - interval '7 days'
                         and t.state in ('done', 'blocked', 'dead') and not t.result ? 'superseded'
                       order by s.id, t.updated_at desc) x
