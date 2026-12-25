@@ -771,7 +771,15 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                 ctx.stats[outcome] += 1
             except SliceUp:
                 db.release(task["id"])
-                db.q("update engine.tasks set not_before = now() where id = %s", (task["id"],))
+                # Dealers on one shared platform take turns: a "priority" dealer gets every other turn,
+                # not all of them, whenever another dealer on that platform is waiting.
+                db.q("""update engine.tasks t set not_before = now() + case when exists (
+                              select 1 from engine.tasks o join engine.sources os on os.id = o.source_id
+                                join engine.sources s on s.id = t.source_id
+                               where o.id <> t.id and o.state = 'queued' and o.kind = 'sweep' and o.not_before <= now()
+                                 and os.adapter_config->>'platform' = s.adapter_config->>'platform')
+                            then interval '7 minutes' else interval '0' end
+                         where t.id = %s""", (task["id"],))
                 ctx.stats["sliced"] = ctx.stats.get("sliced", 0) + 1
             except ComeBackLater as e:
                 db.release(task["id"])

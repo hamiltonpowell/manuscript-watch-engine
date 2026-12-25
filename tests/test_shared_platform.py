@@ -162,3 +162,20 @@ def test_health_names_unread_and_stopped_dealers(dbs):  # noqa: F811
     assert not any(m.startswith("Shop A: ") for m in msgs)          # listed once, as unread
     assert any(m.startswith("Other: ") and "robots" in m for m in msgs)
     assert not any(m.startswith("Shop B") for m in msgs)
+
+
+@needs_db
+def test_priority_dealer_shares_turns(dbs, monkeypatch):  # noqa: F811
+    from engine.settings import Settings
+    admin, db, _ = dbs
+    a, b, other = _two_dealers(admin)
+    admin.execute("update engine.sources set enabled = false where id not in (%s, %s)", (a, b))
+    admin.execute("""update engine.sources set adapter_config = adapter_config || '{"priority": 40}' where id = %s""", (a,))
+    turns = []
+
+    def sweep(ctx, task):
+        turns.append(task["source_id"])
+        raise runner.SliceUp() if len(turns) < 3 else runner.TimeUp()
+    monkeypatch.setitem(runner.HANDLERS, "sweep", sweep)
+    runner.run(Settings(time_budget_min=10), db, Fetcher("t", client=httpx.Client()))
+    assert turns[:2] == [a, b]                            # the priority dealer first, then the other one
