@@ -178,39 +178,80 @@ def h_enumerate_sale(ctx, task):
     return "partial", {**r, "reason": why}
 
 
+SITEMAP_CP_EVERY = 25     # sitemap files read between progress saves (each save also renews the task's lease)
+
+
+def _list_sitemap(ctx, task, adapter, cp: dict) -> list:
+    """All item pages in the dealer's sitemaps. Read a few files at a time with progress saved,
+    so a dealer with hundreds of sitemap files (INLIBRIS has 300+) is listed across several
+    turns instead of starting over each time, and the task's lease never runs out mid-listing."""
+    files = cp.get("sm_files") or adapter.sitemap_files()
+    got = cp.get("sm_got") or []
+    i = int(cp.get("sm_next") or 0)
+
+    def save():
+        cp.update(sm_files=files, sm_got=got, sm_next=i)
+        ctx.db.checkpoint(task["id"], cp)
+
+    try:
+        while i < len(files):
+            ctx.check_time()
+            got.extend([u, m] for u, m in adapter.sitemap_file_entries(files[i]))
+            i += 1
+            if i % SITEMAP_CP_EVERY == 0:
+                save()
+    except (SliceUp, TimeUp):
+        save()
+        raise
+    return got
+
+
 def sitemap_sweep(ctx, task, src, adapter):
-    entries = adapter.sitemap_entries()
-    if not entries:
-        return "partial", {"checked": 0, "reason": "sitemap listed no item pages — settings may need repair"}
-    known = {r["external_id"]: r["last_seen"] for r in ctx.db.q(
-        "select external_id, last_seen from engine.lots where source_id = %s", (src["id"],))}
-    id_re = re.compile(adapter.cfg.get("lot_id_regex", r"(.+)"))
     cp = dict(task["checkpoint"] or {})
+    if "todo" not in cp:
+        entries = _list_sitemap(ctx, task, adapter, cp)
+        if not entries:
+            return "partial", {"checked": 0, "reason": "sitemap listed no item pages — settings may need repair"}
+        known = {r["external_id"]: r["last_seen"] for r in ctx.db.q(
+            "select external_id, last_seen from engine.lots where source_id = %s", (src["id"],))}
+        id_re = re.compile(adapter.cfg.get("lot_id_regex", r"(.+)"))
+        todo = []
+        for url, mod in entries:
+            m = id_re.search(url)
+            lid = m.group(1) if m else url
+            seen = known.get(lid)
+            changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
+            if seen is None or changed:
+                todo.append(url)
+        # Read the items whose web address already hints at a match first (author name or manuscript word).
+        todo.sort(key=lambda u: 0 if screen(u.replace("-", " ").replace("_", " ").replace("/", " "), ctx.index).author_ids
+                  or re.search(r"autograph|manuscript|letter|sermon|holograph|diary|signed|handwritten", u, re.I) else 1)
+        cp = {"todo": todo, "total": len(entries), "done": cp.get("done", [])}
+        ctx.db.checkpoint(task["id"], cp)
+    todo, total = cp["todo"], cp["total"]
     done = set(cp.get("done", []))
-    todo = []
-    for url, mod in entries:
-        m = id_re.search(url)
-        lid = m.group(1) if m else url
-        seen = known.get(lid)
-        changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
-        if (seen is None or changed) and url not in done:
-            todo.append(url)
-    # Read the items whose web address already hints at a match first (author name or manuscript word).
-    todo.sort(key=lambda u: 0 if screen(u.replace("-", " ").replace("_", " ").replace("/", " "), ctx.index).author_ids
-              or re.search(r"autograph|manuscript|letter|sermon|holograph|diary|signed|handwritten", u, re.I) else 1)
-    for i, url in enumerate(todo):
-        ctx.check_time()
-        try:
-            lot = adapter.detail_lot(url)
-        except AdapterError as e:   # a single vanished page is not a failure of the sweep
-            log.info("skip %s: %s", url, e)
+
+    def save():
+        cp["done"] = sorted(done)
+        ctx.db.checkpoint(task["id"], cp)
+
+    try:
+        for i, url in enumerate(u for u in todo if u not in done):
+            ctx.check_time()
+            try:
+                lot = adapter.detail_lot(url)
+            except AdapterError as e:   # a single vanished page is not a failure of the sweep
+                log.info("skip %s: %s", url, e)
+                done.add(url)
+                continue
+            intake(ctx, src, None, [lot])
             done.add(url)
-            continue
-        intake(ctx, src, None, [lot])
-        done.add(url)
-        if i % 10 == 9:
-            ctx.db.checkpoint(task["id"], {"done": sorted(done)})
-    return "complete", {"checked": len(entries), "total": len(entries), "read_now": len(todo)}
+            if i % 10 == 9:
+                save()
+    except (SliceUp, TimeUp):
+        save()
+        raise
+    return "complete", {"checked": total, "total": total, "read_now": len(todo)}
 
 
 def query_sweep(ctx, task, src, adapter):

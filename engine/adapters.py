@@ -358,16 +358,23 @@ def _sitemap_files(self, limit: int | None = None) -> list[str]:
 def _sitemap_entries(self, limit_files: int | None = None,
                      first_nonempty: bool = False) -> list[tuple[str, str | None]]:
     out: list[tuple[str, str | None]] = []
-    rx = re.compile(self.cfg.get("sitemap_url_regex", r".*"))
     for sm in _sitemap_files(self, limit_files):
-        xml = self._get(sm, render=False).text
-        for m in re.finditer(r"<url>(.*?)</url>", xml, re.S):
-            loc = re.search(LOC_RX, m.group(1))
-            mod = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", m.group(1))
-            if loc and rx.search(loc.group(1)):
-                out.append((loc.group(1).replace("&amp;", "&"), mod.group(1) if mod else None))
+        out.extend(_sitemap_file_entries(self, sm))
         if first_nonempty and out:      # dry runs: stop at the first file that lists items
             break
+    return out
+
+
+def _sitemap_file_entries(self, sm: str) -> list[tuple[str, str | None]]:
+    """Item pages (and their last-changed dates) listed in one sitemap file."""
+    rx = re.compile(self.cfg.get("sitemap_url_regex", r".*"))
+    out: list[tuple[str, str | None]] = []
+    xml = self._get(sm, render=False).text
+    for m in re.finditer(r"<url>(.*?)</url>", xml, re.S):
+        loc = re.search(LOC_RX, m.group(1))
+        mod = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", m.group(1))
+        if loc and rx.search(loc.group(1)):
+            out.append((loc.group(1).replace("&amp;", "&"), mod.group(1) if mod else None))
     return out
 
 
@@ -492,6 +499,8 @@ def _detail_image(self, url: str) -> str | None:
 
 HtmlAdapter.detail_image = _detail_image
 HtmlAdapter.sitemap_entries = _sitemap_entries
+HtmlAdapter.sitemap_files = _sitemap_files
+HtmlAdapter.sitemap_file_entries = _sitemap_file_entries
 HtmlAdapter.detail_lot = _detail_lot
 HtmlAdapter.detail_lot_from_html = _detail_lot_from_html
 
