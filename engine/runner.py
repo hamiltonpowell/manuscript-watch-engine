@@ -218,6 +218,12 @@ def _list_sitemap(ctx, task, adapter, cp: dict) -> list:
     return got
 
 
+def likely_address(url: str, index: AuthorIndex) -> bool:
+    """Does the item's web address already name a listed author or use a manuscript word?"""
+    return bool(screen(url.replace("-", " ").replace("_", " ").replace("/", " "), index).author_ids
+                or re.search(r"autograph|manuscript|letter|sermon|holograph|diary|signed|handwritten", url, re.I))
+
+
 def sitemap_sweep(ctx, task, src, adapter):
     cp = dict(task["checkpoint"] or {})
     shared = bool(adapter.cfg.get("platform"))
@@ -241,8 +247,7 @@ def sitemap_sweep(ctx, task, src, adapter):
         if shared:                  # newest stock first (their item numbers only go up)
             todo.sort(key=lambda u: int("".join(re.findall(r"\d+", (id_re.search(u) or [""])[0])) or 0), reverse=True)
         # Read the items whose web address already hints at a match first (author name or manuscript word).
-        todo.sort(key=lambda u: 0 if screen(u.replace("-", " ").replace("_", " ").replace("/", " "), ctx.index).author_ids
-                  or re.search(r"autograph|manuscript|letter|sermon|holograph|diary|signed|handwritten", u, re.I) else 1)
+        todo.sort(key=lambda u: 0 if likely_address(u, ctx.index) else 1)
         cp = {"todo": todo, "total": len(entries), "done": cp.get("done", []), "listed_at": time.time()}
         ctx.db.checkpoint(task["id"], cp)
     todo, total = cp["todo"], cp["total"]

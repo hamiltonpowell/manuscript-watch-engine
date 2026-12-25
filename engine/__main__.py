@@ -345,6 +345,16 @@ def main(argv: list[str]) -> int:
         from . import health
         for r in health.unread(db, below=2):
             print("UNREAD", r["name"], "|", r["n"], "of", r["total"])
+        from .runner import likely_address
+        from .screen import AuthorIndex
+        index = AuthorIndex.build([(a["id"], a["name"], a["aliases"]) for a in db.authors()])
+        for r in db.q("""select s.name, t.checkpoint->'todo' todo, coalesce(t.checkpoint->'done', '[]') done
+                           from engine.tasks t join engine.sources s on s.id = t.source_id
+                          where t.kind = 'sweep' and t.state in ('queued', 'leased') and t.checkpoint ? 'todo'
+                          order by s.name"""):
+            left = set(r["todo"]) - set(r["done"])
+            print("LEFT", r["name"], "|", len(left), "items still to read in this pass,",
+                  sum(likely_address(u, index) for u in left), "with a likely address")
         for r in health.stopped(db):
             print("STOPPED", r["name"], "|", r["why"][:160])
         return 0
