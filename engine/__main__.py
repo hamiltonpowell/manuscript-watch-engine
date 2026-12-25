@@ -340,6 +340,15 @@ def main(argv: list[str]) -> int:
             print("INBOX", r["host"], r["n"], r["latest"])
         return 0
 
+    if cmd == "unread":
+        # Read-only: per dealer with a known stock list, how much of it has ever been read.
+        from . import health
+        for r in health.unread(db, below=2):
+            print("UNREAD", r["name"], "|", r["n"], "of", r["total"])
+        for r in health.stopped(db):
+            print("STOPPED", r["name"], "|", r["why"][:160])
+        return 0
+
     if cmd == "queue":
         for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
                            from engine.tasks group by 1,2,3 order by 3,1,2"""):

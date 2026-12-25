@@ -3,6 +3,36 @@ site shows as a banner, so the engine reports its own faults instead of Hamilton
 from __future__ import annotations
 
 
+def unread(db, below: float = 0.5) -> list[dict]:
+    """Switched-on dealers whose stock list is known: how many items it holds and how many were ever read.
+    Returns those read less than `below` (use 2 to list all)."""
+    rows = db.q("""select s.name, x.total, (select count(*) from engine.lots l where l.source_id = s.id) as n
+                     from engine.sources s
+                     join (select source_id, max(greatest(coalesce((checkpoint->>'total')::int, 0),
+                                                          coalesce((result->>'total')::int, 0))) as total
+                             from engine.tasks where kind = 'sweep' and updated_at > now() - interval '21 days'
+                            group by source_id) x on x.source_id = s.id
+                    where s.enabled and (s.adapter_config ? 'sitemap_index' or s.adapter_config ? 'sitemap_urls')
+                    order by s.name""")
+    return [r for r in rows if r["total"] and r["n"] < below * r["total"]]
+
+
+WHY = (("robots.txt", "the site's rules for robots stopped it"), ("CAPTCHA", "the site showed a CAPTCHA"),
+       ("429", "the site told it to slow down"), ("lease expired", "it never got to the end"))
+
+
+def stopped(db) -> list[dict]:
+    """Switched-on sources whose latest finished read did not get through (blocked, or given up on)."""
+    return db.q("""select name, why from (
+                     select distinct on (s.id) s.name, t.state, coalesce(t.result->>'reason', t.last_error, '') as why
+                       from engine.sources s join engine.tasks t on t.source_id = s.id
+                      where s.enabled and t.kind in ('sweep', 'discover_sales')
+                        and t.updated_at > now() - interval '7 days'
+                        and t.state in ('done', 'blocked', 'dead') and not t.result ? 'superseded'
+                      order by s.id, t.updated_at desc) x
+                    where state <> 'done' order by name""")
+
+
 def checks(db, stats: dict) -> list[dict]:
     out: list[dict] = []
 
@@ -27,6 +57,12 @@ def checks(db, stats: dict) -> list[dict]:
                       where t.state = 'dead' and t.updated_at > now() - interval '24 hours'
                       group by s.name having count(*) >= 10 order by n desc"""):
         add("warn", f"{r['name']}: {r['n']} reads failed in 24 hours ({r['err']})")
+    few = unread(db)
+    if few:
+        add("warn", "Mostly unread so far: " + ", ".join(f"{r['name']} ({r['n']:,} of {r['total']:,})" for r in few))
+    for r in stopped(db):
+        why = next((text for key, text in WHY if key in r["why"]), r["why"][:100] or "no reason recorded")
+        add("warn", f"{r['name']}: the engine's last read did not finish ({why})")
     late = db.one("""select count(*) n, extract(epoch from now() - min(created_at)) / 3600 hrs
                        from engine.tasks where kind = 'classify' and state = 'queued'""")
     if late and late["n"] and late["hrs"] and late["hrs"] > 3:

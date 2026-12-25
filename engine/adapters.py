@@ -30,6 +30,8 @@ adapter_config keys (all optional except those a task needs):
   detail_json_typename   ...only from objects of this __typename
   sale_close_regex regex (one group) on a catalogue page's raw HTML giving the closing date/time
   sales_url may contain {page}: pages are read until one adds no new catalogue
+  platform         name of the website system several dealers share (e.g. "bibliopolis"). They are read
+                   one at a time at one shared pace, and refused pages are left for a later turn.
   sitemap_urls     (dealers) list of XML sitemaps; sitemap_url_regex picks item pages.
                    New or changed item pages are read one by one with detail_title /
                    detail_desc / detail_price / detail_status / sold_regex.
@@ -139,7 +141,8 @@ class HtmlAdapter:
             r = self.fetcher.get_rendered(url, self.delay, self.cfg.get("render_wait_for"),
                                           int(self.cfg.get("render_wait_ms", 4000)))
         else:
-            r = self.fetcher.get(url, self.delay)
+            group = self.cfg.get("platform")
+            r = self.fetcher.get(url, self.delay, group=group) if group else self.fetcher.get(url, self.delay)
         if r.status == "blocked":
             raise Blocked(f"{r.reason} at {url}")
         if r.status == "retry":

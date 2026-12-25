@@ -1,14 +1,15 @@
 {
   "name": "Sophia Rare Books",
   "adapter": "html",
-  "crawl_delay_s": 10,
+  "crawl_delay_s": 20,
   "supports_search": false,
-  "gap_note": "Reads Sophia Rare Books' full stock (Bibliopolis sitemap) daily, which includes the letters and manuscripts category.",
+  "gap_note": "Reads Sophia Rare Books' full stock (Bibliopolis sitemap), which includes the letters and manuscripts category. The site refuses most pages, so it is read slowly, newest and likeliest items first.",
   "config": {
     "sitemap_index": "https://www.sophiararebooks.com/sitemap.xml",
     "sitemap_child_regex": "/xml/sitemap\\d+\\.xml",
     "sitemap_url_regex": "/pages/books/\\d+",
     "lot_id_regex": "/pages/books/(\\d+)",
-    "priority": 40
+    "priority": 40,
+    "platform": "bibliopolis"
   }
 }

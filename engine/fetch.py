@@ -110,7 +110,9 @@ class Fetcher:
             time.sleep(wait)
         self._last[host] = time.monotonic()
 
-    def get(self, url: str, delay_s: float = 5.0) -> FetchResult:
+    def get(self, url: str, delay_s: float = 5.0, group: str | None = None) -> FetchResult:
+        """group: sites run by one website platform share one pace, and a 'slow down' answer is
+        handed back at once (no quick repeat); the caller moves on and tries that page again later."""
         ok, robots_delay = self.allowed(url)
         if not ok:
             return FetchResult("blocked", url, reason="disallowed by robots.txt")
@@ -118,7 +120,7 @@ class Fetcher:
             return FetchResult("blocked", url, reason=f"site asks robots to wait {int(robots_delay)}s between pages "
                                                       "— too slow to cover; needs another route")
         host = urlsplit(url).netloc
-        self._throttle(host, max(delay_s, robots_delay or 0))
+        self._throttle(f"platform:{group}" if group else host, max(delay_s, robots_delay or 0))
         for attempt in range(3):
             try:
                 r = self._get_capped(url)
@@ -126,7 +128,7 @@ class Fetcher:
                 return FetchResult("retry", url, reason="timeout")
             except httpx.HTTPError as e:
                 return FetchResult("retry", url, reason=f"network error: {type(e).__name__}")
-            if r.status_code == 429 and attempt < 2:
+            if r.status_code == 429 and attempt < 2 and not group:
                 # Told to slow down: wait as asked (or 30s, then 90s) and try once more.
                 try:
                     wait = min(float(r.headers.get("retry-after") or 0), 120) or (30 if attempt == 0 else 90)

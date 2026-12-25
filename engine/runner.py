@@ -7,6 +7,7 @@ import logging
 import re
 import time
 import traceback
+from collections import deque
 
 from . import alerts
 from . import price as pricing
@@ -28,6 +29,15 @@ class SliceUp(Exception):
 
 class TimeUp(Exception):
     pass
+
+
+class ComeBackLater(Exception):
+    """The site keeps saying 'slow down': leave it alone for `minutes`. Progress is kept and it is
+    not counted as a failed attempt, so a slow dealer is never given up on for the day."""
+
+    def __init__(self, reason: str, minutes: int = 45):
+        super().__init__(reason)
+        self.minutes = minutes
 
 
 class AiPaused(Exception):
@@ -178,6 +188,8 @@ def h_enumerate_sale(ctx, task):
     return "partial", {**r, "reason": why}
 
 
+REFUSALS_IN_A_ROW = 12     # shared-platform dealers: this many refusals in a row ends the turn
+RELIST_AFTER_S = 20 * 3600 # ... and their stock list is read again daily, so new items go to the front
 SITEMAP_CP_EVERY = 25     # sitemap files read between progress saves (each save also renews the task's lease)
 
 
@@ -208,6 +220,9 @@ def _list_sitemap(ctx, task, adapter, cp: dict) -> list:
 
 def sitemap_sweep(ctx, task, src, adapter):
     cp = dict(task["checkpoint"] or {})
+    shared = bool(adapter.cfg.get("platform"))
+    if shared and "todo" in cp and time.time() - cp.get("listed_at", 0) > RELIST_AFTER_S:
+        cp = {}                     # nothing is lost: items already read are known from engine.lots
     if "todo" not in cp:
         entries = _list_sitemap(ctx, task, adapter, cp)
         if not entries:
@@ -223,10 +238,12 @@ def sitemap_sweep(ctx, task, src, adapter):
             changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
             if seen is None or changed:
                 todo.append(url)
+        if shared:                  # newest stock first (their item numbers only go up)
+            todo.sort(key=lambda u: int("".join(re.findall(r"\d+", (id_re.search(u) or [""])[0])) or 0), reverse=True)
         # Read the items whose web address already hints at a match first (author name or manuscript word).
         todo.sort(key=lambda u: 0 if screen(u.replace("-", " ").replace("_", " ").replace("/", " "), ctx.index).author_ids
                   or re.search(r"autograph|manuscript|letter|sermon|holograph|diary|signed|handwritten", u, re.I) else 1)
-        cp = {"todo": todo, "total": len(entries), "done": cp.get("done", [])}
+        cp = {"todo": todo, "total": len(entries), "done": cp.get("done", []), "listed_at": time.time()}
         ctx.db.checkpoint(task["id"], cp)
     todo, total = cp["todo"], cp["total"]
     done = set(cp.get("done", []))
@@ -236,22 +253,45 @@ def sitemap_sweep(ctx, task, src, adapter):
         ctx.db.checkpoint(task["id"], cp)
 
     try:
-        for i, url in enumerate(u for u in todo if u not in done):
+        queue = deque(u for u in todo if u not in done)
+        i, refused = -1, 0
+        while queue:
             ctx.check_time()
+            url = queue.popleft()
             try:
                 lot = adapter.detail_lot(url)
+            except Retry as e:
+                if not shared or "429" not in str(e):
+                    raise
+                queue.append(url)               # refused: try the next item, come back to this one
+                refused += 1
+                _count_shared(ctx, src, "refused")
+                if refused >= REFUSALS_IN_A_ROW:
+                    save()
+                    raise ComeBackLater(str(e))
+                continue
             except AdapterError as e:   # a single vanished page is not a failure of the sweep
                 log.info("skip %s: %s", url, e)
                 done.add(url)
                 continue
             intake(ctx, src, None, [lot])
             done.add(url)
+            i += 1
+            if shared:
+                refused = 0
+                _count_shared(ctx, src, "read")
             if i % 10 == 9:
                 save()
     except (SliceUp, TimeUp):
         save()
         raise
     return "complete", {"checked": total, "total": total, "read_now": len(todo)}
+
+
+def _count_shared(ctx, src: dict, what: str) -> None:
+    """Per dealer on a shared platform: items read and refused in this run (shown in the run's stats)."""
+    c = ctx.stats.setdefault("shared_platform", {}).setdefault(src["name"], {"read": 0, "refused": 0})
+    c[what] += 1
 
 
 def query_sweep(ctx, task, src, adapter):
@@ -683,6 +723,11 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                        result = '{"superseded": "an earlier pass for this source is still running"}'::jsonb,
                        updated_at = now()
                   from ranked r where t.id = r.id and r.rn > 1""")
+        # Dealers on a shared platform are never given up on for the day because of a 'slow down' answer.
+        db.q("""update engine.tasks t set state = 'queued', attempts = 0, not_before = now(), updated_at = now()
+                  from engine.sources s
+                 where t.source_id = s.id and s.enabled and s.adapter_config ? 'platform' and t.kind = 'sweep'
+                   and t.state = 'dead' and t.last_error like 'HTTP 429%%' and t.cycle_date = engine.cycle_date()""")
         db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now()
                  where kind = 'classify' and state = 'dead' and last_error like 'AI rate limit%%'""")
         # Sources marked "priority" in their config (Hamilton's theology specialists) are read before other
@@ -723,6 +768,11 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
                 db.release(task["id"])
                 db.q("update engine.tasks set not_before = now() where id = %s", (task["id"],))
                 ctx.stats["sliced"] = ctx.stats.get("sliced", 0) + 1
+            except ComeBackLater as e:
+                db.release(task["id"])
+                db.q("""update engine.tasks set not_before = now() + make_interval(mins => %s), last_error = %s
+                         where id = %s""", (e.minutes, str(e)[:500], task["id"]))
+                ctx.stats["put_off"] = ctx.stats.get("put_off", 0) + 1
             except TimeUp:
                 db.release(task["id"])
                 ctx.stats["released"] += 1

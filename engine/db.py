@@ -87,7 +87,8 @@ class DB:
 
     def lease(self, worker: str, classify: bool = True) -> dict | None:
         """Take the next task. Several workers run at once, so a site already being read by
-        another worker is skipped: each site still gets one polite reader at a time.
+        another worker is skipped: each site still gets one polite reader at a time. Sites on one
+        shared platform (config "platform") count as one site here.
         Only the main worker (classify=True) does AI screening, to stay inside the AI rate limit."""
         with self.conn.transaction():
             self.q("select pg_advisory_xact_lock(424242)")
@@ -105,9 +106,11 @@ class DB:
                     where q.state = 'queued' and q.not_before <= now()
                       and (%(c)s or q.kind <> 'classify')
                       and (q.kind = 'classify' or q.source_id is null or not exists (
-                            select 1 from engine.tasks l
-                             where l.state = 'leased' and l.kind <> 'classify'
-                               and l.source_id = q.source_id and l.leased_by <> %(w)s))
+                            select 1 from engine.tasks l join engine.sources ls on ls.id = l.source_id
+                             where l.state = 'leased' and l.kind <> 'classify' and l.leased_by <> %(w)s
+                               and (l.source_id = q.source_id
+                                    or ls.adapter_config->>'platform' = (select qs.adapter_config->>'platform'
+                                         from engine.sources qs where qs.id = q.source_id))))
                     order by q.priority, q.not_before, q.id
                     for update skip locked limit 1)
                 returning t.*""", {"w": worker, "c": classify})
