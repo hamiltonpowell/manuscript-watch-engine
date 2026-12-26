@@ -721,6 +721,15 @@ def main(argv: list[str]) -> int:
                             and l.description ~* 'private collector of original handwritten'
                           group by 1, 2 order by 1, 2"""):
             print("FROM-QUOTED-WANTLIST", dict(r))
+        # Where the items read from catalogues and typed lists now sit on the site.
+        inv, seats = {r["id"]: r for r in db.inventory()}, {}
+        for r in db.q("""select distinct l.manuscript_id mid, l.verdict from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.adapter = 'email' and l.external_id ~ '^(cat|tx)-' and l.manuscript_id is not null"""):
+            m = inv.get(r["mid"])
+            k = (m["status"] if m else "gone", "hidden" if m and m["hidden"] else "shown", "judged " + str(r["verdict"]))
+            seats[k] = seats.get(k, 0) + 1
+        for k, n in sorted(seats.items()):
+            print("SITEROWS", *k, n)
         rows = db.inventory(mail=True)
         for st in sorted({r["status"] for r in rows}):
             print("MAILROWS", st, sum(r["status"] == st and not r["hidden"] for r in rows), "shown",
