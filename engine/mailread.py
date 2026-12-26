@@ -176,7 +176,7 @@ def understand(msg, uid=b"", folder=ALL_MAIL, thread="", labels="", received=Non
     dom = addr.split("@")[-1]
     known = by_addr.get(addr) or next((n for d, n in by_domain.items() if dom == d or dom.endswith("." + d)), None)
     L = Letter(msg, uid, folder, thread, labels, received, addr, known or name.strip('" ') or addr,
-               alerts._hdr(msg.get("Subject")).strip(), (msg.get("Message-ID") or "").strip().strip("<>"))
+               re.sub(r"\s+", " ", alerts._hdr(msg.get("Subject"))).strip(), (msg.get("Message-ID") or "").strip().strip("<>"))
     html, plain = bodies(msg)
     full = html_text(html) if html else (plain or "")
     if len(full) < 20 and plain:
@@ -205,8 +205,8 @@ def gmail_link(address: str, L: Letter) -> str:
 # --------------------------------------------------------------------------
 # What it holds
 # --------------------------------------------------------------------------
-OWN_SUBJECT = re.compile(r"((re|aw|sv|antw|ref|fw|fwd)\s*:\s*)*want list: handwritten manuscripts by protestant ministers "
-                         r"and theologians", re.I)
+OWN_SUBJECT = re.compile(r"((re|aw|sv|antw|ref|fw|fwd)\s*:\s*)*want\s+list:\s+handwritten\s+manuscripts\s+by\s+"
+                         r"protestant\s+ministers\s+and\s+theologians", re.I)
 
 
 def neutral(subject: str) -> str:
@@ -624,7 +624,7 @@ def retag(ctx) -> dict:
     from .runner import email_source, intake
     src, changed = email_source(ctx.db), []
     for r in ctx.db.q("select * from engine.lots where source_id = %s and description ~* %s",
-                      (src["id"], "want list: handwritten manuscripts by protestant")):
+                      (src["id"], r"want\s+list:\s+handwritten\s+manuscripts\s+by\s+protestant")):
         r["description"] = neutral(r["description"])
         changed.append(r)
     ids = [r["id"] for r in changed]
