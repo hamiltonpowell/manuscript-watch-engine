@@ -158,6 +158,9 @@ class DB:
     # -- lots -------------------------------------------------------------------
     def upsert_lot(self, source_id: int, sale_id: int | None, lot, thash: str) -> dict:
         """Insert or refresh a lot. If its text changed, it is re-screened."""
+        for f in ("title", "description", "price"):     # Postgres refuses text holding a NUL character
+            if isinstance(getattr(lot, f), str):
+                setattr(lot, f, getattr(lot, f).replace("\x00", ""))
         return self.one("""
           insert into engine.lots (source_id, sale_id, external_id, url, title, description, price,
                                    closes_at, availability, text_hash)

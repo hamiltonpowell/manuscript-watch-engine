@@ -429,49 +429,41 @@ def main(argv: list[str]) -> int:
             print("MAILCUT", dict(r))
         return 0
 
-    if cmd == "ebay-titles":
-        # Read-only: eBay's alert emails cut titles short. Is the full title anywhere else in the email?
-        # Prints counts and public listing titles only; reads with PEEK and changes no label.
-        from collections import Counter
-        from bs4 import BeautifulSoup
+    if cmd == "reread-titles":
+        # Alert-email listings first read with a title cut short: read those emails again (30 days, no label
+        # changed) and screen the ones whose full title is now known. Known items keep their id, star and hide.
+        import httpx
+        from types import SimpleNamespace
         from . import alerts
+        from .runner import email_source, intake
+        from .screen import AuthorIndex
+        from .titles import CUT
+        src = email_source(db)
+        cut = {r["external_id"] for r in db.q("select external_id, title from engine.lots where source_id = %s",
+                                              (src["id"],)) if CUT.match(r["title"] or "")}
+        ctx = SimpleNamespace(db=db, config=db.config(), stats={"lots_seen": 0, "new_lots": 0, "candidates": 0},
+                              index=AuthorIndex.build([(a["id"], a["name"], a["aliases"]) for a in db.authors()]))
         box = alerts.Inbox(s.alerts_email, s.alerts_password)
-        from .screen import AuthorIndex, screen
-        index = AuthorIndex.build([(a["id"], a["name"], a["aliases"]) for a in db.authors()])
-        typ, data = box.imap.uid("SEARCH", "X-GM-RAW", '"from:ebay newer_than:16d"')
-        uids = data[0].split() if typ == "OK" and data and data[0] else []
-        c, odd, seen = Counter(), 0, set()
-        for uid in uids:
-            msg = box.fetch(uid)
-            html = next((p.get_payload(decode=True).decode(p.get_content_charset() or "utf-8", "replace")
-                         for p in msg.walk() if p.get_content_type() == "text/html"), "")
-            c["emails"] += 1
-            subject = alerts._hdr(msg.get("Subject"))
-            alts = [re.sub(r"\s+", " ", i["alt"]).strip() for i in BeautifulSoup(html, "html.parser").find_all("img", alt=True)]
-            for href, text, img in alerts._blocks_from_html(html):
-                m = re.match(r"(.{10,60}?)(\.\.\.|\u2026)", text)
-                c["listings"] += 1
-                if not m:
-                    continue
-                c["cut short"] += 1
-                stem = m.group(1).strip()
-                full = next((v for v in alts if v.startswith(stem) and len(v) > len(stem) + 4), None)
-                if not full:
-                    if odd < 6:
-                        odd += 1
-                        print("EBAYODD", repr(text[:70]), "alts like it:", [v[:60] for v in alts if v[:8] == stem[:8]][:3])
-                    continue
-                c["full title available"] += 1
-                if full in seen:
-                    continue
-                seen.add(full)
-                tail = f"\n\n[From new-listing email: {subject} \u2014 seller: eBay]"
-                old, new = screen(text + tail, index).candidate, screen(full + " " + text + tail, index).candidate
-                c[f"different titles: passes cut={old} full={new}"] += 1
-                if new and not old:
-                    print("EBAYMISSED", full[:120])
-        print("EBAYCOUNT", len(uids), dict(c))
+        typ, data = box.imap.uid("SEARCH", "X-GM-RAW", '"from:ebay newer_than:30d"')
+        uids, fixed = (data[0].split() if typ == "OK" and data and data[0] else []), {}
+        with httpx.Client(headers={"User-Agent": s.user_agent}) as c:
+            for uid in uids:
+                for lot in alerts.lots_from_message(box.fetch(uid), c)[1]:
+                    if lot.external_id in cut and not CUT.match(lot.title):
+                        fixed[lot.external_id] = lot
         box.close()
+        intake(ctx, src, None, fixed.values())
+        print("REREAD emails", len(uids), "| cut titles on file", len(cut), "| now complete", len(fixed),
+              "| sent to AI screening", ctx.stats["candidates"])
+        return 0
+
+    if cmd == "revive-garbled":
+        # Listings given up on because the AI's answer was broken JSON: screen them again.
+        n = db.q("""update engine.tasks set state = 'queued', attempts = 0, not_before = now(),
+                           lease_until = null, leased_by = null, updated_at = now()
+                     where kind = 'classify' and state = 'dead' and last_error like '%%JSONDecodeError%%'
+                 returning id""")
+        print("REVIVED", len(n))
         return 0
 
     if cmd == "queue":

@@ -23,6 +23,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from .adapters import Lot
+from .titles import full_title
 
 log = logging.getLogger(__name__)
 
@@ -105,6 +106,7 @@ def _blocks_from_html(html: str) -> list[tuple[str, str, str | None]]:
                 break
             node = parent
         text = re.sub(r"\s+", " ", node.get_text(" ", strip=True))[:1500]
+        text = full_title(text, node, soup)     # eBay shows only the start of a title
         if len(text) < 25:
             continue
         img = node.find("img", src=True) if hasattr(node, "find") else None

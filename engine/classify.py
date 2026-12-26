@@ -205,14 +205,14 @@ class Classifier:
         raise last
 
     def _ask(self, listing: str, model: str, system: str = SYSTEM, prefix: str = "LISTING:\n",
-             _retried: bool = False) -> dict:
+             _retried: bool = False, _garbled: bool = False) -> dict:
         if not self.key:
             raise RuntimeError("MW_LLM_API_KEY is not set")
         wait = self._last + self.min_interval - time.monotonic()
         if wait > 0:
             time.sleep(wait)
         self._last = time.monotonic()
-        body = {"model": model, "temperature": 0,
+        body = {"model": model, "temperature": 0.5 if _garbled else 0,
                 "response_format": {"type": "json_object"},
                 "messages": [{"role": "system", "content": system},
                              {"role": "user", "content": prefix + listing[:12000]}]}
@@ -229,7 +229,13 @@ class Classifier:
         if r.status_code == 429 or r.status_code >= 500:
             raise RateLimited(f"HTTP {r.status_code}: {r.text[:200]}")
         r.raise_for_status()
-        return parse_json(r.json()["choices"][0]["message"]["content"])
+        try:
+            return parse_json(r.json()["choices"][0]["message"]["content"])
+        except json.JSONDecodeError:
+            if _garbled:
+                raise
+            # Broken JSON: the same question at temperature 0 breaks the same way every time, so ask differently.
+            return self._ask(listing, model, system, prefix, _retried, _garbled=True)
 
     def classify(self, listing: str, known_author: bool) -> Decision:
         out = self.ask(listing)
