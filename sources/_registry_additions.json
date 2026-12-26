@@ -95,6 +95,11 @@
     "base_url": "https://www.raptisrarebooks.com/product-category/religion/"
   },
   {
+    "name": "Raptis — Autographs",
+    "kind": "dealer",
+    "base_url": "https://www.raptisrarebooks.com/product-category/autographs-and-historical-documents/"
+  },
+  {
     "name": "Charles Agvent",
     "kind": "dealer",
     "base_url": "https://www.charlesagvent.com/"

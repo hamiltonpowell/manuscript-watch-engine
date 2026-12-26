@@ -5,10 +5,22 @@
   "supports_search": false,
   "config": {
     "search_url": "https://www.raptisrarebooks.com/product-category/{q}/page/{page}/",
-    "sweep_queries": ["religion"],
-    "item_link_regex": "https://www\\.raptisrarebooks\\.com/product/([^/\"#?]+)/",
-    "max_pages": 20,
-    "sold_regex": "this item has sold"
+    "sweep_queries": [
+      "religion"
+    ],
+    "lot": "article.self-stretch",
+    "lot_link": "h4 a",
+    "lot_id_regex": "/product/([^/\"#?]+)",
+    "lot_title": "h4",
+    "lot_author": "h3",
+    "lot_desc": "div.flex-1",
+    "lot_desc_until": "\\s*(?:Continue reading|Read more)\\b",
+    "lot_price": ".woocommerce-Price-amount",
+    "stated_total_regex": "Showing items [\\d,]+-[\\d,]+ of ([\\d,]+)",
+    "short_descriptions": true,
+    "max_pages": 40,
+    "priority": 40,
+    "one_reader": "raptis"
   },
-  "gap_note": "Reads all of Raptis's Religion category daily (about 13 pages), on top of the full-stock read. Owner permission reported 2026-12-15."
+  "gap_note": "Reads everything for sale in Raptis's Religion category daily (about 12 pages), on top of the full-stock read. Owner permission reported 2026-12-15."
 }

@@ -8,7 +8,9 @@
     "sitemap_child_regex": "product-sitemap",
     "sitemap_url_regex": "/product/[^/]+/?$",
     "lot_id_regex": "/product/([^/]+)",
-    "sold_regex": "this item has sold"
+    "sold_regex": "this item has sold",
+    "newest_first": true,
+    "one_reader": "raptis"
   },
   "recheck": 2,
   "gap_note": "Reads Raptis's full stock (sitemap) \u2014 owner permission reported 2026-12-15."

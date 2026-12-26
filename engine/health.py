@@ -6,7 +6,10 @@ from __future__ import annotations
 def unread(db, below: float = 0.5) -> list[dict]:
     """Switched-on dealers whose stock list is known: how many items it holds and how many were ever read.
     Returns those read less than `below` (use 2 to list all)."""
-    rows = db.q("""select s.name, x.total, (select count(*) from engine.lots l where l.source_id = s.id) as n
+    rows = db.q("""select s.name, x.total,
+                          (select (t.checkpoint->>'likely_left')::int from engine.tasks t
+                            where t.source_id = s.id and t.kind = 'sweep' and t.checkpoint ? 'likely_left'
+                            order by t.updated_at desc limit 1) as likely_left, (select count(*) from engine.lots l where l.source_id = s.id) as n
                      from engine.sources s
                      join (select source_id, max(greatest(coalesce((checkpoint->>'total')::int, 0),
                                                           coalesce((result->>'total')::int, 0))) as total
@@ -60,7 +63,11 @@ def checks(db, stats: dict) -> list[dict]:
         add("warn", f"{r['name']}: {r['n']} reads failed in 24 hours ({r['err']})")
     few = unread(db)
     if few:
-        add("warn", "Mostly unread so far: " + ", ".join(f"{r['name']} ({r['n']:,} of {r['total']:,})" for r in few))
+        def note(r):        # the likeliest pages (a listed author, or says it is handwritten) are read first
+            return "" if r["likely_left"] is None else (f"; {r['likely_left']:,} likely ones left" if r["likely_left"]
+                                                        else "; the likely ones are all read")
+        add("warn", "Mostly unread so far: " + ", ".join(
+            f"{r['name']} ({r['n']:,} of {r['total']:,}{note(r)})" for r in few))
     for r in stopped(db):
         why = next((text for key, text in WHY if key in r["why"]), r["why"][:100] or "no reason recorded")
         add("warn", f"{r['name']}: the engine's last read did not finish ({why})")

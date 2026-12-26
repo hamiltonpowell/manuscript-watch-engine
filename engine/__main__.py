@@ -480,7 +480,8 @@ def main(argv: list[str]) -> int:
         name = cmd.split(":", 1)[1]
         for r in db.q("""select s.name, count(l.*) lots, max(l.last_seen) last_seen,
                                 count(*) filter (where l.stage='screened_out') screened_out,
-                                count(*) filter (where l.verdict is not null) classified
+                                count(*) filter (where l.verdict is not null) classified,
+                                count(*) filter (where l.availability in ('sold','withdrawn')) sold
                            from engine.sources s left join engine.lots l on l.source_id=s.id
                           where s.name ilike %s group by s.name""", (f"%{name}%",)):
             print("PROGRESS", r)
@@ -488,6 +489,18 @@ def main(argv: list[str]) -> int:
                            from engine.tasks t join engine.sources s on s.id=t.source_id
                           where s.name ilike %s order by t.updated_at desc limit 6""", (f"%{name}%",)):
             print("TASK", {k: (str(v)[:300] if v is not None else None) for k, v in r.items()})
+        return 0
+
+    if cmd.startswith("resume:"):
+        # Start a source's read again today after it stopped: a fresh stock list, nothing read twice.
+        # Look first (probe) that the site is answering normally: never to push on against a refusal.
+        rows = db.q("""update engine.tasks t set state = 'queued', attempts = 0, not_before = now(), outcome = null,
+                              checkpoint = null, result = '{}'::jsonb, updated_at = now()
+                         from engine.sources s
+                        where s.id = t.source_id and s.name = %s and s.enabled and t.kind = 'sweep'
+                          and t.state in ('blocked', 'dead') and t.cycle_date = engine.cycle_date()
+                       returning t.id""", (cmd.split(":", 1)[1],))
+        print("RESUME", len(rows))
         return 0
 
     if cmd.startswith("lot-url:"):

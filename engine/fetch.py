@@ -255,6 +255,8 @@ def classify_response(url: str, code: int, text: str, retry_after: str | None = 
     if code == 202 and len(text) < 20000:
         return FetchResult("blocked", url, code, text, reason="HTTP 202 interstitial (browser check, not bypassed)")
     head = text[:20000].lower()
-    if any(m in head for m in CHALLENGE_MARKERS) and len(text) < 60000:
-        return FetchResult("blocked", url, code, text, reason="bot challenge / CAPTCHA page (not bypassed)")
+    found = next((m for m in CHALLENGE_MARKERS if m in head), None)
+    if found and len(text) < 60000:
+        return FetchResult("blocked", url, code, text, reason="bot challenge / CAPTCHA page (not bypassed; "
+                                                              f"HTTP {code}, {len(text):,} characters, '{found}')")
     return FetchResult("ok", url, code, text)

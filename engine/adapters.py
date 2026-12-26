@@ -16,6 +16,12 @@ adapter_config keys (all optional except those a task needs):
   lot_link         selector (default 'a'); lot_id_regex applied to its href
   lot_id_attr      take the id from this attribute of the lot element instead
   lot_title, lot_desc, lot_price, lot_close, lot_status   selectors inside lot
+  lot_author       selector inside lot for the writer's name, put in front of the title
+  lot_desc_until   regex: the list page's description ends where this first matches (cuts button labels)
+  short_descriptions   true = the list page shows only the start of the description, so an item that passes
+                   the first filter is always read in full on its own page before the AI judges it
+  one_reader       same word on several sources = one website: they are never read at the same time
+  newest_first     (sitemaps) items changed last come first, and the stock list is read again daily
   next_page        selector of the 'next page' link (if no {page} in template)
   stated_total_regex   regex on page text with one group = stated number of lots
   detail_desc      selector for the full description on a lot's own page
@@ -248,10 +254,16 @@ class HtmlAdapter:
             avail = ("withdrawn" if "withdrawn" in status else
                      "sold" if re.search(r"(?<!un)\bsold\b", status) else
                      "open" if self.cfg.get("lot_status") else "unknown")
+            desc = _pick(el, self.cfg.get("lot_desc")) or (None if self.cfg.get("lot_title") else _txt(el))
+            if desc and self.cfg.get("lot_desc_until"):
+                desc = re.split(self.cfg["lot_desc_until"], desc, maxsplit=1)[0].strip()
+            title, writer = _pick(el, self.cfg.get("lot_title")), _pick(el, self.cfg.get("lot_author"))
+            if title and writer:
+                title = f"{writer.rstrip(' .')}: {title}"
             page.lots.append(Lot(
                 external_id=str(lid).strip(), url=lot_url,
-                title=_pick(el, self.cfg.get("lot_title")),
-                description=_pick(el, self.cfg.get("lot_desc")) or (None if self.cfg.get("lot_title") else _txt(el)),
+                title=title,
+                description=desc,
                 price=_pick(el, self.cfg.get("lot_price")),
                 closes_at=parse_date(_pick(el, self.cfg.get("lot_close")), self.tz),
                 availability=avail))

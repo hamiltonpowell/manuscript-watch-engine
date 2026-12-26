@@ -218,16 +218,25 @@ def _list_sitemap(ctx, task, adapter, cp: dict) -> list:
     return got
 
 
+def address_rank(url: str, index: AuthorIndex) -> int:
+    """How likely an item's web address makes it: 0 = names a listed author or says it is handwritten,
+    1 = only says "signed" (at Raptis that is more than half the stock, nearly all printed books), 2 = neither."""
+    if (re.search(r"autograph|manuscript|letter|sermon|holograph|diary|handwritten", url, re.I)
+            or screen(url.replace("-", " ").replace("_", " ").replace("/", " "), index).author_ids):
+        return 0
+    return 1 if re.search(r"signed", url, re.I) else 2
+
+
 def likely_address(url: str, index: AuthorIndex) -> bool:
     """Does the item's web address already name a listed author or use a manuscript word?"""
-    return bool(screen(url.replace("-", " ").replace("_", " ").replace("/", " "), index).author_ids
-                or re.search(r"autograph|manuscript|letter|sermon|holograph|diary|signed|handwritten", url, re.I))
+    return address_rank(url, index) < 2
 
 
 def sitemap_sweep(ctx, task, src, adapter):
     cp = dict(task["checkpoint"] or {})
     shared = bool(adapter.cfg.get("platform"))
-    if shared and "todo" in cp and time.time() - cp.get("listed_at", 0) > RELIST_AFTER_S:
+    newest = bool(adapter.cfg.get("newest_first"))
+    if (shared or newest) and "todo" in cp and time.time() - cp.get("listed_at", 0) > RELIST_AFTER_S:
         cp = {}                     # nothing is lost: items already read are known from engine.lots
     if "todo" not in cp:
         entries = _list_sitemap(ctx, task, adapter, cp)
@@ -236,7 +245,7 @@ def sitemap_sweep(ctx, task, src, adapter):
         known = {r["external_id"]: r["last_seen"] for r in ctx.db.q(
             "select external_id, last_seen from engine.lots where source_id = %s", (src["id"],))}
         id_re = re.compile(adapter.cfg.get("lot_id_regex", r"(.+)"))
-        todo = []
+        todo, changed_on = [], {}
         for url, mod in entries:
             m = id_re.search(url)
             lid = m.group(1) if m else url
@@ -244,17 +253,24 @@ def sitemap_sweep(ctx, task, src, adapter):
             changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
             if seen is None or changed:
                 todo.append(url)
+                changed_on[url] = mod or ""
+        if newest:                  # last changed first (the site's own dates, YYYY-MM-DD...)
+            todo.sort(key=changed_on.get, reverse=True)
         if shared:                  # newest stock first (their item numbers only go up)
             todo.sort(key=lambda u: int("".join(re.findall(r"\d+", (id_re.search(u) or [""])[0])) or 0), reverse=True)
         # Read the items whose web address already hints at a match first (author name or manuscript word).
-        todo.sort(key=lambda u: 0 if likely_address(u, ctx.index) else 1)
-        cp = {"todo": todo, "total": len(entries), "done": cp.get("done", []), "listed_at": time.time()}
+        rank = {u: address_rank(u, ctx.index) for u in todo}
+        todo.sort(key=rank.get)
+        cp = {"todo": todo, "total": len(entries), "done": cp.get("done", []), "listed_at": time.time(),
+              "likely": sum(r == 0 for r in rank.values())}      # the first `likely` items of todo
         ctx.db.checkpoint(task["id"], cp)
     todo, total = cp["todo"], cp["total"]
     done = set(cp.get("done", []))
 
     def save():
         cp["done"] = sorted(done)
+        if "likely" in cp:
+            cp["likely_left"] = sum(u not in done for u in todo[:cp["likely"]])
         ctx.db.checkpoint(task["id"], cp)
 
     try:
@@ -400,7 +416,8 @@ def h_classify(ctx, task):
         return "complete", {"verdict": lot["verdict"], "note": "already classified"}
     src = ctx.db.source(lot["source_id"])
     desc = lot["description"] or ""
-    if (len(desc) < 400 or str(task.get("key", "")).startswith("reclass:")) and lot["url"]:
+    if (len(desc) < 400 or (src.get("adapter_config") or {}).get("short_descriptions")
+            or str(task.get("key", "")).startswith("reclass:")) and lot["url"]:
         try:
             full = make_adapter(src, ctx.fetcher).detail_description(lot["url"])
             if full and len(full) > len(desc):
