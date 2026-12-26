@@ -20,3 +20,31 @@ jobs:
       - run: python -m pytest -q
         env:
           MW_TEST_ADMIN_DSN: postgresql://postgres:localtest@localhost:5432/postgres
+  notes:                          # Ham's Notes in real browsers, against Postgres + PostgREST (what Supabase runs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MW_TEST_ADMIN_DSN: postgresql://postgres:localtest@localhost:5432/postgres
+      MW_TEST_REST: http://localhost:3000
+      MW_TEST_JWT_SECRET: made-up-secret-only-for-this-test-0123456789
+      MW_TEST_SHOTS: shots
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: localtest }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt playwright && python -m playwright install --with-deps chromium webkit
+      - run: |
+          docker run -d --name rest --network host -e PGRST_DB_URI="$MW_TEST_ADMIN_DSN" -e PGRST_DB_SCHEMAS=public \
+            -e PGRST_DB_ANON_ROLE=anon -e PGRST_JWT_SECRET="$MW_TEST_JWT_SECRET" postgrest/postgrest:v12.2.3
+      - run: python -m pytest -q tests/test_notes.py
+      - if: always()
+        run: docker logs rest 2>&1 | tail -20
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: notes-pictures, path: shots, if-no-files-found: ignore, retention-days: 7 }
