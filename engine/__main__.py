@@ -494,13 +494,7 @@ def main(argv: list[str]) -> int:
     if cmd.startswith("resume:"):
         # Start a source's read again today after it stopped: a fresh stock list, nothing read twice.
         # Look first (probe) that the site is answering normally: never to push on against a refusal.
-        rows = db.q("""update engine.tasks t set state = 'queued', attempts = 0, not_before = now(), outcome = null,
-                              checkpoint = null, result = '{}'::jsonb, updated_at = now()
-                         from engine.sources s
-                        where s.id = t.source_id and s.name = %s and s.enabled and t.kind = 'sweep'
-                          and t.state in ('blocked', 'dead') and t.cycle_date = engine.cycle_date()
-                       returning t.id""", (cmd.split(":", 1)[1],))
-        print("RESUME", len(rows))
+        print("RESUME", db.resume_sweep(cmd.split(":", 1)[1]))
         return 0
 
     if cmd.startswith("lot-url:"):

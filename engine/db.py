@@ -123,6 +123,15 @@ class DB:
     def complete(self, task_id: int, outcome: str, result: dict):
         self.q("select engine.complete_task(%s, %s, %s)", (task_id, outcome, Jsonb(result)))
 
+    def resume_sweep(self, source: str) -> int:
+        """Queue today's stopped read of a source again, from a fresh stock list. Returns how many (0 or 1)."""
+        return len(self.q("""update engine.tasks t set state = 'queued', attempts = 0, not_before = now(), outcome = null,
+                                    checkpoint = '{}', result = '{}', updated_at = now()
+                               from engine.sources s
+                              where s.id = t.source_id and s.name = %s and s.enabled and t.kind = 'sweep'
+                                and t.state in ('blocked', 'dead') and t.cycle_date = engine.cycle_date()
+                             returning t.id""", (source,)))
+
     def fail(self, task_id: int, error: str, retryable: bool = True):
         self.q("select engine.fail_task(%s, %s, %s)", (task_id, error, retryable))
 

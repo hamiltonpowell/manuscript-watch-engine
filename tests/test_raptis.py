@@ -150,3 +150,17 @@ def test_banner_says_whether_the_likely_ones_are_read(dbs):  # noqa: F811
     for left, words in ((1200, "0 of 33,131; 1,200 likely ones left"), (0, "0 of 33,131; the likely ones are all read")):
         db.checkpoint(t, {"total": 33131, "likely_left": left})
         assert any(f"Raptis X ({words})" in c["msg"] for c in health.checks(db, {})), words
+
+
+@needs_db
+def test_a_stopped_read_can_be_started_again(dbs):  # noqa: F811
+    admin, db, _ = dbs
+    a = _source(admin, "Raptis Y", {"one_reader": "y"})
+    db.enqueue(f"sweep:{a}:t", "sweep", a)
+    t = db.lease("w1", classify=False)
+    assert db.resume_sweep("Raptis Y") == 0                 # being read right now: left alone
+    db.checkpoint(t["id"], {"todo": ["x"], "done": ["x"]})
+    db.complete(t["id"], "blocked", {"reason": "bot challenge / CAPTCHA page"})
+    assert db.resume_sweep("Raptis Y") == 1
+    again = db.lease("w1", classify=False)
+    assert again["id"] == t["id"] and not again["checkpoint"]
