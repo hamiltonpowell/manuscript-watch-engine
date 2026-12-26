@@ -837,6 +837,29 @@ def main(argv: list[str]) -> int:
         print("UNPAUSED", len(n))
         return 0
 
+    if cmd == "notes-access":
+        # Read-only: may a signed-in owner save a row of their own (used for Ham's Notes)? Yes/no answers only.
+        t = "public.watch_manuscripts"
+        for role in ("authenticated", "anon"):
+            r = db.one("select " + ", ".join(f"has_table_privilege(%(r)s, %(t)s, '{p}') as {p.lower()}"
+                                             for p in ("SELECT", "INSERT", "UPDATE", "DELETE")), {"r": role, "t": t})
+            print("ACCESS", role, json.dumps(r))
+        cols = db.q("""select a.attname as c, a.attnotnull as required, a.atthasdef as has_default,
+                              has_column_privilege('authenticated', a.attrelid, a.attnum, 'INSERT') as ins,
+                              has_column_privilege('authenticated', a.attrelid, a.attnum, 'UPDATE') as upd
+                         from pg_attribute a where a.attrelid = %s::regclass and a.attnum > 0 and not a.attisdropped
+                        order by a.attnum""", (t,))
+        print("COLUMNS", json.dumps(cols))
+        print("RLS", json.dumps(db.one("select relrowsecurity as enabled from pg_class where oid = %s::regclass", (t,))))
+        for p in db.q("select permissive, roles::text[] as roles, cmd, qual, with_check from pg_policies "
+                      "where schemaname = 'public' and tablename = 'watch_manuscripts'"):
+            print("POLICY", json.dumps(p))
+        print("CHECKS", json.dumps(db.q("select contype::text as kind, pg_get_constraintdef(oid) as def from pg_constraint "
+                                        "where conrelid = %s::regclass", (t,))))
+        print("TRIGGERS", json.dumps(db.q("select pg_get_triggerdef(oid) as def from pg_trigger "
+                                          "where tgrelid = %s::regclass and not tgisinternal", (t,))))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
