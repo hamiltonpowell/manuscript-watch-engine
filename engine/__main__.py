@@ -427,6 +427,12 @@ def main(argv: list[str]) -> int:
                             and l.title ~ '(\\.\\.\\.|\u2026)' and split_part(split_part(l.url, '://', 2), '/', 1) ~ 'ebay|abebooks|liveauctioneers|invaluable'
                           order by random() limit 40"""):
             print("MAILCUT", dict(r))
+        for r in db.q("""select l.verdict, left(l.title, 110) t, l.verdict_detail->>'author' who, l.url, l.classified_at,
+                                (select max(p.action) from engine.publish_log p where p.lot_id = l.id) act
+                           from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.adapter = 'email' and l.verdict in ('yes', 'maybe') and l.classified_at > now() - interval '24 hours'
+                          order by l.classified_at desc limit 15"""):
+            print("MAILNEW", dict(r))
         return 0
 
     if cmd == "reread-titles":
@@ -446,12 +452,6 @@ def main(argv: list[str]) -> int:
                      where kind = 'classify' and state = 'dead' and last_error like '%%JSONDecodeError%%'
                  returning id""")
         print("REVIVED", len(n))
-        for r in db.q("""select l.verdict, left(l.title, 110) t, l.verdict_detail->>'author' who, l.url, l.classified_at,
-                                (select max(p.action) from engine.publish_log p where p.lot_id = l.id) act
-                           from engine.lots l join engine.sources s on s.id = l.source_id
-                          where s.adapter = 'email' and l.verdict in ('yes', 'maybe') and l.classified_at > now() - interval '24 hours'
-                          order by l.classified_at desc limit 15"""):
-            print("MAILNEW", dict(r))
         return 0
 
     if cmd == "rule-cuts":
