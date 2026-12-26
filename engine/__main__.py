@@ -669,6 +669,12 @@ def main(argv: list[str]) -> int:
             fetcher.close()
         return 0
 
+    if cmd == "mail-retag":
+        from .mailread import retag
+        from .runner import Context
+        print("RETAG", json.dumps(retag(Context(db, s, None, None, 1e12, None))))
+        return 0
+
     if cmd == "mail-finds":
         # Read-only, counts only: what became of items read from catalogues and from emails' own words.
         for r in db.q("""select left(l.external_id, 3) kind, l.stage, l.verdict, count(*) n, count(l.manuscript_id) on_site
@@ -678,7 +684,7 @@ def main(argv: list[str]) -> int:
         # Listings the earlier version took from dealers' answers by reading the want list they quote.
         for r in db.q("""select l.stage, l.verdict, count(*) n, count(l.manuscript_id) on_site
                            from engine.lots l join engine.sources s on s.id = l.source_id where s.adapter = 'email'
-                            and l.description ~* 'private collector of original handwritten|Want list: handwritten manuscripts'
+                            and l.description ~* 'private collector of original handwritten'
                           group by 1, 2 order by 1, 2"""):
             print("FROM-QUOTED-WANTLIST", dict(r))
         rows = db.inventory(mail=True)

@@ -188,6 +188,8 @@ def parse_message(msg: email.message.Message, own_only: bool = False
 def lots_from_message(msg, client: httpx.Client, own_only: bool = False) -> tuple[dict, list[Lot]]:
     """own_only: an answer from a person; leave out what it quotes and the links under their name."""
     sender, subject, blocks = parse_message(msg, own_only)
+    from .mailread import neutral
+    subject = neutral(subject)
     lots = []
     for href, text, img in blocks[:400]:
         url = resolve(href, client)

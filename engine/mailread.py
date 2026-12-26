@@ -205,6 +205,16 @@ def gmail_link(address: str, L: Letter) -> str:
 # --------------------------------------------------------------------------
 # What it holds
 # --------------------------------------------------------------------------
+OWN_SUBJECT = re.compile(r"((re|aw|sv|antw|ref|fw|fwd)\s*:\s*)*want list: handwritten manuscripts by protestant ministers "
+                         r"and theologians", re.I)
+
+
+def neutral(subject: str) -> str:
+    """Answers carry the subject Hamilton gave his want list. Its words ("handwritten", "ministers") are his,
+    not the dealer's, and would make every item look like a match, so they never go into an item's text."""
+    return OWN_SUBJECT.sub("an answer to you", subject).strip()
+
+
 def _tag(kind: str, what: str, L: Letter) -> str:
     return f"[{kind}: {re.sub(r'[][]', ' ', what)} — seller: {L.dealer}]"
 
@@ -212,7 +222,7 @@ def _tag(kind: str, what: str, L: Letter) -> str:
 def file_title(name: str, L: Letter) -> str:
     t = re.sub(r"\.pdf$", "", name or "", flags=re.I)
     t = re.sub(r"[_+]+|%20", " ", t).strip()
-    return t if len(re.findall(r"[A-Za-z]", t)) >= 4 else (L.subject or t or "PDF")
+    return t if len(re.findall(r"[A-Za-z]", t)) >= 4 else (neutral(L.subject) or t or "PDF")
 
 
 def catalogue_lots(ctx, data: bytes, name: str, L: Letter, url: str, out: Findings, link: bool = False) -> None:
@@ -343,8 +353,8 @@ def text_lots(L: Letter, url: str, offer: bool, out: Findings) -> None:
             continue
         ext = "tx-" + hashlib.sha1(flat.encode()).hexdigest()[:16]
         out.lots.append(Lot(external_id=ext, url=url, title=re.sub(r"\s+", " ", it.text)[:160], price=it.price,
-                            description=f"{it.text}\n\n{_tag('From new-listing email', L.subject, L)}"))
-        out.where[ext] = {"place": f"the email “{L.subject}”", "msgid": L.msgid}
+                            description=f"{it.text}\n\n{_tag('From new-listing email', neutral(L.subject), L)}"))
+        out.where[ext] = {"place": f"the email “{neutral(L.subject)}”", "msgid": L.msgid}
         out.text_items += 1
 
 
@@ -607,6 +617,29 @@ def _read_one(ctx, box, L: Letter, src, client, ours, out, now, dry, intake, scr
     else:
         settle_unread(ctx, L)
         box.label(L.uid, [DONE, alerts.LABEL], [STUCK] if STUCK in L.labels else [])
+
+
+def retag(ctx) -> dict:
+    """Once (Dec 26): take the want list's own subject out of items already stored, and screen those again."""
+    from .runner import email_source, intake
+    src, changed = email_source(ctx.db), []
+    for r in ctx.db.q("select * from engine.lots where source_id = %s and description ~* %s",
+                      (src["id"], "want list: handwritten manuscripts by protestant")):
+        r["description"] = neutral(r["description"])
+        changed.append(r)
+    ids = [r["id"] for r in changed]
+    ctx.db.q("""update engine.tasks set state = 'done', outcome = 'partial', updated_at = now(),
+                       result = '{"superseded": "text corrected, screened again"}'::jsonb
+                 where kind = 'classify' and state = 'queued' and (payload->>'lot_id')::bigint = any(%s)""", (ids,))
+    for r in changed:
+        intake(ctx, src, None, [Lot(r["external_id"], r["url"], r["title"], r["description"], r["price"], r["closes_at"],
+                                    r["availability"] or "unknown")])
+        if (r["screen_hits"] or {}).get("mail"):
+            keep = {**r["screen_hits"]["mail"], "place": neutral(r["screen_hits"]["mail"]["place"])}
+            ctx.db.q("update engine.lots set screen_hits = screen_hits || %s::jsonb where id = %s",
+                     (json.dumps({"mail": keep}), r["id"]))
+    return {"items": len(changed), "still_candidates": ctx.stats["candidates"],
+            "had_verdict": sum(bool(r["verdict"]) for r in changed), "were_on_site": sum(bool(r["manuscript_id"]) for r in changed)}
 
 
 def refresh_answers(ctx, ours: dict[str, datetime]) -> int:

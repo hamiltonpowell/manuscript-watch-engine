@@ -94,6 +94,35 @@ def test_listings_read_as_links_are_not_read_again_as_text():
     assert out.lots == []
 
 
+def test_the_want_lists_own_subject_never_reaches_an_item():
+    subject = "RE: Want list: handwritten manuscripts by Protestant ministers and theologians"
+    out = mailread.Findings()
+    L = u(mail("jane@dealer.test", subject, "A set of railway timetables and tickets, 1870s, in a box, very clean, £50",
+               headers={"In-Reply-To": "<x@y>"}))
+    mailread.text_lots(L, "https://mail.google.com/x", True, out)
+    from engine.screen import AuthorIndex, screen
+    assert len(out.lots) == 1 and "handwritten" not in out.lots[0].description and "minister" not in out.lots[0].description
+    assert not screen(out.lots[0].text, AuthorIndex.build([])).candidate
+
+
+@needs_db
+def test_retag_corrects_items_already_stored(dbs, monkeypatch):  # noqa: F811
+    admin, db, _ = dbs
+    ctx = context(db, monkeypatch, FakeGmail([]))
+    src = runner.email_source(db)
+    tag = "[From new-listing email: Re: Want list: handwritten manuscripts by Protestant ministers and theologians — seller: X]"
+    runner.intake(ctx, src, None, [runner.Lot("tx-1", "https://mail.google.com/x", "Tickets", "Railway tickets £5\n\n" + tag),
+                                   runner.Lot("tx-2", "https://mail.google.com/x", "Newton", "John Newton autograph letter £5\n\n" + tag)])
+    db.q("update engine.lots set screen_hits = screen_hits || %s::jsonb", (json.dumps({"mail": {"place": "the email", "msgid": "a"}}),))
+    ctx.stats["candidates"] = 0
+    got = mailread.retag(ctx)
+    assert got["items"] == 2 and got["still_candidates"] == 1
+    rows = {r["external_id"]: r for r in db.q("select * from engine.lots")}
+    assert rows["tx-1"]["stage"] == "screened_out" and rows["tx-2"]["stage"] == "candidate"
+    assert rows["tx-2"]["screen_hits"]["mail"]["msgid"] == "a"
+    assert db.one("select count(*) n from engine.tasks where kind = 'classify' and state = 'queued'")["n"] == 1
+
+
 def test_bare_link_from_a_dealer_is_kept():
     m = mail("jane@dealer.test", "Re: Want list", "x", '<div>What about this?<br><a href="https://www.dealer.test/items/john-'
              'newton-letter">https://www.dealer.test/items/john-newton-letter</a></div>', {"In-Reply-To": "<x@y>"})
