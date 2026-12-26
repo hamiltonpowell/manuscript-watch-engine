@@ -1,34 +1,34 @@
 [
   {
-    "url": "https://www.sophiedupreautographs.com/robots.txt",
+    "url": "https://www.raptisrarebooks.com/product/john-stuart-mill-autographed-signed-letter/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sophiedupreautographs.com-00.html",
-    "bytes": 176
+    "file": "www.raptisrarebooks.com-00.html",
+    "bytes": 251379
   },
   {
-    "url": "https://www.christianwhiterarebooks.com/robots.txt",
+    "url": "https://www.raptisrarebooks.com/sitemap_index.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.christianwhiterarebooks.com-01.html",
-    "bytes": 1
+    "file": "www.raptisrarebooks.com-01.html",
+    "bytes": 11081
   },
   {
-    "url": "https://www.andrusierautographs.com/product-sitemap.xml",
+    "url": "https://www.raptisrarebooks.com/product-category/religion/page/1/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.andrusierautographs.com-02.html",
-    "bytes": 115134
+    "file": "www.raptisrarebooks.com-02.html",
+    "bytes": 733388
   },
   {
-    "url": "https://www.sophiedupreautographs.com/recent",
+    "url": "https://www.raptisrarebooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.sophiedupreautographs.com-03.html",
-    "bytes": 21121
+    "file": "www.raptisrarebooks.com-03.html",
+    "bytes": 313
   }
 ]
