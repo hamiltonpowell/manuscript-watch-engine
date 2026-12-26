@@ -669,6 +669,40 @@ def main(argv: list[str]) -> int:
             fetcher.close()
         return 0
 
+    if cmd == "screen-waiting":
+        # Judge the items waiting for the AI now, instead of at the next hourly run. Counts only.
+        import time
+        from .classify import Classifier
+        from .runner import AiPaused, Context, h_classify
+        fetcher = Fetcher(s.user_agent)
+        end = time.monotonic() + 24 * 60
+        try:
+            ctx = Context(db, s, fetcher, Classifier(s.llm_base_url, s.llm_api_key, s.llm_model, 1), end, None)
+            for _ in range(500):
+                t = db.one("""update engine.tasks set state = 'leased', attempts = attempts + 1, leased_by = 'screen-waiting',
+                                     lease_until = now() + interval '15 minutes', updated_at = now()
+                               where id = (select id from engine.tasks where kind = 'classify' and state = 'queued'
+                                             and not_before <= now() order by priority, not_before, id
+                                             for update skip locked limit 1) returning *""")
+                if not t or time.monotonic() > end:
+                    if t:
+                        db.release(t["id"])
+                    break
+                try:
+                    db.complete(t["id"], *h_classify(ctx, t))
+                except AiPaused:
+                    db.release(t["id"])
+                    print("SCREENED stopped: the AI allowance is used up for now")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    db.fail(t["id"], f"{type(e).__name__}: {e}"[:500], retryable=True)
+                    ctx.stats["failed"] += 1
+        finally:
+            fetcher.close()
+        print("SCREENED", {k: ctx.stats[k] for k in ("classified", "yes", "maybe", "no", "inserted", "updated",
+                                                      "verify_failed", "failed")})
+        return 0
+
     if cmd == "mail-retag":
         from .mailread import retag
         from .runner import Context
