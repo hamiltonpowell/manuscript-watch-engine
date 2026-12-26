@@ -368,17 +368,25 @@ def main(argv: list[str]) -> int:
         et, inv = ZoneInfo("America/New_York"), db.inventory()
 
         def tab(r):
-            # A hidden item keeps no detail here: only that it isn't on an open tab.
-            if r["hidden"] or r["status"] == "duplicate":
-                return "elsewhere"
-            return {"verification_lead": "leads", "filtered_out": "filtered"}.get(r["status"], "main")
+            # Which tab the item belongs to, and whether it is still on it. Hidden ones are only ever counted.
+            name = {"verification_lead": "leads", "filtered_out": "filtered", "duplicate": "duplicate"}.get(r["status"], "main")
+            return name + (" (now in Hidden tab)" if r["hidden"] else "")
+        def day(r):
+            return r["first_found"].astimezone(et).date().isoformat() if r["first_found"] else "no date"
         days = {}
         for r in inv:
-            d = r["first_found"].astimezone(et).date().isoformat() if r["first_found"] else "no date"
-            days.setdefault(d, Counter())[tab(r)] += 1
-        for d in sorted(days, reverse=True)[:21]:
+            days.setdefault(day(r), Counter())[tab(r)] += 1
+        for d in sorted(days, reverse=True)[:15]:
             print("DAY", d, dict(days[d]))
-        print("ALL", dict(Counter(tab(r) for r in inv)), "statuses", dict(Counter(r["status"] for r in inv)))
+        print("ALL", dict(Counter(tab(r) for r in inv)))
+        recent = sorted(days, reverse=True)[1:7] if "no date" in days else sorted(days, reverse=True)[:6]
+        by = Counter()
+        for r in inv:
+            if day(r) in recent:
+                star = " starred" if (db.get_manuscript(r["id"]) or {}).get("starred") else ""
+                by[(day(r), r["seller"] or "?", tab(r) + star)] += 1
+        for k in sorted(by, reverse=True):
+            print("BY", *k, by[k], sep=" | ")
         since = datetime.now(timezone.utc) - timedelta(days=8)
         oldest = datetime(1970, 1, 1, tzinfo=timezone.utc)
         order = sorted(inv, key=lambda r: r["first_found"] or oldest, reverse=True)
@@ -392,6 +400,33 @@ def main(argv: list[str]) -> int:
                 print("TOP", name, i + 1, "| added", r["first_found"].astimezone(et).strftime("%m-%d %H:%M") if r["first_found"] else None,
                       "| date shown", str(shown)[:10], "| lists", ev.get("lists"), "|", (r["author"] or "")[:45], "|",
                       (r["seller"] or "")[:35], "|", (ev.get("lead_reason") or "")[:60], "|", (r["listing_url"] or "").split("?")[0][:150])
+        return 0
+
+    if cmd == "inbox-outcomes":
+        # Read-only: what became of the listings from alert emails in the last 7 days, per website,
+        # including how many arrived with a title cut short ("Framed handwritten letter da...").
+        for r in db.q("""select split_part(split_part(l.url, '://', 2), '/', 1) host, count(*) n,
+                                count(*) filter (where l.title ~ '(\\.\\.\\.|\u2026)') cut_short,
+                                count(*) filter (where l.stage = 'screened_out') first_filter_no,
+                                count(*) filter (where l.stage = 'screened_out' and l.title ~ '(\\.\\.\\.|\u2026)') cut_and_first_filter_no,
+                                count(*) filter (where l.verdict = 'no') ai_no,
+                                count(*) filter (where l.verdict = 'maybe') maybe,
+                                count(*) filter (where l.verdict = 'yes') yes
+                           from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.adapter = 'email' and l.first_seen > now() - interval '7 days'
+                          group by 1 order by 2 desc limit 15"""):
+            print("MAIL", dict(r))
+        for r in db.q("""select l.verdict, l.verdict_detail->>'reason_code' why, count(*) n
+                           from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.adapter = 'email' and l.verdict is not null and l.first_seen > now() - interval '7 days'
+                          group by 1, 2 order by 3 desc limit 15"""):
+            print("MAILWHY", dict(r))
+        for r in db.q("""select left(l.title, 70) t, length(l.description) len, l.stage, split_part(split_part(l.url, '://', 2), '/', 1) host
+                           from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.adapter = 'email' and l.first_seen > now() - interval '3 days'
+                            and l.title ~ '(\\.\\.\\.|\u2026)' and split_part(split_part(l.url, '://', 2), '/', 1) ~ 'ebay|abebooks|liveauctioneers|invaluable'
+                          order by random() limit 40"""):
+            print("MAILCUT", dict(r))
         return 0
 
     if cmd == "queue":
