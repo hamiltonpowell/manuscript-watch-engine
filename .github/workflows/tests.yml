@@ -45,3 +45,5 @@ jobs:
       - run: python -m pytest -q tests/test_notes.py
       - if: always()
         run: docker logs rest 2>&1 | tail -20
+      - if: always()
+        run: for f in shots/*.png; do echo "PIC $(basename $f) $(base64 -w0 $f)"; done
