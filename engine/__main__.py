@@ -653,6 +653,40 @@ def main(argv: list[str]) -> int:
         print("WANTLIST sent", sent, "already sent", skipped, "failed", failed, "of", len(people))
         return 0
 
+    if cmd in ("mail-dry", "mail-read"):
+        # Read the alerts mailbox now, outside the hourly run. mail-dry changes nothing and only counts.
+        # COUNTS ONLY in the output: the logs are public.
+        import time
+        from .classify import Classifier
+        from .mailread import read_mailbox
+        from .runner import Context
+        fetcher = Fetcher(s.user_agent)
+        try:
+            ctx = Context(db, s, fetcher, Classifier(s.llm_base_url, s.llm_api_key, s.llm_model, 1)
+                          if s.llm_api_key else None, time.monotonic() + 24 * 60, None)
+            print("MAILREAD", json.dumps(read_mailbox(ctx, dry=cmd == "mail-dry")))
+        finally:
+            fetcher.close()
+        return 0
+
+    if cmd == "mail-finds":
+        # Read-only, counts only: what became of items read from catalogues and from emails' own words.
+        for r in db.q("""select left(l.external_id, 3) kind, l.stage, l.verdict, count(*) n, count(l.manuscript_id) on_site
+                           from engine.lots l join engine.sources s on s.id = l.source_id where s.adapter = 'email'
+                          group by 1, 2, 3 order by 1, 2, 3"""):
+            print("MAILFINDS", dict(r))
+        # Listings the earlier version took from dealers' answers by reading the want list they quote.
+        for r in db.q("""select l.stage, l.verdict, count(*) n, count(l.manuscript_id) on_site
+                           from engine.lots l join engine.sources s on s.id = l.source_id where s.adapter = 'email'
+                            and l.description ~* 'private collector of original handwritten|Want list: handwritten manuscripts'
+                          group by 1, 2 order by 1, 2"""):
+            print("FROM-QUOTED-WANTLIST", dict(r))
+        rows = db.inventory(mail=True)
+        for st in sorted({r["status"] for r in rows}):
+            print("MAILROWS", st, sum(r["status"] == st and not r["hidden"] for r in rows), "shown",
+                  sum(r["status"] == st and r["hidden"] for r in rows), "put away")
+        return 0
+
     if cmd == "recent-verdicts":
         # Why recent AI screenings came out as they did (public listing titles only).
         for r in db.q("""select verdict, coalesce(verdict_detail->>'reason_code', '?') as why, count(*) n

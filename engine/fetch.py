@@ -40,6 +40,7 @@ class FetchResult:
     text: str = ""
     reason: str = ""
     retry_after_s: float | None = None
+    data: bytes = b""       # get_pdf only
 
     @property
     def ok(self) -> bool:
@@ -200,6 +201,23 @@ class Fetcher:
         else:
             out.append(FetchResult("error", url, reason=f"more than {max_clicks} pages"))
         return out
+
+    def get_pdf(self, url: str, delay_s: float = 5.0) -> FetchResult:
+        """A PDF the site offers for download, as bytes in .data. Same rules as every page: robots.txt,
+        one polite pace per site, and a refusal is a refusal."""
+        ok, robots_delay = self.allowed(url)
+        if not ok:
+            return FetchResult("blocked", url, reason="the site's rules for robots do not allow it")
+        self._throttle(urlsplit(url).netloc, max(delay_s, min(robots_delay or 0, MAX_POLITE_DELAY_S)))
+        try:
+            r = self._get_capped(url)
+        except httpx.HTTPError as e:
+            return FetchResult("retry", url, reason=f"the download failed ({type(e).__name__})")
+        if r.status_code != 200:
+            return FetchResult("error", url, r.status_code, reason=f"the site answered {r.status_code}")
+        if b"%PDF" not in r.content[:1024]:
+            return FetchResult("error", url, 200, reason="the link does not lead to a PDF file")
+        return FetchResult("ok", url, 200, data=r.content)
 
     def _browser_page(self):
         if getattr(self, "_page", None) is None:

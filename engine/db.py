@@ -198,8 +198,11 @@ class DB:
         self.q("update engine.lots set description = %s where id = %s", (desc, lot_id))
 
     # -- production bridge -----------------------------------------------------
-    def inventory(self) -> list[dict]:
-        return self.q("select * from engine.inventory()")
+    def inventory(self, mail: bool = False) -> list[dict]:
+        """Everything on the site. Emails kept for Hamilton (dealer replies, unread emails) sit in the same
+        table but are not manuscripts: they are left out unless mail=True, which returns only them."""
+        from .mailread import MAIL_STATUSES
+        return [r for r in self.q("select * from engine.inventory()") if (r["status"] in MAIL_STATUSES) == mail]
 
     def publish(self, row: dict) -> tuple[str, bool]:
         r = self.one("select * from engine.publish_manuscript(%s,%s,%s,%s,%s,%s,%s,%s,%s)",

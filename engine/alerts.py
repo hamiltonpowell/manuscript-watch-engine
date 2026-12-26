@@ -38,6 +38,8 @@ TRACKER = re.compile(r"(^|\.)(urldefense|inky|safelinks|click|clicks|track|trk|l
                      r"list-manage|sendgrid|mailchimp|ct|link|lnk|elink|mandrillapp|"
                      r"rs6|hubspotlinks|exacttarget|sailthru|klclick\d*|cmail\d+)\.", re.I)
 CONFIRM = re.compile(r"confirm|verify|activate|complete your (registration|sign.?up)", re.I)
+# Links that would sign up, confirm or switch something: never opened, not even to see where they lead.
+ACTION_LINK = re.compile(r"\b(confirm|verify|activate|opt.?in|subscribe|accept)\b", re.I)
 
 
 def _hdr(v) -> str:
@@ -83,13 +85,19 @@ def resolve(url: str, client: httpx.Client, hops: int = 5) -> str:
     return url
 
 
-def _blocks_from_html(html: str) -> list[tuple[str, str, str | None]]:
+def _acts(href: str, label: str = "") -> bool:
+    path = re.sub(r"[/_\-.?=&]+", " ", urlsplit(unwrap(href)).path + " " + urlsplit(unwrap(href)).query)
+    return bool(ACTION_LINK.search(path) or (len(label) < 60 and ACTION_LINK.search(label)))
+
+
+def _blocks_from_html(html: str, shortest: int = 25) -> list[tuple[str, str, str | None]]:
     """(href, text block, image) per listing link in an HTML email."""
     soup = BeautifulSoup(html, "html.parser")
     for t in soup(["style", "script", "head"]):
         t.decompose()
     anchors = [a for a in soup.find_all("a", href=True)
-               if a["href"].startswith("http") and not FOOTER.search(a["href"] + " " + a.get_text(" "))]
+               if a["href"].startswith("http") and not FOOTER.search(a["href"] + " " + a.get_text(" "))
+               and not _acts(a["href"], a.get_text(" ", strip=True))]
     item_hrefs = {a["href"] for a in anchors}
     out, seen = [], set()
     for a in anchors:
@@ -105,7 +113,7 @@ def _blocks_from_html(html: str) -> list[tuple[str, str, str | None]]:
                 break
             node = parent
         text = re.sub(r"\s+", " ", node.get_text(" ", strip=True))[:1500]
-        if len(text) < 25:
+        if len(text) < shortest:
             continue
         img = node.find("img", src=True) if hasattr(node, "find") else None
         seen.add(href)
@@ -125,12 +133,32 @@ def _blocks_from_text(body: str) -> list[tuple[str, str, str | None]]:
         href = m.group(0).rstrip(").,>]")
         chunk = re.sub(r"\s+", " ", body[last:m.start()]).strip()[-600:]
         last = m.end()
-        if not FOOTER.search(href):
+        if not FOOTER.search(href) and not _acts(href):
             out.append((href, chunk, None))
     return out
 
 
-def parse_message(msg: email.message.Message) -> tuple[str, str, list[tuple[str, str, str | None]]]:
+def drop_quoted(html: str) -> str:
+    """The HTML of an answer without the message it quotes (Hamilton's want list names dozens of authors)."""
+    soup = BeautifulSoup(html, "html.parser")
+    for t in soup.select("blockquote, .gmail_quote, .gmail_attr, .moz-cite-prefix, .yahoo_quoted"):
+        t.decompose()
+    for t in soup.select("#divRplyFwdMsg, #appendonsend, [id$=divRplyFwdMsg], [id$=appendonsend]"):
+        for sib in list(t.next_siblings):
+            sib.extract()
+        t.decompose()
+    return str(soup)
+
+
+def _listing_like(url: str) -> bool:
+    """In an answer from a person: an item's own page, not the web address under their name."""
+    p = urlsplit(url)
+    parts = [x for x in p.path.split("/") if x]
+    return len(parts) >= 2 or bool(p.query) or any(re.search(r"\d", x) or len(x) > 25 for x in parts)
+
+
+def parse_message(msg: email.message.Message, own_only: bool = False
+                  ) -> tuple[str, str, list[tuple[str, str, str | None]]]:
     sender = _hdr(msg.get("From"))
     subject = _hdr(msg.get("Subject"))
     html = plain = None
@@ -146,16 +174,22 @@ def parse_message(msg: email.message.Message) -> tuple[str, str, list[tuple[str,
             html = payload
         elif ct == "text/plain" and plain is None:
             plain = payload
+    if own_only:
+        from .mailread import without_quote
+        blocks = _blocks_from_html(drop_quoted(html), 1) if html else _blocks_from_text(without_quote(plain or ""))
+        blocks = [(h, without_quote(t), i) for h, t, i in blocks if _listing_like(unwrap(h))]
+        return sender, subject, [(h, t or h, i) for h, t, i in blocks]      # even a bare link: they sent it to him
     blocks = _blocks_from_html(html) if html else []
     if not blocks and plain:
         blocks = _blocks_from_text(plain)
     return sender, subject, blocks
 
 
-def lots_from_message(msg, client: httpx.Client) -> tuple[dict, list[Lot]]:
-    sender, subject, blocks = parse_message(msg)
+def lots_from_message(msg, client: httpx.Client, own_only: bool = False) -> tuple[dict, list[Lot]]:
+    """own_only: an answer from a person; leave out what it quotes and the links under their name."""
+    sender, subject, blocks = parse_message(msg, own_only)
     lots = []
-    for href, text, img in blocks[:60]:
+    for href, text, img in blocks[:400]:
         url = resolve(href, client)
         if SKIP_HOSTS.search(urlsplit(url).netloc.lower()):
             continue

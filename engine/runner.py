@@ -14,7 +14,7 @@ from . import price as pricing
 from .adapters import AdapterError, Blocked, HtmlAdapter, Lot, Retry, make_adapter
 from .classify import AiBillingProblem, Classifier, QuotaExhausted, RateLimited
 from .db import DB
-from .dedupe import find_match, manuscript_id, text_hash
+from .dedupe import find_match, one_item_url, manuscript_id, text_hash
 from .fetch import Fetcher
 from .lists import lists_for
 from .screen import AuthorIndex, fold, screen, whole_name_ids
@@ -353,54 +353,11 @@ def email_source(db: DB) -> dict:
 
 
 def read_alerts(ctx) -> dict:
-    """Screen every new email in the alerts inbox. Returns what was read; never raises."""
-    s = ctx.s
-    if not (s.alerts_email and s.alerts_password):
+    """Read every new email in the alerts inbox: listings, catalogues and dealers' answers (engine/mailread.py)."""
+    if not (ctx.s.alerts_email and ctx.s.alerts_password):
         return {"skipped": "no alerts inbox configured"}
-    import httpx
-    src = email_source(ctx.db)
-    out = {"emails": 0, "items": 0, "confirm_emails": [], "errors": []}
-    try:
-        box = alerts.Inbox(s.alerts_email, s.alerts_password)
-    except Exception as e:  # noqa: BLE001
-        log.error("alerts inbox sign-in failed: %s", e)
-        return {"error": f"sign-in failed: {e}"}
-    try:
-        with httpx.Client(headers={"User-Agent": s.user_agent}) as client:
-            for uid in box.unprocessed():
-                ctx.check_time(300)
-                try:
-                    msg = box.fetch(uid)
-                    meta, lots = alerts.lots_from_message(msg, client)
-                    for lot in lots:            # a bare link (e.g. one Hamilton forwarded): read the listing
-                        own_text = (lot.description or "").split("\n\n[From new-listing email")[0]
-                        if len(own_text) < 300 and lot.url and not alerts.TRACKER.search(
-                                alerts.urlsplit(lot.url).netloc + "."):
-                            try:
-                                page = HtmlAdapter({"adapter_config": {}, "crawl_delay_s": 5},
-                                                   ctx.fetcher).detail_lot(lot.url)
-                                if page.title or page.description:
-                                    lot.title = page.title or lot.title
-                                    lot.description = ((page.description or "") + "\n\n" +
-                                                       lot.description)[:8000]
-                            except Exception as e:  # noqa: BLE001 — blocked sites keep the email text
-                                log.info("listing page not read: %s", type(e).__name__)
-                    if alerts.CONFIRM.search(meta["subject"]):
-                        out["confirm_emails"].append(len(out["confirm_emails"]) + 1)   # count only (public logs)
-                    intake(ctx, src, None, lots)
-                    box.mark_done(uid)
-                    out["emails"] += 1
-                    out["items"] += len(lots)
-                except TimeUp:
-                    raise
-                except Exception as e:  # noqa: BLE001 — one bad email never stops the rest
-                    out["errors"].append(type(e).__name__)
-    except TimeUp:
-        out["note"] = "time limit; remaining emails are read next run"
-    finally:
-        box.close()
-    log.warning("alerts inbox: %s", out)
-    return out
+    from .mailread import read_mailbox
+    return read_mailbox(ctx)
 
 
 def h_sweep(ctx, task):
@@ -514,12 +471,20 @@ def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
     new_id = manuscript_id(src["name"], lot["external_id"])
     listing_text = (lot["title"] + " — " if lot["title"] else "") + desc
     on_lists = lists_for(author, d.detail.get("author"))
-    image = None
+    image = picture = None
     seller = src["name"]
+    where = (lot.get("screen_hits") or {}).get("mail") or {}      # found in a catalogue or an email's own words
+    own_page = bool(lot["url"]) and one_item_url(lot["url"])
     if src["name"] == alerts.SOURCE_NAME:       # never fetch the house page; use what the email gave
         m = re.search(r"\[image: (\S+)\]", lot["description"] or "")
         image = m.group(1) if m else None
-        if not image and lot["url"]:     # no photo in the email: try the listing page (robots.txt respected)
+        if where.get("page"):            # from a PDF catalogue: show the page it is on
+            try:
+                from .mailread import page_picture
+                picture = page_picture(ctx, where)
+            except Exception as e:  # noqa: BLE001 — a missing picture never blocks a find
+                log.info("no page picture: %s", type(e).__name__)
+        elif not image and own_page:     # no photo in the email: try the listing page (robots.txt respected)
             try:
                 from .adapters import find_image
                 r = ctx.fetcher.get(lot["url"], delay_s=4)
@@ -539,7 +504,7 @@ def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
                                        listing_text[:600])
     row = {"id": new_id, "author": author, "description": description[:4000],
            "listing_url": lot["url"] or src.get("base_url") or "", "seller": seller,
-           "price": lot["price"] or find_price(ctx, src, lot["url"], lot["description"]),
+           "price": lot["price"] or find_price(ctx, src, lot["url"] if own_page else None, lot["description"]),
            "closes_at": lot["closes_at"], "status": LEAD_STATUS if lead else None,
            "evidence": {"engine": {"lot_id": lot["id"], "source": src["name"], "external_id": lot["external_id"],
                                    "verdict": d.verdict, "reason": d.reason,
@@ -550,6 +515,10 @@ def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
                         "summary": d.detail.get("summary"), "author_bio": d.detail.get("author_bio"),
                         "author_bio_source": "AI (general knowledge)", "lists": on_lists,
                         "image_url": image, "listing_text": listing_text[:6000]}}
+    if where:
+        row["evidence"]["found_in"] = where["place"]
+    if picture:
+        row["evidence"]["page_picture"] = picture
     match = find_match({"id": new_id, "listing_url": row["listing_url"], "author": author,
                         "description": desc or description}, ctx.inventory)
     before = None

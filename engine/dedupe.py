@@ -38,6 +38,12 @@ def text_hash(*parts: str | None) -> str:
     return hashlib.sha1("\x1f".join(fold(p or "") for p in parts).encode()).hexdigest()
 
 
+def one_item_url(u: str) -> bool:
+    """False for an address many items share: an email, or a PDF catalogue."""
+    p = urlsplit(u)
+    return p.netloc != "mail.google.com" and not p.path.lower().endswith(".pdf")
+
+
 def _sim(a: str, b: str) -> float:
     a, b = fold(a)[:1500], fold(b)[:1500]
     if not a or not b:
@@ -54,7 +60,7 @@ def find_match(candidate: dict, inventory: list[dict]) -> tuple[str, str] | None
         if row["id"] == cid:
             return row["id"], "same deterministic id"
     for row in inventory:
-        if curl and normalize_url(row.get("listing_url")) == curl:
+        if curl and one_item_url(curl) and normalize_url(row.get("listing_url")) == curl:
             return row["id"], "same listing URL"
     best = None
     for row in inventory:
