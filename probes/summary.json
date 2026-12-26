@@ -1,34 +1,290 @@
 [
   {
-    "url": "https://www.raptisrarebooks.com/product/john-stuart-mill-autographed-signed-letter/",
+    "url": "https://www.raptisrarebooks.com/shop-categories/",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raptisrarebooks.com-00.html",
-    "bytes": 251379
+    "bytes": 241792
   },
   {
-    "url": "https://www.raptisrarebooks.com/sitemap_index.xml",
+    "url": "https://www.raptisrarebooks.com/newsletter/",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raptisrarebooks.com-01.html",
-    "bytes": 11081
+    "bytes": 147456
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/religion/page/1/",
+    "url": "https://www.raptisrarebooks.com/product-sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raptisrarebooks.com-02.html",
-    "bytes": 733388
+    "bytes": 303802
   },
   {
-    "url": "https://www.raptisrarebooks.com/robots.txt",
+    "url": "https://www.raptisrarebooks.com/product-sitemap2.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raptisrarebooks.com-03.html",
-    "bytes": 313
+    "bytes": 309814
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap3.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-04.html",
+    "bytes": 313537
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap4.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-05.html",
+    "bytes": 315712
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap5.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-06.html",
+    "bytes": 317784
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap6.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-07.html",
+    "bytes": 316033
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap7.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-08.html",
+    "bytes": 315231
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap8.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-09.html",
+    "bytes": 317933
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap9.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-10.html",
+    "bytes": 353864
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap10.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-11.html",
+    "bytes": 323521
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap11.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-12.html",
+    "bytes": 321838
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap12.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-13.html",
+    "bytes": 320330
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap13.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-14.html",
+    "bytes": 320893
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap14.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-15.html",
+    "bytes": 320147
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap15.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-16.html",
+    "bytes": 320776
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap16.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-17.html",
+    "bytes": 319933
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap17.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-18.html",
+    "bytes": 320382
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap18.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-19.html",
+    "bytes": 320553
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap19.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-20.html",
+    "bytes": 323488
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap20.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-21.html",
+    "bytes": 312251
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap21.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-22.html",
+    "bytes": 320970
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap22.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-23.html",
+    "bytes": 302051
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap23.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-24.html",
+    "bytes": 305076
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap24.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-25.html",
+    "bytes": 305739
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap25.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-26.html",
+    "bytes": 306297
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap26.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-27.html",
+    "bytes": 308702
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap27.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-28.html",
+    "bytes": 315630
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap28.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-29.html",
+    "bytes": 321414
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap29.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-30.html",
+    "bytes": 321985
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap30.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-31.html",
+    "bytes": 320440
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap31.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-32.html",
+    "bytes": 317165
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap32.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-33.html",
+    "bytes": 313095
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap33.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-34.html",
+    "bytes": 309321
+  },
+  {
+    "url": "https://www.raptisrarebooks.com/product-sitemap34.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.raptisrarebooks.com-35.html",
+    "bytes": 37357
   }
 ]
