@@ -345,7 +345,7 @@ def main(argv: list[str]) -> int:
         from . import health
         for r in health.unread(db, below=2):
             print("UNREAD", r["name"], "|", r["n"], "of", r["total"])
-        from .runner import likely_address
+        from .runner import address_rank, likely_address
         from .screen import AuthorIndex
         index = AuthorIndex.build([(a["id"], a["name"], a["aliases"]) for a in db.authors()])
         for r in db.q("""select s.name, t.checkpoint->'todo' todo, coalesce(t.checkpoint->'done', '[]') done
@@ -354,7 +354,8 @@ def main(argv: list[str]) -> int:
                           order by s.name"""):
             left = set(r["todo"]) - set(r["done"])
             print("LEFT", r["name"], "|", len(left), "items still to read in this pass,",
-                  sum(likely_address(u, index) for u in left), "with a likely address")
+                  sum(likely_address(u, index) for u in left), "with a likely address, of them",
+                  sum(address_rank(u, index) == 0 for u in left), "naming a listed author or handwriting (read first)")
         for r in health.stopped(db):
             print("STOPPED", r["name"], "|", r["why"][:160])
         return 0
