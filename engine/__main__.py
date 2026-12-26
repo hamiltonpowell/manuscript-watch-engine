@@ -430,31 +430,13 @@ def main(argv: list[str]) -> int:
         return 0
 
     if cmd == "reread-titles":
-        # Alert-email listings first read with a title cut short: read those emails again (30 days, no label
-        # changed) and screen the ones whose full title is now known. Known items keep their id, star and hide.
-        import httpx
+        # eBay alert listings first read with a title cut short, last 30 days: screen them on the full title.
         from types import SimpleNamespace
-        from . import alerts
-        from .runner import email_source, intake
+        from . import titles
         from .screen import AuthorIndex
-        from .titles import CUT
-        src = email_source(db)
-        cut = {r["external_id"] for r in db.q("select external_id, title from engine.lots where source_id = %s",
-                                              (src["id"],)) if CUT.match(r["title"] or "")}
-        ctx = SimpleNamespace(db=db, config=db.config(), stats={"lots_seen": 0, "new_lots": 0, "candidates": 0},
+        ctx = SimpleNamespace(db=db, s=s, config=db.config(), stats={"lots_seen": 0, "new_lots": 0, "candidates": 0},
                               index=AuthorIndex.build([(a["id"], a["name"], a["aliases"]) for a in db.authors()]))
-        box = alerts.Inbox(s.alerts_email, s.alerts_password)
-        typ, data = box.imap.uid("SEARCH", "X-GM-RAW", '"from:ebay newer_than:30d"')
-        uids, fixed = (data[0].split() if typ == "OK" and data and data[0] else []), {}
-        with httpx.Client(headers={"User-Agent": s.user_agent}) as c:
-            for uid in uids:
-                for lot in alerts.lots_from_message(box.fetch(uid), c)[1]:
-                    if lot.external_id in cut and not CUT.match(lot.title):
-                        fixed[lot.external_id] = lot
-        box.close()
-        intake(ctx, src, None, fixed.values())
-        print("REREAD emails", len(uids), "| cut titles on file", len(cut), "| now complete", len(fixed),
-              "| sent to AI screening", ctx.stats["candidates"])
+        print("REREAD", titles.reread(ctx, days=30))
         return 0
 
     if cmd == "revive-garbled":

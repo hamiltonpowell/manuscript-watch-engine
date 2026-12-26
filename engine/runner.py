@@ -752,6 +752,13 @@ def run(settings: Settings, db: DB, fetcher: Fetcher | None = None) -> dict:
         except Exception as e:  # noqa: BLE001
             log.exception("alerts inbox step failed")
             ctx.stats["alerts"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+        try:                                    # eBay emails cut titles short: complete them before screening
+            if ctx.stats["alerts"].get("emails"):
+                from . import titles
+                ctx.stats["full_titles"] = titles.reread(ctx)
+        except Exception as e:  # noqa: BLE001
+            log.exception("completing cut titles failed")
+            ctx.stats["full_titles"] = {"error": type(e).__name__}
     status = "ok"
     try:
         while time.monotonic() < deadline - 180:
