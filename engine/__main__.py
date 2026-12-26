@@ -429,6 +429,48 @@ def main(argv: list[str]) -> int:
             print("MAILCUT", dict(r))
         return 0
 
+    if cmd == "ebay-titles":
+        # Read-only: eBay's alert emails cut titles short. Is the full title anywhere else in the email?
+        # Prints counts and public listing titles only; reads with PEEK and changes no label.
+        from collections import Counter
+        from bs4 import BeautifulSoup
+        from . import alerts
+        box = alerts.Inbox(s.alerts_email, s.alerts_password)
+        typ, data = box.imap.uid("SEARCH", "X-GM-RAW", '"from:ebay newer_than:4d"')
+        uids = data[0].split() if typ == "OK" and data and data[0] else []
+        c, shown = Counter(), 0
+        for uid in uids[-14:]:
+            msg = box.fetch(uid)
+            html = next((p.get_payload(decode=True).decode(p.get_content_charset() or "utf-8", "replace")
+                         for p in msg.walk() if p.get_content_type() == "text/html"), "")
+            blocks = alerts.parse_message(msg)[2]
+            c["emails"] += 1
+            soup = BeautifulSoup(html, "html.parser")
+            places = [(f"{t.name}[{k}]", v) for t in soup.find_all(True) for k in ("alt", "title", "aria-label")
+                      if isinstance(v := t.get(k), str) and len(v) > 12]
+            places += [("text", x.strip()) for x in soup.find_all(string=True) if len(x.strip()) > 12]
+            plain = next((p.get_payload(decode=True).decode(p.get_content_charset() or "utf-8", "replace")
+                          for p in msg.walk() if p.get_content_type() == "text/plain"), "")
+            places += [("plain", x.strip()) for x in plain.splitlines() if len(x.strip()) > 12]
+            for href, text, img in blocks:
+                m = re.match(r"(.{10,60}?)(\.\.\.|\u2026)", text)
+                c["listings"] += 1
+                if not m:
+                    continue
+                c["cut short"] += 1
+                stem = m.group(1).strip()
+                full = [(k, v) for k, v in places if v.startswith(stem) and len(v) > len(stem) + 4]
+                for k in {k for k, _ in full}:
+                    c["full title in " + k] += 1
+                if full:
+                    c["recoverable"] += 1
+                if shown < 25:
+                    shown += 1
+                    print("EBAY", repr(text[:90]), "->", repr(full[0][1][:110]) if full else None)
+        print("EBAYCOUNT", len(uids), dict(c))
+        box.close()
+        return 0
+
     if cmd == "queue":
         for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
                            from engine.tasks group by 1,2,3 order by 3,1,2"""):
