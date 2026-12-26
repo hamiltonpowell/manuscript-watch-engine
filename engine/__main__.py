@@ -849,7 +849,9 @@ def main(argv: list[str]) -> int:
                        has_table_privilege('anon', c.oid, 'SELECT') as strangers_can_read,
                        has_table_privilege(c.oid, 'SELECT') as engine_can_read,
                        (select count(*) from pg_policies where schemaname = 'public'
-                                                           and tablename = 'watch_notes') as rules
+                                                           and tablename = 'watch_notes') as rules,
+                       pg_stat_get_tuples_inserted(c.oid) as notes_started,   -- counters only, never the notes
+                       pg_stat_get_tuples_updated(c.oid) as later_saves
                   from pg_class c where c.oid = 'public.watch_notes'::regclass""")
         print("NOTES", json.dumps(r))
         return 0
