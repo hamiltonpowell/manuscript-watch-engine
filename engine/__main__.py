@@ -436,37 +436,40 @@ def main(argv: list[str]) -> int:
         from bs4 import BeautifulSoup
         from . import alerts
         box = alerts.Inbox(s.alerts_email, s.alerts_password)
-        typ, data = box.imap.uid("SEARCH", "X-GM-RAW", '"from:ebay newer_than:4d"')
+        from .screen import AuthorIndex, screen
+        index = AuthorIndex.build([(a["id"], a["name"], a["aliases"]) for a in db.authors()])
+        typ, data = box.imap.uid("SEARCH", "X-GM-RAW", '"from:ebay newer_than:16d"')
         uids = data[0].split() if typ == "OK" and data and data[0] else []
-        c, shown = Counter(), 0
-        for uid in uids[-14:]:
+        c, odd, seen = Counter(), 0, set()
+        for uid in uids:
             msg = box.fetch(uid)
             html = next((p.get_payload(decode=True).decode(p.get_content_charset() or "utf-8", "replace")
                          for p in msg.walk() if p.get_content_type() == "text/html"), "")
-            blocks = alerts.parse_message(msg)[2]
             c["emails"] += 1
-            soup = BeautifulSoup(html, "html.parser")
-            places = [(f"{t.name}[{k}]", v) for t in soup.find_all(True) for k in ("alt", "title", "aria-label")
-                      if isinstance(v := t.get(k), str) and len(v) > 12]
-            places += [("text", x.strip()) for x in soup.find_all(string=True) if len(x.strip()) > 12]
-            plain = next((p.get_payload(decode=True).decode(p.get_content_charset() or "utf-8", "replace")
-                          for p in msg.walk() if p.get_content_type() == "text/plain"), "")
-            places += [("plain", x.strip()) for x in plain.splitlines() if len(x.strip()) > 12]
-            for href, text, img in blocks:
+            subject = alerts._hdr(msg.get("Subject"))
+            alts = [re.sub(r"\s+", " ", i["alt"]).strip() for i in BeautifulSoup(html, "html.parser").find_all("img", alt=True)]
+            for href, text, img in alerts._blocks_from_html(html):
                 m = re.match(r"(.{10,60}?)(\.\.\.|\u2026)", text)
                 c["listings"] += 1
                 if not m:
                     continue
                 c["cut short"] += 1
                 stem = m.group(1).strip()
-                full = [(k, v) for k, v in places if v.startswith(stem) and len(v) > len(stem) + 4]
-                for k in {k for k, _ in full}:
-                    c["full title in " + k] += 1
-                if full:
-                    c["recoverable"] += 1
-                if shown < 25:
-                    shown += 1
-                    print("EBAY", repr(text[:90]), "->", repr(full[0][1][:110]) if full else None)
+                full = next((v for v in alts if v.startswith(stem) and len(v) > len(stem) + 4), None)
+                if not full:
+                    if odd < 6:
+                        odd += 1
+                        print("EBAYODD", repr(text[:70]), "alts like it:", [v[:60] for v in alts if v[:8] == stem[:8]][:3])
+                    continue
+                c["full title available"] += 1
+                if full in seen:
+                    continue
+                seen.add(full)
+                tail = f"\n\n[From new-listing email: {subject} \u2014 seller: eBay]"
+                old, new = screen(text + tail, index).candidate, screen(full + " " + text + tail, index).candidate
+                c[f"different titles: passes cut={old} full={new}"] += 1
+                if new and not old:
+                    print("EBAYMISSED", full[:120])
         print("EBAYCOUNT", len(uids), dict(c))
         box.close()
         return 0
