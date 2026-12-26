@@ -85,6 +85,9 @@ GitHub Actions (hourly) ──> python -m engine run
   starred, hidden, first_found, user_id or id, or another user's row.
 - Coverage is **computed** (`engine.sale_coverage`) from the stored lots against the house's
   stated lot count. The worker cannot simply claim "complete".
+- `public.watch_notes` (`004_notes.sql`): Ham's Notes, one row per listing with a note. Only the signed-in owner can
+  read or write it; the engine role has no access. On a database set up before Dec 25, 2026, run that one file on its
+  own (the site shows how until it is there). Don't re-run SETUP.sql for it: that makes a new engine password.
 - `engine.problems`: dead or blocked tasks, at-risk catalogues (<72h, incomplete), sources not covered.
 - `engine.leads`: "maybe" items.
 - Escalations: open catalogues are re-enumerated daily and again at 30d, 14d, 7d, 72h, 24h and 6h before close.

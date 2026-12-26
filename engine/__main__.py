@@ -837,6 +837,23 @@ def main(argv: list[str]) -> int:
         print("UNPAUSED", len(n))
         return 0
 
+    if cmd == "notes-check":
+        # Read-only: is the table for Ham's Notes there, and closed to everyone but the signed-in owner?
+        # Yes/no answers only. The engine cannot read a note, and this asserts that it can't.
+        r = db.one("select to_regclass('public.watch_notes') is not null as there")
+        if r["there"]:
+            r |= db.one("""select c.relrowsecurity as rows_protected,
+                       has_table_privilege('authenticated', c.oid, 'SELECT')
+                         and has_table_privilege('authenticated', c.oid, 'INSERT')
+                         and has_table_privilege('authenticated', c.oid, 'UPDATE') as owner_can_save,
+                       has_table_privilege('anon', c.oid, 'SELECT') as strangers_can_read,
+                       has_table_privilege(c.oid, 'SELECT') as engine_can_read,
+                       (select count(*) from pg_policies where schemaname = 'public'
+                                                           and tablename = 'watch_notes') as rules
+                  from pg_class c where c.oid = 'public.watch_notes'::regclass""")
+        print("NOTES", json.dumps(r))
+        return 0
+
     if cmd == "mark-dupes":
         # Same item listed twice by one seller in two languages: keep the English page,
         # mark the other copy "duplicate" (the site leaves duplicates out). Starred/hidden untouched.
