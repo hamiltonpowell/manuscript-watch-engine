@@ -359,6 +359,41 @@ def main(argv: list[str]) -> int:
             print("STOPPED", r["name"], "|", r["why"][:160])
         return 0
 
+    if cmd == "site-days":
+        # Read-only: what was added on each day and which tab of the site it sits in, plus the top of the
+        # main list in the site's own order. Counts and public listing details only (these logs are public).
+        from collections import Counter
+        from datetime import datetime, timedelta, timezone
+        from zoneinfo import ZoneInfo
+        et, inv = ZoneInfo("America/New_York"), db.inventory()
+
+        def tab(r):
+            # A hidden item keeps no detail here: only that it isn't on an open tab.
+            if r["hidden"] or r["status"] == "duplicate":
+                return "elsewhere"
+            return {"verification_lead": "leads", "filtered_out": "filtered"}.get(r["status"], "main")
+        days = {}
+        for r in inv:
+            d = r["first_found"].astimezone(et).date().isoformat() if r["first_found"] else "no date"
+            days.setdefault(d, Counter())[tab(r)] += 1
+        for d in sorted(days, reverse=True)[:21]:
+            print("DAY", d, dict(days[d]))
+        print("ALL", dict(Counter(tab(r) for r in inv)), "statuses", dict(Counter(r["status"] for r in inv)))
+        since = datetime.now(timezone.utc) - timedelta(days=8)
+        oldest = datetime(1970, 1, 1, tzinfo=timezone.utc)
+        order = sorted(inv, key=lambda r: r["first_found"] or oldest, reverse=True)
+        for name in ("main", "leads", "filtered"):
+            rows = [r for r in order if tab(r) == name]
+            for i, r in enumerate(rows[:45]):
+                if (r["first_found"] or oldest) < since and i >= 10:
+                    break
+                ev = (db.get_manuscript(r["id"]) or {}).get("evidence") or {}
+                shown = ev.get("first_found_original") or (r["first_found"] and r["first_found"].isoformat())
+                print("TOP", name, i + 1, "| added", r["first_found"].astimezone(et).strftime("%m-%d %H:%M") if r["first_found"] else None,
+                      "| date shown", str(shown)[:10], "| lists", ev.get("lists"), "|", (r["author"] or "")[:45], "|",
+                      (r["seller"] or "")[:35], "|", (ev.get("lead_reason") or "")[:60], "|", (r["listing_url"] or "").split("?")[0][:150])
+        return 0
+
     if cmd == "queue":
         for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
                            from engine.tasks group by 1,2,3 order by 3,1,2"""):
