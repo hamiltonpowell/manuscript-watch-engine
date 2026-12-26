@@ -466,6 +466,22 @@ def main(argv: list[str]) -> int:
         print("REVIVED", len(n))
         return 0
 
+    if cmd == "rule-cuts":
+        # Read-only: genuine clergy handwriting turned away in the last 7 days only because Reformed writers
+        # have written little about the writer (Hamilton's rule of Dec 21). Counts per day, then examples.
+        where = """l.verdict = 'no' and l.verdict_detail->>'reason_code' like 'Reformed writers%%'
+                   and l.verdict_detail->>'handwriting' = 'confirmed_author_hand'
+                   and l.verdict_detail->>'writer_is_clergy' = 'yes'
+                   and l.classified_at > now() - interval '7 days'"""
+        for r in db.q(f"""select (l.classified_at at time zone 'America/New_York')::date d, count(*) n
+                            from engine.lots l where {where} group by 1 order by 1"""):
+            print("CUTDAY", r["d"], r["n"])
+        for r in db.q(f"""select s.name src, l.verdict_detail->>'author' who, l.verdict_detail->>'reformed_writers_discuss' rw,
+                                 left(l.title, 110) t, l.url from engine.lots l join engine.sources s on s.id = l.source_id
+                           where {where} order by l.classified_at desc limit 40"""):
+            print("CUTEX", dict(r))
+        return 0
+
     if cmd == "queue":
         for r in db.q("""select kind, state, priority, count(*) n, min(not_before) oldest
                            from engine.tasks group by 1,2,3 order by 3,1,2"""):
