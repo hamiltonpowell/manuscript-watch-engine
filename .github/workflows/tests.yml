@@ -45,6 +45,3 @@ jobs:
       - run: python -m pytest -q tests/test_notes.py
       - if: always()
         run: docker logs rest 2>&1 | tail -20
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: notes-pictures, path: shots, if-no-files-found: ignore, retention-days: 7 }
