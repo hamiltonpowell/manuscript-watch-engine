@@ -164,3 +164,18 @@ def test_a_stopped_read_can_be_started_again(dbs):  # noqa: F811
     assert db.resume_sweep("Raptis Y") == 1
     again = db.lease("w1", classify=False)
     assert again["id"] == t["id"] and not again["checkpoint"]
+
+
+@needs_db
+def test_banner_drops_an_old_stop_once_the_site_is_being_read_again(dbs):  # noqa: F811
+    admin, db, _ = dbs
+    a = _source(admin, "Raptis Z", {"sitemap_index": "x"})
+    db.enqueue(f"sweep:{a}:old", "sweep", a)
+    db.complete(db.lease("w1", classify=False)["id"], "blocked", {"reason": "bot challenge / CAPTCHA page"})
+    assert "Raptis Z" in [r["name"] for r in health.stopped(db)]
+    db.enqueue(f"sweep:{a}:new", "sweep", a)
+    t = db.lease("w1", classify=False)["id"]
+    db.checkpoint(t, {"todo": ["x", "y"], "done": []})
+    assert "Raptis Z" in [r["name"] for r in health.stopped(db)]        # nothing read yet
+    db.checkpoint(t, {"todo": ["x", "y"], "done": ["x"]})
+    assert "Raptis Z" not in [r["name"] for r in health.stopped(db)]

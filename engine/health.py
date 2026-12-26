@@ -33,6 +33,9 @@ def stopped(db) -> list[dict]:
                       where s.enabled and not s.adapter_config ? 'platform' and t.kind in ('sweep', 'discover_sales')
                         and t.updated_at > now() - interval '7 days'
                         and t.state in ('done', 'blocked', 'dead') and not t.result ? 'superseded'
+                        and not exists (select 1 from engine.tasks o      -- reading again since then, with items read
+                                         where o.source_id = s.id and o.kind = t.kind and o.state in ('queued', 'leased')
+                                           and o.updated_at > t.updated_at and jsonb_array_length(o.checkpoint->'done') > 0)
                       order by s.id, t.updated_at desc) x
                     where state <> 'done' order by name""")
 
