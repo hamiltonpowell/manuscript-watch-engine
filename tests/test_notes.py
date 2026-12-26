@@ -148,7 +148,7 @@ class Site:
 
     def saved(self, author="Theodore Beza"):
         from playwright.sync_api import expect
-        expect(self.card(author).locator(".notesaved").last).to_have_text("Saved")
+        expect(self.card(author).locator(".notesaved[role=status]")).to_have_text("Saved")
 
     def refresh(self):
         with self.page.expect_response(re.compile("watch_runs")):
