@@ -1,130 +1,146 @@
 [
   {
-    "url": "https://www.raredoctraders.com/robots.txt",
+    "url": "https://www.raredoctraders.com/products/matthew-henry-1692-unpublished-manuscript-sermon-on-baptism-gal-327",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raredoctraders.com-00.html",
-    "bytes": 1513
+    "bytes": 88259
   },
   {
-    "url": "https://www.raredoctraders.com/sitemap.xml",
+    "url": "https://www.raredoctraders.com/products/spurgeon-manuscript-on-lev-15-slaying-the-sacrifice",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raredoctraders.com-01.html",
-    "bytes": 90875
+    "bytes": 97047
   },
   {
-    "url": "https://www.raredoctraders.com/products",
+    "url": "https://www.raredoctraders.com/products/charles-spurgeon-autographed-letter-1889-turning-down-invitation-to-preach-due-to-weakness",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.raredoctraders.com-02.html",
-    "bytes": 201106
+    "bytes": 101566
   },
   {
-    "url": "https://www.michaelbrownrarebooks.com/robots.txt",
+    "url": "https://www.michaelbrownrarebooks.com/inventory",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.michaelbrownrarebooks.com-03.html",
-    "bytes": 666
+    "bytes": 595217
   },
   {
-    "url": "https://www.michaelbrownrarebooks.com/",
+    "url": "https://www.michaelbrownrarebooks.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "www.michaelbrownrarebooks.com-04.html",
-    "bytes": 1002745
+    "bytes": 257
   },
   {
-    "url": "http://mbamericana.com/robots.txt",
+    "url": "http://mbamericana.com/items",
     "status": "ok",
     "code": 200,
     "reason": "",
     "file": "mbamericana.com-05.html",
-    "bytes": 1681
+    "bytes": 24120
   },
   {
-    "url": "http://mbamericana.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "mbamericana.com-06.html",
-    "bytes": 12249
-  },
-  {
-    "url": "https://www.jamescumminsbookseller.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.jamescumminsbookseller.com-07.html",
-    "bytes": 1739
-  },
-  {
-    "url": "https://www.jamescumminsbookseller.com/sitemap.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.jamescumminsbookseller.com-08.html",
-    "bytes": 341
-  },
-  {
-    "url": "https://www.jamescumminsbookseller.com/searchResults.php?category_id=505",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.jamescumminsbookseller.com-09.html",
-    "bytes": 3036
-  },
-  {
-    "url": "https://www.desimonecompanybooksellers.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.desimonecompanybooksellers.com-10.html",
-    "bytes": 1739
-  },
-  {
-    "url": "https://www.desimonecompanybooksellers.com/sitemap.xml",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.desimonecompanybooksellers.com-11.html",
-    "bytes": 353
-  },
-  {
-    "url": "https://www.desimonecompanybooksellers.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.desimonecompanybooksellers.com-12.html",
-    "bytes": 55286
-  },
-  {
-    "url": "https://www.bubbkuyper.com/robots.txt",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.bubbkuyper.com-13.html",
-    "bytes": 843
-  },
-  {
-    "url": "https://www.bubbkuyper.com/",
-    "status": "ok",
-    "code": 200,
-    "reason": "",
-    "file": "www.bubbkuyper.com-14.html",
-    "bytes": 255652
-  },
-  {
-    "url": "https://www.bubbkuyper.com/sitemap.xml",
+    "url": "http://mbamericana.com/catalogs",
     "status": "error",
     "code": 404,
     "reason": "HTTP 404 (not found)",
     "file": null,
     "bytes": 0
+  },
+  {
+    "url": "https://www.jamescumminsbookseller.com/xml/sitemap1.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.jamescumminsbookseller.com-07.html",
+    "bytes": 19989
+  },
+  {
+    "url": "https://www.jamescumminsbookseller.com/xml/sitemap2.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.jamescumminsbookseller.com-08.html",
+    "bytes": 75097
+  },
+  {
+    "url": "https://www.jamescumminsbookseller.com/xml/sitemap3.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.jamescumminsbookseller.com-09.html",
+    "bytes": 5896732
+  },
+  {
+    "url": "https://www.desimonecompanybooksellers.com/xml/sitemap1.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.desimonecompanybooksellers.com-10.html",
+    "bytes": 2207
+  },
+  {
+    "url": "https://www.desimonecompanybooksellers.com/xml/sitemap2.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.desimonecompanybooksellers.com-11.html",
+    "bytes": 37867
+  },
+  {
+    "url": "https://www.desimonecompanybooksellers.com/xml/sitemap3.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.desimonecompanybooksellers.com-12.html",
+    "bytes": 240705
+  },
+  {
+    "url": "https://www.desimonecompanybooksellers.com/pages/books/1088/sermons-manuscript/eleven-original-manuscript-sermons-1800-1804",
+    "status": "retry",
+    "code": 429,
+    "reason": "HTTP 429 (rate limited)",
+    "file": null,
+    "bytes": 0
+  },
+  {
+    "url": "https://www.bubbkuyper.com/index.php?option=com_virtuemart&view=category&virtuemart_category_id=629&virtuemart_manufacturer_id=0&Itemid=3",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bubbkuyper.com-14.html",
+    "bytes": 60105
+  },
+  {
+    "url": "https://www.bubbkuyper.com/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=455253&virtuemart_category_id=644&Itemid=3",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bubbkuyper.com-15.html",
+    "bytes": 35249
+  },
+  {
+    "url": "https://www.bubbkuyper.com/index.php?option=com_content&view=article&id=12&Itemid=201",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bubbkuyper.com-16.html",
+    "bytes": 26494
+  },
+  {
+    "url": "https://www.bubbkuyper.com/index.php?option=com_content&view=article&id=46&Itemid=4",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bubbkuyper.com-17.html",
+    "bytes": 26283
   }
 ]

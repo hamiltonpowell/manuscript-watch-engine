@@ -1,65 +1,193 @@
-# $Id: robots.txt,v 1.7.2.1 2007/03/23 18:57:07 drumm Exp $
-#
-# robots.txt
-#
-# This file is to prevent the crawling and indexing of certain parts
-# of your site by web crawlers and spiders run by sites like Yahoo!
-# and Google. By telling these "robots" where not to go on your site,
-# you save bandwidth and server resources.
-#
-# This file will be ignored unless it is at the root of your host:
-# Used:    http://example.com/robots.txt
-# Ignored: http://example.com/site/robots.txt
-#
-# For more information about the robots.txt standard, see:
-# http://www.robotstxt.org/wc/robots.html
-#
-# For syntax checking, see:
-# http://www.sxw.org.uk/computing/robots/check.html
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <title>Advanced Search | Michael Brown Rare Books</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
-User-agent: *
-Crawl-delay: 10
-# Directories
-Disallow: /database/
-Disallow: /includes/
-Disallow: /misc/
-Disallow: /modules/
-Disallow: /sites/
-Disallow: /themes/
-Disallow: /scripts/
-Disallow: /updates/
-Disallow: /profiles/
-# Files
-Disallow: /xmlrpc.php
-Disallow: /cron.php
-Disallow: /update.php
-Disallow: /install.php
-Disallow: /INSTALL.txt
-Disallow: /INSTALL.mysql.txt
-Disallow: /INSTALL.pgsql.txt
-Disallow: /CHANGELOG.txt
-Disallow: /MAINTAINERS.txt
-Disallow: /LICENSE.txt
-Disallow: /UPGRADE.txt
-# Paths (clean URLs)
-Disallow: /admin/
-Disallow: /aggregator/
-Disallow: /comment/reply/
-Disallow: /contact/
-Disallow: /logout/
-Disallow: /node/add/
-Disallow: /search/
-Disallow: /user/register/
-Disallow: /user/password/
-Disallow: /user/login/
-# Paths (no clean URLs)
-Disallow: /?q=admin/
-Disallow: /?q=aggregator/
-Disallow: /?q=comment/reply/
-Disallow: /?q=contact/
-Disallow: /?q=logout/
-Disallow: /?q=node/add/
-Disallow: /?q=search/
-Disallow: /?q=user/password/
-Disallow: /?q=user/register/
-Disallow: /?q=user/login/
+      <!-- Additional IE/Win specific style sheet (Conditional Comments) -->
+      <!--[if IE]>
+      <style type="text/css" media="all">@import "/sites/all/modules/jstools/tabs/tabs-ie.css";</style>
+      <![endif]-->
+    
+<!--[if IE]>
+    <script type="text/javascript" src="/misc/jquery.js"></script>
+    <script type="text/javascript" src="/misc/drupal.js"></script>
+    <script type="text/javascript" src="/sites/all/modules/nice_menus/nice_menus.js"></script>
+    <![endif]-->
+    <style type="text/css" media="all">@import "/modules/node/node.css";</style>
+<style type="text/css" media="all">@import "/modules/system/defaults.css";</style>
+<style type="text/css" media="all">@import "/modules/system/system.css";</style>
+<style type="text/css" media="all">@import "/modules/user/user.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/cck/content.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/date/date.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/jstools/tabs/drupal-tabs.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/jstools/tabs/tabs.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/nice_menus/nice_menus.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/nice_menus/nice_menus_default.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/cck/fieldgroup.css";</style>
+<style type="text/css" media="all">@import "/sites/all/modules/panels/css/panels.css";</style>
+<style type="text/css" media="all">@import "/sites/mbamericana.com/themes/framework/style.css";</style>
+    <script type="text/javascript" src="/misc/jquery.js"></script>
+<script type="text/javascript" src="/misc/drupal.js"></script>
+<script type="text/javascript" src="/sites/all/modules/jquery_update/compat.js"></script>
+<script type="text/javascript" src="/sites/all/modules/jstools/jstools.js"></script>
+<script type="text/javascript" src="/sites/all/modules/jstools/tabs/jquery.tabs.pack.js"></script>
+<script type="text/javascript" src="/sites/all/modules/jstools/jquery.history_remote.pack.js"></script>
+<script type="text/javascript" src="/sites/all/modules/jstools/tabs/tabs.js"></script>
+<script type="text/javascript" src="/sites/all/modules/panels/js/panels.js"></script>
+<script type="text/javascript">Drupal.extend({ settings: { "jstools": { "cleanurls": true, "basePath": "/" }, "tabs": { "slide": false, "fade": false, "speed": "slow", "auto_height": false, "next_text": "next", "previous_text": "previous" } } });</script>
+    <!--[if lte IE 7]><link type="text/css" rel="stylesheet" media="all" href="/sites/mbamericana.com/themes/framework/fix-ie.css" /><![endif]--><!--If Less Than or Equal (lte) to IE 7-->
+  </head>
+  <body class="sidebar-right">
+<!-- Layout -->
+    <div id="wrapper">
+    	<div id="thingy" style="height:5px;border-top:1px solid #350600;position:relative;display:block;"></div>
+      <div id="header">
+                <div id="header_graphic"><a href="/"><img src="/sites/mbamericana.com/themes/framework/images/header-site-name.gif" border=0 /></a></div>
+        <div id="nav">
+                      <ul class="links-menu">
+<li id="contact" class=""><a href="/contact">Contact</a></li><li id="search" class="active"><a href="/items" class="active">Search</a></li><li id="links" class=""><a href="/links">links</a></li></ul>                  </div> <!-- /#nav -->
+
+        
+      </div> <!-- /#header -->
+      <div id="search_box">
+				          <div id="search_box_wrapper">
+            <h3 style="color:#fff;font-size:11px;font-weight:bold;margin:0;padding:0 0 6px 0;">Search Catalog</h3>
+            <div><form action="/search/node"  accept-charset="UTF-8" method="post" id="search-theme-form">
+<div><div id="search" class="container-inline"><div class="form-item">
+ <input type="text" maxlength="128" name="search_theme_form_keys" id="edit-search-theme-form-keys"  size="15" value="" title="Enter the terms you wish to search for." class="form-text" />
+</div>
+<input type="submit" name="op" id="edit-submit" value="Search"  class="form-submit" />
+<input type="hidden" name="form_id" id="edit-search-theme-form" value="search_theme_form"  />
+</div>
+</div></form>
+</div>
+            <div class="clear"></div>
+            <div><a href="/items" style="color:#e0cca9;font-size:9px;padding:8px 0 0 0;">Advanced Search ></a></div>
+          </div>
+              </div>
+      <div class="clear"></div>
+
+      <div id="container">
+  
+		            <div id="main_heading">
+                <div id="main_part">
+                    <div id='page_title'><a href='/catalogs'><span style='display: none'>search</span><img src='/sites/mbamericana.com/files/signwriter-cache/d5bb6ea694b544e21c7e9d7b745f66e0.png' alt='search' /></a></div><span class='clear'></span>                </div>
+                <div id="download"><a href="/sites/mbamericana.com/files/list%20116.pdf" target="_blank"><img src="/sites/mbamericana.com/themes/framework/images/download.jpg" height="10" width="178" border=0></a></div>                <div class="clear"></div>
+            </div>
+        				
+		        
+        <div id="center">
+					          <div id="center_content">
+			  			                                                                                    <div class='view view-items'><form action="http://mbamericana.com/items"  accept-charset="UTF-8" method="get" id="views-filters">
+<div><fieldset class="search-advanced"><legend>Advanced search</legend><div class="item-list"><ul><li><div class='operator'><div class="form-item">
+ <label for="edit-op0">Title: </label>
+ <select name="op0" class="form-select" id="edit-op0" ><option value="=">Is Equal To</option><option value="contains" selected="selected">Contains</option><option value="word">Contains Any Word</option><option value="allwords">Contains All Words</option><option value="starts">Starts With</option><option value="ends">Ends With</option><option value="not">Does Not Contain</option></select>
+</div>
+</div><div class="form-item">
+ <input type="text" maxlength="255" name="filter0" id="edit-filter0"  size="20" value="" class="form-text" />
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op1">Author: </label>
+ <select name="op1" class="form-select" id="edit-op1" ><option value="=">Is Equal To</option><option value="contains" selected="selected">Contains</option><option value="word">Contains Any Word</option><option value="allwords">Contains All Words</option><option value="starts">Starts With</option><option value="ends">Ends With</option><option value="not">Does Not Contain</option></select>
+</div>
+</div><div class="form-item">
+ <input type="text" maxlength="255" name="filter1" id="edit-filter1"  size="20" value="" class="form-text" />
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op2">Description: </label>
+ <select name="op2" class="form-select" id="edit-op2" ><option value="=">Is Equal To</option><option value="contains">Contains</option><option value="word" selected="selected">Contains Any Word</option><option value="allwords">Contains All Words</option><option value="starts">Starts With</option><option value="ends">Ends With</option><option value="not">Does Not Contain</option></select>
+</div>
+</div><div class="form-item">
+ <input type="text" maxlength="255" name="filter2" id="edit-filter2"  size="20" value="" class="form-text" />
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op3">Type: </label>
+ <select name="op3" class="form-select" id="edit-op3" ><option value="AND" selected="selected">Is All Of</option><option value="OR">Is One Of</option><option value="NOR">Is None Of</option></select>
+</div>
+</div><div class="form-item">
+ <select name="filter3" class="form-select" id="edit-filter3" ><option value="**ALL**">&lt;All&gt;</option><option value="Book">Book</option><option value="Journal">Journal</option><option value="Letter">Letter</option><option value="Manuscript">Manuscript</option><option value="Map">Map</option><option value="Photo">Photo</option><option value="Other">Other</option></select>
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op4">Signed: </label>
+ <select name="op4" class="form-select" id="edit-op4" ><option value="AND">Is All Of</option><option value="OR" selected="selected">Is One Of</option><option value="NOR">Is None Of</option></select>
+</div>
+</div><div class="form-item">
+ <select name="filter4" class="form-select" id="edit-filter4" ><option value="**ALL**">&lt;All&gt;</option><option value="0">Signed by Author</option><option value="1">Signed by Illustrator</option></select>
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op5">Edition: </label>
+ <select name="op5" class="form-select" id="edit-op5" ><option value="AND">Is All Of</option><option value="OR" selected="selected">Is One Of</option><option value="NOR">Is None Of</option></select>
+</div>
+</div><div class="form-item">
+ <select name="filter5" class="form-select" id="edit-filter5" ><option value="**ALL**">&lt;All&gt;</option><option value="0">Book Club/BCE</option><option value="1">First edition</option><option value="2">First Separate</option><option value="3">First Thus</option><option value="4">First Trade</option><option value="5">Limited</option><option value="6">Numbered</option></select>
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op6">Binding: </label>
+ <select name="op6" class="form-select" id="edit-op6" ><option value="AND">Is All Of</option><option value="OR" selected="selected">Is One Of</option><option value="NOR">Is None Of</option></select>
+</div>
+</div><div class="form-item">
+ <select name="filter6" class="form-select" id="edit-filter6" ><option value="**ALL**">&lt;All&gt;</option><option value="0">Buckram</option><option value="1">Cloth</option><option value="2">Decorative Cloth</option><option value="3">Disbound</option><option value="4">Full-Leather</option><option value="5">Half-Leather</option><option value="6">Hardcover</option><option value="7">Mass Market Paperback</option><option value="8">Original Cloth</option><option value="9">Original Wraps</option><option value="10">Pictorial Cover</option><option value="11">Printer Wrapper</option><option value="12">Soft Cover</option><option value="13">Three-Quarter Leather</option><option value="14">Trade Paperback</option><option value="15">Unbound</option></select>
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op7">Book Type: </label>
+ <select name="op7" class="form-select" id="edit-op7" ><option value="AND">Is All Of</option><option value="OR" selected="selected">Is One Of</option><option value="NOR">Is None Of</option></select>
+</div>
+</div><div class="form-item">
+ <select name="filter7" class="form-select" id="edit-filter7" ><option value="**ALL**">&lt;All&gt;</option><option value="0">Advance Reading Copy</option><option value="1">Chap Book</option><option value="2">Ex-Library</option><option value="3">Galley/Proof</option><option value="4">Private Press</option><option value="5">Privately Printed</option><option value="6">Remainder</option><option value="7">Salesman’s Dummy</option></select>
+</div>
+</li><li><div class='operator'><div class="form-item">
+ <label for="edit-op8">Size: </label>
+ <select name="op8" class="form-select" id="edit-op8" ><option value="AND">Is All Of</option><option value="OR" selected="selected">Is One Of</option><option value="NOR">Is None Of</option></select>
+</div>
+</div><div class="form-item">
+ <select name="filter8" class="form-select" id="edit-filter8" ><option value="**ALL**">&lt;All&gt;</option><option value="0">4to</option><option value="1">8vo</option><option value="2">12mo</option><option value="3">16mo</option><option value="4">24mo</option><option value="5">32mo</option><option value="6">48mo</option><option value="7">64mo</option><option value="8">Folio</option><option value="9">Elephant Folio</option><option value="10">Atlas Folio</option><option value="11">Double Elephant Folio</option></select>
+</div>
+</li><li><input type="submit" id="edit-submit" value="Submit"  class="form-submit" />
+</li></ul></div><span class="clear"></span></fieldset>
+</div></form>
+<div class='view-content view-content-items'><style>.view-content-items, .pager {display:none;}</style><h2><strong>Search Results</strong></h2><div class="item-list"><ul><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/enquirer-letter">Autograph Letter Signed, to James Gordon Bennett, editor and founder of the New York Herald, written by “Enquirer” of New York </a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>Quarto, 4 pages, posted from “Washington Square” New York, “March 29,” no year given, likely 1850’s. The letter writer signs their name “Enquirer” and inquires about Bennett’s opinion on the presumed upcoming American delegation to Paris, France, perhaps concerning some political matter. <br><span class='feature_more'><a href="/enquirer-letter">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/1811-political-letter">Engaging although Incomplete and Unsigned Letter, written by an unknown Federalist Member of Congress, Dated Washington, Dec. 4, 1811, on National Affairs</a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>Quarto, 4 pages, formerly folded, in very good, clean and legible condition. <br><span class='feature_more'><a href="/1811-political-letter">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/19th-century-new-york-contractors-estimate-book">Manuscript “Estimate Book&quot; for an unidentified New York City contractor, dated 1867-1873</a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>small quarto, 84 pages plus blanks, entries written on lined paper, in ink, bound in half black leather, marbled paper covered boards, worn at tips of spine, corners and edges of boards, boards scuffed, outside hinges of binding mostly open, but boards&hellip; <br><span class='feature_more'><a href="/19th-century-new-york-contractors-estimate-book">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/19th-century-russian-travel-account">Manuscript Account of Travel from England to Russia and Poland in 1872</a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>12mo, 68 manuscript pages, plus blanks, and 8 pages of notes, bound in contemporary embossed leather backed flexible stiff wraps, entries written in English, in pencil, in a clear and legible hand. <br><span class='feature_more'><a href="/19th-century-russian-travel-account">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/23d-regiment-ngsny-camp-woodward-photo-album-1876">23d Regiment N.G.S.N.Y. Camp Woodward Fairmount Park Philadelphia July 1st to 6th 1876. Col. Rodney C. Ward, Com’d’g. Photographed by Waller and Schrader, Brooklyn, N.Y. </a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>[Brooklyn: Waller and Schrader, 1876] oblong folio, photograph album contains 40 mounted albumen photographs, plus a mounted photographic “title-page”, each photograph mounted on card stock with printed label under each image identifying the subject. Most images measure 7.75 x 4.75 inches, one&hellip; <br><span class='feature_more'><a href="/23d-regiment-ngsny-camp-woodward-photo-album-1876">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/adelbert-c-fanning-archive">Collection of Correspondence and Ephemera pertaining to Judge Adelbert Canedy Fanning, of Towanda, Bradford County, Pennsylvania, 1902-1923</a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>Manuscript archive consisting of 507 letters, 693 pages, both manuscript and typed, (without retained mailing envelopes), dated 1902-1923, the bulk of correspondence being from 1916 to 1923. Correspondence includes 161 retained copies of letters (174 pp) written by Judge Fanning; plus 346&hellip; <br><span class='feature_more'><a href="/adelbert-c-fanning-archive">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/adelia-l-martin-letters">Collection of Incoming Letters to Miss L. Adelia Martin, of Greenfield, Saratoga County, New York, from family and friends, 1845-1857 </a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>41 letters, 122 manuscript pp., (9 retained mailing envelopes), dated 17 December 1845 to 18 February 1857; with 17 pieces of related ephemera (calling cards, used envelopes, receipts, will, poem, etc.); Of the 41 letters, 10 are undated; and at least 33&hellip; <br><span class='feature_more'><a href="/adelia-l-martin-letters">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/alabama-letter-sheet">Merchants and Planters Prices Current, [C.A.Stuart, editor?] Vol. II, No. 33</a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>Mobile, Alabama, May 9, 1840. 2 printed pages plus Partial Autograph Letter (2 x 2” portion of letter torn out) and stamp less address leaf.   Sent by the commercial freight forwarding company, Barnewall and Manroy to John Gladstone, Liverpool, England.&hellip; <br><span class='feature_more'><a href="/alabama-letter-sheet">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/albert-chaplis-archive">Correspondence of Albert A. Chaplis, a.k.a. Albert Bundza, of Worcester, Massachusetts, and his fiancé Ingeborg Marie Backholm, of Boylston, Massachusetts, written while he was in military service at the Medical Depot, Fort Armstrong, Honolulu, Hawaii, 1935-1937</a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>Group of 255 letters, 1173 pp., (250 retained mailing envelopes), dated 1935-1937, hand-written, plus 54 pieces of ephemera, in good clean legible condition.
+         Letters written by Albert A. Chaplis to his fiancé Ingeborg “Ingee”&hellip; <br><span class='feature_more'><a href="/albert-chaplis-archive">more &gt;</a></span></div></div>
+</li><li><div class='view-item view-item-items'><div class='view-field view-data-node-data-field-titleitem-description-field-titleitem-description-value'><a href="/albert-sterner-letters">Group of Love Letters to Flora Temple Lash, whom he married, with sketches and related ephemera</a></div><div class='view-field view-data-node-data-field-item-details-field-item-details-value'>20 letters, 59 pages, several letters illustrated with sketches, letters dated 1922-1941, the bulk from 1923-1924, with 9 pencil and pen sketches, 17 printed and manuscript ephemeral items, including: exhibition lists, catalogs and pricelists, Christmas cards designed and printed by the artist,&hellip; <br><span class='feature_more'><a href="/albert-sterner-letters">more &gt;</a></span></div></div>
+</li></ul></div></div><div class="pager"><span class="pager-list"><strong class="pager-current">1</strong><a href="/items?page=1" class="pager-next active" title="Go to page 2">2</a><a href="/items?page=2" class="pager-next active" title="Go to page 3">3</a><a href="/items?page=3" class="pager-next active" title="Go to page 4">4</a><a href="/items?page=4" class="pager-next active" title="Go to page 5">5</a><a href="/items?page=5" class="pager-next active" title="Go to page 6">6</a><a href="/items?page=6" class="pager-next active" title="Go to page 7">7</a><a href="/items?page=7" class="pager-next active" title="Go to page 8">8</a><a href="/items?page=8" class="pager-next active" title="Go to page 9">9</a><span class="pager-ellipsis">…</span></span><a href="/items?page=1" class="pager-next active" title="Go to next page">next ›</a><a href="/items?page=36" class="pager-last active" title="Go to last page">last »</a></div></div>
+              <span class="clear"></span>
+          </div>
+        </div> <!-- /#center -->
+
+          <div id="sidebar-right" class="sidebar">
+			            <div id="block-views-item_feature" class="block block-views">
+
+      <h2>Featured Items/New Arrivals</h2>
+  
+  <div class="content">
+    <div class='view view-item-feature'><div class='view-content view-content-item-feature'><style>.view-content-items, .pager {display:none;}</style><div class="item-list"><ul><li><div class='view-item view-item-item-feature'><div class='view-field view-data-node-data-field-photo-field-photo-fid'><div class="field-item"><img src="http://mbamericana.com/sites/mbamericana.com/files/imagecache/item_feature/item_photos/002_3.JPG" alt="Unrecorded Advertising Broadside for Georgia Resort" title="Unrecorded Advertising Broadside for Georgia Resort"  class="imagecache imagecache-item_feature" /></div></div><div class='view-field view-data-node-title'><a href="/cotoosa-springs-broadside">Cotoosa Springs Broadside</a></div><div class='view-field view-data-node-data-field-teaser-field-teaser-value'>Unrecorded Advertising Broadside for Georgia Resort</div><div class='view-field view-data-node-view'><a href="/cotoosa-springs-broadside">more &gt;</a></div></div>
+</li><li><div class='view-item view-item-item-feature'><div class='view-field view-data-node-data-field-photo-field-photo-fid'><div class="field-item"><img src="http://mbamericana.com/sites/mbamericana.com/files/imagecache/item_feature/item_photos/img701_0.jpg" alt="" title=""  class="imagecache imagecache-item_feature" /></div></div><div class='view-field view-data-node-title'><a href="/ely-parker-narrative">Ely Parker Narrative</a></div><div class='view-field view-data-node-data-field-teaser-field-teaser-value'></div><div class='view-field view-data-node-view'><a href="/ely-parker-narrative">more &gt;</a></div></div>
+</li></ul></div></div></div>
+  </div>
+  <span class="clear"></span>
+
+</div>
+            <span class="clear"></span>
+          </div> <!-- /#sidebar-right -->
+        <span class="clear"></span>
+      </div> <!-- /#container -->
+      <span class="clear"></span>
+    </div> <!-- /#wrapper -->
+<!-- /layout -->
+    <div id="footer">
+      <div class='left'>© Michael Brown Rare Books LLC. | Philadelphia, PA 19104 | 215.387.9808 | <a href="mailto:mbamericana@mindspring.com">email</a></div>
+<div class='right'><a href="/terms-conditions">terms and conditions</a> | <a href="/user">user login</a></div>
+          </div> <!-- /#footer -->
+
+  
+  </body>
+</html>
