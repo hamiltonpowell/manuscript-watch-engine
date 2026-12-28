@@ -15,6 +15,8 @@ adapter_config keys (all optional except those a task needs):
   lot              selector for one lot/listing on a list page
   lot_link         selector (default 'a'); lot_id_regex applied to its href
   lot_id_attr      take the id from this attribute of the lot element instead
+  lot_id_sel       ... or from this selector inside the lot (e.g. "input[name=id]@value")
+  lot_url          template for the lot's own page when the list has no link to it: {id} {sale_id}
   lot_title, lot_desc, lot_price, lot_close, lot_status   selectors inside lot
   lot_author       selector inside lot for the writer's name, put in front of the title
   lot_desc_until   regex: the list page's description ends where this first matches (cuts button labels)
@@ -36,6 +38,12 @@ adapter_config keys (all optional except those a task needs):
   detail_json_typename   ...only from objects of this __typename
   sale_close_regex regex (one group) on a catalogue page's raw HTML giving the closing date/time
   sales_url may contain {page}: pages are read until one adds no new catalogue
+  sales_close_regex  regex on the catalogue list's raw HTML giving the day the auction starts (its groups
+                   are joined): one date for every catalogue listed there. Ended ones are not read.
+  sale_skip_regex  catalogues whose title matches are left out (e.g. the picture sections of a book auction)
+  lot_closes_with_sale   true = lots without a date of their own get their catalogue's date
+  reread_all       (sitemaps, small shops) true = every item is read again each day, so what sells or
+                   comes back in stock is noticed even when the shop's own dates do not change
   platform         name of the website system several dealers share (e.g. "bibliopolis"). They are read
                    one at a time at one shared pace, and refused pages are left for a later turn.
   sitemap_urls     (dealers) list of XML sitemaps; sitemap_url_regex picks item pages.
@@ -117,7 +125,8 @@ def _pick(root, selector: str | None):
     if "@" in selector:
         css, attr = selector.rsplit("@", 1)
         el = root.select_one(css) if css else root
-        return el.get(attr) if el is not None else None
+        val = el.get(attr) if el is not None else None
+        return " ".join(val) if isinstance(val, list) else val      # class="a b"
     return _txt(root.select_one(selector))
 
 
@@ -140,6 +149,7 @@ class HtmlAdapter:
         self.fetcher = fetcher
         self.delay = float(source.get("crawl_delay_s") or 5)
         self.tz = self.cfg.get("tz", "UTC")
+        self._sale_id = ""
 
     # -- fetching ---------------------------------------------------------
     def _get(self, url: str, render: bool | None = None) -> FetchResult:
@@ -191,6 +201,9 @@ class HtmlAdapter:
         soup = BeautifulSoup("".join(htmls), "html.parser")
         item_sel = self.cfg.get("sale_item") or self.cfg.get("sale_link") or "a"
         id_re = re.compile(self.cfg.get("sale_id_regex", r"(.+)"))
+        skip = re.compile(self.cfg["sale_skip_regex"]) if self.cfg.get("sale_skip_regex") else None
+        day = re.search(self.cfg["sales_close_regex"], "".join(htmls)) if self.cfg.get("sales_close_regex") else None
+        closes = parse_date(" ".join(day.groups()), self.tz) if day else None
         sales: dict[str, Sale] = {}
         for item in soup.select(item_sel):
             a = item if item.name == "a" else item.select_one(self.cfg.get("sale_link", "a"))
@@ -201,10 +214,12 @@ class HtmlAdapter:
             if not m:
                 continue
             sid = m.group(1)
+            title = _pick(item, self.cfg.get("sale_title")) or _txt(a)
+            if skip and skip.search(title or ""):
+                continue
             sales.setdefault(sid, Sale(
-                external_id=sid, url=href,
-                title=_pick(item, self.cfg.get("sale_title")) or _txt(a),
-                closes_at=parse_date(_pick(item, self.cfg.get("sale_close")), self.tz)))
+                external_id=sid, url=href, title=title,
+                closes_at=parse_date(_pick(item, self.cfg.get("sale_close")), self.tz) or closes))
         return list(sales.values())
 
     # -- list pages (catalogue / dealer listing / search) ------------------
@@ -245,6 +260,10 @@ class HtmlAdapter:
             lot_url = urljoin(url, link) if link else None
             if self.cfg.get("lot_id_attr"):
                 lid = el.get(self.cfg["lot_id_attr"])
+            elif self.cfg.get("lot_id_sel"):
+                lid = _pick(el, self.cfg["lot_id_sel"])
+                if lid and self.cfg.get("lot_url"):
+                    lot_url = self.cfg["lot_url"].format(id=lid, sale_id=self._sale_id)
             else:
                 m = id_re.search(lot_url or "")
                 lid = m.group(1) if m else None
@@ -299,6 +318,7 @@ class HtmlAdapter:
             page.next_url = f"{url}#snapshot-{number + 1}" if idx + 1 < len(self._seq) else None
             return page
         url = checkpoint.get("next_url") or self.page_url(mode, number, sale, query)
+        self._sale_id = (sale or {}).get("external_id", "")
         try:
             r = self._get(url)
         except AdapterError as e:
@@ -519,7 +539,87 @@ HtmlAdapter.sitemap_file_entries = _sitemap_file_entries
 HtmlAdapter.detail_lot = _detail_lot
 HtmlAdapter.detail_lot_from_html = _detail_lot_from_html
 
-ADAPTERS = {"html": HtmlAdapter}
+class PdfAdapter(HtmlAdapter):
+    """A dealer who sells through PDF catalogues linked from ordinary pages (Michael Brown, Dec 2026).
+      pdf_pages           pages whose links to PDFs are read
+      catalogue_regex     link text of a numbered catalogue (one group = its number); any other PDF is one item
+      newest_catalogues   how many of the numbered ones are read, newest first (default 3)
+      item_price_regex    the asking price as the catalogue prints it at a line's end (one group; the last counts)
+      item_sold_regex     how the catalogue marks an item as gone
+      skip_files          parts of addresses never read (e.g. an old catalogue on a page of single items)
+    Each file is read once: a corrected or new catalogue has a new address."""
+
+    def _catalogue_rx(self):
+        return re.compile(self.cfg.get("catalogue_regex", r"(?i)^\s*catalog(?:ue)?\s*(\d+)"))
+
+    def pdf_links(self) -> list[tuple[str, str]]:
+        """(address, name) of every PDF to read, numbered catalogues first, newest first."""
+        names: dict[str, str] = {}
+        for page in self.cfg["pdf_pages"]:
+            soup = BeautifulSoup(self._get(page).text, "html.parser")
+            for a in soup.find_all("a", href=True):
+                u = urljoin(page, a["href"]).split("#")[0].split("?")[0]
+                if u.lower().endswith(".pdf"):
+                    label = re.sub(r"(?i)\.pdf$", "", _txt(a) or a.get("aria-label") or "").strip()
+                    names[u] = max(names.get(u, ""), label, key=len)
+        for part in self.cfg.get("skip_files", []):
+            names = {u: n for u, n in names.items() if part not in u}
+        numbered = {u: int(m.group(1)) for u, n in names.items() if (m := self._catalogue_rx().search(n))}
+        newest = sorted(numbered, key=numbered.get, reverse=True)[:int(self.cfg.get("newest_catalogues", 3))]
+        return [(u, names[u]) for u in newest] + [(u, n) for u, n in names.items() if u not in numbered]
+
+    def pdf_lots(self, url: str, name: str) -> list[Lot]:
+        import hashlib
+
+        from . import pdfread
+        r = self.fetcher.get_pdf(url, self.delay)
+        if r.status == "blocked":
+            raise Blocked(f"{r.reason} at {url}")
+        if not r.ok:
+            raise Retry(f"{r.reason} at {url}") if r.status == "retry" else AdapterError(f"{r.reason} at {url}")
+        try:
+            pages = pdfread.read_pages(r.data)
+        except pdfread.Unreadable as e:
+            raise AdapterError(f"{e} at {url}") from None
+        whole: list[tuple] = []         # (number, page, full text, price): split_items cuts a long item into pieces
+        numbered = bool(self._catalogue_rx().search(name))
+        for it in pdfread.split_items(pages):
+            same = whole and (not numbered or (it.number and whole[-1][0] == it.number and whole[-1][1] == it.page))
+            if same:                    # ... and the price stands at the very end, in the last piece
+                no, page, text, price = whole[-1]
+                whole[-1] = (no, page, f"{text}\n{it.text}", it.price or price)
+            else:
+                whole.append((it.number, it.page, it.text, it.price))
+        price_rx, sold_rx = self.cfg.get("item_price_regex"), self.cfg.get("item_sold_regex")
+        lots = []
+        for i, (no, page, text, price) in enumerate(whole):
+            asked = re.findall(price_rx, text, re.M) if price_rx else []
+            place = f"{name or 'a single-item sheet'}, page {page}" + (f", item {no}" if no else "")
+            lots.append(Lot(
+                external_id="pdf-" + hashlib.sha1(f"{url}|{i}".encode()).hexdigest()[:16], url=f"{url}#page={page}",
+                title=re.sub(r"\s+", " ", text)[:160], description=f"{text[:pdfread.MAX_ITEM]}\n\n[From {place}]",
+                price=asked[-1] if asked else price,
+                availability="sold" if sold_rx and re.search(sold_rx, text) else "open"))
+        return lots
+
+    # An item has no web page of its own: its text and picture come from the catalogue.
+    def detail_description(self, url: str) -> str | None:
+        return None
+
+    def detail_image(self, url: str) -> str | None:
+        return None
+
+    def detail_lot(self, url: str) -> Lot:
+        raise AdapterError(f"an item in a PDF catalogue has no page of its own: {url}")
+
+    def page_picture(self, ctx, url: str) -> str | None:
+        """The catalogue page the item is on, as a small picture the site can show."""
+        from .mailread import page_picture
+        m = re.fullmatch(r"(.+)#page=(\d+)", url or "")
+        return page_picture(ctx, {"link": m.group(1), "page": int(m.group(2))}) if m else None
+
+
+ADAPTERS = {"html": HtmlAdapter, "pdf": PdfAdapter}
 
 
 def make_adapter(source: dict, fetcher: Fetcher):

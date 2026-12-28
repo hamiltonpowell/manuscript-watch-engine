@@ -14,6 +14,7 @@ CHALLENGE_MARKERS = (
     "please verify you are a human", "are you a robot", "just a moment...", "access denied",
     "datadome", "perimeterx", "px-captcha", "javascript is required to continue", "bpbc-fallback",
     "enable javascript and cookies to continue", "checking your browser", "leastfactor(",
+    "<title>client challenge</title>",      # Bibliopolis search pages (seen at James Cummins, Dec 28)
 )
 
 

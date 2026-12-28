@@ -364,6 +364,47 @@ def main(argv: list[str]) -> int:
             print("CHALLENGE", r)
         return 0
 
+    if cmd.startswith("try-source:"):
+        # Changes nothing: the check a new sources/<file>.json gets, and, for PDF catalogues and auctions, how
+        # the items read and which pass the first filter. Dealers' public listings only (these logs are public).
+        from collections import Counter
+        from .adapters import make_adapter
+        from .screen import AuthorIndex, screen
+        from .sources import dry_run
+        spec = json.loads((Path("sources") / f"{cmd.split(':', 1)[1]}.json").read_text())
+        added = json.loads(Path("sources/_registry_additions.json").read_text())
+        kind = next((x["kind"] for x in added if x["name"] == spec["name"]), "dealer")
+        src = {"id": 0, "name": spec["name"], "kind": kind, "adapter": spec.get("adapter", "html"),
+               "adapter_config": spec["config"], "crawl_delay_s": spec.get("crawl_delay_s", 5)}
+        f = Fetcher(s.user_agent)
+        print("TRY", dry_run(src, f))
+        a, lots = make_adapter(src, f), []
+        if a.cfg.get("pdf_pages"):
+            for url, name in a.pdf_links():
+                got = a.pdf_lots(url, name)
+                print("FILE", name, "|", url, "|", len(got), "items |", dict(Counter(x.availability for x in got)),
+                      "|", sum(bool(x.price) for x in got), "with a price")
+                lots += got
+        elif a.cfg.get("sales_url"):
+            sales = a.discover_sales()
+            print("SALES", [(x.external_id, x.title, str(x.closes_at)[:10]) for x in sales])
+            for x in sales:
+                if a.cfg.get("try_sale") in (None, x.external_id):
+                    cp, sale = {}, {"url": x.url, "external_id": x.external_id}
+                    while cp is not None and len(lots) < 400:
+                        page = a.fetch_page("sale", cp, sale=sale)
+                        lots += page.lots
+                        cp = {"page": page.number + 1, "next_url": page.next_url} if page.next_url else None
+                    print("SALE", x.external_id, "|", len(lots), "lots of", page.stated_total)
+                    break
+        index = AuthorIndex.build([(r["id"], r["name"], r["aliases"]) for r in db.authors()])
+        for x in lots:
+            res = screen(x.text, index)
+            print("ITEM", "PASS" if res.candidate else "-", x.availability, "|", x.price, "|", x.url, "|",
+                  (x.title or x.description or "")[:110], "|", res.hits.get("rule") or "",
+                  [v[0] for v in res.hits["authors"].values()][:3])
+        return 0
+
     if cmd == "unread":
         # Read-only: per dealer with a known stock list, how much of it has ever been read.
         from . import health

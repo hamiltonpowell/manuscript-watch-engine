@@ -129,7 +129,8 @@ def _lines(pages: list[str]) -> list[tuple[int, str]]:
         for j, x in enumerate(ls):
             at_edge = j < 2 or j >= len(ls) - 2
             if at_edge and (re.fullmatch(r"\d{1,4}", x) and int(x) - i in page_no
-                            or key(x) in repeated and len(x) < 90 and not re.fullmatch(r"#\W*", key(x))):
+                            or key(x) in repeated and len(x) < 90 and not PRICE.search(x)
+                            and not re.fullmatch(r"#\W*", key(x))):
                 continue
             out.append((i + 1, x))
     return out
@@ -161,6 +162,20 @@ def _numbered_starts(lines) -> list[tuple[int, str]]:
         run.append((i, str(num_at[i])))
         i = prev[i]
     return run[::-1]
+
+
+def _after_contents(lines) -> list[tuple[int, str]]:
+    """Lines without a contents list. Some catalogues open with a numbered list of short titles and then give
+    the same numbers again with the full descriptions; only the second set says anything about price or date."""
+    first = _numbered_starts(lines)
+    if len(first) < 5:
+        return lines
+    end = first[-1][0] + 1
+    rest = lines[end:]
+    if len(_join(rest)) < 2 * len(_join(lines[:end])):
+        return lines
+    again = _numbered_starts(rest)
+    return rest if len(again) >= 0.6 * len(first) and again[0][1] in ("1", "2", "3") else lines
 
 
 def _one_head_each(lines, heads) -> bool:
@@ -205,6 +220,7 @@ def split_items(pages: list[str]) -> list[Item]:
     lines = _lines(pages)
     if not lines:
         return []
+    lines = _after_contents(lines)
     n_prices = sum(bool(PRICE.search(x)) for _, x in lines)
     whole = _join(lines)
     if len(ENDING.findall(whole)) >= max(3, 0.7 * len(PRICE.findall(whole))):

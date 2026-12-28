@@ -8,6 +8,7 @@ import re
 import time
 import traceback
 from collections import deque
+from datetime import datetime, timezone
 
 from . import alerts
 from . import price as pricing
@@ -93,7 +94,7 @@ def intake(ctx: Context, source: dict, sale_id: int | None, lots) -> int:
         ctx.stats["new_lots"] += int(row["inserted"])
         if row["stage"] == "seen" and lot.availability in ("sold", "withdrawn"):
             ctx.db.set_screen(row["id"], "screened_out", {"rule": f"not for sale ({lot.availability})"})
-        elif row["stage"] == "seen":
+        elif row["stage"] == "seen" or back_in_stock(ctx, source, row, lot):
             res = screen(lot.text, ctx.index)
             ctx.db.set_screen(row["id"], res.stage, res.hits)
             if res.candidate:
@@ -113,6 +114,16 @@ def intake(ctx: Context, source: dict, sale_id: int | None, lots) -> int:
     return n
 
 
+def back_in_stock(ctx: Context, source: dict, row: dict, lot) -> bool:
+    """An item that was sold out when first read, so was never judged, and is for sale now.
+    Only for shops read in full every day (config "reread_all")."""
+    if (row["inserted"] or row["stage"] != "screened_out" or lot.availability != "open"
+            or not (source.get("adapter_config") or {}).get("reread_all")):
+        return False
+    hits = ctx.db.lot(row["id"])["screen_hits"] or {}
+    return str(hits.get("rule") or "").startswith("not for sale")
+
+
 def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None = None,
                query: str | None = None, sale_id: int | None = None,
                start_cp: dict | None = None, cp_extra: dict | None = None) -> dict:
@@ -129,6 +140,9 @@ def walk_pages(ctx: Context, task: dict, adapter, mode: str, sale: dict | None =
         stated = page.stated_total or stated
         if sale_id and page.sale_closes_at:
             ctx.db.q("update engine.sales set closes_at = %s where id = %s", (page.sale_closes_at, sale_id))
+        if adapter.cfg.get("lot_closes_with_sale"):
+            for l in page.lots:
+                l.closes_at = l.closes_at or page.sale_closes_at or (sale or {}).get("closes_at")
         new = [l for l in page.lots if l.external_id not in seen_ids]
         intake(ctx, ctx.db.source(task["source_id"]), sale_id, new)
         seen_ids.update(l.external_id for l in page.lots)
@@ -158,6 +172,14 @@ def h_discover_sales(ctx, task):
                                              or adapter.cfg.get("sitemap_index") or adapter.cfg.get("sitemap_urls")):
         return h_sweep(ctx, task)   # houses best read as one 'all open lots' listing
     sales = adapter.discover_sales()
+    if sales and adapter.cfg.get("sales_close_regex"):
+        # The house leaves its last auction up until the next one: nothing in it is for sale any more.
+        now = datetime.now(timezone.utc)
+        still = [s for s in sales if not s.closes_at or s.closes_at > now]
+        if not still:
+            return "complete", {"checked": 0, "total": 0, "note": f"no auction open; the last one listed "
+                                                                 f"began {sales[0].closes_at:%b %d, %Y}"}
+        sales = still
     new = 0
     for s in sales:
         sid, inserted = ctx.db.upsert_sale(src["id"], s)
@@ -250,7 +272,8 @@ def sitemap_sweep(ctx, task, src, adapter):
             m = id_re.search(url)
             lid = m.group(1) if m else url
             seen = known.get(lid)
-            changed = mod and seen and adapter_date(mod) and adapter_date(mod) > seen
+            changed = adapter.cfg.get("reread_all") or (
+                mod and seen and adapter_date(mod) and adapter_date(mod) > seen)
             if seen is None or changed:
                 todo.append(url)
                 changed_on[url] = mod or ""
@@ -307,6 +330,31 @@ def sitemap_sweep(ctx, task, src, adapter):
         save()
         raise
     return "complete", {"checked": total, "total": total, "read_now": len(todo)}
+
+
+def pdf_sweep(ctx, task, src, adapter):
+    """A dealer's PDF catalogues: every item of every file not read before."""
+    links = adapter.pdf_links()
+    if not links:
+        return "partial", {"checked": 0, "reason": "no PDF catalogues found on the page: settings may need repair"}
+    known = {r["file"] for r in ctx.db.q("select distinct split_part(url, '#', 1) as file from engine.lots "
+                                         "where source_id = %s", (src["id"],))}
+    items, read, failed = 0, 0, []
+    for url, name in links:
+        if url in known:
+            continue
+        ctx.check_time(240)
+        try:
+            lots = adapter.pdf_lots(url, name)
+        except AdapterError as e:           # one bad file does not stop the others
+            failed.append(f"{name or url} ({str(e)[:80]})")
+            continue
+        items += intake(ctx, src, None, lots)
+        read += 1
+    res = {"checked": len(links), "total": len(links), "files_read_now": read, "items_read_now": items}
+    if failed:
+        return "partial", {**res, "reason": "unreadable: " + "; ".join(failed)[:300]}
+    return "complete", res
 
 
 def _count_shared(ctx, src: dict, what: str) -> None:
@@ -384,6 +432,8 @@ def h_sweep(ctx, task):
     adapter = make_adapter(src, ctx.fetcher)
     if adapter.cfg.get("sitemap_urls") or adapter.cfg.get("sitemap_index"):
         return sitemap_sweep(ctx, task, src, adapter)
+    if adapter.cfg.get("pdf_pages"):
+        return pdf_sweep(ctx, task, src, adapter)
     if adapter.cfg.get("sweep_queries"):
         return query_sweep(ctx, task, src, adapter)
     r = walk_pages(ctx, task, adapter, "sweep")
@@ -514,7 +564,10 @@ def publish_lot(ctx, lot, src, d, desc, known_ids, lead: bool = False):
         image = re.search(r"\[image: (\S+)\]", lot["description"]).group(1)
     else:
         try:
-            image = make_adapter(src, ctx.fetcher).detail_image(lot["url"])
+            adapter = make_adapter(src, ctx.fetcher)
+            image = adapter.detail_image(lot["url"])
+            if not image and hasattr(adapter, "page_picture"):
+                picture = adapter.page_picture(ctx, lot["url"])
         except Exception as e:  # noqa: BLE001 — a missing picture never blocks a find
             log.info("no image for lot %s: %s", lot["id"], e)
     description = compose_description(d.detail.get("summary"), d.detail.get("author_bio"), author, on_lists,

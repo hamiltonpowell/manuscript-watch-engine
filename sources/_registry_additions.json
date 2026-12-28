@@ -133,5 +133,25 @@
     "name": "Christian Bookshop Ossett",
     "kind": "dealer",
     "base_url": "https://christianbookshopossett.co.uk/"
+  },
+  {
+    "name": "Michael Brown Rare Books",
+    "kind": "dealer",
+    "base_url": "https://www.michaelbrownrarebooks.com/"
+  },
+  {
+    "name": "James Cummins",
+    "kind": "dealer",
+    "base_url": "https://www.jamescumminsbookseller.com/"
+  },
+  {
+    "name": "De Simone Company",
+    "kind": "dealer",
+    "base_url": "https://www.desimonecompanybooksellers.com/"
+  },
+  {
+    "name": "Bubb Kuyper",
+    "kind": "auction",
+    "base_url": "https://www.bubbkuyper.com/"
   }
 ]

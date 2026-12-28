@@ -1,0 +1,29 @@
+{
+  "name": "Bubb Kuyper",
+  "adapter": "html",
+  "crawl_delay_s": 5,
+  "supports_search": false,
+  "gap_note": "Reads every lot in the book and manuscript sections of Bubb Kuyper's next auction once its catalogue is online (two sales a year, May and November). The house leaves the last auction up in between; nothing from it is listed.",
+  "config": {
+    "sales_url": "https://www.bubbkuyper.com/index.php?option=com_virtuemart&view=category&Itemid=3",
+    "sale_item": "div.category",
+    "sale_link": "a[href*='abcveilingnr=']",
+    "sale_id_regex": "virtuemart_category_id=(\\d+)&abcveilingnr",
+    "sale_skip_regex": "^FINE ARTS",
+    "sales_close_regex": "Auction \\d+, (\\d+)(?: \\w+)?\\s*(?:-\\s*\\d+)? (\\w+ \\d{4})",
+    "lot_list_url": "https://www.bubbkuyper.com/index.php?option=com_virtuemart&view=category&virtuemart_category_id={sale_id}&limitstart=0&limit=50&Itemid=3",
+    "lot": "div.product.vm-col",
+    "lot_id_sel": "input[name='virtuemart_product_id[]']@value",
+    "lot_url": "https://www.bubbkuyper.com/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id={id}&virtuemart_category_id={sale_id}&Itemid=3",
+    "lot_title": ".skutitle + span",
+    "lot_desc": "div.product-wrapper",
+    "lot_price": ".availability",
+    "lot_status": ".availability .sold@class",
+    "next_page": "a.next",
+    "stated_total_regex": "Results [\\d.]+ - [\\d.]+ of ([\\d.]+)",
+    "lot_closes_with_sale": true,
+    "max_pages": 60,
+    "tz": "Europe/Amsterdam",
+    "sale_title": "h2.category-hading"
+  }
+}
