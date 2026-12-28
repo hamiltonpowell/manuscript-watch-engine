@@ -239,3 +239,14 @@ def test_a_dealer_listed_twice_becomes_one(dbs):  # noqa: F811
     assert set(kept) == {"1", "2", "3"} and (kept["2"]["verdict"], kept["2"]["manuscript_id"]) == ("yes", "mw-x")
     assert db.one("select count(*) n from engine.lots")["n"] == 4       # nothing deleted
     assert merge_twins(db)[0]["items_moved"] == 0                       # a second go changes nothing more
+
+
+def test_only_one_dealer_on_a_shared_platform_goes_first():
+    """Two of them take turns with each other and leave none for the rest: on Dec 28 De Simone and Sophia kept
+    eight dealers waiting for twelve hours."""
+    first = {}
+    for p in (ROOT / "sources").glob("[!_]*.json"):
+        cfg = json.loads(p.read_text()).get("config", {})
+        if cfg.get("platform") and cfg.get("priority", 60) < 60:
+            first.setdefault(cfg["platform"], []).append(p.stem)
+    assert all(len(v) == 1 for v in first.values()), first
