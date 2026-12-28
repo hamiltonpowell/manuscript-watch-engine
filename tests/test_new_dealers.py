@@ -150,6 +150,12 @@ def test_contents_list_is_not_taken_for_the_items():
     assert items[0].page == 2 and "goes on for some time" in items[0].text
 
 
+def test_a_number_deep_in_the_text_does_not_hide_the_contents_list():
+    pages = catalogue()
+    pages[-1] += "\n7-year-old children were taught by the judge.\nHe kept no other school."
+    assert [i.number for i in pdfread.split_items(pages)][:6] == ["1", "2", "3", "4", "5", "6"]
+
+
 def test_a_plain_numbered_list_is_left_alone():
     pages = ["\n".join(f"{i}. Surname{i}, First. A letter of two pages about the weather. ${i}0" for i in range(1, 30))]
     assert [i.number for i in pdfread.split_items(pages)] == [str(i) for i in range(1, 30)]

@@ -168,14 +168,17 @@ def _after_contents(lines) -> list[tuple[int, str]]:
     """Lines without a contents list. Some catalogues open with a numbered list of short titles and then give
     the same numbers again with the full descriptions; only the second set says anything about price or date."""
     first = _numbered_starts(lines)
-    if len(first) < 5:
-        return lines
-    end = first[-1][0] + 1
-    rest = lines[end:]
-    if len(_join(rest)) < 2 * len(_join(lines[:end])):
-        return lines
-    again = _numbered_starts(rest)
-    return rest if len(again) >= 0.6 * len(first) and again[0][1] in ("1", "2", "3") else lines
+    # The run may go on past the list: "41-year-old ..." deep in the text looks like item 41. So the end of the
+    # list is the last number after which the whole count starts again.
+    for k in range(len(first), 4, -1):
+        end = first[k - 1][0] + 1
+        rest = lines[end:]
+        if len(_join(rest)) < 2 * len(_join(lines[:end])):
+            continue
+        again = _numbered_starts(rest)
+        if len(again) >= 0.6 * k and again[0][1] in ("1", "2", "3"):
+            return rest
+    return lines
 
 
 def _one_head_each(lines, heads) -> bool:
