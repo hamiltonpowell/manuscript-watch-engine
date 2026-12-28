@@ -93,3 +93,9 @@ def test_commands(dbs, monkeypatch, capsys):  # noqa: F811
     assert "secret" not in out and "private words" not in out and "Owen" not in out
     assert "'n': 1" in run("mentions:100% Van")          # % is an ordinary character here
     assert "four letters" in run("mentions:ab")
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    admin.execute("""insert into engine.tasks (key, kind, cycle_date, source_id, author_id)
+                     select 'name:x', 'name_search', current_date, %s, id from engine.authors where name = 'Cornelius Van Til'""",
+                  (src["html"],))
+    out = run("searches:cornelius van til;John Owen")
+    assert out.count("SEARCH ") >= 1 and "'src': 'Shop'" in out and "queued" in out

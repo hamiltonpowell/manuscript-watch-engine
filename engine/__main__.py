@@ -279,6 +279,18 @@ def main(argv: list[str]) -> int:
             print("AUTHOR", r)
         return 0
 
+    if cmd.startswith("searches:"):
+        # searches:<exact author name>[;<another>...]  Read-only: the author's latest searches by name, per source.
+        for name in [n.strip() for n in cmd[len("searches:"):].split(";") if n.strip()]:
+            for r in db.q("""select distinct on (s.name) s.name src, t.cycle_date::text as day, t.state, t.outcome,
+                                    t.updated_at, left(coalesce(t.last_error, t.result::text), 140) info
+                               from engine.tasks t join engine.sources s on s.id = t.source_id
+                               join engine.authors a on a.id = t.author_id
+                              where t.kind = 'name_search' and lower(a.name) = lower(%s)
+                              order by s.name, t.cycle_date desc, t.id desc""", (name,)):
+                print("SEARCH", name, dict(r))
+        return 0
+
     if cmd.startswith("refresh-candidates:"):
         # Re-read the pages of lots waiting for a recheck, so the AI sees today's cleaned text.
         from .adapters import make_adapter
