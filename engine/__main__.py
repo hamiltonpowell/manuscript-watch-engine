@@ -47,6 +47,20 @@ def main(argv: list[str]) -> int:
         out.mkdir(exist_ok=True)
         summary = []
         for i, url in enumerate(argv[1:]):
+            if urlsplit(url).path.lower().endswith(".pdf"):
+                # A catalogue: how it splits into items (openings only; this branch is public).
+                from . import pdfread
+                r = f.get_pdf(url, 5)
+                info = {"url": url, "status": r.status, "code": r.code, "reason": r.reason, "bytes": len(r.data)}
+                try:
+                    pages = pdfread.read_pages(r.data) if r.ok else []
+                    items = pdfread.split_items(pages)
+                    info.update(pages=len(pages), pages_without_text=sum(len(p.strip()) < pdfread.MIN_PAGE_TEXT for p in pages),
+                                items=[[i.number, i.page, i.price, " ".join(i.text.split())[:160]] for i in items])
+                except pdfread.Unreadable as e:
+                    info["reason"] = str(e)
+                summary.append(info)
+                continue
             if url.startswith("render:"):
                 url = url[len("render:"):]
                 r = f.get_rendered(url, 5, wait_ms=8000)
@@ -338,6 +352,16 @@ def main(argv: list[str]) -> int:
                            from engine.lots l join engine.sources s on s.id = l.source_id
                           where s.name = 'Email alerts (saved searches)' group by 1 order by 3 desc limit 25"""):
             print("INBOX", r["host"], r["n"], r["latest"])
+        return 0
+
+    if cmd == "challenge-lots":
+        # Read-only: "browser check" pages that were stored as if they were items, per source.
+        for r in db.q("""select s.name, count(*) n, min(l.first_seen) first, max(l.last_seen) last
+                           from engine.lots l join engine.sources s on s.id = l.source_id
+                          where l.description ilike '%%JavaScript is disabled in your browser%%'
+                             or l.title ilike 'Client Challenge%%' or l.description ilike '%%Client Challenge%%'
+                          group by 1 order by 2 desc"""):
+            print("CHALLENGE", r)
         return 0
 
     if cmd == "unread":
