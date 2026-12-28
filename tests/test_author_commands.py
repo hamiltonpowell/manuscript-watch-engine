@@ -59,7 +59,8 @@ def test_catch_up(dbs, monkeypatch, capsys):  # noqa: F811
         admin.execute("""insert into engine.lots (source_id, external_id, title, availability, stage, text_hash)
                          values (%s, %s, %s, %s, 'screened_out', 'h')""", (sid, ext, title, avail))
     stages = lambda: [r["stage"] for r in admin.execute("select stage from engine.lots order by external_id").fetchall()]  # noqa: E731
-    out = run("catch-up:Augustus Toplady")
+    out = run("catch-up:Nobody Here;Augustus Toplady")
+    assert "no such author Nobody Here" in out
     assert "letter to a friend" in out and "private letter offer" not in out and "queued 0" in out
     assert set(stages()) == {"screened_out"}                       # looking changes nothing
     assert "queued 2" in run("catch-up:Augustus Toplady|queue")

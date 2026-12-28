@@ -228,45 +228,47 @@ def main(argv: list[str]) -> int:
         return 0
 
     if cmd.startswith("catch-up:"):
-        # catch-up:<exact author name>[|queue]  For an author added after listings were already read: which of
+queue]  For an author added after listings were already read: which of|queue]  For an author added after listings were already read: which of
         # those listings the first filter would now send to the AI. Read-only, unless "|queue" is added: then the
         # ones never judged and not sold are queued for the AI. Emailed items are only counted (public logs).
         from collections import Counter
         from .screen import AuthorIndex, screen
-        name, *rest = [x.strip() for x in cmd[len("catch-up:"):].split("|")]
-        a = db.one("select id, name, aliases from engine.authors where active and lower(name) = lower(%s)", (name,))
-        if not a:
-            print("CATCHUP no such author", name)
-            return 0
-        index = AuthorIndex.build([(a["id"], a["name"], a["aliases"])])
-        inv, seen, queued = {r["id"]: r for r in db.inventory()}, Counter(), 0
-        word = "%" + a["name"].split()[-1] + "%"
-        for l in db.q("""select l.id, l.source_id, s.name src, s.adapter, l.external_id, l.title, l.description, l.price,
-                                l.availability, l.stage, l.verdict, l.verdict_detail->>'reason_code' why, l.text_hash,
-                                l.url, l.manuscript_id
-                           from engine.lots l join engine.sources s on s.id = l.source_id
-                          where l.title ilike %s or l.description ilike %s order by l.id""", (word, word)):
-            res = screen(f"{l['title'] or ''}\n{l['description'] or ''}", index)
-            if not res.author_ids:
+        names, *rest = [x.strip() for x in cmd[len("catch-up:"):].split("|")]
+        inv = {r["id"]: r for r in db.inventory()}
+        for name in [n.strip() for n in names.split(";") if n.strip()]:
+            a = db.one("select id, name, aliases from engine.authors where active and lower(name) = lower(%s)", (name,))
+            if not a:
+                print("CATCHUP no such author", name)
                 continue
-            m = inv.get(l["manuscript_id"])
-            place = "not on site" if not m else "hidden" if m["hidden"] else m["status"]
-            wait = l["stage"] == "screened_out" and res.candidate and l["availability"] not in ("sold", "withdrawn")
-            seen[("would go to the AI" if wait else "names him, no handwriting word" if not res.candidate
-                  else "already judged " + str(l["verdict"]) if l["verdict"] else "sold or waiting", place)] += 1
-            private = l["adapter"] == "email" and re.match(r"(cat|tx)-", l["external_id"])
-            if private:
-                print("CATCHUP-MAIL", a["name"], "|", l["stage"], "|", l["verdict"], "|", l["why"], "|", place)
-            elif wait or l["verdict"] or (res.candidate and l["availability"] in ("sold", "withdrawn")):
-                print("CATCHUP", a["name"], "|", l["src"], "|", l["id"], "|", (l["title"] or "")[:130], "|", l["price"], "|",
-                      l["availability"], "|", l["stage"], "|", l["verdict"], "|", l["why"], "|",
-                      place if place != "hidden" else "on site", "|", (l["url"] or "").split("?")[0])
-            if wait and rest == ["queue"]:
-                db.set_screen(l["id"], "candidate", res.hits)
-                db.enqueue(f"classify:{l['id']}:{l['text_hash']}:catch-up", "classify", l["source_id"],
-                           payload={"lot_id": l["id"]}, priority=30)
-                queued += 1
-        print("CATCHUP-TOTAL", a["name"], {" / ".join(k): n for k, n in seen.items()}, "queued", queued)
+            index = AuthorIndex.build([(a["id"], a["name"], a["aliases"])])
+            seen, queued = Counter(), 0
+            word = "%" + a["name"].split()[-1] + "%"
+            for l in db.q("""select l.id, l.source_id, s.name src, s.adapter, l.external_id, l.title, l.description, l.price,
+                                    l.availability, l.stage, l.verdict, l.verdict_detail->>'reason_code' why, l.text_hash,
+                                    l.url, l.manuscript_id
+                               from engine.lots l join engine.sources s on s.id = l.source_id
+                              where l.title ilike %s or l.description ilike %s order by l.id""", (word, word)):
+                res = screen(f"{l['title'] or ''}\n{l['description'] or ''}", index)
+                if not res.author_ids:
+                    continue
+                m = inv.get(l["manuscript_id"])
+                place = "not on site" if not m else "hidden" if m["hidden"] else m["status"]
+                wait = l["stage"] == "screened_out" and res.candidate and l["availability"] not in ("sold", "withdrawn")
+                seen[("would go to the AI" if wait else "names him, no handwriting word" if not res.candidate
+                      else "already judged " + str(l["verdict"]) if l["verdict"] else "sold or waiting", place)] += 1
+                private = l["adapter"] == "email" and re.match(r"(cat|tx)-", l["external_id"])
+                if private:
+                    print("CATCHUP-MAIL", a["name"], "|", l["stage"], "|", l["verdict"], "|", l["why"], "|", place)
+                elif wait or l["verdict"] or (res.candidate and l["availability"] in ("sold", "withdrawn")):
+                    print("CATCHUP", a["name"], "|", l["src"], "|", l["id"], "|", (l["title"] or "")[:130], "|", l["price"], "|",
+                          l["availability"], "|", l["stage"], "|", l["verdict"], "|", l["why"], "|",
+                          place if place != "hidden" else "on site", "|", (l["url"] or "").split("?")[0])
+                if wait and rest == ["queue"]:
+                    db.set_screen(l["id"], "candidate", res.hits)
+                    db.enqueue(f"classify:{l['id']}:{l['text_hash']}:catch-up", "classify", l["source_id"],
+                               payload={"lot_id": l["id"]}, priority=30)
+                    queued += 1
+            print("CATCHUP-TOTAL", a["name"], {" / ".join(k): n for k, n in seen.items()}, "queued", queued)
         return 0
 
     if cmd.startswith("author:"):
