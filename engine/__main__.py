@@ -193,6 +193,40 @@ def main(argv: list[str]) -> int:
             print("AUTHOR added", name, rest, "tier", tier)
         return 0
 
+    if cmd.startswith("add-alias:"):
+        # add-alias:<exact author name>|<other spelling>|...  More spellings for an author already on the list.
+        name, *more = [x.strip() for x in cmd[10:].split("|")]
+        row = db.one("select id, aliases from engine.authors where lower(name) = lower(%s)", (name,))
+        if not row:
+            print("ALIAS no such author", name)
+        else:
+            have = list(row["aliases"] or [])
+            have += [m for m in dict.fromkeys(more) if m and m not in have]
+            db.q("update engine.authors set aliases = %s where id = %s", (have, row["id"]))
+            print("ALIAS", name, have)
+        return 0
+
+    if cmd.startswith("mentions:"):
+        # Read-only: every listing already read whose words contain this text, and what became of it.
+        # Items typed or attached in dealers' emails are only counted, because these logs are public.
+        words = " ".join(cmd[len("mentions:"):].split())
+        if len(words) < 4:
+            print("MENTIONS give at least four letters")
+            return 0
+        like = "%" + words.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        private = "(s.adapter = 'email' and l.external_id ~ '^(cat|tx)-')"
+        where = "(l.title ilike %s or l.description ilike %s)"
+        n = db.one(f"""select count(*) n, count(*) filter (where {private}) from_emails
+                         from engine.lots l join engine.sources s on s.id = l.source_id where {where}""", (like, like))
+        print("MENTIONS", words, dict(n))
+        for r in db.q(f"""select s.name src, l.id, left(l.title, 140) t, l.price, l.availability, l.stage, l.verdict,
+                                 l.verdict_detail->>'reason_code' why, l.first_seen::date seen, l.url,
+                                 substring(l.description from greatest(1, position(lower(%s) in lower(l.description)) - 80) for 240) around
+                            from engine.lots l join engine.sources s on s.id = l.source_id
+                           where {where} and not {private} order by l.first_seen desc limit 80""", (words, like, like)):
+            print("MENTION", {k: (str(v) if v is not None else None) for k, v in r.items()})
+        return 0
+
     if cmd.startswith("author:"):
         q = "%" + cmd[7:] + "%"
         for r in db.q("select name, aliases, tier, active from engine.authors where name ilike %s "
