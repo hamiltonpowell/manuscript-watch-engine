@@ -633,6 +633,23 @@ def main(argv: list[str]) -> int:
             print("TASK", {k: (str(v)[:300] if v is not None else None) for k, v in r.items()})
         return 0
 
+    if cmd.startswith("source-verdicts:"):
+        # Read-only: every item of one dealer that passed the first filter, and what became of it.
+        # Dealers' public listings only: never the inbox (these logs are public).
+        name = cmd.split(":", 1)[1]
+        for r in db.q("""select l.id, l.stage, l.verdict, l.availability, l.price, left(coalesce(l.title, l.description), 90) title,
+                                l.verdict_detail->>'author' author, l.verdict_detail->>'reason' reason, l.manuscript_id, l.url
+                           from engine.lots l join engine.sources s on s.id = l.source_id
+                          where s.name = %s and s.adapter <> 'email'
+                            and (l.stage <> 'screened_out' or l.screen_hits->>'rule' like 'not for sale%%')
+                          order by l.verdict nulls last, l.availability, l.id""", (name,)):
+            m = db.get_manuscript(r["manuscript_id"]) if r["manuscript_id"] else None
+            where = "-" if not m else "LEADS" if m["status"] == "verification_lead" else "MAIN LIST" if m["status"] == \
+                db.config()["status_new"] else str(m["status"])
+            print("VERDICT", r["verdict"] or r["stage"], "|", r["availability"], "|", where, "|", r["title"], "|", r["author"],
+                  "|", (r["reason"] or "")[:160], "|", r["price"], "|", r["url"])
+        return 0
+
     if cmd.startswith("resume:"):
         # Start a source's read again today after it stopped: a fresh stock list, nothing read twice.
         # Look first (probe) that the site is answering normally: never to push on against a refusal.
