@@ -665,6 +665,13 @@ def main(argv: list[str]) -> int:
                   "|", (r["reason"] or "")[:160], "|", r["price"], "|", r["url"])
         return 0
 
+    if cmd == "merge-twins":
+        # A dealer listed twice under one name becomes one again. Deletes nothing.
+        from .sources import merge_twins
+        for r in merge_twins(db) or ["none found"]:
+            print("TWINS", r)
+        return 0
+
     if cmd.startswith("resume:"):
         # Start a source's read again today after it stopped: a fresh stock list, nothing read twice.
         # Look first (probe) that the site is answering normally: never to push on against a refusal.

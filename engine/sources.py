@@ -92,12 +92,46 @@ def add_new_sources(db: DB, folder: str | Path = "sources") -> int:
     if not p.exists():
         return 0
     n = 0
-    for s in json.loads(p.read_text()):
-        if not db.one("select 1 as x from engine.sources where lower(name) = lower(%s)", (s["name"],)):
-            db.q("insert into engine.sources (name, kind, base_url, gap_note) values (%s, %s, %s, %s)",
-                 (s["name"], s["kind"], s.get("base_url"), "added Dec 2026; settings not written yet"))
-            n += 1
+    # The four workers start together: without the lock two of them can add the same dealer (Dec 28: it did).
+    with db.conn.transaction():
+        db.q("select pg_advisory_xact_lock(424243)")
+        for s in json.loads(p.read_text()):
+            if not db.one("select 1 as x from engine.sources where lower(name) = lower(%s)", (s["name"],)):
+                db.q("insert into engine.sources (name, kind, base_url, gap_note) values (%s, %s, %s, %s)",
+                     (s["name"], s["kind"], s.get("base_url"), "added Dec 2026; settings not written yet"))
+                n += 1
     return n
+
+
+TWIN_NOTE = "second entry of the same dealer, switched off; everything is read under the first"
+
+
+def merge_twins(db: DB) -> list[dict]:
+    """A dealer listed twice under one name: keep the older entry, move what the second one read over to it, and
+    switch the second off. Nothing is deleted, and nothing on the site changes: an item's id there is made from the
+    dealer's name, so it is the same under either entry."""
+    out = []
+    for t in db.q("""select b.id as twin, min(a.id) as keep, b.name from engine.sources b join engine.sources a
+                       on lower(a.name) = lower(b.name) and a.kind = b.kind and a.id < b.id
+                      group by b.id, b.name order by b.id"""):
+        with db.conn.transaction():
+            db.q("update engine.sources set enabled = false, gap_note = %s where id = %s", (TWIN_NOTE, t["twin"]))
+            closed = db.q("""update engine.tasks set state = 'done', outcome = 'partial', updated_at = now(),
+                                    result = '{"superseded": "second entry of the same dealer"}'::jsonb
+                              where source_id = %s and state = 'queued' and kind <> 'classify' returning id""", (t["twin"],))
+            # Read under both: the copy that reached the site is the one that must go on being followed.
+            both = db.q("""update engine.lots k set verdict = w.verdict, verdict_detail = w.verdict_detail, stage = w.stage,
+                                  manuscript_id = w.manuscript_id
+                             from engine.lots w
+                            where k.source_id = %s and w.source_id = %s and k.external_id = w.external_id
+                              and k.manuscript_id is null and w.manuscript_id is not null returning k.id""",
+                        (t["keep"], t["twin"]))
+            moved = db.q("""update engine.lots w set source_id = %s where source_id = %s and not exists (
+                              select 1 from engine.lots k where k.source_id = %s and k.external_id = w.external_id)
+                            returning id""", (t["keep"], t["twin"], t["keep"]))
+        out.append({"dealer": t["name"], "kept": t["keep"], "switched_off": t["twin"], "reads_closed": len(closed),
+                    "items_moved": len(moved), "finds_kept": len(both)})
+    return out
 
 
 def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources", budget_s: float = 600, recheck_failed: bool = False) -> list[dict]:
@@ -114,9 +148,9 @@ def sync(db: DB, fetcher: Fetcher, folder: str | Path = "sources", budget_s: flo
         spec = json.loads(raw)
         h = hashlib.sha1(raw.encode()).hexdigest()
         if "legacy_target_id" in spec:
-            src = db.one("select * from engine.sources where legacy_target_id = %s", (spec["legacy_target_id"],))
+            src = db.one("select * from engine.sources where legacy_target_id = %s order by id", (spec["legacy_target_id"],))
         else:
-            src = db.one("select * from engine.sources where lower(name) = lower(%s)", (spec["name"],))
+            src = db.one("select * from engine.sources where lower(name) = lower(%s) order by id limit 1", (spec["name"],))
         if not src:
             report.append({"file": path.name, "result": "no matching source in registry"})
             continue

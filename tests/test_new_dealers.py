@@ -217,3 +217,25 @@ def test_a_catalogue_is_read_once(dbs, monkeypatch):  # noqa: F811
 def test_browser_check_page_is_a_refusal():
     r = classify_response("https://x.test", 200, "<html><head><title>Client Challenge</title></head><body>JavaScript is disabled</body></html>")
     assert r.status == "blocked"
+
+
+@needs_db
+def test_a_dealer_listed_twice_becomes_one(dbs):  # noqa: F811
+    from engine.sources import merge_twins
+    admin, db, _ = dbs
+    a, b = [db.one("insert into engine.sources (name, kind) values ('Twice', 'dealer') returning id")["id"] for _ in "ab"]
+    admin.execute("update engine.sources set enabled = true, adapter = 'html', verified_at = now() where id in (%s, %s)", (a, b))
+    lot = lambda src, ext: db.upsert_lot(src, None, Lot(ext, f"https://x.test/{ext}", ext, "text"), ext)["id"]  # noqa: E731
+    only_a, both_a, both_b, only_b = lot(a, "1"), lot(a, "2"), lot(b, "2"), lot(b, "3")
+    db.set_verdict(both_a, "no", {}, "m", "v")
+    db.set_verdict(both_b, "yes", {}, "m", "v")
+    db.q("update engine.lots set manuscript_id = 'mw-x' where id = %s", (both_b,))
+    for s in (a, b):
+        db.enqueue(f"sweep:{s}", "sweep", s)
+    r = merge_twins(db)
+    assert [(x["kept"], x["switched_off"], x["reads_closed"], x["items_moved"], x["finds_kept"]) for x in r] == [(a, b, 1, 1, 1)]
+    assert db.source(a)["enabled"] and not db.source(b)["enabled"]
+    kept = {x["external_id"]: x for x in db.q("select * from engine.lots where source_id = %s", (a,))}
+    assert set(kept) == {"1", "2", "3"} and (kept["2"]["verdict"], kept["2"]["manuscript_id"]) == ("yes", "mw-x")
+    assert db.one("select count(*) n from engine.lots")["n"] == 4       # nothing deleted
+    assert merge_twins(db)[0]["items_moved"] == 0                       # a second go changes nothing more
