@@ -1,66 +1,130 @@
 [
   {
-    "url": "https://www.raptisrarebooks.com/product-category/autographs-and-historical-documents/",
+    "url": "https://www.raredoctraders.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-00.html",
-    "bytes": 734615
+    "file": "www.raredoctraders.com-00.html",
+    "bytes": 1513
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/autographs-and-historical-documents/page/2/",
+    "url": "https://www.raredoctraders.com/sitemap.xml",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-01.html",
-    "bytes": 735630
+    "file": "www.raredoctraders.com-01.html",
+    "bytes": 90875
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/religion/page/12/",
+    "url": "https://www.raredoctraders.com/products",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-02.html",
-    "bytes": 737851
+    "file": "www.raredoctraders.com-02.html",
+    "bytes": 201106
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/americana/",
+    "url": "https://www.michaelbrownrarebooks.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-03.html",
-    "bytes": 738495
+    "file": "www.michaelbrownrarebooks.com-03.html",
+    "bytes": 666
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/history-law-and-politics/",
+    "url": "https://www.michaelbrownrarebooks.com/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-04.html",
-    "bytes": 738205
+    "file": "www.michaelbrownrarebooks.com-04.html",
+    "bytes": 1002745
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/presidents-and-world-leaders/",
+    "url": "http://mbamericana.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-05.html",
-    "bytes": 737556
+    "file": "mbamericana.com-05.html",
+    "bytes": 1681
   },
   {
-    "url": "https://www.raptisrarebooks.com/product-category/signed-or-autographed-books/",
+    "url": "http://mbamericana.com/",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-06.html",
-    "bytes": 735997
+    "file": "mbamericana.com-06.html",
+    "bytes": 12249
   },
   {
-    "url": "https://www.raptisrarebooks.com/product/albert-schweitzer-autograph-letter-signed/",
+    "url": "https://www.jamescumminsbookseller.com/robots.txt",
     "status": "ok",
     "code": 200,
     "reason": "",
-    "file": "www.raptisrarebooks.com-07.html",
-    "bytes": 261127
+    "file": "www.jamescumminsbookseller.com-07.html",
+    "bytes": 1739
+  },
+  {
+    "url": "https://www.jamescumminsbookseller.com/sitemap.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.jamescumminsbookseller.com-08.html",
+    "bytes": 341
+  },
+  {
+    "url": "https://www.jamescumminsbookseller.com/searchResults.php?category_id=505",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.jamescumminsbookseller.com-09.html",
+    "bytes": 3036
+  },
+  {
+    "url": "https://www.desimonecompanybooksellers.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.desimonecompanybooksellers.com-10.html",
+    "bytes": 1739
+  },
+  {
+    "url": "https://www.desimonecompanybooksellers.com/sitemap.xml",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.desimonecompanybooksellers.com-11.html",
+    "bytes": 353
+  },
+  {
+    "url": "https://www.desimonecompanybooksellers.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.desimonecompanybooksellers.com-12.html",
+    "bytes": 55286
+  },
+  {
+    "url": "https://www.bubbkuyper.com/robots.txt",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bubbkuyper.com-13.html",
+    "bytes": 843
+  },
+  {
+    "url": "https://www.bubbkuyper.com/",
+    "status": "ok",
+    "code": 200,
+    "reason": "",
+    "file": "www.bubbkuyper.com-14.html",
+    "bytes": 255652
+  },
+  {
+    "url": "https://www.bubbkuyper.com/sitemap.xml",
+    "status": "error",
+    "code": 404,
+    "reason": "HTTP 404 (not found)",
+    "file": null,
+    "bytes": 0
   }
 ]
