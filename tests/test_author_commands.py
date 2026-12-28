@@ -26,6 +26,48 @@ def test_two_word_surname_with_its_spellings():
     assert whole_name_ids("Howard Van Til", idx) == []
 
 
+def test_exact_spelling_brings_no_shortened_forms():
+    idx = AuthorIndex.build([(1, "Hudson Taylor", ["=J. Hudson Taylor", "=Taylor (James Hudson"])])
+    for t in ("Letter from J. Hudson Taylor", "James Hudson Taylor, letter", "TAYLOR (James Hudson) letter"):
+        assert screen(t, idx).author_ids == [1], t
+    for t in ("James Taylor signed photograph", "J. H. Taylor, golfer, letter", "J. Taylor letter"):
+        assert screen(t, idx).author_ids == [], t
+    assert whole_name_ids("James Hudson Taylor", idx) == [] or whole_name_ids("J. Hudson Taylor", idx) == [1]
+
+
+def test_shared_name_is_read_but_never_taken_for_the_listed_man():
+    idx = AuthorIndex.build([(1, "Rowland Hill", ["=Rev. Rowland Hill", "~shared"]), (2, "John Newton", [])])
+    assert screen("Rowland Hill, letter signed", idx).candidate
+    assert screen("Rev. Rowland Hill, letter", idx).author_ids == [1]
+    assert whole_name_ids("Sir Rowland Hill", idx) == [] and whole_name_ids("Rowland Hill", idx) == []
+    assert whole_name_ids("John Newton", idx) == [2]
+    assert "~shared" not in idx.variant_to_ids
+
+
+@needs_db
+def test_catch_up(dbs, monkeypatch, capsys):  # noqa: F811
+    admin, db, _ = dbs
+    monkeypatch.setattr(cli, "connect", lambda s: db.conn)
+    run = lambda c: (cli.main([c]), capsys.readouterr().out)[1]  # noqa: E731
+    run("add-author:Augustus Toplady|1")
+    src = {r["adapter"]: r["id"] for r in admin.execute("""insert into engine.sources (name, adapter, kind) values
+        ('Shop', 'html', 'dealer'), ('Inbox', 'email', 'dealer') returning adapter, id""").fetchall()}
+    for sid, ext, title, avail in ((src["html"], "1", "Augustus Toplady, letter to a friend", "open"),
+                                   (src["html"], "2", "Augustus Toplady, another letter", "sold"),
+                                   (src["html"], "3", "Life of Augustus Toplady", "open"),
+                                   (src["email"], "tx-1", "Augustus Toplady private letter offer", "open")):
+        admin.execute("""insert into engine.lots (source_id, external_id, title, availability, stage, text_hash)
+                         values (%s, %s, %s, %s, 'screened_out', 'h')""", (sid, ext, title, avail))
+    stages = lambda: [r["stage"] for r in admin.execute("select stage from engine.lots order by external_id").fetchall()]  # noqa: E731
+    out = run("catch-up:Augustus Toplady")
+    assert "letter to a friend" in out and "private letter offer" not in out and "queued 0" in out
+    assert set(stages()) == {"screened_out"}                       # looking changes nothing
+    assert "queued 2" in run("catch-up:Augustus Toplady|queue")
+    assert stages() == ["candidate", "screened_out", "screened_out", "candidate"]
+    n = admin.execute("select count(*) n from engine.tasks where kind = 'classify'").fetchone()["n"]
+    assert n == 2 and "queued 0" in run("catch-up:Augustus Toplady|queue")
+
+
 @needs_db
 def test_commands(dbs, monkeypatch, capsys):  # noqa: F811
     admin, db, _ = dbs

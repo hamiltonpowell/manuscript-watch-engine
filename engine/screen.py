@@ -99,14 +99,24 @@ class AuthorIndex:
     variant_to_ids: dict[str, set[int]] = field(default_factory=dict)
     names: dict[int, str] = field(default_factory=dict)
     regex: re.Pattern | None = None
+    shared: set[int] = field(default_factory=set)      # names other people carry too (see build)
 
     @classmethod
     def build(cls, authors: list[tuple[int, str, list[str]]]) -> "AuthorIndex":
+        """Two marks an author's list of spellings may hold:
+        '=J. Hudson Taylor'  this exact spelling only, with none of the shortened forms worked out from it
+                             (they would include 'J. Taylor', who is mostly somebody else);
+        '~shared'            a name other people carry too (Rowland Hill, the preacher and the postal reformer):
+                             a listing that names him goes to the AI like any other, but the name alone never
+                             counts as the listed man. Who wrote it is judged as for a writer not on the list."""
         idx = cls()
         for aid, name, aliases in authors:
             idx.names[aid] = name
             for nm in [name, *(aliases or [])]:
-                for v in name_variants(nm):
+                if nm.strip() == "~shared":
+                    idx.shared.add(aid)
+                    continue
+                for v in ({fold(nm.strip()[1:])} if nm.strip().startswith("=") else name_variants(nm)):
                     idx.variant_to_ids.setdefault(v, set()).add(aid)
         if idx.variant_to_ids:
             alts = sorted(idx.variant_to_ids, key=len, reverse=True)
@@ -171,4 +181,4 @@ def whole_name_ids(name: str, index: "AuthorIndex") -> list[int]:
         words = [w for w in re.findall(r"[a-z]+", rest) if w not in TITLE_WORDS and len(w) > 1]
         if not words:
             out.extend(index.variant_to_ids.get(m.group(1), ()))
-    return sorted(set(out))
+    return sorted(set(out) - index.shared)
