@@ -38,8 +38,8 @@ def test_commands(dbs, monkeypatch, capsys):  # noqa: F811
     a = admin.execute("select aliases, tier from engine.authors where name = 'Cornelius Van Til'").fetchone()
     assert a == {"aliases": ["C. Van Til", "Dr. Van Til"], "tier": 1}
 
-    src = {r["adapter"]: r["id"] for r in admin.execute("""insert into engine.sources (name, adapter) values
-        ('Shop', 'html'), ('Inbox', 'email') returning adapter, id""").fetchall()}
+    src = {r["adapter"]: r["id"] for r in admin.execute("""insert into engine.sources (name, adapter, kind) values
+        ('Shop', 'html', 'dealer'), ('Inbox', 'email', 'dealer') returning adapter, id""").fetchall()}
     for sid, ext, title, desc in ((src["html"], "1", "Letter", "Written by 100% Van Til himself"),
                                   (src["html"], "2", "Van Tilburg", "nothing"), (src["html"], "3", "Owen", "nothing"),
                                   (src["email"], "tx-1", "Van Til secret offer", "private words")):
