@@ -228,7 +228,8 @@ def main(argv: list[str]) -> int:
         return 0
 
     if cmd.startswith("catch-up:"):
-queue]  For an author added after listings were already read: which of|queue]  For an author added after listings were already read: which of
+        # catch-up:<exact author name>[;<another>...][|queue]
+        # For an author added after listings were already read: which of
         # those listings the first filter would now send to the AI. Read-only, unless "|queue" is added: then the
         # ones never judged and not sold are queued for the AI. Emailed items are only counted (public logs).
         from collections import Counter
