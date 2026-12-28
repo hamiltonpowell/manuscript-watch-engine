@@ -598,7 +598,7 @@ class PdfAdapter(HtmlAdapter):
             lots.append(Lot(
                 external_id="pdf-" + hashlib.sha1(f"{url}|{i}".encode()).hexdigest()[:16], url=f"{url}#page={page}",
                 title=re.sub(r"\s+", " ", text)[:160], description=f"{text[:pdfread.MAX_ITEM]}\n\n[From {place}]",
-                price=asked[-1] if asked else price,
+                price=(asked[-1] if asked else None) if price_rx else price,
                 availability="sold" if sold_rx and re.search(sold_rx, text) else "open"))
         return lots
 
