@@ -19,6 +19,9 @@ CHALLENGE_MARKERS = (
 
 
 MAX_POLITE_DELAY_S = 60
+UNREACHABLE = "disallow_all"     # robots.txt could not be read (server error or no answer)
+ROBOTS_RETRY_WAIT_S = 3.0
+ROBOTS_RECHECK_S = 600.0
 
 
 def _load_permissions() -> dict:
@@ -76,22 +79,29 @@ class Fetcher:
     def _robots_for(self, url: str):
         parts = urlsplit(url)
         origin = f"{parts.scheme}://{parts.netloc}"
-        if origin in self._robots:
-            return self._robots[origin]
+        cached = self._robots.get(origin)
+        if cached is not None and not (isinstance(cached, tuple) and time.monotonic() - cached[1] > ROBOTS_RECHECK_S):
+            return cached[0] if isinstance(cached, tuple) else cached
         rp = urllib.robotparser.RobotFileParser()
-        try:
-            r = self.client.get(origin + "/robots.txt")
-            if r.status_code >= 500:
-                result: object = "disallow_all"          # RFC 9309: unreachable => assume full disallow
-            elif r.status_code >= 400:
-                rp.parse([])                            # RFC 9309: unavailable => allowed
+        result: object = UNREACHABLE
+        for attempt in range(2):        # one quiet second try: a single hiccup should not stop a site for a whole run
+            try:
+                r = self.client.get(origin + "/robots.txt")
+            except httpx.HTTPError:
+                r = None
+            if r is not None and r.status_code < 500:
+                if r.status_code >= 400:
+                    rp.parse([])                        # RFC 9309: unavailable => allowed
+                else:
+                    rp.parse(r.text.splitlines())
                 result = rp
-            else:
-                rp.parse(r.text.splitlines())
-                result = rp
-        except httpx.HTTPError:
-            result = "disallow_all"
-        self._robots[origin] = result
+                break
+            if attempt == 0:
+                time.sleep(ROBOTS_RETRY_WAIT_S)
+        # RFC 9309: unreachable => assume full disallow. Nothing is read from the site while that holds, but it is
+        # kept apart from a real "Disallow" (it is a passing fault, so the read is tried again later) and asked again
+        # after a while instead of for the rest of the run.
+        self._robots[origin] = (result, time.monotonic()) if result is UNREACHABLE else result
         return result
 
     def allowed(self, url: str) -> tuple[bool, float | None]:
@@ -99,11 +109,21 @@ class Fetcher:
         if host in self.permitted:      # site owner gave permission: robots.txt does not apply
             return True, None
         rp = self._robots_for(url)
-        if rp == "disallow_all":
+        if rp is UNREACHABLE:
             return False, None
         assert isinstance(rp, urllib.robotparser.RobotFileParser)
         delay = rp.crawl_delay(self.ua) or rp.crawl_delay("*")
         return rp.can_fetch(self.ua, url), (float(delay) if delay else None)
+
+    def _robots_refusal(self, url: str) -> FetchResult:
+        """Not allowed to read this page. A real Disallow is a block; robots.txt that could not be read at all
+        is a passing fault, so the page is not read now and the read is tried again later."""
+        parts = urlsplit(url)
+        cached = self._robots.get(f"{parts.scheme}://{parts.netloc}")
+        if isinstance(cached, tuple) and cached[0] is UNREACHABLE:
+            return FetchResult("retry", url, reason="robots.txt could not be read (site not answering)",
+                               retry_after_s=ROBOTS_RECHECK_S)
+        return FetchResult("blocked", url, reason="disallowed by robots.txt")
 
     # -- fetch -------------------------------------------------------------
     def _throttle(self, host: str, delay_s: float):
@@ -117,7 +137,7 @@ class Fetcher:
         handed back at once (no quick repeat); the caller moves on and tries that page again later."""
         ok, robots_delay = self.allowed(url)
         if not ok:
-            return FetchResult("blocked", url, reason="disallowed by robots.txt")
+            return self._robots_refusal(url)
         if robots_delay and robots_delay > MAX_POLITE_DELAY_S:
             return FetchResult("blocked", url, reason=f"site asks robots to wait {int(robots_delay)}s between pages "
                                                       "— too slow to cover; needs another route")
@@ -148,7 +168,7 @@ class Fetcher:
         Same robots.txt and pacing rules; challenges are still reported as blocked."""
         ok, robots_delay = self.allowed(url)
         if not ok:
-            return FetchResult("blocked", url, reason="disallowed by robots.txt")
+            return self._robots_refusal(url)
         self._throttle(urlsplit(url).netloc, max(delay_s, robots_delay or 0))
         page = self._browser_page()
         try:
